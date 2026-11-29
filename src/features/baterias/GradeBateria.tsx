@@ -32,9 +32,10 @@ const nomeCurto = (nome: string) => CURTOS[nome.trim().toLowerCase()] ?? nome.sp
 
 /**
  * Grade de números no topo da bateria (igual à da revisão semanal): verde acertou,
- * vermelho errou, cinza falta. Como na folha da prova, o número CIRCULADO é dúvida
- * e o número no QUADRADO é chute (`marca_prova`); a estrela é "criar card Anki".
- * Tocar no número abre só aquela questão; "Placar" volta para o placar e todas.
+ * vermelho errou, cinza falta. A marca da folha da prova (`marca_prova`) fica DENTRO
+ * da bolinha, com traço fino: círculo roxo = dúvida, quadrado vermelho = chute. A
+ * estrela é "criar card Anki". Por fora, só a questão aberta ganha o anel dourado
+ * grosso. Tocar no número abre só aquela questão; "Placar" volta para todas.
  *
  * Com mais de uma matéria (simulado), cada matéria abre com uma etiqueta arredondada
  * no meio dos números — "Português 60%" —, com o % de acerto na cor do desempenho.
@@ -48,7 +49,7 @@ export function GradeBateria({
 }: {
   lista: TopicoQuestao[];
   numeroDe: Map<string, number>;
-  /** Questão aberta (anel dourado); null = placar com todas. */
+  /** Questão aberta (anel dourado grosso por fora); null = placar com todas. */
   atual: string | null;
   onSelecionar: (id: string | null) => void;
   /** Matérias na ordem da prova; com 2 ou mais, cada uma ganha a sua etiqueta. */
@@ -94,17 +95,9 @@ export function GradeBateria({
               }`}
               className="relative flex size-10 cursor-pointer items-center justify-center"
             >
-              {q.marca_prova && (
-                <span
-                  aria-hidden
-                  className={`absolute inset-0.5 border-2 border-txt/80 ${
-                    q.marca_prova === "duvida" ? "rounded-full" : "rounded-[4px]"
-                  }`}
-                />
-              )}
               <span
-                className={`flex size-[30px] items-center justify-center rounded-full border text-[11px] font-bold tabular-nums transition-colors ${
-                  q.id === atual ? "ring-2 ring-gold/80 ring-offset-1 ring-offset-navy-950" : ""
+                className={`relative flex size-[30px] items-center justify-center rounded-full border text-[11px] font-bold tabular-nums transition-colors ${
+                  q.id === atual ? "ring-[3px] ring-gold ring-offset-2 ring-offset-navy-950" : ""
                 } ${
                   !feita
                     ? "border-line/60 bg-navy-800 text-dim hover:text-txt"
@@ -113,6 +106,14 @@ export function GradeBateria({
                       : "border-red/40 bg-red/20 text-red"
                 }`}
               >
+                {q.marca_prova && (
+                  <span
+                    aria-hidden
+                    className={`absolute inset-[3px] border-[1.5px] ${
+                      q.marca_prova === "duvida" ? "rounded-full border-violet-400" : "rounded-[3px] border-red"
+                    }`}
+                  />
+                )}
                 {n}
               </span>
               {q.card_anki && (
@@ -139,12 +140,12 @@ export function GradeBateria({
         <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-mut">
           {temDuvida && (
             <span className="flex items-center gap-1">
-              <span className="inline-block size-3 rounded-full border-2 border-txt/80" /> circulou (dúvida)
+              <span className="inline-block size-3 rounded-full border-[1.5px] border-violet-400" /> circulou (dúvida)
             </span>
           )}
           {temChute && (
             <span className="flex items-center gap-1">
-              <span className="inline-block size-3 rounded-[3px] border-2 border-txt/80" /> quadrado (chute)
+              <span className="inline-block size-3 rounded-[3px] border-[1.5px] border-red" /> quadrado (chute)
             </span>
           )}
           {comEstrela > 0 && (
