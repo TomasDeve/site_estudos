@@ -83,6 +83,7 @@ export function TemaDaSemana({
   onEscrever,
   onMarcar,
   onTrocar,
+  temRascunho,
 }: {
   semana: RedacaoSemana;
   historico: RedacaoParagrafo[];
@@ -90,6 +91,8 @@ export function TemaDaSemana({
   onEscrever: (s: Sorteio) => void;
   onMarcar: (dia: DiaPlano, feito: boolean) => void;
   onTrocar: () => void;
+  /** A redação completa deste tema tem texto salvo, ainda sem correção. */
+  temRascunho: boolean;
 }) {
   const proposta = propostaDe(semana.tema_id);
   const tema = proposta ? temaDaProposta(proposta) : undefined;
@@ -211,7 +214,7 @@ export function TemaDaSemana({
           </span>
         )}
         <Button size="sm" variant="ghost" onClick={() => onEscrever({ tema, tipo: "redacao", aspecto: null })}>
-          {notaRedacao != null ? "Refazer" : "Escrever"}
+          {temRascunho ? "Continuar" : notaRedacao != null ? "Refazer" : "Escrever"}
         </Button>
       </div>
 
@@ -237,6 +240,8 @@ export function PropostasDaSemana({
   onEstudar,
   onEscolher,
   escolhendo,
+  onRedigir,
+  comRascunho,
 }: {
   semanas: RedacaoSemana[];
   atual: RedacaoSemana | undefined;
@@ -244,6 +249,9 @@ export function PropostasDaSemana({
   onEstudar: (tema: TemaParagrafo) => void;
   onEscolher: (temaId: string) => void;
   escolhendo: boolean;
+  /** Abre a tela da redação digitada daquele tema (continua o rascunho, se houver). */
+  onRedigir: (tema: TemaParagrafo) => void;
+  comRascunho: (temaId: string) => boolean;
 }) {
   const [aberta, setAberta] = useState(abertaDeInicio);
   useEffect(() => setAberta(abertaDeInicio), [abertaDeInicio]);
@@ -299,6 +307,10 @@ export function PropostasDaSemana({
                           Escolher para esta semana
                         </Button>
                       )}
+                      <Button size="sm" variant="ghost" onClick={() => onRedigir(tema)}>
+                        <PenLine className="size-3.5" />
+                        {comRascunho(p.temaId) ? "Continuar redação digitada" : "Fazer redação digitada"}
+                      </Button>
                       {semanasFeitas.length > 0 && (
                         <span className="text-[11px] text-green">
                           Feito na semana de {semanasFeitas.map(rotuloSemana).join(", ")}

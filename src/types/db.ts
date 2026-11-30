@@ -1211,6 +1211,36 @@ export type Database = {
         }
         Relationships: []
       }
+      redacao_rascunhos: {
+        Row: {
+          atualizado_em: string
+          id: string
+          partes: string[] | null
+          segundos: number
+          tema_id: string
+          texto: string
+          user_id: string
+        }
+        Insert: {
+          atualizado_em?: string
+          id?: string
+          partes?: string[] | null
+          segundos?: number
+          tema_id: string
+          texto?: string
+          user_id?: string
+        }
+        Update: {
+          atualizado_em?: string
+          id?: string
+          partes?: string[] | null
+          segundos?: number
+          tema_id?: string
+          texto?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       redacao_semanas: {
         Row: {
           created_at: string
@@ -2016,6 +2046,7 @@ export type RotinaBloco = Tables<"rotina_blocos">
 export type QuestaoAnki = Tables<"questoes_anki">
 export type RedacaoParagrafo = Tables<"redacao_paragrafos">
 export type RedacaoSemana = Tables<"redacao_semanas">
+export type RedacaoRascunho = Tables<"redacao_rascunhos">
 export type RevisaoSemanalItem = Tables<"revisao_semanal_itens">
 /** Por que a premissa entrou na revisão: errou a questão, ficou em dúvida ou reforço pedido. */
 export type RevisaoMotivo = "erro" | "duvida" | "reforco"

@@ -40,7 +40,19 @@ import {
   type TemaParagrafo,
   type TipoParagrafo,
 } from "./paragrafos";
-import { Correcao, CorrecaoDaRedacao, GastoIA, LembreteProposta, Proposta, Secao, corDaNota, fmtTempo, fmtUSD } from "./partes";
+import {
+  Correcao,
+  CorrecaoDaRedacao,
+  GastoIA,
+  LembreteProposta,
+  Proposta,
+  PropostaRecolhida,
+  Secao,
+  corDaNota,
+  fmtTempo,
+  fmtUSD,
+} from "./partes";
+import { lerRascunhoLocal, useRascunhoRedacao, type Salvamento } from "./rascunhoRedacao";
 import { Repertorio } from "./repertorio";
 import { FolhaRedacao } from "./FolhaRedacao";
 import { NIVEIS, PARAGRAFOS_POR_MES, useNivelCorrecao, type NivelCorrecao } from "./modelos";
@@ -123,7 +135,20 @@ export function ParagrafosPage() {
     rascunhoInicial ? { tipo: "escrevendo", sorteio: sorteioDoRascunho(rascunhoInicial) } : { tipo: "inicio" }
   );
   const [texto, setTexto] = useState(rascunhoInicial?.texto ?? "");
-  const [inicio, setInicio] = useState(rascunhoInicial?.inicio ?? Date.now());
+  // Na redação digitada o cronômetro conta só o tempo escrevendo (continua de onde parou).
+  const [inicio, setInicio] = useState(() => {
+    const local = rascunhoInicial?.tipo === "redacao" ? lerRascunhoLocal(rascunhoInicial.temaId) : null;
+    return local?.texto ? Date.now() - local.segundos * 1000 : (rascunhoInicial?.inicio ?? Date.now());
+  });
+  // Redação digitada: o rascunho de cada tema fica salvo no aparelho e no banco.
+  const rascunho = useRascunhoRedacao();
+  // Ele mexeu no texto (ou nas partes) desde que abriu: só então salva, para não passar um
+  // rascunho velho deste aparelho por cima do que ele escreveu no outro.
+  const mexeu = useRef(false);
+  const digitar = useCallback((t: string) => {
+    mexeu.current = true;
+    setTexto(t);
+  }, []);
   const [agora, setAgora] = useState(Date.now());
   const [corrigindo, setCorrigindo] = useState(false);
   // "Ver resposta": o repertório aberto durante a escrita. `consultou` fica marcado no
@@ -164,11 +189,54 @@ export function ParagrafosPage() {
     gravarRascunho({ tipo: s.tipo, temaId: s.tema.id, aspecto: s.aspecto, texto, inicio, consultou, partes: s.partes });
   }, [etapa, texto, inicio, consultou]);
 
+  const { guardar: guardarRedacao, doTema: rascunhoDoTema } = rascunho;
+  useEffect(() => {
+    if (etapa.tipo !== "escrevendo" || etapa.sorteio.tipo !== "redacao" || !mexeu.current) return;
+    guardarRedacao({
+      temaId: etapa.sorteio.tema.id,
+      texto,
+      partes: etapa.sorteio.partes ?? null,
+      segundos: Math.max(0, Math.round((Date.now() - inicio) / 1000)),
+      atualizadoEm: Date.now(),
+    });
+  }, [etapa, texto, inicio, guardarRedacao]);
+
+  // Recarregou no meio da redação digitada: se o banco tem uma versão mais nova (escrita no
+  // outro aparelho), ela entra no lugar — só se ele ainda não digitou nada aqui.
+  const conferiuBanco = useRef(rascunhoInicial?.tipo !== "redacao");
+  useEffect(() => {
+    if (conferiuBanco.current || !rascunho.pronto) return;
+    conferiuBanco.current = true;
+    if (etapa.tipo !== "escrevendo" || etapa.sorteio.tipo !== "redacao" || mexeu.current) return;
+    const r = rascunhoDoTema(etapa.sorteio.tema.id);
+    if (!r?.texto || r.texto === texto) return;
+    setTexto(r.texto);
+    setInicio(Date.now() - r.segundos * 1000);
+    setEtapa((atual) =>
+      atual.tipo === "escrevendo" ? { ...atual, sorteio: { ...atual.sorteio, partes: r.partes ?? undefined } } : atual
+    );
+  }, [rascunho.pronto, rascunhoDoTema, etapa, texto]);
+
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [etapa.tipo]);
 
+  /** Abre a redação digitada do tema, já com o rascunho dele se houver. */
+  function redigir(tema: TemaParagrafo) {
+    const r = rascunhoDoTema(tema.id);
+    const salvo = r?.texto.trim() ? r : null;
+    mexeu.current = false;
+    setTexto(salvo?.texto ?? "");
+    setInicio(Date.now() - (salvo?.segundos ?? 0) * 1000);
+    setAgora(Date.now());
+    setRespostaAberta(false);
+    setConsultou(false);
+    rascunho.setSalvamento(null);
+    setEtapa({ tipo: "escrevendo", sorteio: { tema, tipo: "redacao", aspecto: null, partes: salvo?.partes ?? undefined } });
+  }
+
   function comecar(tipo: TipoParagrafo) {
+    if (tipo === "redacao") return redigir(sortear(tipo, historico ?? []).tema);
     setTexto("");
     setInicio(Date.now());
     setAgora(Date.now());
@@ -178,6 +246,7 @@ export function ParagrafosPage() {
   }
 
   function recomecar(sorteio: Sorteio) {
+    if (sorteio.tipo === "redacao") return redigir(sorteio.tema);
     setTexto("");
     setInicio(Date.now());
     setAgora(Date.now());
@@ -188,6 +257,7 @@ export function ParagrafosPage() {
 
   function irParaInicio() {
     abortRef.current?.abort();
+    rascunho.enviar(); // a redação digitada segue salva no tema; só fecha a tela
     gravarRascunho(null);
     setEtapa({ tipo: "inicio" });
   }
@@ -373,13 +443,16 @@ export function ParagrafosPage() {
         correcao: { ...correcao, partes, consultou_repertorio: consultou } as unknown as CorrecaoParagrafo,
       },
       {
-        onSuccess: (linha) =>
+        onSuccess: (linha) => {
+          // o texto agora está no histórico com a correção: o rascunho do tema sai
+          rascunho.descartar(tema.id);
           setEtapa((atual) =>
             atual.tipo === "corrigido" && !atual.resultado.id && atual.resultado.texto === limpo
               ? { ...atual, resultado: { ...atual.resultado, id: linha.id } }
               : atual
-          ),
-        onError: (e) => toast.error(`A correção não foi salva no histórico: ${e.message}`),
+          );
+        },
+        onError: (e) => toast.error(`A correção não foi salva no histórico (o rascunho continua guardado): ${e.message}`),
       }
     );
   }
@@ -434,7 +507,8 @@ export function ParagrafosPage() {
             {fmtTempo(Math.max(0, Math.round((agora - inicio) / 1000)))}
           </span>
         )}
-        {etapa.tipo === "escrevendo" && propostaFora && (
+        {/* na redação digitada o tema fica recolhido na própria tela: não aparece sozinho no topo */}
+        {etapa.tipo === "escrevendo" && propostaFora && etapa.sorteio.tipo !== "redacao" && (
           <LembreteProposta tema={etapa.sorteio.tema} tipo={etapa.sorteio.tipo} aspecto={etapa.sorteio.aspecto} />
         )}
       </header>
@@ -467,6 +541,7 @@ export function ParagrafosPage() {
                     onEscrever={recomecar}
                     onMarcar={marcar}
                     onTrocar={trocarTema}
+                    temRascunho={!!rascunhoDoTema(semanaAtual.tema_id)?.texto.trim()}
                   />
                 ) : (
                   <section className="rounded-card border border-gold/45 bg-gold/5 px-4 py-4 sm:px-5">
@@ -485,6 +560,8 @@ export function ParagrafosPage() {
                     onEstudar={estudar}
                     onEscolher={escolher}
                     escolhendo={escolherTema.isPending}
+                    onRedigir={redigir}
+                    comRascunho={(temaId) => !!rascunhoDoTema(temaId)?.texto.trim()}
                   />
                 )}
               </>
@@ -512,7 +589,8 @@ export function ParagrafosPage() {
           <Escrevendo
             sorteio={etapa.sorteio}
             texto={texto}
-            setTexto={setTexto}
+            setTexto={digitar}
+            salvamento={rascunho.salvamento}
             corrigindo={corrigindo}
             onLinhas={guardarLinhas}
             nivel={nivel}
@@ -523,9 +601,10 @@ export function ParagrafosPage() {
               setConsultou(true);
             }}
             onCorrigir={corrigir}
-            onPartes={(partes) =>
-              setEtapa((atual) => (atual.tipo === "escrevendo" ? { ...atual, sorteio: { ...atual.sorteio, partes } } : atual))
-            }
+            onPartes={(partes) => {
+              mexeu.current = true;
+              setEtapa((atual) => (atual.tipo === "escrevendo" ? { ...atual, sorteio: { ...atual.sorteio, partes } } : atual));
+            }}
             onTrocar={() => comecar(etapa.sorteio.tipo)}
             propostaFora={propostaFora}
             onPropostaFora={setPropostaFora}
@@ -916,6 +995,7 @@ function Escrevendo({
   sorteio,
   texto,
   setTexto,
+  salvamento,
   corrigindo,
   onLinhas,
   nivel,
@@ -932,6 +1012,8 @@ function Escrevendo({
   sorteio: Sorteio;
   texto: string;
   setTexto: (t: string) => void;
+  /** Redação digitada: se o rascunho já está salvo. */
+  salvamento: Salvamento;
   corrigindo: boolean;
   onLinhas: (n: number) => void;
   nivel: NivelCorrecao;
@@ -1016,7 +1098,11 @@ function Escrevendo({
   return (
     <div className="space-y-4">
       <div ref={propostaRef}>
-        <Proposta tema={tema} tipo={tipo === "redacao" ? "introducao" : tipo} aspecto={aspecto} />
+        {tipo === "redacao" ? (
+          <PropostaRecolhida tema={tema} />
+        ) : (
+          <Proposta tema={tema} tipo={tipo} aspecto={aspecto} />
+        )}
       </div>
 
       <section className="rounded-card border border-gold/40 bg-navy-800/80 px-4 py-4 shadow-card sm:px-5">
@@ -1067,10 +1153,21 @@ function Escrevendo({
           meta={meta}
           onLinhas={contarLinhas}
           placeholder={tipo === "redacao" ? "Escreva a redação aqui. Pule uma linha entre os parágrafos…" : undefined}
+          autoFocus={tipo === "redacao"}
         />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
           <span className={`text-xs font-semibold tabular-nums ${linhas === 0 ? "text-mut" : dentro ? "text-green" : "text-amber"}`}>
             {linhas} {linhas === 1 ? "linha" : "linhas"} · meta {meta[0]}–{meta[1]}
+            {tipo === "redacao" && salvamento && (
+              <span className={`ml-1.5 font-normal ${salvamento === "so-aparelho" ? "text-amber" : "text-mut"}`}>
+                ·{" "}
+                {salvamento === "salvando"
+                  ? "salvando…"
+                  : salvamento === "salvo"
+                    ? "salvo"
+                    : "sem internet: salvo só neste aparelho"}
+              </span>
+            )}
           </span>
           <span className="text-[11px] text-mut">
             Cada linha cabe o que cabe numa linha da folha (cerca de {CARACTERES_POR_LINHA} caracteres). Corretor
@@ -1100,10 +1197,12 @@ function Escrevendo({
                 {respostaAberta ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                 {respostaAberta ? "Esconder resposta" : "Ver resposta"}
               </Button>
-              <Button variant="ghost" onClick={onTrocar}>
-                <Shuffle className="size-4" />
-                Sortear outro tema
-              </Button>
+              {tipo !== "redacao" && (
+                <Button variant="ghost" onClick={onTrocar}>
+                  <Shuffle className="size-4" />
+                  Sortear outro tema
+                </Button>
+              )}
             </>
           )}
         </div>

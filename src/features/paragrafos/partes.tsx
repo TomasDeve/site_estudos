@@ -43,7 +43,28 @@ export function Proposta({
   aspecto: number | null;
   recolherTextos?: boolean;
 }) {
-  const textos = (
+  return (
+    <Secao titulo={`Proposta · ${tema.bloco}`}>
+      {recolherTextos ? (
+        <details className="mb-4">
+          <summary className="cursor-pointer text-xs font-semibold text-dim hover:text-txt">Textos motivadores</summary>
+          <div className="mt-3">
+            <TextosMotivadores tema={tema} />
+          </div>
+        </details>
+      ) : (
+        <div className="mb-4">
+          <TextosMotivadores tema={tema} />
+        </div>
+      )}
+      <p className="text-[15px] font-bold leading-snug text-txt">{tema.tema}</p>
+      <AspectosDaProposta tema={tema} alvo={(i) => tipo === "introducao" || i === aspecto} />
+    </Secao>
+  );
+}
+
+function TextosMotivadores({ tema }: { tema: TemaParagrafo }) {
+  return (
     <div className="space-y-3">
       {tema.textos.map((t, i) => (
         <div key={i} className="border-l-2 border-line pl-3">
@@ -54,29 +75,23 @@ export function Proposta({
       ))}
     </div>
   );
+}
+
+function AspectosDaProposta({ tema, alvo }: { tema: TemaParagrafo; alvo: (i: number) => boolean }) {
   return (
-    <Secao titulo={`Proposta · ${tema.bloco}`}>
-      {recolherTextos ? (
-        <details className="mb-4">
-          <summary className="cursor-pointer text-xs font-semibold text-dim hover:text-txt">Textos motivadores</summary>
-          <div className="mt-3">{textos}</div>
-        </details>
-      ) : (
-        <div className="mb-4">{textos}</div>
-      )}
-      <p className="text-[15px] font-bold leading-snug text-txt">{tema.tema}</p>
+    <>
       <p className="mt-2 text-xs text-mut">Ao elaborar seu texto, aborde os seguintes aspectos:</p>
       <ol className="mt-2 space-y-1.5">
         {tema.aspectos.map((a, i) => {
-          const alvo = tipo === "introducao" || i === aspecto;
+          const destaque = alvo(i);
           return (
             <li
               key={i}
               className={`flex gap-2 rounded-lg px-2.5 py-1.5 text-sm leading-snug ${
-                alvo ? "bg-gold/10 text-txt ring-1 ring-gold/40" : "text-mut"
+                destaque ? "bg-gold/10 text-txt ring-1 ring-gold/40" : "text-mut"
               }`}
             >
-              <span className={`font-bold tabular-nums ${alvo ? "text-gold" : ""}`}>{i + 1}</span>
+              <span className={`font-bold tabular-nums ${destaque ? "text-gold" : ""}`}>{i + 1}</span>
               <span className="min-w-0 flex-1">
                 {a.texto}
                 <span className="ml-1.5 whitespace-nowrap text-[11px] text-mut">[valor: {a.valor} pontos]</span>
@@ -85,7 +100,36 @@ export function Proposta({
           );
         })}
       </ol>
-    </Secao>
+    </>
+  );
+}
+
+/**
+ * A proposta da redação digitada: fechada, só o tema à vista; tocando, abre os textos
+ * motivadores e os 3 aspectos com o valor de cada um.
+ */
+export function PropostaRecolhida({ tema }: { tema: TemaParagrafo }) {
+  return (
+    <details className="group rounded-card border border-line/50 bg-navy-800/80 shadow-card">
+      <summary className="flex cursor-pointer list-none items-start gap-2 px-4 py-3 sm:px-5 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] font-bold uppercase tracking-wide text-dim">
+            Proposta · {tema.bloco}
+            <span className="ml-2 text-xs font-normal normal-case tracking-normal text-mut group-open:hidden">
+              · textos e aspectos
+            </span>
+          </span>
+          <span className="mt-1 block text-sm font-semibold leading-snug text-txt">{tema.tema}</span>
+        </span>
+        <ChevronDown className="mt-0.5 size-4 shrink-0 text-mut transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <div className="border-t border-line/40 px-4 pb-4 pt-3 sm:px-5">
+        <TextosMotivadores tema={tema} />
+        <div className="mt-4">
+          <AspectosDaProposta tema={tema} alvo={() => true} />
+        </div>
+      </div>
+    </details>
   );
 }
 

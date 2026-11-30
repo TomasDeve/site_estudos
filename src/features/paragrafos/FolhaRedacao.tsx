@@ -43,6 +43,7 @@ export function FolhaRedacao({
   meta,
   onLinhas,
   placeholder = "Escreva o parágrafo aqui…",
+  autoFocus = false,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -50,6 +51,8 @@ export function FolhaRedacao({
   meta: [number, number];
   onLinhas: (n: number) => void;
   placeholder?: string;
+  /** Já abre com o cursor no fim do texto, pronto para digitar. */
+  autoFocus?: boolean;
 }) {
   const caixaRef = useRef<HTMLDivElement>(null);
   const textoRef = useRef<HTMLTextAreaElement>(null);
@@ -92,6 +95,16 @@ export function FolhaRedacao({
   }, []);
 
   const alturaLinha = medida ? medida.fonte * ALTURA_LINHA : 28;
+
+  // Foco só depois de medir: antes disso a caixa está escondida e não aceita o cursor.
+  const focou = useRef(false);
+  useEffect(() => {
+    const area = textoRef.current;
+    if (!autoFocus || focou.current || !medida || !area) return;
+    focou.current = true;
+    area.focus({ preventScroll: true });
+    area.setSelectionRange(area.value.length, area.value.length);
+  }, [autoFocus, medida]);
 
   // Linhas que o texto ocupa na própria caixa: zera a altura por um instante (antes de
   // pintar a tela) e lê a altura do conteúdo.
