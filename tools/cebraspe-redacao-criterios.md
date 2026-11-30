@@ -1,6 +1,6 @@
 # Como a Cebraspe corrige a redação da PC PE (Agente e Escrivão)
 
-Pesquisa de 21/10/2026, só com fontes oficiais. Base da IA que corrige os parágrafos
+Pesquisa de 21/10/2026 (seções 1 a 5, só com fontes oficiais), ampliada em 30/11/2026 com 14 padrões de resposta de provas policiais, as notas reais da PC PE 2024 e 2 redações nota máxima (seção 6). Base da IA que corrige os parágrafos
 (`supabase/functions/corrigir-paragrafo`) e dos parágrafos modelo (`tools/paragrafos-modelos.txt`).
 
 ## 1. A regra do edital (PC PE 2026, item 9)
@@ -22,7 +22,13 @@ Pesquisa de 21/10/2026, só com fontes oficiais. Base da IA que corrige os pará
 
 ## 2. Como a nota de conteúdo se divide (prova de 2024)
 
-Os aspectos da proposta de 2024 valiam **10,00 + 8,50 + 10,00 = 28,50**. Os **1,50** restantes ficam com a **apresentação e a estrutura textual**: letra legível, respeito às margens e indicação de parágrafos com recuo regular.
+Os aspectos da proposta de 2024 somavam **28,50**:
+- **Agente:** realidade e demandas **8,50** + exemplo **10,00** + soluções **10,00**;
+- **Escrivão:** desafios **10,00** + exemplo **8,50** + impactos **10,00**.
+
+Os **1,50** restantes ficam com a **apresentação e a estrutura textual**: letra legível, respeito às margens e indicação de parágrafos com recuo regular.
+
+**O exemplo pesa um terço da nota:** no Agente, a régua de 0 a 2 vale 10 pontos, então conceito 1 dá 5. No Escrivão, a régua de 0 a 1 vale 8,50, e citar um modelo que existe já dá 8,50 inteiros.
 
 **Padrão de resposta oficial de 2024** (Agente, cargo 1, e Escrivão, cargo 3). Os aspectos gerais (quesitos 2.1 e 2.3) seguem uma escala de 0 a 3:
 
@@ -127,10 +133,108 @@ Os erros descontam pela conta da banca (2 × NE ÷ TL, em escala 10). Os critér
   - sem palavras repetidas no mesmo parágrafo.
 - **Números:** no máximo um dado por parágrafo, arredondado e com fonte na primeira vez. Os 1,50 de apresentação dependem de letra, margens e recuo, que só aparecem no papel.
 
+## 6. O que as provas policiais corrigidas mostram (pesquisa de 30/11/2026)
+
+**Material:** padrões de resposta definitivos de 14 redações policiais da Cebraspe:
+- PF 2018, 2021 e 2025 (Agente, Escrivão e Papiloscopista);
+- PRF 2021, PCDF 2021 (Agente), PC AL 2021, PC SE 2021 (2 cargos);
+- Depen 2021, PM AL 2021, PC PB 2021, Politec RO 2022;
+- PC PE 2024 (Agente e Escrivão).
+
+Também entram as **notas oficiais** da PC PE 2024 (editais 5 e 6, só a estatística, sem nomes) e **2 redações nota máxima** publicadas (Agente PF 2018 e PRF 2019, do mesmo aprovado).
+
+A Cebraspe não publica as redações dos candidatos: o espelho individual só o próprio candidato vê. Por isso, o que existe em público é o padrão de resposta, as notas e as redações que os aprovados divulgam.
+
+### 6.1 A nota de cada aspecto é uma lista de conferência
+
+O corretor procura no texto **as partes que o comando nomeia**. Cada parte que falta derruba um degrau, em todas as provas:
+
+| Prova | O comando pedia | Nota máxima só com |
+|---|---|---|
+| PRF 2021 | impacto da Lei Seca **e** possíveis causas | os dois; faltar a causa = 1 |
+| PC AL 2021 | violência doméstica (conceito, exemplos, causas) | conceito **+** exemplo **+** causa (régua 0–4, um degrau por parte) |
+| Depen 2021 | assistência educacional da LEP | as 2 modalidades **+** ensino fundamental obrigatório **+** algo a mais (nota 4) |
+| PF 2025 Agente | papel da PF **e** crime cibernético; Big Data **e** mineração | os dois lados de cada aspecto; só um = 1 |
+| PF 2025 Escrivão | redação oficial × impessoalidade **e** legalidade | os 2 princípios; só um = 2 ou 3 de 5 |
+| PCDF 2021 | ações individuais, coletivas e organizacionais | um âmbito = 2, dois = 3, os três = 4 |
+
+**Lição:** antes de escrever, sublinhe cada "e" e cada substantivo do aspecto. Cada um vira uma frase sua, com a palavra do comando.
+
+### 6.2 Plural no comando = quantidade mínima
+
+Quando o aspecto pede "ações", "medidas", "sugestões" ou "contribuições", a banca conta:
+- **PF 2018:** nota máxima só para "mais de uma" sugestão (ou atividade) **e discutida**. Uma só, ou várias só citadas, dava nota mediana.
+- **PC PB 2021:** uma ação = 1, duas = 2, **três ou mais = 3**.
+
+**Lição:** aspecto no plural pede pelo menos 2 itens, de preferência 3, cada um com uma frase de efeito ("…, o que reduz…").
+
+### 6.3 O que separa o conceito 2 do 3
+
+Nas réguas de 0 a 3 a escada é a mesma:
+- **0** = não abordou (ou "tangenciou", na PF 2025: passar perto do assunto também zera);
+- **1** = mencionou, mas não desenvolveu;
+- **2** = desenvolveu de forma superficial, inconsistente ou **desconectada do texto como um todo**;
+- **3** = desenvolveu de forma **articulada com o tema e com os demais aspectos**.
+
+O que leva ao 3 é amarrar o aspecto ao tema, não escrever bonito. Por isso a última frase do parágrafo volta ao tema.
+
+### 6.4 O conteúdo esperado é o óbvio da matéria, com o nome da lei
+
+Os padrões citam o que cai na prova objetiva:
+- art. 144 da CF;
+- Lei Maria da Penha (medida protetiva levada ao juiz em 48 h);
+- LEP, arts. 18 e 19 (o Depen pontuou as duas modalidades pelo nome);
+- Lei Seca e CTB;
+- SUSP.
+
+Sempre vem a ressalva de que "não há resposta única" e de que outras medidas valem. **Lição:** lei pelo nome + o que ela manda vale mais que estatística. As 2 redações nota máxima não têm nenhum número.
+
+### 6.5 Como são as redações nota máxima (PF 2018 e PRF 2019)
+
+- **Introdução curta:** uma frase de contexto e outra que anuncia os 3 aspectos com as palavras do comando.
+- **Um parágrafo por aspecto:** cada um abre repetindo o aspecto ("Primeiramente, é importante destacar o papel constitucional e social da PF…").
+- **Itens concretos com nome:** 2 ou 3 por parágrafo (Operação Lava-Jato; documentos para os venezuelanos em Roraima; "Semana do Trânsito"; o que o CTB manda o condutor fazer).
+- **Propostas discutidas:** cada proposta vem com a consequência ("o que agilizaria…", "o que reduziria os gastos…").
+- **Vocabulário simples:** sem citação de filósofo nem dado estatístico.
+
+É o mesmo esqueleto dele (Inicialmente / Em seguida / Por fim).
+
+### 6.6 As notas reais da PC PE 2024
+
+**Agente:** 1.447 redações corrigidas.
+- Média **24,1** de 30; mediana **24,9**.
+- **25% ≥ 27,1**; **10% ≥ 28,6**; 6% ≥ 29; só 2 tiraram 30.
+- 3,5% ficaram abaixo de 15 (eliminados).
+
+**Escrivão:** 1.056 redações. Média 23,4; mediana 24,9; 8% abaixo de 15.
+
+**Leitura:** uma redação "correta" fica perto de 25. Para entrar no quarto de cima (27 ou mais), é preciso conceito máximo em todos os aspectos e poucos erros. Basta um aspecto um degrau abaixo (−3,3 num aspecto de 10) para cair para ~26. Cada erro custa ~0,2 numa redação de 30 linhas.
+
+**Recurso vale a pena:**
+- **Agente:** 30% subiram a nota do provisório para o definitivo (mediana +1,2; média +1,8); só 3 desceram.
+- **Escrivão:** 16% subiram (mediana +0,4).
+
+Recorrer de cada aspecto e de cada erro marcado no espelho é rotina.
+
 ## Fontes
 
 - [Edital nº 1 – PC PE 2026, abertura (Cebraspe)](https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/D70610824B6BDD9266B820E9F9E5A3527D9125712B300C4F3A4A49DB948553E2.html), item 9.
 - [Padrão de resposta da prova discursiva, PC PE 2024, cargo 1 (Agente)](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/PC_PE_23_PADRAO_PRELIMINAR_DE_RESPOSTAS_CARGO_1.PDF).
 - [Padrão de resposta da prova discursiva, PC PE 2024, cargo 3 (Escrivão)](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/PC_PE_23_PADRAO_PRELIMINAR_DE_RESPOSTAS_CARGO_3.PDF).
 - [Prova de Redação — critérios de avaliação (Cebraspe, 2015)](https://cdn.cebraspe.org.br/arquivos/PAS/Guia/Prova_de_Redacao_do_PAS_V11.pdf), com os critérios de apresentação e microestrutura usados pela banca.
+- Padrões definitivos usados na seção 6 (todos no CDN da Cebraspe, lista pela API `apis.cebraspe.org.br/cebraspe/eventos/<EVENTO>`):
+  - [PF 2018 Agente](https://cdn.cebraspe.org.br/concursos/PF_18/arquivos/PF_18_PADRO_DE_RESPOSTAS_CARGO_12.PDF);
+  - [PF 2021 demais cargos](https://cdn.cebraspe.org.br/concursos/PF_21/arquivos/PF_DISC_PADRO_DE_RESPOSTA_DEFINITIVO__DEMAIS_CARGOS.PDF);
+  - PF 2025: [Agente](https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/0CDC7006A4690BB16A65E4064E3E743A8D9286BDF53D68B7A4DFFB4D93BE2F80.pdf), [Escrivão](https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/BED10DDD2DF199141E039D379B67D1684667657D930051363CA8D882BCB62BFD.pdf) e [Papiloscopista](https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/D6636F8BFD248E2B2E6D70908EF1B69278611FDD9AFA4270C126426875D182D2.pdf);
+  - [PRF 2021](https://cdn.cebraspe.org.br/concursos/prf_21/arquivos/PRF_21_PADRAO_DE_RESPOSTA_DEFINITIVO.PDF);
+  - [PCDF 2021 Agente](https://cdn.cebraspe.org.br/concursos/PC_DF_20_AGENTE/arquivos/PC_DF_20_AGENTE_PADRO_DE_RESPOSTA_DEFINITIVO.PDF);
+  - [PC AL 2021](https://cdn.cebraspe.org.br/concursos/PC_AL_21/arquivos/PC_AL_21_PADRO_DE_RESPOSTA_DEFINITIVO.PDF);
+  - PC SE 2021, [cargo 1](https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/PC_SE_21_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_01.PDF) e [cargo 2](https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/PC_SE_21_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_02.PDF);
+  - [Depen 2021](https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/DEPEN_20_PADRO_DE_RESPOSTA_DEFINITIVO_CARGOS_01_A_07.PDF);
+  - [PM AL 2021](https://cdn.cebraspe.org.br/concursos/PM_AL_21/arquivos/PM_AL_21_PADRO_DE_RESPOSTA_DEFINITIVO.PDF);
+  - [PC PB 2021](https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/PC_PB_21_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_03_E_14_A_17.PDF);
+  - [Politec RO 2022 Agente](https://cdn.cebraspe.org.br/concursos/POLITEC_RO_22/arquivos/POLITEC_RO_22_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_DE_AGENTE.PDF);
+  - PC PE 2024, [Agente](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/PC_PE_23_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_01.PDF) e [Escrivão](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/PC_PE_23_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_03.PDF).
+- Notas da PC PE 2024: [Edital nº 5 (provisório)](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/ED_5_2023_PC_PE_RES_FINAL_OBJ_PROV_DISC.PDF) e [Edital nº 6 (definitivo)](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/ED_6_2023_PC_PE_RES_FINAL_DISC_CONV_PROVA_PRATICA.PDF). Estatística calculada a partir das listas, sem guardar nomes.
+- Redações nota máxima publicadas pelo cursinho do aprovado: [PF 2018](https://blog.alfaconcursos.com.br/concurso-pf-redacao-nota-maxima/) e [PRF 2019](https://blog.alfaconcursos.com.br/concurso-prf-exemplo-redacao-nota-maxima/).
 - Apoio, não oficial: [Estratégia — Redação PF e PRF](https://portal.estrategia.com/concursos/seguranca/redacao-pf-e-prf-como-fazer-uma-redacao-nota-maxima/), que estima a estrutura em cerca de 5% da nota, em linha com os 1,50 de 30 da PC PE 2024.
