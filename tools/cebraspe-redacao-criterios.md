@@ -216,6 +216,20 @@ Sempre vem a ressalva de que "não há resposta única" e de que outras medidas 
 
 Recorrer de cada aspecto e de cada erro marcado no espelho é rotina.
 
+### 6.7 Na IA do site (01/12/2026)
+
+As regras 6.1 a 6.4 entraram no prompt de `corrigir-paragrafo` (EXAME), valendo para o parágrafo e para a redação inteira:
+- **Cada parte conta:** parte sem resposta = no máximo 2.
+- **Plural pede quantidade:** pelo menos 2 itens explicados para o 3; um só = 2.
+- **"Exemplos" no plural:** pedem 2 exemplos.
+- **Tangenciar:** dá 0 ou 1.
+- **Número não é obrigatório.**
+
+**Teste com Haiku medium (o nível Econômica), 8 casos, US$ 0,02:**
+- Os modelos b11a (conclusão, 2º desenvolvimento e redação inteira) e b07a (conclusão) tiraram 3.
+- As versões sem uma parte (sem o poder público; sem a repressão) e com 1 só exemplo tiraram 2.
+- O modelo e1 do 1º desenvolvimento tirou 2: ele diz "grande dimensão" sem mostrar a dimensão.
+
 ## Fontes
 
 - [Edital nº 1 – PC PE 2026, abertura (Cebraspe)](https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/D70610824B6BDD9266B820E9F9E5A3527D9125712B300C4F3A4A49DB948553E2.html), item 9.
