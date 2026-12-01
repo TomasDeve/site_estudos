@@ -1,6 +1,6 @@
-// Tema da semana: as 15 propostas que mais podem cair na PC PE, da mais provável à menos
-// provável. Cada semana ele escolhe uma, estuda 30 min por dia (segunda: o tema e o Anki;
-// terça a sexta: um parágrafo por dia no site) e escreve a redação inteira no domingo.
+// As 15 propostas que mais podem cair na PC PE, da mais provável à menos provável. A meta
+// dele (01/12/2026) é uma redação digitada por dia, em qualquer uma delas; a escolha de um
+// tema por semana saiu (a tabela redacao_semanas ficou só como histórico).
 //
 // Critério da ordem (pesquisa de 05/11/2026):
 // - a PC PE cobra "tema relevante e atual na área de segurança pública" e, em 2024, foi de
@@ -12,7 +12,7 @@
 // - o que está em alta em 2026: Lei Antifacção (15.358), PEC da Segurança (Senado 3/11),
 //   golpes digitais, falta de efetivo nas polícias civis (FBSP, ago. 2026).
 
-import { TEMAS, type TemaParagrafo, type TipoParagrafo } from "./paragrafos";
+import { TEMAS, type TemaParagrafo } from "./paragrafos";
 
 export type Chance = "muito alta" | "alta" | "média" | "possível";
 
@@ -139,91 +139,4 @@ export function temaDaProposta(p: PropostaSemana): TemaParagrafo {
 export function posicaoDoTema(temaId: string): number | null {
   const i = PROPOSTAS_SEMANA.findIndex((p) => p.temaId === temaId);
   return i < 0 ? null : i + 1;
-}
-
-export type DiaPlano = "seg" | "ter" | "qua" | "qui" | "sex" | "dom";
-
-export interface PassoSemana {
-  dia: DiaPlano;
-  nome: string;
-  titulo: string;
-  descricao: string;
-  /** Dias de parágrafo: o que escrever no site (o check sai do histórico). */
-  parte?: { tipo: TipoParagrafo; aspecto: number | null };
-}
-
-/** A semana do tema: 30 min de segunda a sexta e a redação inteira no domingo. */
-export const PLANO_SEMANA: PassoSemana[] = [
-  {
-    dia: "seg",
-    nome: "Segunda",
-    titulo: "Estudar o tema",
-    descricao: "Leia a proposta, o esqueleto e a redação modelo. Passe o \"Para decorar\" para o Anki.",
-  },
-  {
-    dia: "ter",
-    nome: "Terça",
-    titulo: "Introdução",
-    descricao: "Um fato com fonte e o anúncio dos 3 aspectos.",
-    parte: { tipo: "introducao", aspecto: null },
-  },
-  {
-    dia: "qua",
-    nome: "Quarta",
-    titulo: "1º desenvolvimento",
-    descricao: "Responde ao aspecto 1, com 2 pontos e informação concreta.",
-    parte: { tipo: "desenvolvimento", aspecto: 0 },
-  },
-  {
-    dia: "qui",
-    nome: "Quinta",
-    titulo: "2º desenvolvimento",
-    descricao: "Responde ao aspecto 2. Se ele pede exemplo, cite pelo menos 2.",
-    parte: { tipo: "desenvolvimento", aspecto: 1 },
-  },
-  {
-    dia: "sex",
-    nome: "Sexta",
-    titulo: "Conclusão",
-    descricao: "Responde ao aspecto 3. Depois, releia a redação modelo inteira.",
-    parte: { tipo: "conclusao", aspecto: 2 },
-  },
-  {
-    dia: "dom",
-    nome: "Domingo",
-    titulo: "Redação completa",
-    descricao: "Na folha de 30 linhas, sem consulta, em até 1 hora. Mande a foto ao Claude para corrigir.",
-  },
-];
-
-// Ele estuda de madrugada (22h–4h): antes das 6h ainda vale o dia anterior, como no ciclo.
-const VIRADA_DO_DIA = 6;
-const DIAS: (DiaPlano | "sab")[] = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
-
-function diaDeEstudo(agora: Date): Date {
-  const d = new Date(agora.getTime() - VIRADA_DO_DIA * 3_600_000);
-  d.setHours(0, 0, 0, 0);
-  return d;
-}
-
-function iso(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
-/** A segunda-feira da semana de estudo (AAAA-MM-DD). */
-export function semanaDe(agora: Date = new Date()): string {
-  const d = diaDeEstudo(agora);
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-  return iso(d);
-}
-
-/** Que dia do plano é hoje (sábado fica fora do plano de redação). */
-export function diaDoPlano(agora: Date = new Date()): DiaPlano | "sab" {
-  return DIAS[diaDeEstudo(agora).getDay()];
-}
-
-/** "02/11" a partir de "2026-11-02". */
-export function rotuloSemana(semana: string): string {
-  const [, m, d] = semana.split("-");
-  return `${d}/${m}`;
 }

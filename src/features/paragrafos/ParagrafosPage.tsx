@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, CalendarCheck, Check, Eye, EyeOff, PenLine, RotateCcw, Shuffle, Timer, Trash2 } from "lucide-react";
+import { ArrowLeft, Check, Eye, EyeOff, ListOrdered, PenLine, RotateCcw, Shuffle, Timer, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import type { RedacaoParagrafo } from "@/types/db";
 import {
@@ -13,7 +13,6 @@ import {
   type CorrecaoParagrafo,
   type CorrecaoRedacao,
 } from "@/api/paragrafos";
-import { useEscolherTemaSemana, useMarcarDiaSemana, useSemanasRedacao } from "@/api/redacaoSemanas";
 import { Button } from "@/components/Button";
 import { Spinner } from "@/components/Spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -56,8 +55,7 @@ import { lerRascunhoLocal, useRascunhoRedacao, type Salvamento } from "./rascunh
 import { Repertorio } from "./repertorio";
 import { FolhaRedacao } from "./FolhaRedacao";
 import { NIVEIS, PARAGRAFOS_POR_MES, useNivelCorrecao, type NivelCorrecao } from "./modelos";
-import { EstudoDoTema, PropostasDaSemana, TemaDaSemana } from "./semana";
-import { semanaDe, type DiaPlano } from "./semanas";
+import { EstudoDoTema, PropostasDaSemana } from "./semana";
 
 /** Um parágrafo corrigido em tela (o que acabou de sair da IA ou um do histórico). */
 interface Resultado {
@@ -123,12 +121,6 @@ export function ParagrafosPage() {
   const { data: historico, isLoading } = useParagrafosRecentes();
   const salvar = useSalvarParagrafo();
   const excluir = useExcluirParagrafo();
-  const semanas = useSemanasRedacao();
-  const escolherTema = useEscolherTemaSemana();
-  const marcarDia = useMarcarDiaSemana();
-  const semanaAtual = semanas.data?.find((s) => s.semana === semanaDe());
-  // "Trocar tema": abre a lista das 15 propostas mesmo com o tema da semana já escolhido.
-  const [listaAberta, setListaAberta] = useState(false);
 
   const rascunhoInicial = useMemo(lerRascunho, []);
   const [etapa, setEtapa] = useState<Etapa>(() =>
@@ -266,29 +258,6 @@ export function ParagrafosPage() {
     setEtapa({ tipo: "estudo", temaId: tema.id, ancora });
   }
 
-  function escolher(temaId: string) {
-    escolherTema.mutate(
-      { semana: semanaDe(), temaId },
-      {
-        onSuccess: () => {
-          setListaAberta(false);
-          toast.success("Tema da semana escolhido");
-        },
-        onError: (e) => toast.error(`Não deu para escolher o tema: ${e.message}`),
-      }
-    );
-  }
-
-  function marcar(dia: DiaPlano, feito: boolean) {
-    if (!semanaAtual) return;
-    const feitos = feito ? [...new Set([...semanaAtual.feitos, dia])] : semanaAtual.feitos.filter((d) => d !== dia);
-    marcarDia.mutate({ id: semanaAtual.id, feitos }, { onError: (e) => toast.error(e.message) });
-  }
-
-  function trocarTema() {
-    setListaAberta(true);
-    window.setTimeout(() => document.getElementById("propostas-da-semana")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-  }
 
   function voltar() {
     if (etapa.tipo === "inicio") {
@@ -481,9 +450,7 @@ export function ParagrafosPage() {
     etapa.tipo === "inicio"
       ? "Redação"
       : etapa.tipo === "estudo"
-        ? semanaAtual?.tema_id === etapa.temaId
-          ? "Tema da semana"
-          : "Estudar o tema"
+        ? "Estudar o tema"
         : `${TIPOS[etapa.sorteio.tipo].nome}${
           etapa.sorteio.tipo === "desenvolvimento" ? ` · aspecto ${(etapa.sorteio.aspecto ?? 0) + 1}` : ""
         }`;
@@ -524,47 +491,12 @@ export function ParagrafosPage() {
             onAbrir={abrirDoHistorico}
             onApagar={setApagar}
             semanaDaVez={
-              <>
-                {semanas.error ? (
-                  <Secao titulo="Tema da semana">
-                    <p className="text-sm text-red">Não consegui carregar o tema da semana: {semanas.error.message}</p>
-                  </Secao>
-                ) : semanas.isLoading ? (
-                  <div className="flex justify-center py-4">
-                    <Spinner className="size-5" />
-                  </div>
-                ) : semanaAtual ? (
-                  <TemaDaSemana
-                    semana={semanaAtual}
-                    historico={historico ?? []}
-                    onEstudar={estudar}
-                    onEscrever={recomecar}
-                    onMarcar={marcar}
-                    onTrocar={trocarTema}
-                    temRascunho={!!rascunhoDoTema(semanaAtual.tema_id)?.texto.trim()}
-                  />
-                ) : (
-                  <section className="rounded-card border border-gold/45 bg-gold/5 px-4 py-4 sm:px-5">
-                    <h2 className="text-lg font-bold text-txt">Escolha o tema desta semana</h2>
-                    <p className="mt-1 text-sm leading-relaxed text-dim">
-                      30 min por dia: na segunda você estuda o tema e passa o "Para decorar" para o Anki; de terça a sexta
-                      escreve um parágrafo por dia aqui; no domingo, a redação inteira na folha.
-                    </p>
-                  </section>
-                )}
-                {!semanas.error && !semanas.isLoading && (
-                  <PropostasDaSemana
-                    semanas={semanas.data ?? []}
-                    atual={semanaAtual}
-                    abertaDeInicio={!semanaAtual || listaAberta}
-                    onEstudar={estudar}
-                    onEscolher={escolher}
-                    escolhendo={escolherTema.isPending}
-                    onRedigir={redigir}
-                    comRascunho={(temaId) => !!rascunhoDoTema(temaId)?.texto.trim()}
-                  />
-                )}
-              </>
+              <PropostasDaSemana
+                historico={historico ?? []}
+                onEstudar={estudar}
+                onRedigir={redigir}
+                comRascunho={(temaId) => !!rascunhoDoTema(temaId)?.texto.trim()}
+              />
             }
           />
         )}
@@ -577,10 +509,9 @@ export function ParagrafosPage() {
               <EstudoDoTema
                 tema={tema}
                 ancora={etapa.ancora}
-                ehDaSemana={semanaAtual?.tema_id === tema.id}
                 onEscrever={recomecar}
-                onEscolher={() => escolher(tema.id)}
-                escolhendo={escolherTema.isPending}
+                onRedigir={() => redigir(tema)}
+                temRascunho={!!rascunhoDoTema(tema.id)?.texto.trim()}
               />
             );
           })()}
@@ -631,7 +562,7 @@ export function ParagrafosPage() {
                   aspectos={etapa.sorteio.tema.aspectos.map((a) => ({ texto: a.texto, valor: valorDoAspecto(a.valor) }))}
                   partes={(etapa.resultado.correcao as CorrecaoRedacao).partes ?? TODAS_AS_PARTES}
                 />
-                <EstudoDoTema tema={etapa.sorteio.tema} ehDaSemana compacto />
+                <EstudoDoTema tema={etapa.sorteio.tema} compacto />
               </>
             ) : (
               <>
@@ -644,10 +575,10 @@ export function ParagrafosPage() {
               </>
             )}
             <div className="sticky bottom-3 z-10 flex flex-wrap justify-center gap-2 rounded-2xl border border-line/50 bg-navy-900/90 p-2 shadow-card backdrop-blur-sm">
-              {semanaAtual?.tema_id === etapa.sorteio.tema.id ? (
+              {etapa.sorteio.tipo === "redacao" ? (
                 <Button onClick={irParaInicio}>
-                  <CalendarCheck className="size-4" />
-                  Voltar à semana
+                  <ListOrdered className="size-4" />
+                  Voltar às propostas
                 </Button>
               ) : (
                 <Button onClick={() => comecar(etapa.sorteio.tipo)}>
@@ -715,7 +646,7 @@ function Inicio({
   onNivel: (n: NivelCorrecao) => void;
   onAbrir: (p: RedacaoParagrafo) => void;
   onApagar: (p: RedacaoParagrafo) => void;
-  /** O tema da semana e a lista das 15 propostas (vêm prontos da página). */
+  /** A lista das 15 propostas (vem pronta da página). */
   semanaDaVez: ReactNode;
 }) {
   const tipos = TIPOS_DE_PARAGRAFO;
@@ -727,7 +658,7 @@ function Inicio({
       <div className="pt-2">
         <h2 className="text-xl font-bold tracking-tight text-txt">Treino livre</h2>
         <p className="mt-1 text-sm leading-relaxed text-dim">
-          Fora do tema da semana: escolha o tipo, sorteie um tema no estilo Cebraspe e escreva só aquele parágrafo. A IA
+          Um parágrafo só: escolha o tipo, sorteie um tema no estilo Cebraspe e escreva só aquele parágrafo. A IA
           corrige e dá a nota, e depois aparece o repertório para você ver como poderia ter feito.
         </p>
       </div>
@@ -1212,7 +1143,7 @@ function Escrevendo({
       {respostaAberta && (
         <div ref={respostaRef} className="scroll-mt-2">
           {tipo === "redacao" ? (
-            <EstudoDoTema tema={tema} ehDaSemana compacto />
+            <EstudoDoTema tema={tema} compacto />
           ) : (
             <Repertorio tema={tema} tipo={tipo} aspecto={aspecto} />
           )}

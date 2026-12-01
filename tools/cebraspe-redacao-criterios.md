@@ -244,6 +244,21 @@ As regras 6.1 a 6.4 entraram no prompt de `corrigir-paragrafo` (EXAME), valendo 
   - e3 intro: os 40 g passaram a ser presunção de usuário.
 - **3ª rodada:** os 6 alterados tiraram 3, sem erro.
 
+**Histórico dele pela regra nova (01/12, 46 correções, cada uma no modelo que ele tinha usado — 29 Sonnet, 16 Haiku, 1 Opus — US$ 1,53):**
+
+| | Antes | Depois |
+| --- | --- | --- |
+| Introduções (11) com conceito 3 | 4 | 7 |
+| Desenvolvimentos (25) com conceito 3 | 15 | 9 |
+| Conclusões (5) com conceito 3 | 4 | 5 |
+| Nota média dos parágrafos (0–10) | 7,31 | 7,05 |
+| Nota média das 5 redações (0–30) | 22,6 | 23,7 |
+
+- A regra antiga dava a mais no desenvolvimento e a menos na introdução.
+- Das 8 quedas, 5 vêm de "exemplos" ou "experiências" no plural respondidos com 1 exemplo real e um 2º vago ou ainda não implementado (b05a duas vezes, b08a, b09b, e a redação b05a). As outras 3 vêm de uma parte do aspecto sem explicação (e2, b03a, e5).
+- As 4 subidas são introduções e uma conclusão que a regra antiga punia por detalhes do anúncio.
+- Nas redações inteiras houve subidas de 1 conceito (b02a, e8) que podem ser variação da própria IA: o mesmo texto, corrigido de novo, pode mudar 1 conceito.
+
 ## Fontes
 
 - [Edital nº 1 – PC PE 2026, abertura (Cebraspe)](https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/D70610824B6BDD9266B820E9F9E5A3527D9125712B300C4F3A4A49DB948553E2.html), item 9.
