@@ -230,6 +230,20 @@ As regras 6.1 a 6.4 entraram no prompt de `corrigir-paragrafo` (EXAME), valendo 
 - As versões sem uma parte (sem o poder público; sem a repressão) e com 1 só exemplo tiraram 2.
 - O modelo e1 do 1º desenvolvimento tirou 2: ele diz "grande dimensão" sem mostrar a dimensão.
 
+**Conferência dos 136 parágrafos modelo (01/12, US$ 0,45 no total):**
+- **1ª rodada, sem repertório:** 120 tiraram 3. Das 16 abaixo, 7 eram introduções cobradas por todas as partes de cada aspecto no anúncio.
+- **Ajuste no prompt:** a lista de conferência não vale para a introdução; o anúncio pode resumir o aspecto.
+- **2ª rodada, com o repertório que o site manda:** 13 das 16 voltaram ao 3.
+- **Reescritos** os 3 que caíram nas duas rodadas:
+  - b05a p2: o presídio federal ganhou nome, lugar e efeito;
+  - b09b fim: cada desafio e cada caminho ganhou o efeito;
+  - e1 p1: entraram a dimensão (84 mil em 2025, quase 3 mil em PE) e as causas, e saiu o mito das 24 horas, que já está na conclusão.
+- **Português:**
+  - b03b fim: vírgula depois de "Somente com regras claras";
+  - e5 intro: "pagam 80% da conta" virou "respondem por 80% dos gastos";
+  - e3 intro: os 40 g passaram a ser presunção de usuário.
+- **3ª rodada:** os 6 alterados tiraram 3, sem erro.
+
 ## Fontes
 
 - [Edital nº 1 – PC PE 2026, abertura (Cebraspe)](https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/D70610824B6BDD9266B820E9F9E5A3527D9125712B300C4F3A4A49DB948553E2.html), item 9.
