@@ -56,6 +56,7 @@ import { FolhaRedacao } from "./FolhaRedacao";
 import { NIVEIS, PARAGRAFOS_POR_MES, useNivelCorrecao, type NivelCorrecao } from "./modelos";
 import { EstudoDoTema, PropostasDaSemana } from "./semana";
 import { MinhasRedacoes, type FiltroFeitas } from "./minhasRedacoes";
+import { RedacoesReais } from "./redacoesReaisSecao";
 
 /** Um parágrafo corrigido em tela (o que acabou de sair da IA ou um do histórico). */
 interface Resultado {
@@ -664,10 +665,11 @@ export function ParagrafosPage() {
 }
 
 /** As seções da tela inicial da Redação. */
-type AbaRedacao = "propostas" | "feitas" | "paragrafos" | "correcao";
+type AbaRedacao = "propostas" | "feitas" | "reais" | "paragrafos" | "correcao";
 const ABAS: { id: AbaRedacao; nome: string }[] = [
   { id: "propostas", nome: "Propostas" },
   { id: "feitas", nome: "Minhas redações" },
+  { id: "reais", nome: "Redações reais" },
   { id: "paragrafos", nome: "Parágrafos" },
   { id: "correcao", nome: "Correção da IA" },
 ];
@@ -752,6 +754,7 @@ function Inicio({
           onApagar={onApagar}
         />
       )}
+      {aba === "reais" && <RedacoesReais />}
       {aba === "paragrafos" && <TreinoDeParagrafos historico={historico} onComecar={onComecar} />}
       {aba === "correcao" && <CorrecaoDaIA nivel={nivel} onNivel={onNivel} />}
     </div>
