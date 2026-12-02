@@ -14,7 +14,6 @@ import {
   type CorrecaoRedacao,
 } from "@/api/paragrafos";
 import { Button } from "@/components/Button";
-import { Spinner } from "@/components/Spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import {
   TEMAS,
@@ -56,6 +55,7 @@ import { Repertorio } from "./repertorio";
 import { FolhaRedacao } from "./FolhaRedacao";
 import { NIVEIS, PARAGRAFOS_POR_MES, useNivelCorrecao, type NivelCorrecao } from "./modelos";
 import { EstudoDoTema, PropostasDaSemana } from "./semana";
+import { MinhasRedacoes, type FiltroFeitas } from "./minhasRedacoes";
 
 /** Um parágrafo corrigido em tela (o que acabou de sair da IA ou um do histórico). */
 interface Resultado {
@@ -121,6 +121,21 @@ export function ParagrafosPage() {
   const { data: historico, isLoading } = useParagrafosRecentes();
   const salvar = useSalvarParagrafo();
   const excluir = useExcluirParagrafo();
+  // A seção aberta na tela inicial e o filtro de "Minhas redações" ficam lembrados no aparelho.
+  const [aba, setAbaEstado] = useState<AbaRedacao>(() =>
+    lerPreferencia(CHAVE_ABA, ABAS.map((a) => a.id), "propostas")
+  );
+  const [filtroFeitas, setFiltroEstado] = useState<FiltroFeitas>(() =>
+    lerPreferencia(CHAVE_FILTRO, ["redacao", "paragrafo"] as const, "redacao")
+  );
+  const setAba = (a: AbaRedacao) => {
+    setAbaEstado(a);
+    gravarPreferencia(CHAVE_ABA, a);
+  };
+  const setFiltroFeitas = (f: FiltroFeitas) => {
+    setFiltroEstado(f);
+    gravarPreferencia(CHAVE_FILTRO, f);
+  };
 
   const rascunhoInicial = useMemo(lerRascunho, []);
   const [etapa, setEtapa] = useState<Etapa>(() =>
@@ -483,6 +498,10 @@ export function ParagrafosPage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
         {etapa.tipo === "inicio" && (
           <Inicio
+            aba={aba}
+            onAba={setAba}
+            filtro={filtroFeitas}
+            onFiltro={setFiltroFeitas}
             historico={historico ?? []}
             carregando={isLoading}
             onComecar={comecar}
@@ -490,7 +509,7 @@ export function ParagrafosPage() {
             onNivel={setNivel}
             onAbrir={abrirDoHistorico}
             onApagar={setApagar}
-            semanaDaVez={
+            propostas={
               <PropostasDaSemana
                 historico={historico ?? []}
                 onEstudar={estudar}
@@ -575,8 +594,23 @@ export function ParagrafosPage() {
               </>
             )}
             <div className="sticky bottom-3 z-10 flex flex-wrap justify-center gap-2 rounded-2xl border border-line/50 bg-navy-900/90 p-2 shadow-card backdrop-blur-sm">
-              {etapa.sorteio.tipo === "redacao" ? (
-                <Button onClick={irParaInicio}>
+              {etapa.doHistorico ? (
+                <Button
+                  onClick={() => {
+                    setAba("feitas");
+                    irParaInicio();
+                  }}
+                >
+                  <ListOrdered className="size-4" />
+                  Voltar às minhas redações
+                </Button>
+              ) : etapa.sorteio.tipo === "redacao" ? (
+                <Button
+                  onClick={() => {
+                    setAba("propostas");
+                    irParaInicio();
+                  }}
+                >
                   <ListOrdered className="size-4" />
                   Voltar às propostas
                 </Button>
@@ -629,7 +663,40 @@ export function ParagrafosPage() {
   );
 }
 
+/** As seções da tela inicial da Redação. */
+type AbaRedacao = "propostas" | "feitas" | "paragrafos" | "correcao";
+const ABAS: { id: AbaRedacao; nome: string }[] = [
+  { id: "propostas", nome: "Propostas" },
+  { id: "feitas", nome: "Minhas redações" },
+  { id: "paragrafos", nome: "Parágrafos" },
+  { id: "correcao", nome: "Correção da IA" },
+];
+const CHAVE_ABA = "redacao_aba";
+const CHAVE_FILTRO = "redacao_feitas_filtro";
+
+/** Lê uma preferência do navegador (a seção aberta, o filtro); sem localStorage, fica o padrão. */
+function lerPreferencia<T extends string>(chave: string, validos: readonly T[], padrao: T): T {
+  try {
+    const v = localStorage.getItem(chave);
+    return validos.includes(v as T) ? (v as T) : padrao;
+  } catch {
+    return padrao;
+  }
+}
+
+function gravarPreferencia(chave: string, valor: string) {
+  try {
+    localStorage.setItem(chave, valor);
+  } catch {
+    /* sem localStorage: só não lembra */
+  }
+}
+
 function Inicio({
+  aba,
+  onAba,
+  filtro,
+  onFiltro,
   historico,
   carregando,
   onComecar,
@@ -637,8 +704,12 @@ function Inicio({
   onNivel,
   onAbrir,
   onApagar,
-  semanaDaVez,
+  propostas,
 }: {
+  aba: AbaRedacao;
+  onAba: (a: AbaRedacao) => void;
+  filtro: FiltroFeitas;
+  onFiltro: (f: FiltroFeitas) => void;
   historico: RedacaoParagrafo[];
   carregando: boolean;
   onComecar: (t: TipoParagrafo) => void;
@@ -647,15 +718,52 @@ function Inicio({
   onAbrir: (p: RedacaoParagrafo) => void;
   onApagar: (p: RedacaoParagrafo) => void;
   /** A lista das 15 propostas (vem pronta da página). */
-  semanaDaVez: ReactNode;
+  propostas: ReactNode;
 }) {
-  const tipos = TIPOS_DE_PARAGRAFO;
-  const { data: gasto } = useGastoIAMes();
   return (
     <div className="space-y-5">
-      {semanaDaVez}
+      <nav className="flex flex-wrap gap-1.5" role="tablist" aria-label="Seções da Redação">
+        {ABAS.map((a) => {
+          const ativo = a.id === aba;
+          return (
+            <button
+              key={a.id}
+              role="tab"
+              aria-selected={ativo}
+              onClick={() => onAba(a.id)}
+              className={`shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                ativo ? "border-gold/60 bg-gold/10 text-txt" : "border-line/50 text-dim hover:border-line hover:text-txt"
+              }`}
+            >
+              {a.nome}
+            </button>
+          );
+        })}
+      </nav>
 
-      <div className="pt-2">
+      {aba === "propostas" && propostas}
+      {aba === "feitas" && (
+        <MinhasRedacoes
+          historico={historico}
+          carregando={carregando}
+          filtro={filtro}
+          onFiltro={onFiltro}
+          onAbrir={onAbrir}
+          onApagar={onApagar}
+        />
+      )}
+      {aba === "paragrafos" && <TreinoDeParagrafos historico={historico} onComecar={onComecar} />}
+      {aba === "correcao" && <CorrecaoDaIA nivel={nivel} onNivel={onNivel} />}
+    </div>
+  );
+}
+
+/** Treino livre: sorteia um tema e ele escreve só um parágrafo. */
+function TreinoDeParagrafos({ historico, onComecar }: { historico: RedacaoParagrafo[]; onComecar: (t: TipoParagrafo) => void }) {
+  const tipos = TIPOS_DE_PARAGRAFO;
+  return (
+    <div className="space-y-5">
+      <div>
         <h2 className="text-xl font-bold tracking-tight text-txt">Treino livre</h2>
         <p className="mt-1 text-sm leading-relaxed text-dim">
           Um parágrafo só: escolha o tipo, sorteie um tema no estilo Cebraspe e escreva só aquele parágrafo. A IA
@@ -704,12 +812,19 @@ function Inicio({
         })}
       </div>
       <p className="text-xs text-mut">
-        {TEMAS.length} temas do seu PDF de Atualidades. O sorteio evita repetir o que você já fez.
+        {TEMAS.length} temas do seu PDF de Atualidades. O sorteio evita repetir o que você já fez. Os parágrafos
+        corrigidos ficam em "Minhas redações".
       </p>
+    </div>
+  );
+}
 
-      <ComoCebraspeCorrige />
-
-      <Secao titulo="Correção da IA">
+/** O nível de correção da IA, o gasto do mês e como a Cebraspe corrige. */
+function CorrecaoDaIA({ nivel, onNivel }: { nivel: NivelCorrecao; onNivel: (n: NivelCorrecao) => void }) {
+  const { data: gasto } = useGastoIAMes();
+  return (
+    <div className="space-y-5">
+      <Secao titulo="Nível de correção">
         <div className="grid gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Nível de correção">
           {(Object.keys(NIVEIS) as NivelCorrecao[]).map((n) => (
             <CartaoNivel key={n} nivel={n} ativo={n === nivel} onEscolher={() => onNivel(n)} />
@@ -729,58 +844,7 @@ function Inicio({
         )}
       </Secao>
 
-      <Secao titulo="Histórico">
-        {carregando ? (
-          <div className="flex justify-center py-4">
-            <Spinner className="size-5" />
-          </div>
-        ) : historico.length === 0 ? (
-          <p className="text-sm text-mut">Os parágrafos corrigidos aparecem aqui.</p>
-        ) : (
-          <ul className="divide-y divide-line/40">
-            {historico.slice(0, 30).map((p) => {
-              const tema = TEMAS.find((t) => t.id === p.tema_id);
-              return (
-                <li key={p.id} className="flex items-center gap-2">
-                  <button
-                    onClick={() => onAbrir(p)}
-                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 py-2.5 text-left"
-                  >
-                    <span
-                      className={`w-10 shrink-0 text-right text-base font-extrabold tabular-nums ${corDaNota(
-                        Number(p.nota ?? 0) / (p.tipo === "redacao" ? 3 : 1)
-                      )}`}
-                      title={p.tipo === "redacao" ? "Nota de 0 a 30" : "Nota de 0 a 10"}
-                    >
-                      {Number(p.nota ?? 0).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm text-txt">{tema?.tema ?? p.tema_id}</span>
-                      <span className="block text-[11px] text-mut">
-                        {TIPOS[p.tipo as TipoParagrafo]?.nome ?? p.tipo}
-                        {p.tipo === "redacao" && " · nota de 0 a 30"}
-                        {p.tipo === "desenvolvimento" && ` · aspecto ${(p.aspecto ?? 0) + 1}`} ·{" "}
-                        {new Date(p.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
-                        {(p.correcao as { consultou_repertorio?: boolean } | null)?.consultou_repertorio && (
-                          <span className="text-amber"> · viu a resposta</span>
-                        )}
-                      </span>
-                    </span>
-                  </button>
-                  <button
-                    onClick={() => onApagar(p)}
-                    className="shrink-0 cursor-pointer rounded-lg p-2 text-mut transition-colors hover:bg-navy-700 hover:text-red"
-                    title="Apagar"
-                    aria-label="Apagar"
-                  >
-                    <Trash2 className="size-4" />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Secao>
+      <ComoCebraspeCorrige />
     </div>
   );
 }

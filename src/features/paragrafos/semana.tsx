@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { BadgeCheck, BookOpen, BookOpenCheck, ChevronDown, Flame, PenLine, Shapes } from "lucide-react";
+import { useEffect, useMemo } from "react";
+import { BadgeCheck, BookOpen, BookOpenCheck, Flame, PenLine, Shapes } from "lucide-react";
 import type { RedacaoParagrafo } from "@/types/db";
 import { Button } from "@/components/Button";
 import {
@@ -55,73 +55,63 @@ export function PropostasDaSemana({
   onRedigir: (tema: TemaParagrafo) => void;
   comRascunho: (temaId: string) => boolean;
 }) {
-  const [aberta, setAberta] = useState(true);
   const ultimas = useMemo(() => ultimaRedacaoPorTema(historico), [historico]);
 
   return (
     <section id="propostas-da-semana" className="scroll-mt-20 rounded-card border border-line/50 bg-navy-800/80 px-4 py-4 shadow-card sm:px-5">
-      <button onClick={() => setAberta((v) => !v)} className="flex w-full cursor-pointer items-center gap-2 text-left" aria-expanded={aberta}>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[13px] font-bold uppercase tracking-wide text-dim">As 15 propostas</span>
-          <span className="block text-xs text-mut">
-            Da que tem mais chance de cair para a que tem menos. Meta: uma redação digitada por dia.
-          </span>
-        </span>
-        <ChevronDown className={`size-4 shrink-0 text-mut transition-transform ${aberta ? "rotate-180" : ""}`} />
-      </button>
+      <h2 className="text-[13px] font-bold uppercase tracking-wide text-dim">As 15 propostas</h2>
+      <p className="text-xs text-mut">Da que tem mais chance de cair para a que tem menos. Meta: uma redação digitada por dia.</p>
 
-      {aberta && (
-        <ol className="mt-4 space-y-2.5">
-          {PROPOSTAS_SEMANA.map((p, i) => {
-            const tema = temaDaProposta(p);
-            const ultima = ultimas.get(p.temaId);
-            const notaUltima = ultima?.nota != null ? Number(ultima.nota) : null;
-            return (
-              <li key={p.temaId} className="rounded-xl border border-line/40 bg-navy-900/40 p-3">
-                <div className="flex gap-3">
-                  <span className="w-6 shrink-0 pt-0.5 text-right text-lg font-extrabold tabular-nums text-gold">{i + 1}</span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <SeloChance chance={p.chance} />
-                      <span className="text-[11px] text-mut">{tema.bloco}</span>
-                    </div>
-                    <p className="mt-1 text-[15px] font-semibold leading-snug text-txt">{tema.tema}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-dim">{p.porque}</p>
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-mut">
-                      <span className="font-semibold text-dim">Também serve para:</span> {p.serveTambem.join(" · ")}
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                      <Button size="sm" variant="secondary" onClick={() => onEstudar(tema)}>
-                        <BookOpen className="size-3.5" />
-                        Ver o tema
-                      </Button>
-                      <Button size="sm" variant="ghost" onClick={() => onRedigir(tema)}>
-                        <PenLine className="size-3.5" />
-                        {comRascunho(p.temaId) ? "Continuar redação digitada" : "Fazer redação digitada"}
-                      </Button>
-                      {ultima && (
-                        <span className="text-[11px] text-mut">
-                          Última em{" "}
-                          {new Date(ultima.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
-                          {notaUltima != null && (
-                            <>
-                              {" · "}
-                              <span className={`font-bold tabular-nums ${corDaNota(notaUltima / 3)}`}>
-                                {notaUltima.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}
-                              </span>
-                              /30
-                            </>
-                          )}
-                        </span>
-                      )}
-                    </div>
+      <ol className="mt-4 space-y-2.5">
+        {PROPOSTAS_SEMANA.map((p, i) => {
+          const tema = temaDaProposta(p);
+          const ultima = ultimas.get(p.temaId);
+          const notaUltima = ultima?.nota != null ? Number(ultima.nota) : null;
+          return (
+            <li key={p.temaId} className="rounded-xl border border-line/40 bg-navy-900/40 p-3">
+              <div className="flex gap-3">
+                <span className="w-6 shrink-0 pt-0.5 text-right text-lg font-extrabold tabular-nums text-gold">{i + 1}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <SeloChance chance={p.chance} />
+                    <span className="text-[11px] text-mut">{tema.bloco}</span>
+                  </div>
+                  <p className="mt-1 text-[15px] font-semibold leading-snug text-txt">{tema.tema}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-dim">{p.porque}</p>
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-mut">
+                    <span className="font-semibold text-dim">Também serve para:</span> {p.serveTambem.join(" · ")}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    <Button size="sm" variant="secondary" onClick={() => onEstudar(tema)}>
+                      <BookOpen className="size-3.5" />
+                      Ver o tema
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => onRedigir(tema)}>
+                      <PenLine className="size-3.5" />
+                      {comRascunho(p.temaId) ? "Continuar redação digitada" : "Fazer redação digitada"}
+                    </Button>
+                    {ultima && (
+                      <span className="text-[11px] text-mut">
+                        Última em{" "}
+                        {new Date(ultima.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
+                        {notaUltima != null && (
+                          <>
+                            {" · "}
+                            <span className={`font-bold tabular-nums ${corDaNota(notaUltima / 3)}`}>
+                              {notaUltima.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}
+                            </span>
+                            /30
+                          </>
+                        )}
+                      </span>
+                    )}
                   </div>
                 </div>
-              </li>
-            );
-          })}
-        </ol>
-      )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }
