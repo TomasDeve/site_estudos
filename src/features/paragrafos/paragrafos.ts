@@ -225,3 +225,43 @@ export function notaDaRedacao(
   return { notaConteudo, nota, maximo, nota30 };
 }
 
+/** A escrita (português) vale 6: a Cebraspe tira 6 × erros ÷ linhas do conteúdo. */
+export const ESCRITA = 6;
+
+export interface ParteDaNota {
+  nome: string;
+  pontos: number;
+  maximo: number;
+}
+
+/**
+ * De onde veio a nota da redação: quanto ele fez em cada aspecto escrito e na estrutura
+ * (só com os 4 parágrafos), e na escrita, que vale 6 e perde 6 × NE ÷ TL. A nota é o
+ * conteúdo menos o que a escrita perdeu (a perda pode passar de 6; a escrita fica em 0).
+ */
+export function detalheDaNota(
+  conceitos: number[],
+  valores: number[],
+  estrutura: "ok" | "parcial" | "faltou",
+  erros: number,
+  linhas: number,
+  partes: ParteRedacao[] = TODAS_AS_PARTES
+): { conteudo: ParteDaNota[]; escrita: ParteDaNota & { perda: number; linhas: number } } {
+  const completa = TODAS_AS_PARTES.every((p) => partes.includes(p));
+  const conteudo: ParteDaNota[] = PARTES_REDACAO.filter((p) => p.aspecto != null && partes.includes(p.id)).map((p) => ({
+    nome: `Aspecto ${p.aspecto! + 1}`,
+    pontos: notaDoConceitoNaEscala(conceitos[p.aspecto!] ?? 0, valores[p.aspecto!] ?? 0),
+    maximo: valores[p.aspecto!] ?? 0,
+  }));
+  if (completa) {
+    const pontos = estrutura === "ok" ? APRESENTACAO : estrutura === "parcial" ? APRESENTACAO / 2 : 0;
+    conteudo.push({ nome: "Estrutura", pontos, maximo: APRESENTACAO });
+  }
+  const tl = Math.max(1, Math.min(30, linhas));
+  const perda = Math.round(((ESCRITA * erros) / tl) * 100) / 100;
+  return {
+    conteudo,
+    escrita: { nome: "Escrita", pontos: Math.max(0, Math.round((ESCRITA - perda) * 100) / 100), maximo: ESCRITA, perda, linhas: tl },
+  };
+}
+

@@ -5,8 +5,10 @@ import { rotuloDoModelo } from "./modelos";
 import {
   PARTES_REDACAO,
   TODAS_AS_PARTES,
+  detalheDaNota,
   metaDasPartes,
   notaDaRedacao,
+  type ParteDaNota,
   type ParteRedacao,
   type TemaParagrafo,
   type TipoParagrafo,
@@ -348,6 +350,75 @@ export function Correcao({
 const COR_CONCEITO = ["bg-red/15 text-red", "bg-red/15 text-red", "bg-amber/15 text-amber", "bg-green/15 text-green"];
 const PONTOS_ESTRUTURA = { ok: 1.5, parcial: 0.75, faltou: 0 } as const;
 const fmtPontos = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const corDoPct = (pct: number) => (pct >= 80 ? "text-green" : pct >= 60 ? "text-gold" : "text-red");
+const barraDoPct = (pct: number) => (pct >= 80 ? "bg-green" : pct >= 60 ? "bg-gold" : "bg-red");
+
+/** Uma linha do "De onde veio a nota": nome, barrinha, pontos/máximo e porcentagem. */
+function LinhaDaNota({ parte, total = false, detalhe }: { parte: ParteDaNota; total?: boolean; detalhe?: string }) {
+  const pct = parte.maximo > 0 ? Math.round((parte.pontos / parte.maximo) * 100) : 0;
+  return (
+    <div>
+      <div className="grid grid-cols-[4.75rem_1fr_5.75rem_2.75rem] items-center gap-x-3 text-sm tabular-nums">
+        <span className={total ? "font-semibold text-txt" : "text-dim"}>{parte.nome}</span>
+        {total ? (
+          <span />
+        ) : (
+          <span className="h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+            <span className={`block h-full rounded-full ${barraDoPct(pct)}`} style={{ width: `${pct}%` }} />
+          </span>
+        )}
+        <span className="text-right">
+          <span className="font-semibold text-txt">{fmtPontos(parte.pontos)}</span>
+          <span className="text-mut">/{fmtPontos(parte.maximo)}</span>
+        </span>
+        <span className={`text-right font-bold ${corDoPct(pct)}`}>{pct}%</span>
+      </div>
+      {detalhe && <p className="mt-1 text-[11px] leading-snug text-mut">{detalhe}</p>}
+    </div>
+  );
+}
+
+/** Quanto ele fez em cada aspecto, na estrutura e na escrita, e a conta que dá a nota. */
+function DeOndeVeioANota({
+  detalhe,
+  notaConteudo,
+  maximo,
+  nota,
+  erros,
+  linhas,
+}: {
+  detalhe: ReturnType<typeof detalheDaNota>;
+  notaConteudo: number;
+  maximo: number;
+  nota: number;
+  erros: number;
+  linhas: number;
+}) {
+  const { escrita } = detalhe;
+  return (
+    <div className="mt-4 rounded-xl border border-line/40 bg-navy-900/40 p-3 sm:max-w-xl">
+      <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-mut">De onde veio a nota</p>
+      <div className="space-y-2">
+        <LinhaDaNota parte={{ nome: "Conteúdo", pontos: notaConteudo, maximo }} total />
+        {detalhe.conteudo.map((p) => (
+          <LinhaDaNota key={p.nome} parte={p} />
+        ))}
+      </div>
+      <div className="mt-3 border-t border-line/40 pt-3">
+        <LinhaDaNota
+          parte={escrita}
+          detalhe={`${erros} ${erros === 1 ? "erro" : "erros"} em ${escrita.linhas} linhas${
+            linhas > 30 ? " (a banca conta até 30)" : ""
+          }: perdeu ${fmtPontos(escrita.perda)} (6 × ${erros} ÷ ${escrita.linhas}).`}
+        />
+      </div>
+      <p className="mt-3 border-t border-line/40 pt-2 text-sm tabular-nums text-dim">
+        Nota = conteúdo − o que a escrita perdeu = {fmtPontos(notaConteudo)} − {fmtPontos(escrita.perda)} ={" "}
+        <strong className="text-txt">{fmtPontos(nota)}</strong>
+      </p>
+    </div>
+  );
+}
 
 /**
  * Correção da redação: conceito de cada aspecto e da estrutura, erros e a nota da Cebraspe.
@@ -383,6 +454,14 @@ export function CorrecaoDaRedacao({
     linhas,
     partes
   );
+  const detalhe = detalheDaNota(
+    porAspecto.map((a) => a.conceito),
+    aspectos.map((a) => a.valor),
+    estrutura.situacao,
+    ne,
+    linhas,
+    partes
+  );
   const meta = metaDasPartes(partes);
   return (
     <div className="space-y-4">
@@ -410,8 +489,16 @@ export function CorrecaoDaRedacao({
             .
           </p>
         )}
+        <DeOndeVeioANota
+          detalhe={detalhe}
+          notaConteudo={r.notaConteudo}
+          maximo={r.maximo}
+          nota={r.nota}
+          erros={ne}
+          linhas={linhas}
+        />
         <p className="mt-2 text-xs text-mut">
-          Como a Cebraspe: cada aspecto vale conceito ÷ 3 × o valor dele, a estrutura vale até 1,50, e a nota = NC − 6 ×
+          Como a Cebraspe: cada aspecto vale conceito ÷ 3 × o valor dele, a estrutura vale até 1,50 e a escrita perde 6 ×
           erros ÷ linhas. Aprova com 15 de 30.{linhas > 30 && " O que passa da linha 30 a banca não lê."}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-txt">{correcao.veredito}</p>

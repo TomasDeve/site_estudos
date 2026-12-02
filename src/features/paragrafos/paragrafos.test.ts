@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CORINGAS, tipoDoAspecto } from "./coringas";
 import {
   TEMAS,
+  detalheDaNota,
   linhasNaFolha,
   metaDasPartes,
   notaDaRedacao,
@@ -71,6 +72,26 @@ describe("linhas e nota", () => {
     expect(notaDaRedacao([3, 3, 3], valores, "ok", 0, 28)).toEqual({ notaConteudo: 30, nota: 30, maximo: 30, nota30: 30 });
     expect(notaDaRedacao([3, 2, 3], valores, "parcial", 3, 30)).toMatchObject({ notaConteudo: 25.92, nota: 25.32 });
     expect(notaDaRedacao([0, 0, 0], valores, "faltou", 10, 20).nota).toBe(0);
+  });
+
+  it("mostra de onde veio a nota: cada aspecto, a estrutura e a escrita de 6", () => {
+    // a redação dele de feminicídio: conceitos 1, 2, 3 + estrutura ok (NC 21), 13 erros em 31 linhas → 18,4
+    const d = detalheDaNota([1, 2, 3], [8.5, 10, 10], "ok", 13, 31);
+    expect(d.conteudo).toEqual([
+      { nome: "Aspecto 1", pontos: 2.83, maximo: 8.5 },
+      { nome: "Aspecto 2", pontos: 6.67, maximo: 10 },
+      { nome: "Aspecto 3", pontos: 10, maximo: 10 },
+      { nome: "Estrutura", pontos: 1.5, maximo: 1.5 },
+    ]);
+    expect(d.escrita).toEqual({ nome: "Escrita", pontos: 3.4, maximo: 6, perda: 2.6, linhas: 30 });
+    expect(notaDaRedacao([1, 2, 3], [8.5, 10, 10], "ok", 13, 31)).toMatchObject({ notaConteudo: 21, nota: 18.4 });
+    // mais erros que linhas: a escrita fica em 0, a perda passa de 6
+    expect(detalheDaNota([3, 3, 3], [8.5, 10, 10], "ok", 12, 10).escrita).toMatchObject({ pontos: 0, perda: 7.2 });
+    // só alguns parágrafos: sem a estrutura
+    expect(detalheDaNota([3, 3, 0], [8.5, 10, 10], "ok", 0, 22, ["intro", "p1", "p2"]).conteudo.map((p) => p.nome)).toEqual([
+      "Aspecto 1",
+      "Aspecto 2",
+    ]);
   });
 
   it("só alguns parágrafos: conta os aspectos deles e traz para a escala 30", () => {
