@@ -23,6 +23,7 @@ const ParagrafosPage = lazy(() => import("@/features/paragrafos/ParagrafosPage")
 const AulasPage = lazy(() => import("@/features/aulas/AulasPage").then((m) => ({ default: m.AulasPage })));
 const CadernosPage = lazy(() => import("@/features/cadernos/CadernosPage").then((m) => ({ default: m.CadernosPage })));
 const FingerbotPage = lazy(() => import("@/features/fingerbot/FingerbotPage").then((m) => ({ default: m.FingerbotPage })));
+const ContabilidadePage = lazy(() => import("@/features/contabilidade/ContabilidadePage").then((m) => ({ default: m.ContabilidadePage })));
 
 function pagina(node: ReactNode) {
   return <Suspense fallback={<FullScreenSpinner />}>{node}</Suspense>;
@@ -69,6 +70,9 @@ export const router = createBrowserRouter([
       { path: "aulas", element: pagina(<AulasPage />) },
       // horários do Fingerbot (cubo que aperta o botão via celular A50 + MacroDroid) e "Apertar agora"
       { path: "fingerbot", element: pagina(<FingerbotPage />) },
+      // laboratório de lançamentos (Mercadinho da Fátima): lança e vê o efeito no balanço,
+      // no balancete de 2/4/6/8 colunas, na DRE e nos razonetes; tudo no navegador (aba própria)
+      { path: "contabilidade", element: pagina(<ContabilidadePage />) },
       // tudo abaixo vive dentro do concurso ativo
       {
         path: "concurso/:concursoId",

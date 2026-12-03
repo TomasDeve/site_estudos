@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, NavLink, Outlet, useLocation, useOutletContext, useParams } from "react-router";
 import {
   BookOpen,
+  Calculator,
   Check,
   ChevronRight,
   ChevronsUpDown,
@@ -90,6 +91,9 @@ const NAV: {
   { to: "/redacao", label: "Redação", icon: PenLine, end: false, novaAba: true },
   // aulas para assistir no tempo livre, em aba própria; no celular fica como ícone no topo
   { to: "/aulas", label: "Aulas", icon: MonitorPlay, end: false, novaAba: true, soComputador: true },
+  // laboratório de lançamentos contábeis, em aba própria; no celular o atalho fica na matéria Contabilidade
+  // (o topo do celular não tem mais espaço para ícone)
+  { to: "/contabilidade", label: "Contabilidade", icon: Calculator, end: false, novaAba: true, soComputador: true },
   // horários do cubo que aperta o botão (via celular + MacroDroid), em aba própria; no celular fica no topo
   { to: "/fingerbot", label: "Fingerbot", icon: Pointer, end: false, novaAba: true, soComputador: true },
   // no celular saiu para dar lugar aos Simulados
@@ -589,8 +593,7 @@ export function ConcursoLayout() {
             title="Aulas"
           >
             <MonitorPlay className="size-5" />
-          </a>
-          {/* Fingerbot: horários do cubo, também fora das abas de baixo */}
+          </a>          {/* Fingerbot: horários do cubo, também fora das abas de baixo */}
           <a
             href="/fingerbot"
             target="_blank"

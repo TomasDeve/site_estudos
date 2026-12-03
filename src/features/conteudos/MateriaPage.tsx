@@ -16,7 +16,7 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { ArrowLeft, BookOpen, GripVertical, Plus, Sparkles, Target, Unlink } from "lucide-react";
+import { ArrowLeft, BookOpen, Calculator, GripVertical, Plus, Sparkles, Target, Unlink } from "lucide-react";
 import { toast } from "sonner";
 import { useConcursoAtual } from "@/layouts/ConcursoLayout";
 import { etiquetaDeConcursoParado, etiquetaDoProprioConcurso, nomeDaArea } from "@/lib/concursoInfo";
@@ -371,6 +371,18 @@ export function MateriaPage() {
                   <Sparkles className="size-3.5" />
                   <span className="max-sm:hidden">Resolver</span> Questões (
                   {pendentesIA > 0 ? pendentesIA : questoesIA.length})
+                </a>
+              )}
+              {/* Contabilidade: atalho para o laboratório de lançamentos (no celular, é a porta de entrada) */}
+              {materia.slug === "conta" && (
+                <a
+                  href="/contabilidade"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-blue/40 bg-blue/10 px-3 text-sm font-semibold text-blue transition-colors hover:bg-blue/15 max-sm:h-10 max-sm:flex-1"
+                  title="Laboratório de lançamentos: lança e vê o efeito no balanço, no balancete e na DRE (nova aba)"
+                >
+                  <Calculator className="size-3.5" /> Na prática
                 </a>
               )}
             </div>
