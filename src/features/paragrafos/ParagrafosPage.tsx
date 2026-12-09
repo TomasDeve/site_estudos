@@ -69,6 +69,8 @@ interface Resultado {
   notaConteudo: number;
   linhas: number;
   segundos: number | null;
+  /** Fotos da folha (redação escrita à mão e corrigida no chat). */
+  fotos?: string[];
 }
 
 type Etapa =
@@ -457,6 +459,7 @@ export function ParagrafosPage() {
         notaConteudo: Number(p.nota_conteudo ?? 0),
         linhas: p.linhas,
         segundos: p.segundos,
+        fotos: p.fotos ?? [],
       },
       doHistorico: true,
     });

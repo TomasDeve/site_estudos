@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 import type { CorrecaoParagrafo, CorrecaoRedacao, UsoIA } from "@/api/paragrafos";
+import { urlFotoRedacao } from "@/api/redacoes";
 import { rotuloDoModelo } from "./modelos";
 import {
   PARTES_REDACAO,
@@ -431,6 +432,7 @@ export function CorrecaoDaRedacao({
   segundos,
   aspectos,
   partes = TODAS_AS_PARTES,
+  fotos = [],
 }: {
   correcao: CorrecaoRedacao;
   texto: string;
@@ -440,6 +442,8 @@ export function CorrecaoDaRedacao({
   aspectos: { texto: string; valor: number }[];
   /** Os parágrafos que ele escreveu. */
   partes?: ParteRedacao[];
+  /** Fotos da folha, quando ele escreveu à mão (caminhos no bucket redacao-fotos). */
+  fotos?: string[];
 }) {
   const ne = correcao.erros.length;
   const porAspecto = [correcao.aspecto1, correcao.aspecto2, correcao.aspecto3];
@@ -565,6 +569,22 @@ export function CorrecaoDaRedacao({
       </div>
 
       <Secao titulo={`Sua redação${ne ? ` · ${ne} ${ne === 1 ? "erro" : "erros"} de português` : ""}`}>
+        {fotos.length > 0 && (
+          <div className="mb-4 flex flex-wrap gap-3">
+            {fotos.map((f, i) => (
+              <a
+                key={f}
+                href={urlFotoRedacao(f)}
+                target="_blank"
+                rel="noreferrer"
+                title="Abrir a foto da folha em tamanho real"
+                className="block w-full max-w-sm overflow-hidden rounded-xl border border-line/50"
+              >
+                <img src={urlFotoRedacao(f)} alt={`Foto da folha${fotos.length > 1 ? ` ${i + 1}` : ""}`} className="w-full" loading="lazy" />
+              </a>
+            ))}
+          </div>
+        )}
         <TextoComErros texto={texto} erros={correcao.erros} />
         {ne > 0 && (
           <ul className="mt-4 space-y-2 border-t border-line/40 pt-3">

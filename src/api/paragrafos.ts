@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase, supabaseAnonKey, supabaseUrl } from "@/lib/supabase";
 import type { Json, RedacaoParagrafo, TablesInsert } from "@/types/db";
+import { removerFotosRedacao } from "@/api/redacoes";
 import type { ParteRedacao, TipoParagrafo } from "@/features/paragrafos/paragrafos";
 
 const CHAVE = ["redacao_paragrafos"] as const;
@@ -174,8 +175,11 @@ export function useExcluirParagrafo() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
+      const { data } = await supabase.from("redacao_paragrafos").select("fotos").eq("id", id).maybeSingle();
       const { error } = await supabase.from("redacao_paragrafos").delete().eq("id", id);
       if (error) throw error;
+      // a foto da folha sai junto (best-effort: arquivo órfão não trava a tela)
+      await removerFotosRedacao(data?.fotos ?? []).catch(() => {});
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: CHAVE }),
   });

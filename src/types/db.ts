@@ -1167,6 +1167,7 @@ export type Database = {
           correcao: Json | null
           created_at: string
           erros: number
+          fotos: string[]
           id: string
           linhas: number
           nota: number | null
@@ -1183,6 +1184,7 @@ export type Database = {
           correcao?: Json | null
           created_at?: string
           erros?: number
+          fotos?: string[]
           id?: string
           linhas?: number
           nota?: number | null
@@ -1199,6 +1201,7 @@ export type Database = {
           correcao?: Json | null
           created_at?: string
           erros?: number
+          fotos?: string[]
           id?: string
           linhas?: number
           nota?: number | null
