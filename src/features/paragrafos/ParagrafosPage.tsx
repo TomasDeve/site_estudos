@@ -444,7 +444,8 @@ export function ParagrafosPage() {
     );
   }
 
-  function abrirDoHistorico(p: RedacaoParagrafo) {
+  /** Abre uma correção do histórico; `daLista` = veio das propostas (o botão volta para elas). */
+  function abrirDoHistorico(p: RedacaoParagrafo, daLista = false) {
     const tema = TEMAS.find((t) => t.id === p.tema_id);
     if (!tema || !p.correcao) return;
     const correcao = p.correcao as unknown as CorrecaoParagrafo;
@@ -461,7 +462,7 @@ export function ParagrafosPage() {
         segundos: p.segundos,
         fotos: p.fotos ?? [],
       },
-      doHistorico: true,
+      doHistorico: !daLista,
     });
   }
 
@@ -518,6 +519,7 @@ export function ParagrafosPage() {
                 historico={historico ?? []}
                 onEstudar={estudar}
                 onRedigir={redigir}
+                onVerUltima={(p) => abrirDoHistorico(p, true)}
                 comRascunho={(temaId) => !!rascunhoDoTema(temaId)?.texto.trim()}
               />
             }

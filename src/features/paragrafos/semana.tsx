@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { BadgeCheck, BookOpen, BookOpenCheck, Flame, PenLine, Shapes } from "lucide-react";
+import { BadgeCheck, BookOpen, BookOpenCheck, ChevronRight, Flame, PenLine, Shapes } from "lucide-react";
 import type { RedacaoParagrafo } from "@/types/db";
 import { Button } from "@/components/Button";
 import {
@@ -47,12 +47,15 @@ export function PropostasDaSemana({
   historico,
   onEstudar,
   onRedigir,
+  onVerUltima,
   comRascunho,
 }: {
   historico: RedacaoParagrafo[];
   onEstudar: (tema: TemaParagrafo) => void;
   /** Abre a tela da redação digitada daquele tema (continua o rascunho, se houver). */
   onRedigir: (tema: TemaParagrafo) => void;
+  /** Abre a última redação do tema: o texto (e a foto da folha) com a correção. */
+  onVerUltima: (redacao: RedacaoParagrafo) => void;
   comRascunho: (temaId: string) => boolean;
 }) {
   const ultimas = useMemo(() => ultimaRedacaoPorTema(historico), [historico]);
@@ -91,7 +94,12 @@ export function PropostasDaSemana({
                       {comRascunho(p.temaId) ? "Continuar redação digitada" : "Fazer redação digitada"}
                     </Button>
                     {ultima && (
-                      <span className="text-[11px] text-mut">
+                      <button
+                        type="button"
+                        onClick={() => onVerUltima(ultima)}
+                        title="Ver a redação e a correção"
+                        className="inline-flex items-center gap-0.5 rounded-lg px-1.5 py-1 text-left text-[11px] text-mut hover:bg-navy-700/60 hover:text-dim"
+                      >
                         Última em{" "}
                         {new Date(ultima.created_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
                         {notaUltima != null && (
@@ -103,7 +111,11 @@ export function PropostasDaSemana({
                             /30
                           </>
                         )}
-                      </span>
+                        <span className="ml-1.5 font-semibold text-gold underline decoration-gold/40 underline-offset-2">
+                          Ver correção
+                        </span>
+                        <ChevronRight className="size-3.5 text-gold" aria-hidden />
+                      </button>
                     )}
                   </div>
                 </div>
