@@ -583,6 +583,9 @@ export function CorrecaoDaRedacao({
                 <img src={urlFotoRedacao(f)} alt={`Foto da folha${fotos.length > 1 ? ` ${i + 1}` : ""}`} className="w-full" loading="lazy" />
               </a>
             ))}
+            {correcao.marcas_na_foto && ne > 0 && (
+              <p className="w-full text-xs text-mut">Os números circulados na folha são os da lista de erros abaixo.</p>
+            )}
           </div>
         )}
         <TextoComErros texto={texto} erros={correcao.erros} />
@@ -590,6 +593,11 @@ export function CorrecaoDaRedacao({
           <ul className="mt-4 space-y-2 border-t border-line/40 pt-3">
             {correcao.erros.map((e, i) => (
               <li key={i} className="text-sm leading-snug">
+                {correcao.marcas_na_foto && (
+                  <span className="mr-1.5 inline-flex size-5 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                )}
                 <span className="text-red line-through decoration-red/70">{e.trecho}</span>
                 <span className="mx-1.5 text-mut">→</span>
                 <span className="font-semibold text-green">{e.correcao}</span>

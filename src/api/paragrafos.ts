@@ -42,6 +42,8 @@ export interface CorrecaoRedacao {
   /** Gravado pelo site: os parágrafos que ele escreveu (sem o campo = os 4). */
   partes?: ParteRedacao[];
   uso?: UsoIA;
+  /** A foto da folha tem os erros circulados e numerados na ordem de `erros` (correção feita no chat). */
+  marcas_na_foto?: boolean;
 }
 
 export interface AspectoCorrigido {
