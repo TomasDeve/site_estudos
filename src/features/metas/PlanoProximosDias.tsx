@@ -20,6 +20,7 @@ import {
   ChevronUp,
   Copy,
   CopyPlus,
+  FileText,
   GripVertical,
   Minus,
   Plus,
@@ -81,6 +82,17 @@ const CHAVE_QUANTOS = "plano.diasVisiveis";
 
 /** As atividades do modal: o texto livre é o campo "O que vai estudar?" do topo. */
 const ATIVIDADES_DO_BLOCO = ATIVIDADES.filter((a) => a.chave !== "livre");
+
+/**
+ * Material para reler antes de começar o bloco, por matéria (slug). O PDF fica
+ * em public/materiais e abre numa aba nova (no celular, no leitor de PDF).
+ */
+const RELER_ANTES: Record<string, { titulo: string; url: string }> = {
+  portugues: {
+    titulo: "o manual de Português Cebraspe",
+    url: "/materiais/portugues-manual-cebraspe.pdf",
+  },
+};
 
 /**
  * Altura das caixas de texto do modal: cresce com o texto (linhas e quebras de
@@ -957,6 +969,7 @@ function EditarHoraModal({
   const livre = atividade === "livre";
   const podeSalvar = !livre || nota.trim() !== "";
   const materiaEscolhida = materias.find((m) => m.id === materiaId);
+  const reler = !livre && materiaEscolhida ? RELER_ANTES[materiaEscolhida.slug] : undefined;
   // No computador o cursor já abre no texto (é só escrever e dar Ctrl+Enter); no
   // celular não, pra o teclado não cobrir as matérias.
   const focarTexto = window.matchMedia?.("(pointer: fine)").matches ?? false;
@@ -1064,6 +1077,20 @@ function EditarHoraModal({
       }
     >
       <div className="space-y-4">
+        {/* Antes de começar: o material de releitura da matéria (ex.: o manual de
+            Português), sempre no topo do bloco. */}
+        {reler && (
+          <a
+            href={reler.url}
+            target="_blank"
+            rel="noopener"
+            className="flex items-center gap-2 rounded-lg border border-gold/40 bg-gold/10 px-3 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold/20"
+          >
+            <FileText className="size-4 shrink-0" />
+            Antes de começar: reler {reler.titulo}
+          </a>
+        )}
+
         {/* Só escrever já basta: sem matéria, o texto vira o título do bloco; com
             matéria, é o detalhe dela. */}
         <section>
