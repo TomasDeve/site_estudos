@@ -13,8 +13,8 @@ import {
 } from "./paragrafos";
 
 describe("banco de temas", () => {
-  it("tem os 34 temas com 3 aspectos e esqueleto", () => {
-    expect(TEMAS).toHaveLength(34);
+  it("tem os 38 temas com 3 aspectos e esqueleto", () => {
+    expect(TEMAS).toHaveLength(38);
     for (const t of TEMAS) {
       expect(t.aspectos).toHaveLength(3);
       expect(t.esqueleto.p1.length).toBeGreaterThan(0);

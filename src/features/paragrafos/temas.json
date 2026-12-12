@@ -3582,5 +3582,409 @@
     "Lei de Contravenções Penais, art. 41: provocar alarme anunciando perigo inexistente é contravenção."
    ]
   }
+ },
+ {
+  "id": "e11",
+  "bloco": "O papel da Polícia Civil",
+  "tema": "O papel da Polícia Civil na segurança pública brasileira",
+  "textos": [
+   {
+    "texto": "Às polícias civis, dirigidas por delegados de polícia de carreira, incumbem, ressalvada a competência da União, as funções de polícia judiciária e a apuração de infrações penais, exceto as militares.",
+    "fonte": "Constituição Federal de 1988, art. 144, § 4º."
+   },
+   {
+    "texto": "Em 2023, a Lei nº 14.735 instituiu a Lei Orgânica Nacional das Polícias Civis. A norma define as polícias civis como instituições permanentes, com funções exclusivas e típicas de Estado, e as reconhece como integrantes operacionais do Sistema Único de Segurança Pública (SUSP).",
+    "fonte": "Texto elaborado com base na Lei 14.735/2023."
+   },
+   {
+    "texto": "Estudo do Fórum Brasileiro de Segurança Pública divulgado em agosto de 2026 mostrou que as polícias civis do país contam com cerca de 97 mil policiais na ativa, pouco mais da metade do efetivo previsto nas leis estaduais.",
+    "fonte": "Texto elaborado com base em estudo do FBSP (ago. 2026)."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "atribuições constitucionais e legais da Polícia Civil",
+    "valor": "8,50"
+   },
+   {
+    "texto": "contribuições da investigação policial para a sociedade",
+    "valor": "10,00"
+   },
+   {
+    "texto": "desafios enfrentados pelas polícias civis e propostas para superá-los",
+    "valor": "10,00"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "A **CF, art. 144, § 4º**, dá às polícias civis, dirigidas por delegados de carreira, as funções de **polícia judiciária** e a **apuração das infrações penais**, exceto as militares."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "A **Lei 14.735/2023** (Lei Orgânica Nacional das Polícias Civis) define as polícias civis como instituições **permanentes**, com funções **típicas de Estado**, integrantes do **SUSP**."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "As polícias civis têm só **55% do efetivo** previsto em lei (FBSP, ago. 2026), e só cerca de **1 em cada 3 homicídios** é esclarecido no país (Sou da Paz, 2025)."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "Prevista no art. 144 da Constituição Federal, a Polícia Civil é a instituição responsável por investigar os crimes e identificar os seus autores.",
+    "Em 2023, a Lei 14.735 criou a Lei Orgânica Nacional das Polícias Civis, que reconheceu a investigação criminal como função típica de Estado.",
+    "Sem investigação, o crime fica sem autor, e a impunidade estimula novos delitos."
+   ],
+   "anuncia": [
+    "as atribuições constitucionais e legais da Polícia Civil",
+    "as contribuições da investigação policial para a sociedade",
+    "discutir os desafios das polícias civis e as propostas para superá-los"
+   ],
+   "p1": [
+    "CF, art. 144, § 4º: polícia judiciária e apuração das infrações penais, exceto as militares, sob a direção de delegados de carreira",
+    "o inquérito policial reúne provas da autoria e da materialidade, que servem de base ao Ministério Público e ao juiz",
+    "Lei 14.735/2023: instituição permanente, de função típica de Estado, técnica e imparcial, que integra o SUSP"
+   ],
+   "p2": [
+    "combate à impunidade: a investigação identifica autores e permite o processo; em PE, o DHPP concentra os crimes contra a vida",
+    "proteção às vítimas: delegacias especializadas, como as da mulher, que devem funcionar 24 horas (Lei 14.541/2023)",
+    "busca de desaparecidos com prioridade e caráter de urgência (Lei 13.812/2019), o que ajuda a salvar vidas"
+   ],
+   "fim": [
+    "desafio: falta de efetivo (55% do previsto); proposta: concursos regulares e valorização da carreira",
+    "desafio: perícia e tecnologia insuficientes; proposta: laboratórios, bancos de dados integrados e respeito à cadeia de custódia",
+    "síntese: uma Polícia Civil forte transforma a investigação em justiça e devolve à população a confiança no Estado"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "Prevista no art. 144 da Constituição, a Polícia Civil é a instituição responsável por investigar os crimes e identificar os seus autores. Nesse sentido, vale citar as suas atribuições, expor as contribuições da investigação para a sociedade e discutir os desafios atuais das polícias civis.",
+   "p1": "Inicialmente, cabe destacar as atribuições constitucionais e legais da Polícia Civil. Segundo o art. 144 da Constituição, cabem a ela, sob a direção de delegados de carreira, as funções de polícia judiciária e a apuração das infrações penais, exceto as militares. Para isso, conduz o inquérito policial, que reúne provas da autoria e da materialidade do crime. Além disso, a Lei 14.735/2023 a definiu como instituição permanente, de função típica de Estado. Dessa forma, investigar é a sua missão central.",
+   "p2": "Em seguida, vale dissertar sobre as contribuições da investigação policial para a sociedade. Em primeiro lugar, ela combate a impunidade, pois identifica os autores e permite o processo; em Pernambuco, o DHPP concentra a apuração dos crimes contra a vida. Além disso, a investigação protege as vítimas, sobretudo nas delegacias da mulher, que devem funcionar 24 horas. Ademais, a busca de pessoas desaparecidas, tratada como urgente desde 2019, ajuda a salvar vidas. Assim, a Polícia Civil está presente na vida do cidadão.",
+   "fim": "Por fim, é preciso enfrentar os desafios das polícias civis. O primeiro é a falta de efetivo: elas têm só 55% dos policiais previstos em lei, o que exige concursos regulares e valorização da carreira. O segundo é a carência de perícia e tecnologia, que pede laboratórios, bancos de dados integrados e respeito à cadeia de custódia. Afinal, uma Polícia Civil forte transforma a investigação em justiça e devolve à população a confiança no Estado."
+  },
+  "embasamento": {
+   "p1": [
+    "CF, art. 144, § 4º: às polícias civis, dirigidas por delegados de polícia de carreira, incumbem as funções de polícia judiciária e a apuração das infrações penais, exceto as militares.",
+    "CPP, art. 4º: a polícia judiciária tem por fim apurar as infrações penais e a sua autoria; o inquérito dá base à denúncia do Ministério Público.",
+    "Lei 14.735/2023 (Lei Orgânica Nacional das Polícias Civis): instituições permanentes, com funções exclusivas e típicas de Estado, de natureza técnica e imparcial, integrantes operacionais do SUSP."
+   ],
+   "p2": [
+    "Só cerca de 36% dos homicídios são esclarecidos (Instituto Sou da Paz, 2025); em PE, o Departamento de Homicídios e Proteção à Pessoa (DHPP) concentra a investigação dos crimes contra a vida.",
+    "Lei 14.541/2023: as delegacias especializadas de atendimento à mulher devem funcionar 24 horas, inclusive em feriados e fins de semana.",
+    "Lei 13.812/2019 (Política Nacional de Busca de Pessoas Desaparecidas): a busca é prioridade com caráter de urgência, sem prazo de espera para registrar."
+   ],
+   "fim": [
+    "As polícias civis têm 96,9 mil policiais, 55% dos 175,4 mil previstos em lei, e o estudo liga o déficit a poucos concursos (FBSP, ago. 2026).",
+    "CPP, arts. 158-A a 158-F (Lei 13.964/2019): cadeia de custódia; Lei 12.654/2012: banco de perfis genéticos para cruzar vestígios de todo o país.",
+    "CF, art. 144: a segurança pública é dever do Estado, direito e responsabilidade de todos."
+   ]
+  }
+ },
+ {
+  "id": "e12",
+  "bloco": "Apostas on-line e segurança pública",
+  "tema": "A proibição das apostas on-line e os desafios para a segurança pública",
+  "textos": [
+   {
+    "texto": "Em 25 de setembro de 2026, a Medida Provisória nº 1.394 proibiu, em todo o território nacional, a exploração, a oferta, a intermediação e a publicidade das apostas de quota fixa, conhecidas como bets. A proibição alcança as apostas esportivas e os jogos on-line, inclusive quando oferecidos por empresas sediadas no exterior a pessoas que estejam no Brasil.",
+    "fonte": "Texto elaborado com base na MP 1.394/2026."
+   },
+   {
+    "texto": "De acordo com a exposição de motivos da medida, a regulação anterior não bastou para conter os danos das apostas, como a transferência de bilhões de reais das famílias brasileiras para as plataformas e os problemas de saúde mental provocados pelo jogo, entre eles ansiedade, depressão, isolamento social, endividamento e aumento do risco de suicídio.",
+    "fonte": "Texto elaborado com base no Sumário Executivo da MP 1.394/2026 (Senado Federal, set. 2026)."
+   },
+   {
+    "texto": "Em 2024, a Polícia Civil de Pernambuco deflagrou a Operação Integration, que investigou a lavagem de dinheiro de jogos ilegais por meio de casas de apostas e de outras empresas. A operação resultou no bloqueio de cerca de R$ 2 bilhões em bens e valores.",
+    "fonte": "Texto elaborado com base em notícias sobre a Operação Integration (set. 2024)."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "prejuízos das apostas on-line para as famílias e para a sociedade",
+    "valor": "8,50"
+   },
+   {
+    "texto": "relação entre jogos ilegais, lavagem de dinheiro e crime organizado",
+    "valor": "10,00"
+   },
+   {
+    "texto": "medidas para impedir que o mercado clandestino de apostas se fortaleça após a proibição",
+    "valor": "10,00"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "A **MP 1.394/2026** (25/09/2026) **proibiu** em todo o país a exploração, a oferta, a intermediação e a publicidade das apostas de quota fixa (as \"bets\"). O Congresso tem até **4/3/2027** para votá-la: confira antes da prova se virou lei."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "O governo alegou a **transferência de bilhões das famílias** para as plataformas e o **adoecimento mental** (ansiedade, depressão, endividamento, risco de suicídio). O Banco Central estimou de **R$ 20 a 30 bilhões por mês** em apostas."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "Em 2024, a **Operação Integration**, da Polícia Civil de PE, investigou a lavagem do dinheiro de jogos ilegais por meio de casas de apostas e bloqueou cerca de **R$ 2 bilhões**."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "Em setembro de 2026, a Medida Provisória 1.394 proibiu as apostas on-line de quota fixa, as chamadas \"bets\", em todo o território nacional.",
+    "Segundo o Banco Central, os brasileiros chegaram a destinar entre 20 e 30 bilhões de reais por mês às plataformas de apostas.",
+    "Em 2024, a Operação Integration, da Polícia Civil de Pernambuco, revelou o uso de casas de apostas para lavar dinheiro de jogos ilegais."
+   ],
+   "anuncia": [
+    "os prejuízos das apostas on-line para as famílias e para a sociedade",
+    "a relação entre jogos ilegais, lavagem de dinheiro e crime organizado",
+    "discutir medidas para impedir que o mercado clandestino ocupe o espaço das apostas proibidas"
+   ],
+   "p1": [
+    "endividamento: bilhões de reais saem das famílias todo mês, inclusive de quem recebe benefício social",
+    "saúde mental: o vício em apostas causa ansiedade, depressão e isolamento e aumenta o risco de suicídio",
+    "crianças e adolescentes expostos à publicidade e ao jogo, apesar da proibição para menores de 18 anos"
+   ],
+   "p2": [
+    "os jogos ilegais movimentam dinheiro vivo, que precisa parecer lícito para entrar na economia formal (lavagem)",
+    "a Operação Integration (PE, 2024) bloqueou cerca de R$ 2 bilhões ao investigar a lavagem por meio de casas de apostas",
+    "com a proibição, sites clandestinos e sediados no exterior podem atrair o crime organizado"
+   ],
+   "fim": [
+    "bloqueio de sites e aplicativos e proibição de que bancos processem os pagamentos das apostas, como prevê a MP",
+    "inteligência financeira: Coaf, Receita Federal e polícias compartilhando dados para rastrear o dinheiro",
+    "tratamento do vício pelo SUS; síntese: proibir sem fiscalizar só muda o jogo de endereço"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "Em setembro de 2026, a Medida Provisória 1.394 proibiu as apostas on-line de quota fixa, as chamadas \"bets\", em todo o país. Nesse sentido, vale citar os prejuízos dessas apostas, expor a sua relação com o crime organizado e discutir medidas contra o mercado clandestino.",
+   "p1": "Inicialmente, cabe destacar os prejuízos das apostas on-line para as famílias e para a sociedade. Segundo o Banco Central, os brasileiros chegaram a destinar até 30 bilhões de reais por mês às plataformas, inclusive com dinheiro de programas sociais. Além disso, o vício em apostas provoca ansiedade, depressão, isolamento e maior risco de suicídio, o que pressiona o sistema de saúde. Por último, a publicidade agressiva expõe crianças e adolescentes ao jogo. Dessa forma, o dano vai muito além do apostador.",
+   "p2": "Em seguida, vale dissertar sobre a relação entre jogos ilegais, lavagem de dinheiro e crime organizado. Os jogos clandestinos movimentam grandes quantias em dinheiro vivo, que precisam ganhar aparência lícita para entrar na economia formal. Em 2024, por exemplo, a Operação Integration, da Polícia Civil de Pernambuco, investigou a lavagem do dinheiro de jogos ilegais por meio de casas de apostas e bloqueou cerca de 2 bilhões de reais. Com a proibição, sites clandestinos e estrangeiros podem atrair facções. Assim, o tema é também de segurança pública.",
+   "fim": "Por fim, é preciso impedir que o mercado clandestino ocupe o espaço das apostas proibidas. Para isso, o Estado deve bloquear sites e aplicativos e proibir que bancos processem os pagamentos, como prevê a medida. Além disso, Coaf, Receita Federal e polícias precisam compartilhar dados para rastrear o dinheiro do jogo ilegal. Por sua vez, o SUS deve tratar as pessoas viciadas em apostas. Afinal, proibir sem fiscalizar só muda o jogo de endereço."
+  },
+  "embasamento": {
+   "p1": [
+    "Banco Central (2024 e 2026): os apostadores destinavam de R$ 20 bilhões a R$ 30 bilhões por mês às plataformas; em agosto de 2024, beneficiários do Bolsa Família mandaram cerca de R$ 3 bilhões às bets por Pix.",
+    "MP 1.394/2026 (exposição de motivos): o jogo provoca ansiedade, depressão, isolamento social, endividamento e aumento do risco de suicídio, com reflexos nos serviços públicos de saúde.",
+    "Lei 14.790/2023: já proibia apostas por menores de 18 anos; a MP 1.394/2026 considera abusiva (CDC, art. 37, § 2º) toda publicidade e patrocínio de bets."
+   ],
+   "p2": [
+    "Lei 9.613/1998: lavagem é ocultar ou dissimular a origem de bens vindos de infração penal; o jogo do bicho é contravenção (Decreto-Lei 3.688/1941, art. 58).",
+    "Operação Integration (Polícia Civil de PE, set. 2024): começou com dinheiro do jogo do bicho apreendido em 2022 e bloqueou R$ 2,1 bilhões; o caso ainda é discutido na Justiça, e o MPPE divergiu de parte da tese.",
+    "MP 1.394/2026: a proibição alcança operadores sediados no exterior; o Comitê de Fiscalização (Casa Civil, Fazenda, MJSP, PF, Receita e BC) combate a oferta ilegal."
+   ],
+   "fim": [
+    "MP 1.394/2026: bloqueio de sites pela Anatel e pelo CGI.br a pedido da Fazenda e do MJSP; bancos e instituições de pagamento proibidos de processar apostas; lojas de aplicativos devem retirar os apps.",
+    "MP 1.394/2026: PF, Receita Federal e Coaf compartilham informações; as polícias civis integram o SUSP (Lei 14.735/2023) e investigam a lavagem nos estados.",
+    "MP 1.394/2026 (exposição de motivos): o vício pesa nos serviços públicos de saúde; a rede de atenção psicossocial do SUS (CAPS) atende a dependência."
+   ]
+  }
+ },
+ {
+  "id": "e13",
+  "bloco": "Atendimento às vítimas e revitimização",
+  "tema": "O atendimento às vítimas de crimes e o combate à revitimização",
+  "textos": [
+   {
+    "texto": "Em 2022, a Lei nº 14.321 incluiu na Lei de Abuso de Autoridade o crime de violência institucional, que consiste em submeter a vítima de infração penal ou a testemunha de crimes violentos a procedimentos desnecessários, repetitivos ou invasivos, que a levem a reviver, sem estrita necessidade, a situação de violência.",
+    "fonte": "Texto elaborado com base na Lei 14.321/2022."
+   },
+   {
+    "texto": "A Lei nº 13.431/2017 determina que crianças e adolescentes vítimas ou testemunhas de violência sejam ouvidos por meio da escuta especializada e do depoimento especial, em local apropriado e acolhedor, de modo a evitar que tenham de repetir o relato diversas vezes.",
+    "fonte": "Texto elaborado com base na Lei 13.431/2017."
+   },
+   {
+    "texto": "Muitas vítimas desistem de registrar ocorrência por medo de serem desacreditadas, julgadas ou expostas. Esse silêncio esconde a real dimensão da violência e dificulta a punição dos agressores.",
+    "fonte": "Texto elaborado para fins didáticos."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "conceito de revitimização e os seus efeitos sobre as vítimas e sobre a investigação",
+    "valor": "8,50"
+   },
+   {
+    "texto": "leis ou práticas já adotadas no Brasil para proteger as vítimas",
+    "valor": "10,00"
+   },
+   {
+    "texto": "medidas para tornar mais humanizado o atendimento às vítimas nas delegacias",
+    "valor": "10,00"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Revitimização** é fazer a vítima reviver o crime no atendimento: repetir o relato várias vezes, ser julgada ou culpada, esperar horas sem acolhimento."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "A **Lei 14.321/2022** criou o crime de **violência institucional** (Lei 13.869/2019, art. 15-A): submeter a vítima a procedimentos desnecessários, repetitivos ou invasivos que a façam reviver a violência (detenção de 3 meses a 1 ano)."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "Também protegem a vítima: **Lei 13.431/2017** (depoimento especial de crianças), **Lei 14.245/2021** (Lei Mariana Ferrer) e a **Lei Maria da Penha, art. 10-A**. O **Estatuto da Vítima** (PL 3.890/2020) está no Senado."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "Em 2020, o caso Mariana Ferrer expôs uma audiência em que a vítima de um crime sexual foi humilhada e tratada como culpada.",
+    "Em 2022, a Lei 14.321 passou a punir a violência institucional, que obriga a vítima a reviver sem necessidade a violência sofrida.",
+    "Para muitas vítimas, o sofrimento não termina com o crime: continua no atendimento que deveria protegê-las."
+   ],
+   "anuncia": [
+    "o conceito de revitimização e os seus efeitos",
+    "as leis já adotadas para proteger as vítimas",
+    "discutir medidas para tornar o atendimento mais humanizado"
+   ],
+   "p1": [
+    "revitimização: repetir o relato várias vezes, ser julgada, culpada ou exposta, esperar sem acolhimento",
+    "efeito: a vítima desiste de denunciar, e o crime fica escondido (subnotificação)",
+    "efeito: sem a confiança da vítima, a investigação perde o principal relato, e o agressor fica impune"
+   ],
+   "p2": [
+    "Lei 14.321/2022: crime de violência institucional, com detenção de 3 meses a 1 ano",
+    "Lei 13.431/2017: depoimento especial de crianças e adolescentes, feito uma vez, gravado, em sala acolhedora",
+    "Lei Maria da Penha, art. 10-A (atendimento sem revitimização) e Lei 14.245/2021 (Mariana Ferrer: dignidade da vítima nas audiências)"
+   ],
+   "fim": [
+    "formação: capacitar os policiais para a escuta acolhedora e sem julgamento",
+    "estrutura: salas reservadas, atendimento 24 horas e encaminhamento à rede de apoio (saúde, assistência social, Defensoria)",
+    "aprovar o Estatuto da Vítima (PL 3.890/2020); síntese: acolher bem a vítima é também investigar melhor"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "Para muitas vítimas, o sofrimento não termina com o crime: continua no atendimento que deveria protegê-las. Nesse sentido, vale citar o conceito de revitimização e os seus efeitos, expor as leis já adotadas para proteger as vítimas e discutir medidas para humanizar o atendimento.",
+   "p1": "Inicialmente, cabe destacar que revitimização é fazer a vítima reviver o crime durante o atendimento. Isso ocorre quando ela precisa repetir o relato várias vezes, é julgada pelo seu comportamento ou espera horas sem acolhimento. Como efeito, muitas vítimas desistem de denunciar, o que esconde a real dimensão da violência. Além disso, sem a confiança da vítima, a investigação perde o seu principal relato, e o agressor fica impune. Dessa forma, o mau atendimento prejudica a vítima e a própria justiça.",
+   "p2": "Em seguida, vale dissertar sobre as leis já adotadas para proteger as vítimas. Em 2022, a Lei 14.321 criou o crime de violência institucional, que pune o agente público que submete a vítima a procedimentos desnecessários ou repetitivos. Já a Lei 13.431/2017 garante a crianças e adolescentes o depoimento especial, feito, sempre que possível, uma só vez e em sala acolhedora. Além disso, após o caso Mariana Ferrer, a Lei 14.245/2021 passou a proteger a dignidade da vítima nas audiências. Assim, o país já reconhece o problema.",
+   "fim": "Por fim, é preciso tornar mais humanizado o atendimento às vítimas nas delegacias. Primeiramente, os policiais devem ser capacitados para uma escuta acolhedora e sem julgamentos. Além disso, as delegacias precisam de salas reservadas, atendimento 24 horas e encaminhamento à rede de apoio. Por sua vez, o Congresso deve aprovar o Estatuto da Vítima, que reúne os direitos de quem sofre um crime. Afinal, acolher bem a vítima é também investigar melhor."
+  },
+  "embasamento": {
+   "p1": [
+    "Lei Maria da Penha, art. 10-A, § 1º, III: a vítima não deve ser ouvida sucessivas vezes sobre o mesmo fato, nem questionada sobre a sua vida privada.",
+    "Lei 13.869/2019, art. 15-A (Lei 14.321/2022): pune submeter a vítima a procedimentos desnecessários, repetitivos ou invasivos que a levem a reviver a violência.",
+    "Lei 9.807/1999: programas de proteção a vítimas e testemunhas, porque, sem a palavra delas, muitos crimes ficam sem prova."
+   ],
+   "p2": [
+    "Lei 14.321/2022: violência institucional, com detenção de 3 meses a 1 ano e multa; a pena aumenta se o agente intimidar a vítima ou deixar que outro a intimide.",
+    "Lei 13.431/2017: escuta especializada e depoimento especial, em local apropriado e acolhedor, com gravação, para a criança não repetir o relato.",
+    "Lei 14.245/2021 (Lei Mariana Ferrer): proíbe, nas audiências, falas sobre fatos alheios ao processo e linguagem que ofenda a dignidade da vítima."
+   ],
+   "fim": [
+    "Lei Maria da Penha, art. 10-A: atendimento policial especializado e ininterrupto, preferencialmente por servidoras mulheres capacitadas.",
+    "Lei 14.541/2023 (delegacias da mulher 24 horas) e Resolução CNJ 253/2018 (política de atenção e apoio às vítimas de crimes).",
+    "Estatuto da Vítima (PL 3.890/2020): aprovado na Câmara, está no Senado (comissões, jul. 2026); prevê direito à informação, à proteção e à reparação."
+   ]
+  }
+ },
+ {
+  "id": "e14",
+  "bloco": "Violência contra a pessoa idosa",
+  "tema": "A violência contra a pessoa idosa no Brasil",
+  "textos": [
+   {
+    "texto": "Nenhuma pessoa idosa será objeto de qualquer tipo de negligência, discriminação, violência, crueldade ou opressão, e todo atentado aos seus direitos, por ação ou omissão, será punido na forma da lei.",
+    "fonte": "Estatuto da Pessoa Idosa (Lei 10.741/2003), art. 4º."
+   },
+   {
+    "texto": "O Censo Demográfico 2022 registrou cerca de 32 milhões de pessoas com 60 anos ou mais no Brasil, o equivalente a quase 16% da população. Em 2010, essa parcela era de cerca de 11%.",
+    "fonte": "Texto elaborado com base em dados do IBGE."
+   },
+   {
+    "texto": "Em 2025, a Operação Sem Desconto, conduzida pela Polícia Federal e pela Controladoria-Geral da União, investigou descontos não autorizados em aposentadorias e pensões pagas pelo INSS. Segundo os órgãos, as entidades investigadas cobraram cerca de R$ 6 bilhões dos beneficiários entre 2019 e 2024.",
+    "fonte": "Texto elaborado com base em notícias sobre a Operação Sem Desconto (2025)."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "principais formas de violência contra a pessoa idosa",
+    "valor": "8,50"
+   },
+   {
+    "texto": "instrumentos legais existentes para proteger a pessoa idosa",
+    "valor": "10,00"
+   },
+   {
+    "texto": "papel do Estado, da família e da sociedade no enfrentamento dessa violência",
+    "valor": "10,00"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "O Brasil envelhece: o **Censo 2022** contou cerca de **32 milhões** de pessoas com 60 anos ou mais, quase **16%** da população (eram cerca de 11% em 2010)."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "No **Disque 100**, a maior parte das violações ocorre **na casa da vítima**, e os **filhos** são suspeitos em quase **6 de cada 10** denúncias (2025)."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Estatuto da Pessoa Idosa** (Lei 10.741/2003): apropriar-se dos bens ou da aposentadoria é crime (art. 102). O **estelionato contra idoso** tem pena aumentada de 1/3 ao dobro (CP, art. 171, § 4º). Em 2025, a **Operação Sem Desconto** (PF e CGU) apurou descontos não autorizados em aposentadorias do INSS."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "Segundo o Censo 2022, o Brasil tem cerca de 32 milhões de pessoas com 60 anos ou mais, quase 16% da população.",
+    "Em 2025, a Operação Sem Desconto, da Polícia Federal e da CGU, revelou descontos não autorizados em aposentadorias e pensões pagas pelo INSS.",
+    "Quanto mais o país envelhece, mais urgente se torna proteger a pessoa idosa da violência."
+   ],
+   "anuncia": [
+    "as principais formas de violência contra a pessoa idosa",
+    "os instrumentos legais existentes para protegê-la",
+    "discutir o papel do Estado, da família e da sociedade no enfrentamento do problema"
+   ],
+   "p1": [
+    "violência financeira: golpes, empréstimos e descontos não autorizados, apropriação da aposentadoria",
+    "negligência e abandono, muitas vezes dentro de casa e por parte de familiares",
+    "violência física e psicológica: agressões, ameaças, humilhações e isolamento"
+   ],
+   "p2": [
+    "Estatuto da Pessoa Idosa (Lei 10.741/2003): apropriar-se de bens ou proventos é crime (art. 102), e abandonar em hospital também (art. 98)",
+    "CP, art. 171, § 4º (Lei 14.155/2021): estelionato contra idoso tem pena aumentada de 1/3 ao dobro",
+    "o Disque 100 recebe denúncias, e a Operação Sem Desconto (2025) apurou fraudes em aposentadorias do INSS"
+   ],
+   "fim": [
+    "Estado: delegacias especializadas, investigação rápida dos golpes e bloqueio de descontos indevidos",
+    "família: cuidar da pessoa idosa e acompanhar as suas finanças; sociedade: denunciar ao Disque 100 ou à polícia",
+    "síntese: respeitar a pessoa idosa é proteger o futuro de todos"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "Segundo o Censo 2022, o Brasil tem cerca de 32 milhões de pessoas com 60 anos ou mais, quase 16% da população. Nesse sentido, vale citar as principais formas de violência contra a pessoa idosa, expor os instrumentos legais de proteção e discutir o papel de cada ator.",
+   "p1": "Inicialmente, cabe destacar as principais formas de violência contra a pessoa idosa. Uma das mais frequentes é a financeira, que inclui golpes, empréstimos não autorizados e a apropriação da aposentadoria por terceiros. Além disso, há a negligência e o abandono, que ocorrem muitas vezes dentro de casa e por parte de familiares. Também são comuns as agressões físicas e psicológicas, como ameaças, humilhações e isolamento. Dessa forma, a violência atinge a pessoa idosa onde ela deveria estar protegida.",
+   "p2": "Em seguida, vale dissertar sobre os instrumentos legais existentes para proteger a pessoa idosa. O Estatuto da Pessoa Idosa, de 2003, considera crime apropriar-se dos bens ou da aposentadoria da vítima e abandoná-la em hospitais. Já o Código Penal aumenta de um terço até o dobro a pena do estelionato contra idoso. Além disso, o Disque 100 recebe denúncias, e a Operação Sem Desconto, em 2025, apurou fraudes em aposentadorias do INSS. Assim, a proteção legal existe, mas precisa ser aplicada.",
+   "fim": "Por fim, é preciso definir o papel de cada ator no enfrentamento dessa violência. O Estado deve ampliar as delegacias especializadas e investigar com rapidez os golpes e os descontos indevidos. A família, por sua vez, precisa cuidar da pessoa idosa e acompanhar as suas finanças. Já a sociedade deve denunciar qualquer suspeita ao Disque 100 ou à polícia. Afinal, respeitar a pessoa idosa é proteger o futuro de todos."
+  },
+  "embasamento": {
+   "p1": [
+    "Operação Sem Desconto (PF e CGU, abr. 2025): descontos associativos não autorizados em aposentadorias e pensões do INSS; as entidades cobraram R$ 6,3 bilhões entre 2019 e 2024.",
+    "Disque 100 (2025): a maior parte das violações ocorre na casa da vítima, e os filhos são suspeitos em quase 60% das denúncias.",
+    "Disque 100: as pessoas idosas foram quase 28% das vítimas das denúncias em 2025 (Ministério dos Direitos Humanos)."
+   ],
+   "p2": [
+    "Estatuto da Pessoa Idosa, art. 102: apropriar-se de bens, proventos ou pensão da pessoa idosa ou desviá-los: reclusão de 1 a 4 anos e multa; art. 98: abandoná-la em hospitais.",
+    "CP, art. 171, § 4º (Lei 14.155/2021): estelionato contra idoso ou vulnerável tem pena aumentada de 1/3 ao dobro.",
+    "Lei 14.423/2022: o Estatuto passou a dizer \"pessoa idosa\"; 15 de junho é o Dia Mundial de Conscientização da Violência contra a Pessoa Idosa (ONU)."
+   ],
+   "fim": [
+    "CF, art. 230: a família, a sociedade e o Estado têm o dever de amparar as pessoas idosas.",
+    "Estatuto, art. 19: serviços de saúde notificam a violência e comunicam a polícia e o Ministério Público.",
+    "Estatuto, art. 6º: todo cidadão tem o dever de comunicar à autoridade qualquer violação que tenha testemunhado ou conhecido."
+   ]
+  }
  }
 ]

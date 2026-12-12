@@ -1,4 +1,4 @@
-// As 15 propostas que mais podem cair na PC PE, da mais provável à menos provável. A meta
+// As propostas que mais podem cair na PC PE, da mais provável à menos provável. A meta
 // dele (01/12/2026) é uma redação digitada por dia, em qualquer uma delas; a escolha de um
 // tema por semana saiu (a tabela redacao_semanas ficou só como histórico).
 //
@@ -11,6 +11,8 @@
 //   sistema prisional (SERES PE 2017);
 // - o que está em alta em 2026: Lei Antifacção (15.358), PEC da Segurança (Senado 3/11),
 //   golpes digitais, falta de efetivo nas polícias civis (FBSP, ago. 2026).
+// - 12/12/2026: entraram 4 temas novos (e11 a e14): papel da Polícia Civil, proibição das
+//   bets (MP 1.394/2026), atendimento às vítimas e violência contra a pessoa idosa.
 
 import { TEMAS, type TemaParagrafo } from "./paragrafos";
 
@@ -47,6 +49,20 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     serveTambem: ["crimes cibernéticos", "roubo de celulares", "golpes contra idosos", "fraudes bancárias e Pix", "investigação digital"],
   },
   {
+    temaId: "e11",
+    chance: "alta",
+    porque:
+      "A Cebraspe gosta de pedir o papel do próprio órgão (PF 2018 e PF 2025), e a Lei Orgânica Nacional das Polícias Civis (Lei 14.735/2023) é recente. É o tema mais ligado ao cargo de Agente.",
+    serveTambem: ["polícia judiciária", "inquérito policial", "investigação criminal", "impunidade", "valorização das polícias civis"],
+  },
+  {
+    temaId: "e12",
+    chance: "alta",
+    porque:
+      "A MP 1.394/2026 proibiu as bets em setembro, e o Congresso tem até 4/3/2027, três dias antes da prova, para votá-la. Pelo lado da segurança, entram a lavagem de dinheiro e o mercado clandestino; a Polícia Civil de PE fez a Operação Integration em 2024.",
+    serveTambem: ["jogos de azar e jogo do bicho", "lavagem de dinheiro", "endividamento e saúde mental", "publicidade e influenciadores", "crime organizado"],
+  },
+  {
     temaId: "b02a",
     chance: "alta",
     porque:
@@ -73,6 +89,13 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     porque:
       "O FBSP mostrou em agosto de 2026 que as polícias civis têm só 55% do efetivo previsto em lei. É tema de gestão ligado à própria carreira.",
     serveTambem: ["falta de efetivo", "concursos e formação", "condições de trabalho", "saúde mental do policial", "investimento"],
+  },
+  {
+    temaId: "e13",
+    chance: "média",
+    porque:
+      "Liga o tema ao trabalho do Agente, que recebe a vítima na delegacia. A Cebraspe repete a violência contra a mulher em provas policiais, e o Estatuto da Vítima está no Senado.",
+    serveTambem: ["atendimento nas delegacias", "violência contra a mulher", "depoimento especial de crianças", "subnotificação", "direitos humanos"],
   },
   {
     temaId: "b09a",
@@ -110,6 +133,13 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     serveTambem: ["prevenção", "violência nas escolas", "drogas", "desigualdade social", "Estatuto da Juventude"],
   },
   {
+    temaId: "e14",
+    chance: "média",
+    porque:
+      "O país envelhece rápido (Censo 2022), os golpes contra aposentados cresceram, e a fraude no INSS (Operação Sem Desconto, 2025) pôs o tema no noticiário.",
+    serveTambem: ["golpes contra idosos", "fraudes no INSS", "violência doméstica", "Estatuto da Pessoa Idosa", "abandono de incapaz"],
+  },
+  {
     temaId: "b12a",
     chance: "média",
     porque:
@@ -135,7 +165,7 @@ export function temaDaProposta(p: PropostaSemana): TemaParagrafo {
   return TEMAS.find((t) => t.id === p.temaId)!;
 }
 
-/** Posição (1 a 15) do tema na ordem de chance; null se não está entre as 15. */
+/** Posição (1 em diante) do tema na ordem de chance; null se não está na lista. */
 export function posicaoDoTema(temaId: string): number | null {
   const i = PROPOSTAS_SEMANA.findIndex((p) => p.temaId === temaId);
   return i < 0 ? null : i + 1;

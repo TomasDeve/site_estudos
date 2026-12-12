@@ -2,6 +2,7 @@
 # a partir dos fontes do PDF "Atualidades para a Redação - PCPE 2026":
 #   impressao/Atualidades-Redacao-PCPE/blocos/b01..b12.txt  (Proposta A + esqueleto)
 #   impressao/Atualidades-Redacao-PCPE/blocos/extras.txt    (E1..E10, proposta X + esqueleto)
+#   tools/paragrafos-temas-novos.txt                         (E11 em diante, mesmo formato, temas novos)
 #   tools/paragrafos-esqueletos-b.txt                        (esqueleto das Propostas B, que o PDF não tem)
 #   tools/paragrafos-modelos.txt                             (parágrafo modelo de cada parte, critérios Cebraspe)
 #   tools/paragrafos-embasamento.txt                         (dado, lei ou caso concreto de cada ponto, com fonte)
@@ -102,6 +103,8 @@ for n in range(1, 13):
     )
 
 extras = (BLOCOS / "extras.txt").read_text(encoding="utf-8")
+# Temas criados depois do PDF (E11 em diante), no mesmo formato do extras.txt, mas versionados no repo.
+extras += "\n" + (RAIZ / "tools" / "paragrafos-temas-novos.txt").read_text(encoding="utf-8")
 for parte in re.split(r"^(?=# E\d+ )", extras, flags=re.M):
     if not parte.strip():
         continue

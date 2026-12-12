@@ -724,7 +724,7 @@ function Inicio({
   onNivel: (n: NivelCorrecao) => void;
   onAbrir: (p: RedacaoParagrafo) => void;
   onApagar: (p: RedacaoParagrafo) => void;
-  /** A lista das 15 propostas (vem pronta da página). */
+  /** A lista das propostas (vem pronta da página). */
   propostas: ReactNode;
 }) {
   return (

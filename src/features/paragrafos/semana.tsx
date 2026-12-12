@@ -42,7 +42,7 @@ function ultimaRedacaoPorTema(historico: RedacaoParagrafo[]): Map<string, Redaca
   return m;
 }
 
-/** As 15 propostas, da mais provável à menos provável: a meta é uma redação digitada por dia. */
+/** As propostas, da mais provável à menos provável: a meta é uma redação digitada por dia. */
 export function PropostasDaSemana({
   historico,
   onEstudar,
@@ -62,7 +62,7 @@ export function PropostasDaSemana({
 
   return (
     <section id="propostas-da-semana" className="scroll-mt-20 rounded-card border border-line/50 bg-navy-800/80 px-4 py-4 shadow-card sm:px-5">
-      <h2 className="text-[13px] font-bold uppercase tracking-wide text-dim">As 15 propostas</h2>
+      <h2 className="text-[13px] font-bold uppercase tracking-wide text-dim">As {PROPOSTAS_SEMANA.length} propostas</h2>
       <p className="text-xs text-mut">Da que tem mais chance de cair para a que tem menos. Meta: uma redação digitada por dia.</p>
 
       <ol className="mt-4 space-y-2.5">

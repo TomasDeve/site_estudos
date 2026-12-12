@@ -412,3 +412,51 @@ fim: STF (2025): dever de remoção rápida de conteúdo criminoso grave pelas p
 fim: Marco Civil (Lei 12.965/2014) e Lei 14.155/2021: base legal para investigar e pedir dados.
 fim: Lei de Contravenções Penais, art. 41: provocar alarme anunciando perigo inexistente é contravenção.
 @fim
+
+@embasamento e11
+p1: CF, art. 144, § 4º: às polícias civis, dirigidas por delegados de polícia de carreira, incumbem as funções de polícia judiciária e a apuração das infrações penais, exceto as militares.
+p1: CPP, art. 4º: a polícia judiciária tem por fim apurar as infrações penais e a sua autoria; o inquérito dá base à denúncia do Ministério Público.
+p1: Lei 14.735/2023 (Lei Orgânica Nacional das Polícias Civis): instituições permanentes, com funções exclusivas e típicas de Estado, de natureza técnica e imparcial, integrantes operacionais do SUSP.
+p2: Só cerca de 36% dos homicídios são esclarecidos (Instituto Sou da Paz, 2025); em PE, o Departamento de Homicídios e Proteção à Pessoa (DHPP) concentra a investigação dos crimes contra a vida.
+p2: Lei 14.541/2023: as delegacias especializadas de atendimento à mulher devem funcionar 24 horas, inclusive em feriados e fins de semana.
+p2: Lei 13.812/2019 (Política Nacional de Busca de Pessoas Desaparecidas): a busca é prioridade com caráter de urgência, sem prazo de espera para registrar.
+fim: As polícias civis têm 96,9 mil policiais, 55% dos 175,4 mil previstos em lei, e o estudo liga o déficit a poucos concursos (FBSP, ago. 2026).
+fim: CPP, arts. 158-A a 158-F (Lei 13.964/2019): cadeia de custódia; Lei 12.654/2012: banco de perfis genéticos para cruzar vestígios de todo o país.
+fim: CF, art. 144: a segurança pública é dever do Estado, direito e responsabilidade de todos.
+@fim
+
+@embasamento e12
+p1: Banco Central (2024 e 2026): os apostadores destinavam de R$ 20 bilhões a R$ 30 bilhões por mês às plataformas; em agosto de 2024, beneficiários do Bolsa Família mandaram cerca de R$ 3 bilhões às bets por Pix.
+p1: MP 1.394/2026 (exposição de motivos): o jogo provoca ansiedade, depressão, isolamento social, endividamento e aumento do risco de suicídio, com reflexos nos serviços públicos de saúde.
+p1: Lei 14.790/2023: já proibia apostas por menores de 18 anos; a MP 1.394/2026 considera abusiva (CDC, art. 37, § 2º) toda publicidade e patrocínio de bets.
+p2: Lei 9.613/1998: lavagem é ocultar ou dissimular a origem de bens vindos de infração penal; o jogo do bicho é contravenção (Decreto-Lei 3.688/1941, art. 58).
+p2: Operação Integration (Polícia Civil de PE, set. 2024): começou com dinheiro do jogo do bicho apreendido em 2022 e bloqueou R$ 2,1 bilhões; o caso ainda é discutido na Justiça, e o MPPE divergiu de parte da tese.
+p2: MP 1.394/2026: a proibição alcança operadores sediados no exterior; o Comitê de Fiscalização (Casa Civil, Fazenda, MJSP, PF, Receita e BC) combate a oferta ilegal.
+fim: MP 1.394/2026: bloqueio de sites pela Anatel e pelo CGI.br a pedido da Fazenda e do MJSP; bancos e instituições de pagamento proibidos de processar apostas; lojas de aplicativos devem retirar os apps.
+fim: MP 1.394/2026: PF, Receita Federal e Coaf compartilham informações; as polícias civis integram o SUSP (Lei 14.735/2023) e investigam a lavagem nos estados.
+fim: MP 1.394/2026 (exposição de motivos): o vício pesa nos serviços públicos de saúde; a rede de atenção psicossocial do SUS (CAPS) atende a dependência.
+@fim
+
+@embasamento e13
+p1: Lei Maria da Penha, art. 10-A, § 1º, III: a vítima não deve ser ouvida sucessivas vezes sobre o mesmo fato, nem questionada sobre a sua vida privada.
+p1: Lei 13.869/2019, art. 15-A (Lei 14.321/2022): pune submeter a vítima a procedimentos desnecessários, repetitivos ou invasivos que a levem a reviver a violência.
+p1: Lei 9.807/1999: programas de proteção a vítimas e testemunhas, porque, sem a palavra delas, muitos crimes ficam sem prova.
+p2: Lei 14.321/2022: violência institucional, com detenção de 3 meses a 1 ano e multa; a pena aumenta se o agente intimidar a vítima ou deixar que outro a intimide.
+p2: Lei 13.431/2017: escuta especializada e depoimento especial, em local apropriado e acolhedor, com gravação, para a criança não repetir o relato.
+p2: Lei 14.245/2021 (Lei Mariana Ferrer): proíbe, nas audiências, falas sobre fatos alheios ao processo e linguagem que ofenda a dignidade da vítima.
+fim: Lei Maria da Penha, art. 10-A: atendimento policial especializado e ininterrupto, preferencialmente por servidoras mulheres capacitadas.
+fim: Lei 14.541/2023 (delegacias da mulher 24 horas) e Resolução CNJ 253/2018 (política de atenção e apoio às vítimas de crimes).
+fim: Estatuto da Vítima (PL 3.890/2020): aprovado na Câmara, está no Senado (comissões, jul. 2026); prevê direito à informação, à proteção e à reparação.
+@fim
+
+@embasamento e14
+p1: Operação Sem Desconto (PF e CGU, abr. 2025): descontos associativos não autorizados em aposentadorias e pensões do INSS; as entidades cobraram R$ 6,3 bilhões entre 2019 e 2024.
+p1: Disque 100 (2025): a maior parte das violações ocorre na casa da vítima, e os filhos são suspeitos em quase 60% das denúncias.
+p1: Disque 100: as pessoas idosas foram quase 28% das vítimas das denúncias em 2025 (Ministério dos Direitos Humanos).
+p2: Estatuto da Pessoa Idosa, art. 102: apropriar-se de bens, proventos ou pensão da pessoa idosa ou desviá-los: reclusão de 1 a 4 anos e multa; art. 98: abandoná-la em hospitais.
+p2: CP, art. 171, § 4º (Lei 14.155/2021): estelionato contra idoso ou vulnerável tem pena aumentada de 1/3 ao dobro.
+p2: Lei 14.423/2022: o Estatuto passou a dizer "pessoa idosa"; 15 de junho é o Dia Mundial de Conscientização da Violência contra a Pessoa Idosa (ONU).
+fim: CF, art. 230: a família, a sociedade e o Estado têm o dever de amparar as pessoas idosas.
+fim: Estatuto, art. 19: serviços de saúde notificam a violência e comunicam a polícia e o Ministério Público.
+fim: Estatuto, art. 6º: todo cidadão tem o dever de comunicar à autoridade qualquer violação que tenha testemunhado ou conhecido.
+@fim

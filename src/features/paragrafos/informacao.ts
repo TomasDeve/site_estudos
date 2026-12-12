@@ -14,7 +14,7 @@ export interface Informacao {
 const PARECE_FONTE =
   /(Anuário|FBSP|Fórum Brasileiro|Sou da Paz|UFPE|MPPE|Atlas da Violência|SDS-PE|Cebraspe|Governo de|Banco Mundial|Ipea|TJMG)/i;
 const PARECE_LEI =
-  /^(Lei|CF|CP|CPP|ECA|LEP|LGPD|Decreto|Portaria|STF|STJ|ADPF|ADO|PEC|EC \d+|Resolução|Estatuto|Convenção|Marco Civil|Código|Súmula|Lei de|Lei Maria|Constituição)\b/;
+  /^(Lei|CF|CP|CPP|ECA|LEP|LGPD|Decreto|Portaria|STF|STJ|ADPF|ADO|PEC|EC \d+|Resolução|Estatuto|Convenção|Marco Civil|Código|Súmula|Lei de|Lei Maria|Constituição|MP \d|Medida Provisória)\b/;
 // Número de verdade (estatística), e não ano ("de 2007") nem artigo de lei: milhar com ponto,
 // porcentagem, "mil", "1 em cada 3", "R$", ou uma quantidade seguida do que ela conta.
 const TEM_NUMERO =
