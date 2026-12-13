@@ -1586,6 +1586,7 @@ export type Database = {
           dificuldade: string | null
           enunciado: string
           fonte: string | null
+          fora_edital: boolean
           gabarito: boolean | null
           gabarito_letra: string | null
           grifos: Json | null
@@ -1621,6 +1622,7 @@ export type Database = {
           dificuldade?: string | null
           enunciado: string
           fonte?: string | null
+          fora_edital?: boolean
           gabarito?: boolean | null
           gabarito_letra?: string | null
           grifos?: Json | null
@@ -1656,6 +1658,7 @@ export type Database = {
           dificuldade?: string | null
           enunciado?: string
           fonte?: string | null
+          fora_edital?: boolean
           gabarito?: boolean | null
           gabarito_letra?: string | null
           grifos?: Json | null

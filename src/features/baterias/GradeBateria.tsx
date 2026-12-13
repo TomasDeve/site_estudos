@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { Star, X } from "lucide-react";
 import type { TopicoQuestao } from "@/types/db";
 import { acertou, estaResolvida } from "@/features/conteudos/questaoModelo";
 import { corDesempenho } from "@/features/conteudos/desempenho";
@@ -34,8 +34,9 @@ const nomeCurto = (nome: string) => CURTOS[nome.trim().toLowerCase()] ?? nome.sp
  * Grade de números no topo da bateria (igual à da revisão semanal): verde acertou,
  * vermelho errou, cinza falta. A marca da folha da prova (`marca_prova`) fica DENTRO
  * da bolinha, com traço fino: círculo roxo = dúvida, quadrado vermelho = chute. A
- * estrela é "criar card Anki". Por fora, só a questão aberta ganha o anel dourado
- * grosso. Tocar no número abre só aquela questão; "Placar" volta para todas.
+ * estrela é "criar card Anki". O X vermelho no canto marca a questão fora do edital
+ * (`fora_edital`), para não gastar tempo nela. Por fora, só a questão aberta ganha o
+ * anel dourado grosso. Tocar no número abre só aquela questão; "Placar" volta para todas.
  *
  * Com mais de uma matéria (simulado), cada matéria abre com uma etiqueta arredondada
  * no meio dos números — "Português 60%" —, com o % de acerto na cor do desempenho.
@@ -58,6 +59,7 @@ export function GradeBateria({
   const temDuvida = lista.some((q) => q.marca_prova === "duvida");
   const temChute = lista.some((q) => q.marca_prova === "chute");
   const comEstrela = lista.filter((q) => q.card_anki).length;
+  const foraEdital = lista.filter((q) => q.fora_edital).length;
 
   // A etiqueta entra antes da 1ª questão de cada matéria.
   const etiquetaAntes = new Map<string, GrupoBateria>();
@@ -92,7 +94,7 @@ export function GradeBateria({
               aria-current={q.id === atual}
               title={`Questão ${n}${feita ? (certo ? " · acertou" : " · errou") : ""}${marca ? ` · ${marca}` : ""}${
                 q.card_anki ? " · card Anki" : ""
-              }`}
+              }${q.fora_edital ? " · fora do edital" : ""}`}
               className="relative flex size-10 cursor-pointer items-center justify-center"
             >
               <span
@@ -118,8 +120,17 @@ export function GradeBateria({
               </span>
               {q.card_anki && (
                 <Star
-                  className="absolute -right-0.5 -top-0.5 size-3.5 fill-gold text-gold drop-shadow-[0_0_2px_rgba(0,0,0,0.9)]"
+                  className={`absolute -top-0.5 size-3.5 fill-gold text-gold drop-shadow-[0_0_2px_rgba(0,0,0,0.9)] ${
+                    q.fora_edital ? "-left-0.5" : "-right-0.5"
+                  }`}
                   aria-label="card Anki"
+                />
+              )}
+              {q.fora_edital && (
+                <X
+                  strokeWidth={3.5}
+                  className="absolute -right-0.5 -top-0.5 size-[22px] text-red drop-shadow-[0_0_2px_rgba(0,0,0,0.9)]"
+                  aria-label="fora do edital"
                 />
               )}
             </button>,
@@ -136,7 +147,7 @@ export function GradeBateria({
         </button>
       </div>
 
-      {(temDuvida || temChute || comEstrela > 0) && (
+      {(temDuvida || temChute || comEstrela > 0 || foraEdital > 0) && (
         <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-mut">
           {temDuvida && (
             <span className="flex items-center gap-1">
@@ -146,6 +157,11 @@ export function GradeBateria({
           {temChute && (
             <span className="flex items-center gap-1">
               <span className="inline-block size-3 rounded-[3px] border-[1.5px] border-red" /> quadrado (chute)
+            </span>
+          )}
+          {foraEdital > 0 && (
+            <span className="flex items-center gap-1">
+              <X strokeWidth={3.5} className="size-3.5 text-red" /> fora do edital ({foraEdital})
             </span>
           )}
           {comEstrela > 0 && (
