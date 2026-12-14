@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CORINGAS, tipoDoAspecto } from "./coringas";
 import {
   TEMAS,
+  apresentacaoDa,
   detalheDaNota,
   linhasNaFolha,
   metaDasPartes,
@@ -13,8 +14,8 @@ import {
 } from "./paragrafos";
 
 describe("banco de temas", () => {
-  it("tem os 38 temas com 3 aspectos e esqueleto", () => {
-    expect(TEMAS).toHaveLength(38);
+  it("tem os 39 temas com 3 aspectos e esqueleto", () => {
+    expect(TEMAS).toHaveLength(39);
     for (const t of TEMAS) {
       expect(t.aspectos).toHaveLength(3);
       expect(t.esqueleto.p1.length).toBeGreaterThan(0);
@@ -72,6 +73,13 @@ describe("linhas e nota", () => {
     expect(notaDaRedacao([3, 3, 3], valores, "ok", 0, 28)).toEqual({ notaConteudo: 30, nota: 30, maximo: 30, nota30: 30 });
     expect(notaDaRedacao([3, 2, 3], valores, "parcial", 3, 30)).toMatchObject({ notaConteudo: 25.92, nota: 25.32 });
     expect(notaDaRedacao([0, 0, 0], valores, "faltou", 10, 20).nota).toBe(0);
+  });
+
+  it("dá à estrutura o que sobra dos 30 (1,50 no molde PC PE; 2,00 no simulado EBN)", () => {
+    expect(apresentacaoDa([8.5, 10, 10])).toBe(1.5);
+    expect(apresentacaoDa([8, 9, 11])).toBe(2);
+    // a redação do simulado EBN de 13/12: conceitos 2, 3, 2 + estrutura ok, 11 erros em 30 linhas
+    expect(notaDaRedacao([2, 3, 2], [8, 9, 11], "ok", 11, 30)).toMatchObject({ notaConteudo: 23.66, nota: 21.46, maximo: 30 });
   });
 
   it("mostra de onde veio a nota: cada aspecto, a estrutura e a escrita de 6", () => {

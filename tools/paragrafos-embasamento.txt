@@ -460,3 +460,14 @@ fim: CF, art. 230: a família, a sociedade e o Estado têm o dever de amparar as
 fim: Estatuto, art. 19: serviços de saúde notificam a violência e comunicam a polícia e o Ministério Público.
 fim: Estatuto, art. 6º: todo cidadão tem o dever de comunicar à autoridade qualquer violação que tenha testemunhado ou conhecido.
 @fim
+@embasamento e15
+p1: 44,4% das mulheres assassinadas em 2025 foram mortas por razões de gênero, o maior percentual desde 2015 (Anuário 2026); a Lei Maria da Penha (art. 5º) define a violência doméstica como baseada no gênero.
+p1: 60,9% dos feminicídios foram cometidos pelo parceiro e 18,9% pelo ex-parceiro (Anuário 2026).
+p1: Anuário Brasileiro de Segurança Pública 2022 (texto da proposta): mulheres são assassinadas porque decidem romper uma relação, começar um novo trabalho ou ter novos amigos.
+p2: Lei 14.674/2023: auxílio-aluguel por até 6 meses para a vítima afastada do lar (Lei Maria da Penha, art. 23, VI), contra a dependência financeira.
+p2: Lei Maria da Penha, art. 24-A: descumprir medida protetiva é crime; foram 132.025 descumprimentos em 2025, e 1 em cada 9 vítimas de feminicídio tinha medida ativa (Anuário 2026).
+p2: Polícias civis: 96,9 mil policiais ativos, 55% dos 175,4 mil previstos em lei (FBSP, ago. 2026).
+fim: CF, art. 144: a segurança pública é dever do Estado, direito e responsabilidade de todos; art. 226, § 8º: o Estado criará mecanismos para coibir a violência no âmbito das relações familiares.
+fim: Patrulha Maria da Penha (visitas às mulheres com medida protetiva) e Lei 14.541/2023 (delegacias da mulher abertas 24 horas, inclusive em feriados e fins de semana).
+fim: Lei Maria da Penha, art. 8º, IX: currículos escolares com conteúdos sobre equidade de gênero e violência doméstica.
+@fim

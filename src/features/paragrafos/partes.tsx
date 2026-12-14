@@ -6,6 +6,7 @@ import { rotuloDoModelo } from "./modelos";
 import {
   PARTES_REDACAO,
   TODAS_AS_PARTES,
+  apresentacaoDa,
   detalheDaNota,
   metaDasPartes,
   notaDaRedacao,
@@ -349,7 +350,6 @@ export function Correcao({
 }
 
 const COR_CONCEITO = ["bg-red/15 text-red", "bg-red/15 text-red", "bg-amber/15 text-amber", "bg-green/15 text-green"];
-const PONTOS_ESTRUTURA = { ok: 1.5, parcial: 0.75, faltou: 0 } as const;
 const fmtPontos = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const corDoPct = (pct: number) => (pct >= 80 ? "text-green" : pct >= 60 ? "text-gold" : "text-red");
 const barraDoPct = (pct: number) => (pct >= 80 ? "bg-green" : pct >= 60 ? "bg-gold" : "bg-red");
@@ -467,6 +467,8 @@ export function CorrecaoDaRedacao({
     partes
   );
   const meta = metaDasPartes(partes);
+  const valeEstrutura = apresentacaoDa(aspectos.map((a) => a.valor));
+  const pontosEstrutura = { ok: valeEstrutura, parcial: valeEstrutura / 2, faltou: 0 }[estrutura.situacao];
   return (
     <div className="space-y-4">
       <Secao titulo={completa ? "Nota da redação" : "Nota dos parágrafos escritos"}>
@@ -502,7 +504,7 @@ export function CorrecaoDaRedacao({
           linhas={linhas}
         />
         <p className="mt-2 text-xs text-mut">
-          Como a Cebraspe: cada aspecto vale conceito ÷ 3 × o valor dele, a estrutura vale até 1,50 e a escrita perde 6 ×
+          Como a Cebraspe: cada aspecto vale conceito ÷ 3 × o valor dele, a estrutura vale até {fmtPontos(valeEstrutura)} e a escrita perde 6 ×
           erros ÷ linhas. Aprova com 15 de 30.{linhas > 30 && " O que passa da linha 30 a banca não lê."}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-txt">{correcao.veredito}</p>
@@ -550,7 +552,7 @@ export function CorrecaoDaRedacao({
                   {SITUACOES[estrutura.situacao].rotulo}
                 </span>
                 <span className="text-[11px] tabular-nums text-mut">
-                  {completa ? `${fmtPontos(PONTOS_ESTRUTURA[estrutura.situacao])} de 1,50` : "só conta com os 4"}
+                  {completa ? `${fmtPontos(pontosEstrutura)} de ${fmtPontos(valeEstrutura)}` : "só conta com os 4"}
                 </span>
               </span>
             </div>

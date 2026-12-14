@@ -3986,5 +3986,102 @@
     "Estatuto, art. 6º: todo cidadão tem o dever de comunicar à autoridade qualquer violação que tenha testemunhado ou conhecido."
    ]
   }
+ },
+ {
+  "id": "e15",
+  "bloco": "Violência contra a mulher",
+  "tema": "A persistência da violência contra a mulher",
+  "textos": [
+   {
+    "texto": "A Lei Maria da Penha apresenta cinco tipos de atitudes violentas contra as mulheres: física, psicológica, sexual, patrimonial e moral. A violência física é representada por ações como tapas, empurrões, socos, mordidas, chutes, queimaduras, cortes, estrangulamento, lesões por armas ou objetos etc. A violência psicológica inclui ações como insultos constantes, humilhação, desvalorização, chantagem, isolamento de amigos e familiares, ridicularização, rechaço, manipulação afetiva, exploração e negligência. A violência sexual é a ação cometida para obrigar a mulher, por meio da força física, coerção ou intimidação psicológica, a ter relações sexuais ou presenciar práticas sexuais contra a sua vontade. Já a violência patrimonial ocorre quando o agressor retém, subtrai, ou destrói os bens pessoais da vítima, seus instrumentos de trabalho, documentos e valores. Por fim, a violência moral ocorre quando a mulher sofre com qualquer conduta que configure calúnia, difamação ou injúria praticada por seu agressor.",
+    "fonte": "Senado Federal, Observatório da Mulher contra a Violência (www12.senado.leg.br)."
+   },
+   {
+    "texto": "Desde o 11º Anuário, publicado em 2017, o Fórum Brasileiro de Segurança Pública divulga e monitora os números relacionados à violência contra as mulheres no Brasil. De lá para cá, muita coisa mudou (ou está mudando): as instituições policiais e de justiça criminal tiveram que olhar para os crimes letais contra as mulheres de forma a incorporarem um olhar de gênero no atendimento, nas investigações policiais e em seus desdobramentos. Isso serviu, na prática, para que alguns estados melhorassem os registros, criassem unidades especializadas de atendimento às mulheres, assim como núcleos de estudos para compreender como se dá a violência contra meninas e mulheres e quais as formas possíveis de enfrentamento. No entanto, ainda estamos lidando com números que traduzem uma violência cotidiana, que acontece principalmente dentro das casas dessas mulheres e, infelizmente, cometida por pessoas conhecidas, com as quais têm ou tiveram algum tipo de vínculo afetivo. Mesmo sendo um contexto tão conhecido por nós, pesquisadoras(es), ainda nos parece inacreditável estarmos abordando, em mais um Anuário Brasileiro de Segurança Pública, tantos casos em que mulheres são assassinadas provavelmente porque decidem romper uma relação, ou começar um novo trabalho ou ter novos amigos. Paradoxalmente, é justamente quando as mulheres rompem com os papéis sociais de gênero esperados que sejam cumpridos por elas, que se encontram em maior vulnerabilidade.",
+    "fonte": "Anuário Brasileiro de Segurança Pública 2022."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "uma causa da violência contra a mulher",
+    "valor": "8,00"
+   },
+   {
+    "texto": "barreiras para a superação do problema",
+    "valor": "9,00"
+   },
+   {
+    "texto": "dever do Estado de garantir a segurança dos cidadãos, em especial a das mulheres",
+    "valor": "11,00"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "Em 2025, cerca de **4 mulheres por dia** foram vítimas de feminicídio, e **8 em cada 10** casos foram cometidos pelo **parceiro ou ex-parceiro** (Anuário Brasileiro de Segurança Pública 2026)."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Causa:** o **machismo** e o **sentimento de posse**. A violência costuma explodir quando a mulher **rompe a relação**, começa a trabalhar ou faz novos amigos (Anuário 2022, texto da proposta)."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Barreiras:** **dependência financeira** e medo; **medidas protetivas descumpridas** a cada 4 minutos em 2025; polícias civis com só **55% do efetivo** previsto em lei (FBSP, ago. 2026). **Dever do Estado:** CF, **art. 144** (segurança pública) e **art. 226, § 8º** (coibir a violência nas relações familiares)."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "Em 2025, cerca de quatro mulheres foram vítimas de feminicídio por dia no Brasil, segundo o Anuário Brasileiro de Segurança Pública.",
+    "Em 2025, as medidas protetivas de urgência foram descumpridas, em média, a cada quatro minutos no Brasil.",
+    "Vinte anos depois da Lei Maria da Penha, a violência contra a mulher continua a fazer vítimas todos os dias."
+   ],
+   "anuncia": [
+    "uma das causas da violência contra a mulher",
+    "as barreiras para a superação do problema",
+    "abordar o dever do Estado de proteger as mulheres"
+   ],
+   "p1": [
+    "o machismo, que leva o homem a ver a parceira como sua propriedade (sentimento de posse)",
+    "por isso o agressor costuma ser o parceiro ou ex-parceiro: 8 em cada 10 feminicídios",
+    "a violência explode quando a mulher rompe a relação ou foge do papel que o agressor espera dela"
+   ],
+   "p2": [
+    "dependência financeira e emocional, que faz a vítima não denunciar ou voltar a conviver com o agressor",
+    "medidas protetivas descumpridas, em média, a cada 4 minutos em 2025",
+    "polícias civis com só 55% do efetivo previsto em lei, o que atrasa as investigações"
+   ],
+   "fim": [
+    "CF: a segurança pública é dever do Estado (art. 144), e o Estado deve coibir a violência nas relações familiares (art. 226, § 8º)",
+    "fiscalizar as medidas protetivas (Patrulha Maria da Penha) e manter delegacias da mulher abertas 24 horas",
+    "síntese: educar contra o machismo nas escolas; proteger a mulher é cumprir a Constituição"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "Em 2025, cerca de quatro mulheres foram vítimas de feminicídio por dia no Brasil, segundo o Anuário Brasileiro de Segurança Pública. Nesse sentido, vale apontar uma das causas dessa violência, expor as barreiras para a sua superação e abordar o dever do Estado de proteger as mulheres.",
+   "p1": "Inicialmente, cabe destacar que uma das principais causas da violência contra a mulher é o machismo, que leva muitos homens a enxergar a parceira como sua propriedade. Esse sentimento de posse explica por que 8 em cada 10 feminicídios são cometidos pelo parceiro ou ex-parceiro da vítima. Além disso, a agressão costuma surgir justamente quando a mulher decide romper a relação, trabalhar ou ter novos amigos, ou seja, quando deixa de cumprir o papel que o agressor espera dela. Assim, a violência nasce da recusa em aceitar a autonomia feminina.",
+   "p2": "Em seguida, vale dissertar sobre as barreiras para a superação do problema. A primeira é a dependência financeira e emocional, que leva muitas vítimas a não denunciar o agressor ou a voltar a conviver com ele. A segunda é a falta de estrutura para fazer cumprir a lei: em 2025, as medidas protetivas foram descumpridas, em média, a cada quatro minutos, e as polícias civis contam com apenas 55% do efetivo previsto em lei. Dessa forma, a proteção existe no papel, mas nem sempre chega à mulher.",
+   "fim": "Por fim, é preciso abordar o dever do Estado de garantir a segurança dos cidadãos, em especial a das mulheres. A Constituição Federal define a segurança pública como dever do Estado e determina que ele crie mecanismos para coibir a violência no âmbito familiar. Para cumprir esse dever, cabe fiscalizar as medidas protetivas, como faz a Patrulha Maria da Penha, manter delegacias da mulher abertas 24 horas e educar contra o machismo nas escolas. Afinal, proteger a mulher é cumprir a Constituição."
+  },
+  "embasamento": {
+   "p1": [
+    "44,4% das mulheres assassinadas em 2025 foram mortas por razões de gênero, o maior percentual desde 2015 (Anuário 2026); a Lei Maria da Penha (art. 5º) define a violência doméstica como baseada no gênero.",
+    "60,9% dos feminicídios foram cometidos pelo parceiro e 18,9% pelo ex-parceiro (Anuário 2026).",
+    "Anuário Brasileiro de Segurança Pública 2022 (texto da proposta): mulheres são assassinadas porque decidem romper uma relação, começar um novo trabalho ou ter novos amigos."
+   ],
+   "p2": [
+    "Lei 14.674/2023: auxílio-aluguel por até 6 meses para a vítima afastada do lar (Lei Maria da Penha, art. 23, VI), contra a dependência financeira.",
+    "Lei Maria da Penha, art. 24-A: descumprir medida protetiva é crime; foram 132.025 descumprimentos em 2025, e 1 em cada 9 vítimas de feminicídio tinha medida ativa (Anuário 2026).",
+    "Polícias civis: 96,9 mil policiais ativos, 55% dos 175,4 mil previstos em lei (FBSP, ago. 2026)."
+   ],
+   "fim": [
+    "CF, art. 144: a segurança pública é dever do Estado, direito e responsabilidade de todos; art. 226, § 8º: o Estado criará mecanismos para coibir a violência no âmbito das relações familiares.",
+    "Patrulha Maria da Penha (visitas às mulheres com medida protetiva) e Lei 14.541/2023 (delegacias da mulher abertas 24 horas, inclusive em feriados e fins de semana).",
+    "Lei Maria da Penha, art. 8º, IX: currículos escolares com conteúdos sobre equidade de gênero e violência doméstica."
+   ]
+  }
  }
 ]

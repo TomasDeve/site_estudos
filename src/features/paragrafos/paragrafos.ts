@@ -179,6 +179,15 @@ export function valorDoAspecto(valor: string): number {
 /** Apresentação e estrutura textual: até 1,50 de 30 na PC PE 2024. */
 export const APRESENTACAO = 1.5;
 
+/**
+ * O que a proposta dá à apresentação: o que sobra dos 30 depois dos aspectos (1,50 nas
+ * propostas no molde da PC PE 2024; 2,00 na do simulado EBN, com aspectos de 8, 9 e 11).
+ */
+export function apresentacaoDa(valores: number[]): number {
+  const resto = Math.round((30 - valores.reduce((s, v) => s + v, 0)) * 100) / 100;
+  return resto > 0 && resto <= 3 ? resto : APRESENTACAO;
+}
+
 /** Os parágrafos da redação; no treino da redação completa ele marca quais vai escrever. */
 export type ParteRedacao = "intro" | "p1" | "p2" | "fim";
 
@@ -202,7 +211,7 @@ export function metaDasPartes(partes: ParteRedacao[]): [number, number] {
 
 /**
  * Nota da redação como a Cebraspe: cada aspecto vale conceito ÷ 3 × o valor dele na
- * proposta, a estrutura vale até 1,50, e a nota = NC − 6 × NE ÷ TL (TL = linhas escritas,
+ * proposta, a estrutura vale o resto até 30 (1,50 na PC PE 2024), e a nota = NC − 6 × NE ÷ TL (TL = linhas escritas,
  * no máximo 30). Se ele escreveu só alguns parágrafos, conta só os aspectos deles (a
  * estrutura só com os 4): `maximo` é o que dava para tirar, e `nota30` traz para a escala 30.
  */
@@ -217,8 +226,9 @@ export function notaDaRedacao(
   const contados = PARTES_REDACAO.filter((p) => p.aspecto != null && partes.includes(p.id)).map((p) => p.aspecto!);
   const completa = TODAS_AS_PARTES.every((p) => partes.includes(p));
   const aspectos = contados.reduce((s, i) => s + notaDoConceitoNaEscala(conceitos[i] ?? 0, valores[i] ?? 0), 0);
-  const apresentacao = !completa ? 0 : estrutura === "ok" ? APRESENTACAO : estrutura === "parcial" ? APRESENTACAO / 2 : 0;
-  const maximo = contados.reduce((s, i) => s + (valores[i] ?? 0), 0) + (completa ? APRESENTACAO : 0);
+  const vale = apresentacaoDa(valores);
+  const apresentacao = !completa ? 0 : estrutura === "ok" ? vale : estrutura === "parcial" ? vale / 2 : 0;
+  const maximo = contados.reduce((s, i) => s + (valores[i] ?? 0), 0) + (completa ? vale : 0);
   const notaConteudo = Math.round((aspectos + apresentacao) * 100) / 100;
   const nota = Math.round(Math.max(0, notaConteudo - (6 * erros) / Math.max(1, Math.min(30, linhas))) * 100) / 100;
   const nota30 = maximo > 0 ? Math.round(((nota * 30) / maximo) * 100) / 100 : 0;
@@ -254,8 +264,9 @@ export function detalheDaNota(
     maximo: valores[p.aspecto!] ?? 0,
   }));
   if (completa) {
-    const pontos = estrutura === "ok" ? APRESENTACAO : estrutura === "parcial" ? APRESENTACAO / 2 : 0;
-    conteudo.push({ nome: "Estrutura", pontos, maximo: APRESENTACAO });
+    const vale = apresentacaoDa(valores);
+    const pontos = estrutura === "ok" ? vale : estrutura === "parcial" ? vale / 2 : 0;
+    conteudo.push({ nome: "Estrutura", pontos, maximo: vale });
   }
   const tl = Math.max(1, Math.min(30, linhas));
   const perda = Math.round(((ESCRITA * erros) / tl) * 100) / 100;
