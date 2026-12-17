@@ -14,6 +14,7 @@ describe("as propostas", () => {
     }
     expect(posicaoDoTema("b05a")).toBe(1);
     expect(posicaoDoTema("e11")).toBe(4);
+    expect(posicaoDoTema("e12")).toBe(19); // bets: rebaixado em 17/12 (MP ainda tramita)
     expect(posicaoDoTema("e1")).toBeNull();
   });
 });

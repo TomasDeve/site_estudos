@@ -13,6 +13,8 @@
 //   golpes digitais, falta de efetivo nas polícias civis (FBSP, ago. 2026).
 // - 12/12/2026: entraram 4 temas novos (e11 a e14): papel da Polícia Civil, proibição das
 //   bets (MP 1.394/2026), atendimento às vítimas e violência contra a pessoa idosa.
+// - 17/12/2026: as bets (e12) foram para o fim, como "possível": a MP ainda tramita, e ele
+//   acha pouco provável a banca escolher um tema que pode mudar até a prova.
 
 import { TEMAS, type TemaParagrafo } from "./paragrafos";
 
@@ -54,13 +56,6 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     porque:
       "A Cebraspe gosta de pedir o papel do próprio órgão (PF 2018 e PF 2025), e a Lei Orgânica Nacional das Polícias Civis (Lei 14.735/2023) é recente. É o tema mais ligado ao cargo de Agente.",
     serveTambem: ["polícia judiciária", "inquérito policial", "investigação criminal", "impunidade", "valorização das polícias civis"],
-  },
-  {
-    temaId: "e12",
-    chance: "alta",
-    porque:
-      "A MP 1.394/2026 proibiu as bets em setembro, e o Congresso tem até 4/3/2027, três dias antes da prova, para votá-la. Pelo lado da segurança, entram a lavagem de dinheiro e o mercado clandestino; a Polícia Civil de PE fez a Operação Integration em 2024.",
-    serveTambem: ["jogos de azar e jogo do bicho", "lavagem de dinheiro", "endividamento e saúde mental", "publicidade e influenciadores", "crime organizado"],
   },
   {
     temaId: "b02a",
@@ -158,6 +153,13 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     chance: "possível",
     porque: "O controle de armas já caiu na Cebraspe (PCDF 2013), e os decretos de 2023 mudaram as regras para os CACs.",
     serveTambem: ["Estatuto do Desarmamento", "homicídios", "CACs", "facções", "rastreamento de armas"],
+  },
+  {
+    temaId: "e12",
+    chance: "possível",
+    porque:
+      "A MP 1.394/2026, que proibiu as bets, ainda depende do Congresso (prazo até 4/3/2027), e tema com lei em tramitação é arriscado para a banca. Fica de reserva, pelo lado da lavagem de dinheiro e do mercado clandestino.",
+    serveTambem: ["jogos de azar e jogo do bicho", "lavagem de dinheiro", "endividamento e saúde mental", "publicidade e influenciadores", "crime organizado"],
   },
 ];
 
