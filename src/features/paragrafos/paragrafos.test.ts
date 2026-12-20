@@ -15,7 +15,7 @@ import {
 
 describe("banco de temas", () => {
   it("tem os 39 temas com 3 aspectos e esqueleto", () => {
-    expect(TEMAS).toHaveLength(39);
+    expect(TEMAS).toHaveLength(40);
     for (const t of TEMAS) {
       expect(t.aspectos).toHaveLength(3);
       expect(t.esqueleto.p1.length).toBeGreaterThan(0);

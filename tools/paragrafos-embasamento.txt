@@ -471,3 +471,14 @@ fim: CF, art. 144: a segurança pública é dever do Estado, direito e responsab
 fim: Patrulha Maria da Penha (visitas às mulheres com medida protetiva) e Lei 14.541/2023 (delegacias da mulher abertas 24 horas, inclusive em feriados e fins de semana).
 fim: Lei Maria da Penha, art. 8º, IX: currículos escolares com conteúdos sobre equidade de gênero e violência doméstica.
 @fim
+@embasamento e16
+p1: CF, art. 3º, III: erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais é objetivo fundamental da República.
+p1: Facções e milícias ocupam os territórios onde o Estado é ausente e passam a controlar comércio, transporte e serviços dos moradores.
+p1: Atlas da Violência (Ipea e FBSP): o homicídio é a principal causa de morte de jovens de 15 a 29 anos no Brasil; Lei 11.343/2006, art. 40, VI: o tráfico que envolve criança ou adolescente tem pena aumentada.
+p2: STF, HC 208.240 (abr. 2024): a busca pessoal sem mandado precisa de indícios objetivos e não pode ser motivada por raça, cor da pele ou aparência física.
+p2: 6.602 mortes por intervenção policial em 2025, 82% de vítimas negras (Anuário 2026); em SP, negros são 40,26% da população e 63,9% dos mortos por agentes em 2022 (boletim "Pele Alvo").
+p2: Só cerca de 1 em cada 3 homicídios é esclarecido no país (Sou da Paz, 2025): sem testemunhas e denúncias, a investigação não avança.
+fim: Sistema Koban (SDS-PE, 2018): base de policiamento comunitário em Boa Viagem, no Recife, com policiais fixos que conversam com os moradores (texto da proposta).
+fim: Os conselhos comunitários de segurança reúnem moradores, comerciantes e polícias para definir as prioridades do bairro.
+fim: Em SP, as mortes causadas por agentes caíram 48,32% de 2019 a 2022, queda ligada à redução da letalidade e às câmeras corporais (texto da proposta).
+@fim

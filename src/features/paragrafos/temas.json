@@ -4083,5 +4083,102 @@
     "Lei Maria da Penha, art. 8º, IX: currículos escolares com conteúdos sobre equidade de gênero e violência doméstica."
    ]
   }
+ },
+ {
+  "id": "e16",
+  "bloco": "Atuação policial cidadã",
+  "tema": "A segurança pública e os desafios para uma atuação policial cidadã",
+  "textos": [
+   {
+    "texto": "Em 2018, a Secretaria de Defesa Social de Pernambuco (SDS-PE) lançou em Boa Viagem, no Recife, o sistema Koban, modelo de policiamento criado pela polícia do Japão e já usado em estados como São Paulo, Minas Gerais e Santa Catarina. No projeto, policiais com motos, uma base móvel e uma patrulha passaram a cobrir uma área fixa do bairro, conversando com os moradores para conhecer as dificuldades de cada rua.",
+    "fonte": "Texto elaborado com base em notícia da Folha de Pernambuco (13/08/2018)."
+   },
+   {
+    "texto": "Segundo o boletim \"Pele Alvo\", da Rede de Observatórios da Segurança, os negros são 40,26% da população do estado de São Paulo, mas foram 63,9% dos mortos por agentes de segurança em 2022 (419 pessoas). No mesmo período, o estado reduziu em 48,32% as mortes causadas por agentes desde 2019, queda que o boletim liga à política de redução da letalidade e ao uso de câmeras corporais.",
+    "fonte": "Texto elaborado com base em reportagem da CNN Brasil (16/11/2023)."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "a relação entre a desigualdade socioeconômica e a criminalidade",
+    "valor": "8,50"
+   },
+   {
+    "texto": "os impactos do preconceito estrutural na atividade policial",
+    "valor": "10,00"
+   },
+   {
+    "texto": "ações práticas para a promoção do policiamento comunitário",
+    "valor": "10,00"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "A **CF, art. 144**, define a segurança pública como **dever do Estado, direito e responsabilidade de todos**. Atuação policial cidadã é a que protege todos com **igualdade** e trabalha **junto com a comunidade**."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Preconceito estrutural:** em 2025, **82%** das pessoas mortas em intervenções policiais eram **negras** (Anuário 2026); em SP, os negros são cerca de **40% da população**, mas foram **64% dos mortos** por agentes de segurança em 2022 (boletim \"Pele Alvo\"). O **STF (HC 208.240, 2024)** declarou ilegal a busca pessoal motivada pela **cor da pele** ou pela aparência."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Policiamento comunitário:** em 2018, a **SDS-PE** levou a Boa Viagem, no Recife, o sistema **Koban**, modelo japonês de **base fixa** com policiais que conhecem os moradores. Também servem os **conselhos comunitários de segurança**, em que moradores e polícias definem as prioridades do bairro."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "Segundo a Constituição Federal, a segurança pública é dever do Estado, direito e responsabilidade de todos.",
+    "Em 2025, 82% das pessoas mortas em intervenções policiais no Brasil eram negras, segundo o Anuário Brasileiro de Segurança Pública.",
+    "Uma polícia cidadã é aquela que protege todos com igualdade e conta com a confiança da população."
+   ],
+   "anuncia": [
+    "a relação entre a desigualdade socioeconômica e a criminalidade",
+    "os impactos do preconceito estrutural na atividade policial",
+    "apontar ações práticas para a promoção do policiamento comunitário"
+   ],
+   "p1": [
+    "a desigualdade não transforma ninguém em criminoso, mas aumenta o risco nos territórios mais pobres, onde faltam escola de qualidade, emprego e serviços públicos",
+    "a ausência do Estado abre espaço para facções e milícias, que passam a controlar o território",
+    "o tráfico alicia jovens sem perspectiva com renda rápida e status; o homicídio é a principal causa de morte de jovens de 15 a 29 anos"
+   ],
+   "p2": [
+    "abordagem seletiva: a cor da pele pesa mais que a conduta, o que o STF declarou ilegal em 2024",
+    "maior letalidade contra a população negra: 82% dos mortos em intervenções policiais em 2025",
+    "perda de confiança: a comunidade deixa de denunciar e de testemunhar, e as investigações não avançam"
+   ],
+   "fim": [
+    "bases fixas nos bairros, com policiais que conhecem os moradores, como o Koban da SDS-PE em Boa Viagem (Recife)",
+    "conselhos comunitários de segurança, em que moradores e polícias definem juntos as prioridades do bairro",
+    "síntese: a polícia próxima da comunidade é a polícia em quem a população confia"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "Segundo a Constituição Federal, a segurança pública é dever do Estado, direito e responsabilidade de todos. Nesse sentido, vale relacionar a desigualdade socioeconômica à criminalidade, expor os impactos do preconceito estrutural na atividade policial e apontar ações para promover o policiamento comunitário.",
+   "p1": "Inicialmente, cabe destacar que a desigualdade socioeconômica não transforma ninguém em criminoso, mas aumenta o risco nos territórios mais pobres. Nessas áreas, faltam escola de qualidade, emprego e serviços públicos, e a ausência do Estado abre espaço para facções e milícias. Assim, jovens sem perspectiva tornam-se alvo fácil do tráfico, que oferece renda rápida e status. Não por acaso, o homicídio é a principal causa de morte de jovens de 15 a 29 anos no país. Desse modo, reduzir a desigualdade também é prevenir o crime.",
+   "p2": "Em seguida, vale dissertar sobre os impactos do preconceito estrutural na atividade policial. O primeiro é a abordagem seletiva, em que a cor da pele pesa mais que a conduta, prática que o STF declarou ilegal em 2024. O segundo é a maior letalidade contra a população negra: em 2025, 82% das pessoas mortas em intervenções policiais eram negras. Por fim, esse tratamento desigual destrói a confiança na polícia, e a comunidade deixa de denunciar e de testemunhar, o que trava as investigações.",
+   "fim": "Por fim, é preciso apontar ações práticas para a promoção do policiamento comunitário. A primeira é instalar bases fixas nos bairros, com policiais que conhecem os moradores, como o sistema Koban, levado pela Secretaria de Defesa Social a Boa Viagem, no Recife. A segunda é criar conselhos comunitários de segurança, em que moradores e polícias definem juntos as prioridades do bairro. Afinal, a polícia próxima da comunidade é a polícia em quem a população confia."
+  },
+  "embasamento": {
+   "p1": [
+    "CF, art. 3º, III: erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais é objetivo fundamental da República.",
+    "Facções e milícias ocupam os territórios onde o Estado é ausente e passam a controlar comércio, transporte e serviços dos moradores.",
+    "Atlas da Violência (Ipea e FBSP): o homicídio é a principal causa de morte de jovens de 15 a 29 anos no Brasil; Lei 11.343/2006, art. 40, VI: o tráfico que envolve criança ou adolescente tem pena aumentada."
+   ],
+   "p2": [
+    "STF, HC 208.240 (abr. 2024): a busca pessoal sem mandado precisa de indícios objetivos e não pode ser motivada por raça, cor da pele ou aparência física.",
+    "6.602 mortes por intervenção policial em 2025, 82% de vítimas negras (Anuário 2026); em SP, negros são 40,26% da população e 63,9% dos mortos por agentes em 2022 (boletim \"Pele Alvo\").",
+    "Só cerca de 1 em cada 3 homicídios é esclarecido no país (Sou da Paz, 2025): sem testemunhas e denúncias, a investigação não avança."
+   ],
+   "fim": [
+    "Sistema Koban (SDS-PE, 2018): base de policiamento comunitário em Boa Viagem, no Recife, com policiais fixos que conversam com os moradores (texto da proposta).",
+    "Os conselhos comunitários de segurança reúnem moradores, comerciantes e polícias para definir as prioridades do bairro.",
+    "Em SP, as mortes causadas por agentes caíram 48,32% de 2019 a 2022, queda ligada à redução da letalidade e às câmeras corporais (texto da proposta)."
+   ]
+  }
  }
 ]

@@ -156,3 +156,34 @@ aspecto: uma causa da violência contra a mulher; | 8,00
 aspecto: barreiras para a superação do problema; | 9,00
 aspecto: dever do Estado de garantir a segurança dos cidadãos, em especial a das mulheres. | 11,00
 @fim
+
+# E16 | Atuação policial cidadã | Proposta do 2º Simulado Caveira (20/12/2026)
+## O essencial
+- A **CF, art. 144**, define a segurança pública como **dever do Estado, direito e responsabilidade de todos**. Atuação policial cidadã é a que protege todos com **igualdade** e trabalha **junto com a comunidade**.
+- **Preconceito estrutural:** em 2025, **82%** das pessoas mortas em intervenções policiais eram **negras** (Anuário 2026); em SP, os negros são cerca de **40% da população**, mas foram **64% dos mortos** por agentes de segurança em 2022 (boletim "Pele Alvo"). O **STF (HC 208.240, 2024)** declarou ilegal a busca pessoal motivada pela **cor da pele** ou pela aparência.
+- **Policiamento comunitário:** em 2018, a **SDS-PE** levou a Boa Viagem, no Recife, o sistema **Koban**, modelo japonês de **base fixa** com policiais que conhecem os moradores. Também servem os **conselhos comunitários de segurança**, em que moradores e polícias definem as prioridades do bairro.
+@esqueleto
+abre: Segundo a Constituição Federal, a segurança pública é dever do Estado, direito e responsabilidade de todos.
+abre: Em 2025, 82% das pessoas mortas em intervenções policiais no Brasil eram negras, segundo o Anuário Brasileiro de Segurança Pública.
+abre: Uma polícia cidadã é aquela que protege todos com igualdade e conta com a confiança da população.
+anuncia: a relação entre a desigualdade socioeconômica e a criminalidade
+anuncia: os impactos do preconceito estrutural na atividade policial
+anuncia: apontar ações práticas para a promoção do policiamento comunitário
+p1: a desigualdade não transforma ninguém em criminoso, mas aumenta o risco nos territórios mais pobres, onde faltam escola de qualidade, emprego e serviços públicos
+p1: a ausência do Estado abre espaço para facções e milícias, que passam a controlar o território
+p1: o tráfico alicia jovens sem perspectiva com renda rápida e status; o homicídio é a principal causa de morte de jovens de 15 a 29 anos
+p2: abordagem seletiva: a cor da pele pesa mais que a conduta, o que o STF declarou ilegal em 2024
+p2: maior letalidade contra a população negra: 82% dos mortos em intervenções policiais em 2025
+p2: perda de confiança: a comunidade deixa de denunciar e de testemunhar, e as investigações não avançam
+fim: bases fixas nos bairros, com policiais que conhecem os moradores, como o Koban da SDS-PE em Boa Viagem (Recife)
+fim: conselhos comunitários de segurança, em que moradores e polícias definem juntos as prioridades do bairro
+fim: síntese: a polícia próxima da comunidade é a polícia em quem a população confia
+@fim
+@proposta X
+texto: Em 2018, a Secretaria de Defesa Social de Pernambuco (SDS-PE) lançou em Boa Viagem, no Recife, o sistema Koban, modelo de policiamento criado pela polícia do Japão e já usado em estados como São Paulo, Minas Gerais e Santa Catarina. No projeto, policiais com motos, uma base móvel e uma patrulha passaram a cobrir uma área fixa do bairro, conversando com os moradores para conhecer as dificuldades de cada rua. ~ Texto elaborado com base em notícia da Folha de Pernambuco (13/08/2018).
+texto: Segundo o boletim "Pele Alvo", da Rede de Observatórios da Segurança, os negros são 40,26% da população do estado de São Paulo, mas foram 63,9% dos mortos por agentes de segurança em 2022 (419 pessoas). No mesmo período, o estado reduziu em 48,32% as mortes causadas por agentes desde 2019, queda que o boletim liga à política de redução da letalidade e ao uso de câmeras corporais. ~ Texto elaborado com base em reportagem da CNN Brasil (16/11/2023).
+tema: A segurança pública e os desafios para uma atuação policial cidadã
+aspecto: a relação entre a desigualdade socioeconômica e a criminalidade; | 8,50
+aspecto: os impactos do preconceito estrutural na atividade policial; | 10,00
+aspecto: ações práticas para a promoção do policiamento comunitário. | 10,00
+@fim
