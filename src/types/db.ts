@@ -238,6 +238,129 @@ export type Database = {
           },
         ]
       }
+      caderno_conteudos: {
+        Row: {
+          atualizado_em: string
+          caderno_id: string
+          html: string
+          user_id: string
+          versao: string
+        }
+        Insert: {
+          atualizado_em?: string
+          caderno_id: string
+          html: string
+          user_id?: string
+          versao?: string
+        }
+        Update: {
+          atualizado_em?: string
+          caderno_id?: string
+          html?: string
+          user_id?: string
+          versao?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "caderno_conteudos_caderno_id_fkey"
+            columns: ["caderno_id"]
+            isOneToOne: true
+            referencedRelation: "cadernos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      caderno_grifos: {
+        Row: {
+          caderno_id: string
+          cor: string
+          created_at: string
+          fim_b: number
+          fim_o: number
+          id: string
+          ini_b: number
+          ini_o: number
+          nota: string
+          texto: string
+          user_id: string
+        }
+        Insert: {
+          caderno_id: string
+          cor?: string
+          created_at?: string
+          fim_b: number
+          fim_o: number
+          id?: string
+          ini_b: number
+          ini_o: number
+          nota?: string
+          texto?: string
+          user_id?: string
+        }
+        Update: {
+          caderno_id?: string
+          cor?: string
+          created_at?: string
+          fim_b?: number
+          fim_o?: number
+          id?: string
+          ini_b?: number
+          ini_o?: number
+          nota?: string
+          texto?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "caderno_grifos_caderno_id_fkey"
+            columns: ["caderno_id"]
+            isOneToOne: false
+            referencedRelation: "cadernos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      caderno_respostas: {
+        Row: {
+          atualizado_em: string
+          caderno_id: string
+          certa: boolean | null
+          letra: string | null
+          questao: string
+          respondida_em: string | null
+          riscadas: string[]
+          user_id: string
+        }
+        Insert: {
+          atualizado_em?: string
+          caderno_id: string
+          certa?: boolean | null
+          letra?: string | null
+          questao: string
+          respondida_em?: string | null
+          riscadas?: string[]
+          user_id?: string
+        }
+        Update: {
+          atualizado_em?: string
+          caderno_id?: string
+          certa?: boolean | null
+          letra?: string | null
+          questao?: string
+          respondida_em?: string | null
+          riscadas?: string[]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "caderno_respostas_caderno_id_fkey"
+            columns: ["caderno_id"]
+            isOneToOne: false
+            referencedRelation: "cadernos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cadernos: {
         Row: {
           atualizado_em: string
@@ -2042,6 +2165,10 @@ export interface CapituloCaderno {
   titulo: string
   pagina: number
 }
+/** Trecho grifado no caderno do site: início e fim = (bloco data-b, posição no texto do bloco). */
+export type CadernoGrifo = Tables<"caderno_grifos">
+/** Letra marcada numa questão do caderno do site (questao = "q6") e as alternativas riscadas. */
+export type CadernoResposta = Tables<"caderno_respostas">
 export type FingerbotHorario = Tables<"fingerbot_horarios">
 export type FingerbotAvulso = Tables<"fingerbot_avulsos">
 export type Bateria = Tables<"baterias">

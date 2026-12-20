@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { BookOpen, ChevronDown } from "lucide-react";
+import { Link } from "react-router";
 import { useConcursoAtual } from "@/layouts/ConcursoLayout";
 import { nomeDaArea } from "@/lib/concursoInfo";
 import { useConcursoMaterias, useMaterias } from "@/api/materias";
 import { useCadernos } from "@/api/cadernos";
+import { useCadernosNoSite } from "@/api/cadernoLeitor";
 import { Card, CardBody } from "@/components/Card";
 import { ProgressBar } from "@/components/ProgressBar";
 import { FullScreenSpinner } from "@/components/Spinner";
@@ -27,6 +29,7 @@ export function CadernosPage() {
   const { data: cadernos, isLoading: l1 } = useCadernos();
   const { data: materias, isLoading: l2 } = useMaterias();
   const { data: vinculos, isLoading: l3 } = useConcursoMaterias();
+  const { data: noSite } = useCadernosNoSite();
   const [abertos, setAbertos] = useState<Set<string>>(() => new Set());
 
   const meus = useMemo(
@@ -132,6 +135,7 @@ export function CadernosPage() {
                     cor={concurso.cor}
                     aberto={abertos.has(caderno.id)}
                     onAlternar={() => alternar(caderno.id)}
+                    abrirHref={noSite?.has(caderno.id) ? `/concurso/${concurso.id}/cadernos/${caderno.id}` : undefined}
                   />
                 ) : (
                   <div
@@ -159,12 +163,15 @@ function LinhaCaderno({
   cor,
   aberto,
   onAlternar,
+  abrirHref,
 }: {
   materia: Materia;
   caderno: Caderno;
   cor: string;
   aberto: boolean;
   onAlternar: () => void;
+  /** Caderno que também dá para ler, grifar e responder no site. */
+  abrirHref?: string;
 }) {
   const pct = pctCaderno(caderno);
   const caps = situacaoDosCapitulos(caderno);
@@ -175,10 +182,11 @@ function LinhaCaderno({
 
   return (
     <div className="overflow-hidden rounded-card border border-line/50 bg-gradient-to-b from-navy-800/95 to-navy-800/70 shadow-card">
+      <div className="flex items-stretch">
       <button
         onClick={onAlternar}
         aria-expanded={aberto}
-        className="flex w-full cursor-pointer items-center gap-3.5 px-4 py-3.5 text-left transition-colors hover:bg-navy-700/30"
+        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3.5 px-4 py-3.5 text-left transition-colors hover:bg-navy-700/30"
       >
         <span
           className="flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl"
@@ -205,6 +213,18 @@ function LinhaCaderno({
           className={`size-4 shrink-0 text-mut transition-transform ${aberto ? "rotate-180" : ""}`}
         />
       </button>
+      {abrirHref && (
+        <Link
+          to={abrirHref}
+          className="flex shrink-0 flex-col items-center justify-center gap-0.5 border-l border-line/40 px-3.5 text-[11px] font-bold transition-colors hover:bg-navy-700/30"
+          style={{ color: cor }}
+          title="Ler, grifar e responder no site"
+        >
+          <BookOpen className="size-5" />
+          Abrir
+        </Link>
+      )}
+      </div>
 
       {aberto && (
         <div className="border-t border-line/40 px-4 pb-3 pt-2.5">

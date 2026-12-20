@@ -1,0 +1,153 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/lib/supabase";
+import type { CadernoGrifo, CadernoResposta } from "@/types/db";
+
+/** Ids dos cadernos que já têm a versão para ler no site (só o id: o HTML é pesado). */
+export function useCadernosNoSite() {
+  return useQuery({
+    queryKey: ["caderno_conteudos", "ids"],
+    queryFn: async (): Promise<Set<string>> => {
+      const { data, error } = await supabase.from("caderno_conteudos").select("caderno_id");
+      if (error) throw error;
+      return new Set(data.map((d) => d.caderno_id));
+    },
+  });
+}
+
+/** O HTML do caderno (preparado por tools/caderno-site). Não muda durante a leitura. */
+export function useCadernoConteudo(cadernoId: string | undefined) {
+  return useQuery({
+    queryKey: ["caderno_conteudos", cadernoId],
+    enabled: !!cadernoId,
+    staleTime: Infinity,
+    queryFn: async (): Promise<{ html: string; versao: string } | null> => {
+      const { data, error } = await supabase
+        .from("caderno_conteudos")
+        .select("html, versao")
+        .eq("caderno_id", cadernoId!)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useCadernoGrifos(cadernoId: string | undefined) {
+  return useQuery({
+    queryKey: ["caderno_grifos", cadernoId],
+    enabled: !!cadernoId,
+    queryFn: async (): Promise<CadernoGrifo[]> => {
+      const { data, error } = await supabase
+        .from("caderno_grifos")
+        .select("*")
+        .eq("caderno_id", cadernoId!)
+        .order("created_at");
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useCadernoRespostas(cadernoId: string | undefined) {
+  return useQuery({
+    queryKey: ["caderno_respostas", cadernoId],
+    enabled: !!cadernoId,
+    queryFn: async (): Promise<CadernoResposta[]> => {
+      const { data, error } = await supabase
+        .from("caderno_respostas")
+        .select("*")
+        .eq("caderno_id", cadernoId!);
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export type NovoGrifo = Pick<CadernoGrifo, "id" | "ini_b" | "ini_o" | "fim_b" | "fim_o" | "texto" | "cor" | "nota">;
+
+/**
+ * Grifos: a tela já desenhou o grifo no texto antes de salvar (resposta imediata); aqui só
+ * mantém o cache do React Query em dia com o banco. O id é gerado no aparelho para a tela
+ * poder apagar/editar o grifo antes de o insert voltar.
+ */
+export function useGrifoMutations(cadernoId: string) {
+  const qc = useQueryClient();
+  const chave = ["caderno_grifos", cadernoId];
+  const mexer = (f: (l: CadernoGrifo[]) => CadernoGrifo[]) =>
+    qc.setQueryData<CadernoGrifo[]>(chave, (l) => f(l ?? []));
+
+  const criar = useMutation({
+    mutationFn: async (g: NovoGrifo) => {
+      const { error } = await supabase.from("caderno_grifos").insert({ ...g, caderno_id: cadernoId });
+      if (error) throw error;
+    },
+    onError: () => qc.invalidateQueries({ queryKey: chave }),
+    onMutate: (g) =>
+      mexer((l) => [
+        ...l,
+        { ...g, caderno_id: cadernoId, user_id: "", created_at: new Date().toISOString() },
+      ]),
+  });
+  const editar = useMutation({
+    mutationFn: async ({ id, ...mud }: { id: string; cor?: string; nota?: string }) => {
+      const { error } = await supabase.from("caderno_grifos").update(mud).eq("id", id);
+      if (error) throw error;
+    },
+    onError: () => qc.invalidateQueries({ queryKey: chave }),
+    onMutate: ({ id, ...mud }) => mexer((l) => l.map((g) => (g.id === id ? { ...g, ...mud } : g))),
+  });
+  const apagar = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("caderno_grifos").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onError: () => qc.invalidateQueries({ queryKey: chave }),
+    onMutate: (id) => mexer((l) => l.filter((g) => g.id !== id)),
+  });
+  return { criar, editar, apagar };
+}
+
+/** Resposta de uma questão do caderno: grava a letra (ou só as riscadas) e o acerto. */
+export function useRespostaMutations(cadernoId: string) {
+  const qc = useQueryClient();
+  const chave = ["caderno_respostas", cadernoId];
+
+  const salvar = useMutation({
+    mutationFn: async (r: Pick<CadernoResposta, "questao" | "letra" | "certa" | "riscadas" | "respondida_em">) => {
+      const { data: u } = await supabase.auth.getUser();
+      const { error } = await supabase.from("caderno_respostas").upsert(
+        {
+          ...r,
+          user_id: u.user?.id,
+          caderno_id: cadernoId,
+          atualizado_em: new Date().toISOString(),
+        },
+        { onConflict: "user_id,caderno_id,questao" }
+      );
+      if (error) throw error;
+    },
+    onError: () => qc.invalidateQueries({ queryKey: chave }),
+    onMutate: (r) =>
+      qc.setQueryData<CadernoResposta[]>(chave, (l) => {
+        const resto = (l ?? []).filter((x) => x.questao !== r.questao);
+        return [
+          ...resto,
+          { ...r, caderno_id: cadernoId, user_id: "", atualizado_em: new Date().toISOString() },
+        ];
+      }),
+  });
+  const refazer = useMutation({
+    mutationFn: async (questao: string) => {
+      const { error } = await supabase
+        .from("caderno_respostas")
+        .delete()
+        .eq("caderno_id", cadernoId)
+        .eq("questao", questao);
+      if (error) throw error;
+    },
+    onError: () => qc.invalidateQueries({ queryKey: chave }),
+    onMutate: (questao) =>
+      qc.setQueryData<CadernoResposta[]>(chave, (l) => (l ?? []).filter((x) => x.questao !== questao)),
+  });
+  return { salvar, refazer };
+}

@@ -22,6 +22,9 @@ const ResumoPage = lazy(() => import("@/features/resumo/ResumoPage").then((m) =>
 const ParagrafosPage = lazy(() => import("@/features/paragrafos/ParagrafosPage").then((m) => ({ default: m.ParagrafosPage })));
 const AulasPage = lazy(() => import("@/features/aulas/AulasPage").then((m) => ({ default: m.AulasPage })));
 const CadernosPage = lazy(() => import("@/features/cadernos/CadernosPage").then((m) => ({ default: m.CadernosPage })));
+const CadernoLeitorPage = lazy(() =>
+  import("@/features/cadernos/CadernoLeitorPage").then((m) => ({ default: m.CadernoLeitorPage }))
+);
 const FingerbotPage = lazy(() => import("@/features/fingerbot/FingerbotPage").then((m) => ({ default: m.FingerbotPage })));
 const ContabilidadePage = lazy(() => import("@/features/contabilidade/ContabilidadePage").then((m) => ({ default: m.ContabilidadePage })));
 
@@ -83,6 +86,8 @@ export const router = createBrowserRouter([
           { path: "conteudos/:materiaId", element: pagina(<MateriaPage />) },
           // cadernos impressos: porcentagem por matéria e capítulos vistos / em andamento / que faltam
           { path: "cadernos", element: pagina(<CadernosPage />) },
+          // o caderno para ler, grifar e responder no site
+          { path: "cadernos/:cadernoId", element: pagina(<CadernoLeitorPage />) },
           // seções removidas (Metas virou o plano do Painel; Ciclo, Métricas, Áudios e Rotina saíram): link salvo cai no Painel
           { path: "metas", element: <Navigate to=".." replace /> },
           { path: "ciclo", element: <Navigate to=".." replace /> },
