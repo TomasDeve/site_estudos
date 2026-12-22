@@ -4180,5 +4180,98 @@
     "Em SP, as mortes causadas por agentes caíram 48,32% de 2019 a 2022, queda ligada à redução da letalidade e às câmeras corporais (texto da proposta)."
    ]
   }
+ },
+ {
+  "id": "e17",
+  "bloco": "Câmeras corporais na Polícia Civil",
+  "tema": "O uso de câmeras corporais na atividade da Polícia Civil",
+  "textos": [
+   {
+    "texto": "Em 2026, a Justiça do Maranhão determinou que o governo do estado apresente um plano para instalar câmeras corporais nos uniformes de policiais civis e militares durante o serviço. A decisão atendeu a uma ação da Defensoria Pública, para a qual os equipamentos dão transparência às operações, e o juiz ligou a medida aos princípios constitucionais da publicidade e da eficiência.",
+    "fonte": "Resumo do texto motivador da prova discursiva da PC MA 2026 (Cebraspe, 6/12/2026), com base em notícia do portal Imirante."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "a contribuição das câmeras corporais para a transparência da atividade da Polícia Civil",
+    "valor": "9,00"
+   },
+   {
+    "texto": "a utilização dos registros audiovisuais na investigação e na produção de provas",
+    "valor": "9,00"
+   },
+   {
+    "texto": "a utilização das câmeras corporais para a proteção dos direitos fundamentais dos cidadãos e dos profissionais de segurança pública",
+    "valor": "10,50"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**O que a banca cobrou:** o aspecto 2 tem duas partes, **investigação** e **produção de provas**; o aspecto 3 também, **cidadãos** e **policiais**. No padrão de resposta da PC MA, quem fala só de uma parte não chega ao conceito 3."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**STF, ADPF 635 (abr. 2025):** câmeras nas fardas e nas viaturas das polícias **Militar e Civil** do Rio de Janeiro, em operações e ações ostensivas; ficam de fora as investigações sob sigilo. **Portaria MJSP 648/2024:** 16 situações de gravação, como **buscas domiciliares, cumprimento de mandados e perícias externas**."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Direitos:** **cadeia de custódia** (CPP, art. 158-A), **intimidade e imagem** (CF, art. 5º, X) e **proteção de dados pessoais** (CF, art. 5º, LXXIX). **Pernambuco:** em fevereiro de 2026, a União destinou R$ 23,9 milhões para 1.463 câmeras, só para a **PM**."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "As câmeras corporais, já usadas por parte das polícias militares, começam a chegar também às polícias civis.",
+    "Em 2025, o STF exigiu câmeras corporais também dos policiais civis do Rio de Janeiro em operações.",
+    "Uma investigação confiável depende de provas seguras e de uma polícia transparente."
+   ],
+   "anuncia": [
+    "a contribuição das câmeras para a transparência",
+    "o uso dos registros na investigação e na produção de provas",
+    "abordar a proteção dos direitos dos cidadãos e dos policiais"
+   ],
+   "p1": [
+    "nas buscas e nos mandados, muitas vezes só havia a palavra do policial contra a do cidadão",
+    "a gravação vira um registro comum para a sociedade, o Judiciário e a corregedoria",
+    "o STF exigiu câmeras também dos policiais civis do Rio de Janeiro em operações ostensivas"
+   ],
+   "p2": [
+    "investigação: reconstruir a dinâmica do crime, identificar autores e confirmar ou desmentir depoimentos",
+    "produção de provas: mostrar em juízo como ocorreu a prisão em flagrante ou a apreensão",
+    "condição: cadeia de custódia, com armazenamento seguro, controle de acesso e acesso da defesa"
+   ],
+   "fim": [
+    "cidadão: a gravação inibe abusos, mas não pode expor a imagem e a intimidade de vítimas e testemunhas",
+    "policial: defesa contra falsas acusações e desestímulo a agressões",
+    "síntese: regras claras de acionamento, capacitação e punição de vazamentos; a câmera protege os dois lados"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "As câmeras corporais, já usadas por parte das polícias militares, começam a chegar também às polícias civis. Nesse sentido, vale expor a sua contribuição para a transparência, discutir o uso dos registros na investigação e na produção de provas e abordar a proteção dos direitos fundamentais.",
+   "p1": "Inicialmente, cabe destacar que as câmeras corporais tornam mais transparente a atividade da Polícia Civil. Em buscas domiciliares e no cumprimento de mandados, muitas vezes só havia a palavra do policial contra a do cidadão. Com a gravação, a sociedade, o Judiciário e a corregedoria passam a contar com um registro comum dos fatos. Não por acaso, em 2025, o STF exigiu câmeras também dos policiais civis do Rio de Janeiro em operações ostensivas. Dessa forma, o controle aumenta, e a população confia mais na polícia.",
+   "p2": "Em seguida, vale dissertar sobre a utilização dos registros audiovisuais. Na investigação, as imagens ajudam a reconstruir a dinâmica do crime, a identificar autores e a confirmar ou desmentir depoimentos. Na produção de provas, elas mostram ao juiz como ocorreu uma prisão em flagrante ou uma apreensão. Para isso, é necessário preservar a cadeia de custódia, com armazenamento seguro, controle de acesso e consulta garantida à defesa. Sem esses cuidados, a prova pode ser questionada, e o trabalho policial se perde.",
+   "fim": "Por fim, é preciso que as câmeras corporais protejam os direitos fundamentais dos cidadãos e dos policiais. Para o cidadão, a gravação inibe abusos, mas não pode expor a imagem e a intimidade de vítimas e de testemunhas. Para o policial, ela serve de defesa contra falsas acusações e desestimula agressões. Por isso, o Estado deve definir regras claras de acionamento, capacitar os agentes e punir o vazamento de imagens. Afinal, bem usada, a câmera protege quem está dos dois lados da lente."
+  },
+  "embasamento": {
+   "p1": [
+    "Portaria MJSP 648/2024: manda gravar 16 situações, entre elas buscas pessoais, veiculares ou domiciliares, cumprimento de mandados judiciais e perícias externas, todas comuns na Polícia Civil.",
+    "CF, art. 37: a publicidade e a eficiência são princípios da administração pública; foi neles que a Justiça do Maranhão se apoiou em 2026 (texto da proposta).",
+    "ADPF 635 (STF, 03/04/2025): câmeras nas fardas dos policiais civis e militares e nas viaturas do RJ, em ações ostensivas e operações planejadas, exceto nas investigações sob sigilo."
+   ],
+   "p2": [
+    "CPP, art. 6º: ao saber do crime, a autoridade policial deve colher todas as provas que servirem para esclarecer o fato e as suas circunstâncias.",
+    "Na PM de São Paulo, as gravações já são usadas como prova em vídeo nos processos; a imagem também registra se o morador autorizou a entrada da polícia na casa.",
+    "CPP, arts. 158-A a 158-F: a cadeia de custódia documenta a história do vestígio, da coleta ao descarte; CF, art. 5º, LV: contraditório e ampla defesa."
+   ],
+   "fim": [
+    "CF, art. 5º, X (intimidade, vida privada, honra e imagem) e LXXIX (proteção dos dados pessoais, inclusive nos meios digitais).",
+    "Para o FBSP, as câmeras protegem os policiais que atuam dentro da lei e permitem responsabilizar quem extrapola (Anuário 2026).",
+    "Nos batalhões paulistas com câmeras, as mortes por policiais em serviço caíram 76,2% de 2019 a 2022; de 2022 a 2024, voltaram a subir quando o controle afrouxou: o equipamento só funciona com regras (FBSP e Unicef, 2023 e 2025)."
+   ]
+  }
  }
 ]

@@ -187,3 +187,33 @@ aspecto: a relação entre a desigualdade socioeconômica e a criminalidade; | 8
 aspecto: os impactos do preconceito estrutural na atividade policial; | 10,00
 aspecto: ações práticas para a promoção do policiamento comunitário. | 10,00
 @fim
+
+# E17 | Câmeras corporais na Polícia Civil | Tema da PC MA 2026, Cebraspe (6/12/2026)
+## O essencial
+- **O que a banca cobrou:** o aspecto 2 tem duas partes, **investigação** e **produção de provas**; o aspecto 3 também, **cidadãos** e **policiais**. No padrão de resposta da PC MA, quem fala só de uma parte não chega ao conceito 3.
+- **STF, ADPF 635 (abr. 2025):** câmeras nas fardas e nas viaturas das polícias **Militar e Civil** do Rio de Janeiro, em operações e ações ostensivas; ficam de fora as investigações sob sigilo. **Portaria MJSP 648/2024:** 16 situações de gravação, como **buscas domiciliares, cumprimento de mandados e perícias externas**.
+- **Direitos:** **cadeia de custódia** (CPP, art. 158-A), **intimidade e imagem** (CF, art. 5º, X) e **proteção de dados pessoais** (CF, art. 5º, LXXIX). **Pernambuco:** em fevereiro de 2026, a União destinou R$ 23,9 milhões para 1.463 câmeras, só para a **PM**.
+@esqueleto
+abre: As câmeras corporais, já usadas por parte das polícias militares, começam a chegar também às polícias civis.
+abre: Em 2025, o STF exigiu câmeras corporais também dos policiais civis do Rio de Janeiro em operações.
+abre: Uma investigação confiável depende de provas seguras e de uma polícia transparente.
+anuncia: a contribuição das câmeras para a transparência
+anuncia: o uso dos registros na investigação e na produção de provas
+anuncia: abordar a proteção dos direitos dos cidadãos e dos policiais
+p1: nas buscas e nos mandados, muitas vezes só havia a palavra do policial contra a do cidadão
+p1: a gravação vira um registro comum para a sociedade, o Judiciário e a corregedoria
+p1: o STF exigiu câmeras também dos policiais civis do Rio de Janeiro em operações ostensivas
+p2: investigação: reconstruir a dinâmica do crime, identificar autores e confirmar ou desmentir depoimentos
+p2: produção de provas: mostrar em juízo como ocorreu a prisão em flagrante ou a apreensão
+p2: condição: cadeia de custódia, com armazenamento seguro, controle de acesso e acesso da defesa
+fim: cidadão: a gravação inibe abusos, mas não pode expor a imagem e a intimidade de vítimas e testemunhas
+fim: policial: defesa contra falsas acusações e desestímulo a agressões
+fim: síntese: regras claras de acionamento, capacitação e punição de vazamentos; a câmera protege os dois lados
+@fim
+@proposta X
+texto: Em 2026, a Justiça do Maranhão determinou que o governo do estado apresente um plano para instalar câmeras corporais nos uniformes de policiais civis e militares durante o serviço. A decisão atendeu a uma ação da Defensoria Pública, para a qual os equipamentos dão transparência às operações, e o juiz ligou a medida aos princípios constitucionais da publicidade e da eficiência. ~ Resumo do texto motivador da prova discursiva da PC MA 2026 (Cebraspe, 6/12/2026), com base em notícia do portal Imirante.
+tema: O uso de câmeras corporais na atividade da Polícia Civil
+aspecto: a contribuição das câmeras corporais para a transparência da atividade da Polícia Civil; | 9,00
+aspecto: a utilização dos registros audiovisuais na investigação e na produção de provas; | 9,00
+aspecto: a utilização das câmeras corporais para a proteção dos direitos fundamentais dos cidadãos e dos profissionais de segurança pública. | 10,50
+@fim

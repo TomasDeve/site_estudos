@@ -482,3 +482,14 @@ fim: Sistema Koban (SDS-PE, 2018): base de policiamento comunitário em Boa Viag
 fim: Os conselhos comunitários de segurança reúnem moradores, comerciantes e polícias para definir as prioridades do bairro.
 fim: Em SP, as mortes causadas por agentes caíram 48,32% de 2019 a 2022, queda ligada à redução da letalidade e às câmeras corporais (texto da proposta).
 @fim
+@embasamento e17
+p1: Portaria MJSP 648/2024: manda gravar 16 situações, entre elas buscas pessoais, veiculares ou domiciliares, cumprimento de mandados judiciais e perícias externas, todas comuns na Polícia Civil.
+p1: CF, art. 37: a publicidade e a eficiência são princípios da administração pública; foi neles que a Justiça do Maranhão se apoiou em 2026 (texto da proposta).
+p1: ADPF 635 (STF, 03/04/2025): câmeras nas fardas dos policiais civis e militares e nas viaturas do RJ, em ações ostensivas e operações planejadas, exceto nas investigações sob sigilo.
+p2: CPP, art. 6º: ao saber do crime, a autoridade policial deve colher todas as provas que servirem para esclarecer o fato e as suas circunstâncias.
+p2: Na PM de São Paulo, as gravações já são usadas como prova em vídeo nos processos; a imagem também registra se o morador autorizou a entrada da polícia na casa.
+p2: CPP, arts. 158-A a 158-F: a cadeia de custódia documenta a história do vestígio, da coleta ao descarte; CF, art. 5º, LV: contraditório e ampla defesa.
+fim: CF, art. 5º, X (intimidade, vida privada, honra e imagem) e LXXIX (proteção dos dados pessoais, inclusive nos meios digitais).
+fim: Para o FBSP, as câmeras protegem os policiais que atuam dentro da lei e permitem responsabilizar quem extrapola (Anuário 2026).
+fim: Nos batalhões paulistas com câmeras, as mortes por policiais em serviço caíram 76,2% de 2019 a 2022; de 2022 a 2024, voltaram a subir quando o controle afrouxou: o equipamento só funciona com regras (FBSP e Unicef, 2023 e 2025).
+@fim

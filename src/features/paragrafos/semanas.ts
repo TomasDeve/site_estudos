@@ -15,6 +15,7 @@
 //   bets (MP 1.394/2026), atendimento às vítimas e violência contra a pessoa idosa.
 // - 17/12/2026: as bets (e12) foram para o fim, como "possível": a MP ainda tramita, e ele
 //   acha pouco provável a banca escolher um tema que pode mudar até a prova.
+// - 22/12/2026: entrou o e17, tema da PC MA (Cebraspe, 6/12/2026), com os aspectos da prova.
 
 import { TEMAS, type TemaParagrafo } from "./paragrafos";
 
@@ -84,6 +85,13 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     porque:
       "O FBSP mostrou em agosto de 2026 que as polícias civis têm só 55% do efetivo previsto em lei. É tema de gestão ligado à própria carreira.",
     serveTambem: ["falta de efetivo", "concursos e formação", "condições de trabalho", "saúde mental do policial", "investimento"],
+  },
+  {
+    temaId: "e17",
+    chance: "média",
+    porque:
+      "Caiu na PC MA em 6/12/2026: mesma banca e cargo de investigador. Repetir igual é menos provável, mas a Cebraspe já usou o mesmo assunto em duas polícias no mesmo ano (violência contra a mulher, em 2021).",
+    serveTambem: ["produção de provas", "cadeia de custódia", "uso da força", "tecnologia na investigação", "controle da atividade policial"],
   },
   {
     temaId: "e13",
