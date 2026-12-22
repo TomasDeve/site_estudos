@@ -9,7 +9,7 @@
 //   violência contra a mulher (PCDF 2021, PC AL 2021), racismo (PCDF 2021), polícia e
 //   direitos (PF 2019 e 2021), regulação das redes (PCDF 2025), armas (PCDF 2013),
 //   sistema prisional (SERES PE 2017);
-// - o que está em alta em 2026: Lei Antifacção (15.358), PEC da Segurança (Senado 3/11),
+// - o que está em alta em 2026: Lei Antifacção (15.358), EC 142 (PEC da Segurança, 3/12),
 //   golpes digitais, falta de efetivo nas polícias civis (FBSP, ago. 2026).
 // - 12/12/2026: entraram 4 temas novos (e11 a e14): papel da Polícia Civil, proibição das
 //   bets (MP 1.394/2026), atendimento às vítimas e violência contra a pessoa idosa.
@@ -35,14 +35,14 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     temaId: "b05a",
     chance: "muito alta",
     porque:
-      "É o tema mais quente de 2026: a Lei Antifacção (Lei 15.358/2026) vale desde março, e a PEC da Segurança endurece as regras contra as facções.",
+      "É o tema mais quente de 2026: a Lei Antifacção (Lei 15.358/2026) vale desde março, e a Emenda Constitucional 142, de dezembro, endurece as regras contra as facções.",
     serveTambem: ["crime organizado", "milícias", "tráfico de drogas", "domínio de territórios", "presídios"],
   },
   {
     temaId: "e5",
     chance: "muito alta",
     porque:
-      "A PEC da Segurança, aprovada pelo Senado em 3/11/2026, leva o SUSP para a Constituição. É tema de gestão, como os dois da PC PE 2024 (investimento e integração).",
+      "A PEC da Segurança virou a Emenda Constitucional 142 em 3/12/2026 e levou o SUSP para a Constituição. É tema de gestão, como os dois da PC PE 2024 (investimento e integração).",
     serveTambem: ["SUSP", "integração entre as polícias", "financiamento da segurança", "guardas e polícias municipais", "segurança, dever de todos"],
   },
   {
@@ -97,7 +97,7 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     temaId: "e13",
     chance: "média",
     porque:
-      "Liga o tema ao trabalho do Agente, que recebe a vítima na delegacia. A Cebraspe repete a violência contra a mulher em provas policiais, e o Estatuto da Vítima está no Senado.",
+      "Liga o tema ao trabalho do Agente, que recebe a vítima na delegacia. A Cebraspe repete a violência contra a mulher em provas policiais, e a Emenda Constitucional 142 pôs os direitos da vítima na Constituição.",
     serveTambem: ["atendimento nas delegacias", "violência contra a mulher", "depoimento especial de crianças", "subnotificação", "direitos humanos"],
   },
   {
@@ -111,7 +111,7 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     temaId: "b10a",
     chance: "média",
     porque:
-      "As facções nasceram nos presídios, e a PEC da Segurança cria o Sistema de Políticas Penais. A Cebraspe já cobrou o sistema prisional em PE (SERES 2017).",
+      "As facções nasceram nos presídios, e a Emenda Constitucional 142 criou o Sistema de Políticas Penais. A Cebraspe já cobrou o sistema prisional em PE (SERES 2017).",
     serveTambem: ["reincidência", "ressocialização", "egressos", "facções nos presídios", "Polícia Penal"],
   },
   {

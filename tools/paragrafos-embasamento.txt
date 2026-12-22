@@ -57,7 +57,7 @@ fim: Só 36% dos homicídios esclarecidos (Sou da Paz, 2025): cada ponto a mais 
 p1: Cada estado contrata a sua própria plataforma de boletim de ocorrência; o Sinesp, sistema nacional ligado ao SUSP (Lei 13.675/2018), busca integrar esses dados.
 p1: O Anuário 2026 aponta que alguns estados quase não usam a categoria "feminicídio" ao registrar mortes de mulheres, o que distorce a comparação.
 p1: LGPD (Lei 13.709/2018), art. 4º, III: a lei não se aplica à segurança pública e manda que o tema tenha lei específica, ainda não aprovada.
-p2: Lei 13.675/2018: SUSP e Sinesp; foi o exemplo esperado no padrão de resposta oficial da prova de Escrivão da PC PE de 2024 (Cebraspe).
+p2: Lei 13.675/2018: SUSP e Sinesp; foi o exemplo esperado no padrão de resposta oficial da prova de Escrivão da PC PE de 2024 (Cebraspe). Desde a EC 142/2026, o SUSP está na Constituição, com a interoperabilidade de sistemas como diretriz (art. 144-A).
 p2: Córtex (Ministério da Justiça): integra câmeras de leitura de placas e bases de vários estados; um veículo roubado gera alerta em tempo real.
 p2: Prova da PC PE de 2024: um condenado por estelionato, foragido da Justiça de PE desde 2020, foi capturado no Ceará após troca de informações entre as polícias civis.
 fim: BNMP (Banco Nacional de Monitoramento de Prisões, do CNJ): reúne os mandados de prisão do país, e o foragido aparece em qualquer abordagem.
@@ -84,7 +84,7 @@ p1: Lei 13.756/2018: o Fundo Nacional de Segurança Pública recebe parte da arr
 p2: Em 2022, a segurança consumiu 1,26% do PIB, cerca de um terço do gasto com saúde pública (Anuário 2023, citado na prova da PC PE de 2024).
 p2: O Pacto pela Vida perdeu força a partir de 2014, e PE chegou ao pior ano em 2017, com 5.427 mortes: retrato da descontinuidade.
 p2: Lei 13.675/2018 (SUSP): a política nacional exige metas e avaliação de resultados das ações de segurança.
-fim: PEC 18/2025 (PEC da Segurança): leva o SUSP para a Constituição e manda repassar a estados e municípios metade do Fundo Nacional de Segurança Pública; aprovada pelo Congresso em novembro de 2026 (confira antes da prova).
+fim: EC 142/2026 (antiga PEC da Segurança, promulgada em 3/12/2026): obriga a União a repassar aos estados e ao DF 50% do Fundo Nacional de Segurança Pública, sem precisar de convênio, e proíbe limitar a execução desse dinheiro (CF, art. 144, § 12; ADCT, art. 139).
 fim: Lei 15.358/2026: os bens perdidos pelas facções vão para os fundos de segurança e podem equipar a polícia.
 fim: Pacto pela Vida: queda de quase 40% dos homicídios em PE entre 2007 e 2013, enquanto teve continuidade (UFPE).
 @fim
@@ -107,7 +107,7 @@ p1: Operação Carbono Oculto (2025): facção infiltrada no setor de combustív
 p1: As duas maiores facções do país surgiram dentro de presídios (RJ, no fim dos anos 1970, e SP, em 1993); o Brasil tem 964.668 presos (Anuário 2026).
 p2: Operação Carbono Oculto (ago. 2025): PF, Receita e MPSP atingiram o caixa da facção na cadeia de combustíveis, exemplo de asfixia financeira.
 p2: Lei 15.358/2026: bloqueio de bens e perdimento, com o dinheiro indo para os fundos de segurança.
-p2: Sistema Penitenciário Federal: 5 penitenciárias de segurança máxima (Catanduvas, Campo Grande, Porto Velho, Mossoró e Brasília) que isolam as lideranças.
+p2: Sistema Penitenciário Federal: 5 penitenciárias de segurança máxima (Catanduvas, Campo Grande, Porto Velho, Mossoró e Brasília) que isolam as lideranças; a EC 142/2026 manda a lei prever prisão em segurança máxima ou especial para integrantes de facções (CF, art. 5º, XLVI-A).
 fim: Lei 9.613/1998 e Coaf: inteligência financeira; a Lei 15.358/2026 cria o banco nacional de dados das facções (art. 29).
 fim: Lei 15.358/2026: os bens perdidos pelas facções equipam a polícia por meio dos fundos de segurança.
 fim: Estado Presente (ES, 2011) e Fica Vivo! (MG, 2002) uniram policiamento e serviços sociais nos bairros mais violentos.
@@ -230,7 +230,7 @@ p2: ADPF 347: o STF reconheceu violação massiva de direitos nas prisões, vác
 p2: Lei 15.358/2026: atacar presídios e coordenar ações violentas estão entre as condutas do domínio social estruturado (pena de 20 a 40 anos).
 fim: Plano Pena Justa (CNJ e governo federal, 2025): 307 metas até 2027, com controle de vagas e penas alternativas.
 fim: LEP, art. 126 (remição) e método APAC: unidades sem facção, com trabalho e estudo; o TJMG aponta reincidência menor.
-fim: LEP, art. 1º: a execução deve "proporcionar condições para a harmônica integração social do condenado".
+fim: LEP, art. 1º: a execução deve "proporcionar condições para a harmônica integração social do condenado"; a EC 142/2026 criou o Sistema de Políticas Penais, que inclui a reeducação e a integração social do preso (CF, art. 144-B).
 @fim
 
 @embasamento b10b
@@ -344,13 +344,13 @@ fim: Lei 15.211/2025 (ECA Digital), em vigor desde março de 2026.
 @embasamento e5
 p1: Os estados pagaram R$ 131,2 bi dos R$ 163,1 bi gastos com segurança em 2025, cerca de 80% (Anuário 2026).
 p1: A União gastou R$ 18 bi; o Fundo Nacional de Segurança Pública, R$ 2,2 bi em 2025 (Anuário 2026).
-p1: CF, art. 144, § 8º: guardas municipais; em 2025 já eram 107,5 mil guardas, mais do que os policiais civis (FBSP, 2026).
+p1: CF, art. 144, § 8º: guardas municipais; em 2025 já eram 107,5 mil guardas, mais do que os policiais civis (FBSP, 2026). A EC 142/2026 permite que o município crie polícia municipal, com policiamento ostensivo e comunitário (§ 8º-A).
 p2: O Anuário 2026 liga a violência do Norte e do Nordeste à expansão de facções que atuam em vários estados.
 p2: Lei 15.358/2026, art. 29 (banco nacional das facções) e Lei 13.675/2018 (Sinesp).
-p2: PEC 18/2025: aprovada pela Câmara (mar. 2026) e pelo Senado (3/11/2026, 75 votos a 0); foi à promulgação (confira o número da emenda antes da prova).
+p2: EC 142/2026 (antiga PEC 18/2025, promulgada em 3/12/2026): põe o SUSP na Constituição, com forças-tarefa, integração de sistemas e troca de informações entre os entes (CF, art. 144-A).
 fim: Lei 13.675/2018 (SUSP): União, estados e municípios atuando de forma integrada, com metas.
-fim: Lei 13.756/2018: repasses do Fundo Nacional de Segurança Pública aos fundos estaduais.
-fim: CF, art. 144: a segurança é dever do Estado, de todos os entes, cada um com o seu papel.
+fim: Lei 13.756/2018: repasses do Fundo Nacional de Segurança Pública aos fundos estaduais; pela EC 142/2026, metade do fundo vai obrigatoriamente aos estados e ao DF (CF, art. 144, § 12).
+fim: CF, art. 144, com a EC 142/2026: a segurança pública é exercida "em regime de cooperação federativa"; as polícias civis e militares continuam subordinadas aos governadores (§ 6º).
 @fim
 
 @embasamento e6
@@ -361,7 +361,7 @@ p2: Carbono Oculto: uso de fintechs e de fundos de investimento para ocultar e b
 p2: Lei 14.790/2023: regulamentou as apostas on-line ("bets"), com regras de prevenção à lavagem de dinheiro.
 p2: Lei 9.613/1998, art. 1º: ocultar ou dissimular a origem de bens do crime é lavagem, com pena de 3 a 10 anos.
 fim: Coaf (Lei 9.613/1998): recebe comunicações de operações suspeitas de bancos e de outros setores.
-fim: Lei 15.358/2026: perdimento extraordinário e ação civil imprescritível; o dinheiro vai para os fundos de segurança.
+fim: Lei 15.358/2026: perdimento extraordinário e ação civil imprescritível; o dinheiro vai para os fundos de segurança. A EC 142/2026 manda a lei prever a perda, sem indenização, de todo bem envolvido com as facções (CF, art. 5º, XLVI-A).
 fim: Operação Carbono Oculto (2025): atingir o caixa, e não só o integrante da ponta, é o que desmonta a facção.
 @fim
 
@@ -446,7 +446,7 @@ p2: Lei 13.431/2017: escuta especializada e depoimento especial, em local apropr
 p2: Lei 14.245/2021 (Lei Mariana Ferrer): proíbe, nas audiências, falas sobre fatos alheios ao processo e linguagem que ofenda a dignidade da vítima.
 fim: Lei Maria da Penha, art. 10-A: atendimento policial especializado e ininterrupto, preferencialmente por servidoras mulheres capacitadas.
 fim: Lei 14.541/2023 (delegacias da mulher 24 horas) e Resolução CNJ 253/2018 (política de atenção e apoio às vítimas de crimes).
-fim: Estatuto da Vítima (PL 3.890/2020): aprovado na Câmara, está no Senado (comissões, jul. 2026); prevê direito à informação, à proteção e à reparação.
+fim: EC 142/2026: a vítima passou a ter na Constituição direito à proteção, à informação, à assistência e ao acesso à justiça (CF, art. 5º, LXXX); o Estatuto da Vítima (PL 3.890/2020), que detalha esses direitos, está no Senado (jul. 2026).
 @fim
 
 @embasamento e14
@@ -484,7 +484,7 @@ fim: Em SP, as mortes causadas por agentes caíram 48,32% de 2019 a 2022, queda 
 @fim
 @embasamento e17
 p1: Portaria MJSP 648/2024: manda gravar 16 situações, entre elas buscas pessoais, veiculares ou domiciliares, cumprimento de mandados judiciais e perícias externas, todas comuns na Polícia Civil.
-p1: CF, art. 37: a publicidade e a eficiência são princípios da administração pública; foi neles que a Justiça do Maranhão se apoiou em 2026 (texto da proposta).
+p1: CF, art. 37: publicidade e eficiência, princípios em que a Justiça do Maranhão se apoiou em 2026; a EC 142/2026 deu autonomia às corregedorias e mandou criar ouvidorias, para a transparência e o controle social (CF, art. 144, §§ 13 e 14).
 p1: ADPF 635 (STF, 03/04/2025): câmeras nas fardas dos policiais civis e militares e nas viaturas do RJ, em ações ostensivas e operações planejadas, exceto nas investigações sob sigilo.
 p2: CPP, art. 6º: ao saber do crime, a autoridade policial deve colher todas as provas que servirem para esclarecer o fato e as suas circunstâncias.
 p2: Na PM de São Paulo, as gravações já são usadas como prova em vídeo nos processos; a imagem também registra se o morador autorizou a entrada da polícia na casa.

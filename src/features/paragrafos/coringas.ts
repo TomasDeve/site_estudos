@@ -39,13 +39,13 @@ export interface Coringa {
 export const CORINGAS: Coringa[] = [
   {
     nome: "SUSP",
-    base: "Lei do SUSP (2018) · Lei 13.675/2018",
+    base: "Lei do SUSP (2018) · Lei 13.675/2018 · EC 142/2026 (CF, art. 144-A)",
     frases: {
       cenario:
         "desde 2018, a Lei do SUSP organiza a segurança pública como um sistema único, com União, estados e municípios atuando juntos",
       causa: "as polícias ainda atuam de forma isolada, com sistemas e cadastros que não conversam entre si",
       cons: "sem integração, o criminoso escapa pelas brechas entre um estado e outro",
-      sol: "efetivar o SUSP, com compartilhamento de dados, metas comuns e operações conjuntas entre os entes",
+      sol: "efetivar o SUSP, que está na Constituição desde 2026, com compartilhamento de dados, metas comuns e operações conjuntas entre os entes",
       ex: "o SUSP, criado em 2018, passou a integrar as forças de segurança do país e prevê um banco nacional de informações, o Sinesp",
     },
   },

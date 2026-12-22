@@ -66,7 +66,7 @@ aspecto: medidas para impedir que o mercado clandestino de apostas se fortaleça
 ## O essencial
 - **Revitimização** é fazer a vítima reviver o crime no atendimento: repetir o relato várias vezes, ser julgada ou culpada, esperar horas sem acolhimento.
 - A **Lei 14.321/2022** criou o crime de **violência institucional** (Lei 13.869/2019, art. 15-A): submeter a vítima a procedimentos desnecessários, repetitivos ou invasivos que a façam reviver a violência (detenção de 3 meses a 1 ano).
-- Também protegem a vítima: **Lei 13.431/2017** (depoimento especial de crianças), **Lei 14.245/2021** (Lei Mariana Ferrer) e a **Lei Maria da Penha, art. 10-A**. O **Estatuto da Vítima** (PL 3.890/2020) está no Senado.
+- Também protegem a vítima: **Lei 13.431/2017** (depoimento especial de crianças), **Lei 14.245/2021** (Lei Mariana Ferrer) e a **Lei Maria da Penha, art. 10-A**. Desde a **Emenda Constitucional 142/2026**, a vítima tem na Constituição direito à **proteção, à informação, à assistência e ao acesso à justiça** (art. 5º, LXXX); o **Estatuto da Vítima** (PL 3.890/2020) está no Senado.
 @esqueleto
 abre: Em 2020, o caso Mariana Ferrer expôs uma audiência em que a vítima de um crime sexual foi humilhada e tratada como culpada.
 abre: Em 2022, a Lei 14.321 passou a punir a violência institucional, que obriga a vítima a reviver sem necessidade a violência sofrida.
@@ -82,7 +82,7 @@ p2: Lei 13.431/2017: depoimento especial de crianças e adolescentes, feito uma 
 p2: Lei Maria da Penha, art. 10-A (atendimento sem revitimização) e Lei 14.245/2021 (Mariana Ferrer: dignidade da vítima nas audiências)
 fim: formação: capacitar os policiais para a escuta acolhedora e sem julgamento
 fim: estrutura: salas reservadas, atendimento 24 horas e encaminhamento à rede de apoio (saúde, assistência social, Defensoria)
-fim: aprovar o Estatuto da Vítima (PL 3.890/2020); síntese: acolher bem a vítima é também investigar melhor
+fim: aprovar o Estatuto da Vítima (PL 3.890/2020), que detalha os direitos postos na Constituição pela Emenda 142/2026; síntese: acolher bem a vítima é também investigar melhor
 @fim
 @proposta X
 texto: Em 2022, a Lei nº 14.321 incluiu na Lei de Abuso de Autoridade o crime de violência institucional, que consiste em submeter a vítima de infração penal ou a testemunha de crimes violentos a procedimentos desnecessários, repetitivos ou invasivos, que a levem a reviver, sem estrita necessidade, a situação de violência. ~ Texto elaborado com base na Lei 14.321/2022.
