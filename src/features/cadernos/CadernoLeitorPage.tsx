@@ -193,18 +193,22 @@ export function CadernoLeitorPage() {
     janela.style.height = `${fim - ini}px`;
   }, []);
 
+  const irAoAlto = useCallback(() => {
+    const folha = folhaRef.current;
+    if (!folha) return;
+    const alto = folha.getBoundingClientRect().top + window.scrollY - topoRef.current.cab - topoRef.current.barra - 8;
+    window.scrollTo({ top: Math.max(0, alto), behavior: "instant" });
+  }, []);
+
   const mostrarPagina = useCallback(
     (n: number) => {
       paginaRef.current = n;
       setPagina(n);
       setBarra(null);
       recortar(n);
-      const folha = folhaRef.current;
-      if (!folha) return;
-      const alto = folha.getBoundingClientRect().top + window.scrollY - topoRef.current.cab - topoRef.current.barra - 8;
-      window.scrollTo({ top: Math.max(0, alto), behavior: "instant" });
+      irAoAlto();
     },
-    [recortar]
+    [recortar, irAoAlto]
   );
 
   /** Vira a página: +1 = próxima, -1 = anterior. `de` = quanto o dedo já arrastou (px). */
@@ -268,11 +272,15 @@ export function CadernoLeitorPage() {
   const voltarAoLugar = useCallback(() => {
     const l = lugarRef.current;
     if (!l?.el.isConnected) return false;
+    if (!l.el.getClientRects().length) {
+      irAoAlto(); // era o fim da página anterior, que o modo páginas esconde
+      return true;
+    }
     const r = l.el.getBoundingClientRect();
     const d = r.top + l.fracao * r.height - l.px - (topoRef.current.cab + topoRef.current.barra);
     if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" });
     return true;
-  }, []);
+  }, [irAoAlto]);
 
   function trocarModo() {
     const novo: Modo = modo === "paginas" ? "rolagem" : "paginas";
