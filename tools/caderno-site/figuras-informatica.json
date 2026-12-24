@@ -20,6 +20,5 @@
  {"b":385,"onde":"fora","imgs":[{"arq":"xl-formatos","rot":"O mesmo 0,5 em quatro formatos","alt":"0,5 como Geral, Porcentagem, Moeda e Fração"}]},
  {"b":386,"onde":"fora","imgs":[{"arq":"xl-colaresp","w":560,"alt":"Janela Colar especial"},{"arq":"xl-transpor","w":540,"rot":"Transpor: a tabela em pé (A:B) fica deitada (D:G)","alt":"Tabela em pé e a mesma tabela transposta"}]},
  {"b":387,"onde":"li","imgs":[{"arq":"xl-limpar-ic","rot":"Página Inicial › Edição (a borracha)","alt":"Ícone da borracha"},{"arq":"xl-limpar","w":240,"rot":"O menu (desenho)","alt":"Limpar Tudo, Formatos, Conteúdo, Comentários e Hiperlinks"}]},
- {"b":388,"onde":"fora","imgs":[{"arq":"xl-alca","rot":"Digitou só a linha 1 e arrastou a alça","alt":"Sequências de dias, meses, números e datas"},{"arq":"xl-preencher","w":270,"rot":"Opções ao soltar (desenho)","alt":"Menu com Preencher Dias da Semana"}]},
- {"b":392,"onde":"depois","imgs":[{"arq":"xl-prova1","w":180,"rot":"Planilha 1","alt":"Dados em duas colunas e sete linhas"},{"arq":"xl-prova2","rot":"Planilha 2","alt":"Os mesmos dados em duas linhas e sete colunas"}],"leg":"Figuras refeitas com dados de exemplo."}
+ {"b":388,"onde":"fora","imgs":[{"arq":"xl-alca","rot":"Digitou só a linha 1 e arrastou a alça","alt":"Sequências de dias, meses, números e datas"},{"arq":"xl-preencher","w":270,"rot":"Opções ao soltar (desenho)","alt":"Menu com Preencher Dias da Semana"}]}
 ]
