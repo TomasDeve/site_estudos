@@ -2,6 +2,13 @@
    impressos. Tudo fica dentro de .cad para não vazar para o resto do site. As medidas são em em,
    então o A−/A+ da barra muda tudo junto. */
 
+.folha-cad { background: #121e31; border: 1px solid rgb(37 64 95 / 0.6); border-radius: 12px; }
+/* modo páginas: só o trecho da página atual aparece; o dedo na horizontal vira, na vertical rola */
+.area-paginas { touch-action: pan-y pinch-zoom; }
+.area-paginas .folha-cad { overflow: hidden; overflow: clip; padding-block: 0.9rem; min-height: calc(100dvh - var(--topo, 0px)); }
+.area-paginas .fora { display: none !important; }
+.area-paginas .janela-cad { display: flow-root; overflow: hidden; overflow: clip; }
+
 .cad {
   overflow-wrap: break-word;
   --ink: #dce5f0;
@@ -26,9 +33,6 @@
   --postit: #d9ae4f;
 
   color: var(--ink);
-  background: #121e31;
-  border: 1px solid rgb(37 64 95 / 0.6);
-  border-radius: 12px;
   padding: 1.1em 0.95em 2em;
   line-height: 1.62;
   overflow-wrap: break-word;
@@ -296,5 +300,5 @@
 html.leitura-cheia .some-na-leitura { display: none; }
 html.leitura-cheia main { margin-left: 0; padding-bottom: env(safe-area-inset-bottom); }
 @media (max-width: 639px) {
-  html.leitura-cheia .cad { margin-inline: -1rem; border-inline: 0; border-radius: 0; }
+  html.leitura-cheia .folha-cad { margin-inline: -1rem; border-inline: 0; border-radius: 0; }
 }

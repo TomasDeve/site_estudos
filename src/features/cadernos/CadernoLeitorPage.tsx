@@ -1,8 +1,8 @@
 import "./leitor.css";
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Link, useParams, useSearchParams } from "react-router";
-import { ArrowLeft, Maximize, Minimize, Minus, PencilLine, Plus, Trash2, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Maximize, Minimize, Minus, PencilLine, Plus, ScrollText, Trash2, X } from "lucide-react";
 import { useCadernos } from "@/api/cadernos";
 import {
   useCadernoConteudo,
@@ -18,6 +18,7 @@ import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
 import { ancoraDe, apagarGrifo, desenharGrifo, grifosDesenhados, type Ancora } from "./ancoras";
 import { acertou, pintarQuestao, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
+import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
 
 /**
  * Caderno no site: o caderno impresso (mesmo conteúdo e mesmas páginas do PDF) para ler, grifar,
@@ -35,6 +36,21 @@ const CORES = [
 const FONTE_MIN = 13;
 const FONTE_MAX = 23;
 const FONTE_PADRAO = 16;
+
+// "paginas": uma página do caderno por vez, arrastando para o lado para virar; "rolagem": tudo corrido
+type Modo = "paginas" | "rolagem";
+const CHAVE_MODO = "caderno.modo";
+
+/** O escolhido neste aparelho; sem escolha, páginas no celular (toque) e rolagem no computador. */
+function lerModo(): Modo {
+  try {
+    const v = localStorage.getItem(CHAVE_MODO);
+    if (v === "paginas" || v === "rolagem") return v;
+  } catch {
+    /* sem localStorage */
+  }
+  return window.matchMedia("(pointer: coarse)").matches ? "paginas" : "rolagem";
+}
 
 type Barra = { tipo: "nova"; ini: Ancora; fim: Ancora; texto: string } | { tipo: "grifo"; id: string };
 
@@ -65,7 +81,9 @@ const Conteudo = memo(function Conteudo({
   fonte: number;
   raizRef: RefObject<HTMLDivElement | null>;
 }) {
-  return <div ref={raizRef} className="cad" style={{ fontSize: fonte }} dangerouslySetInnerHTML={{ __html: html }} />;
+  // o objeto precisa ser o mesmo: com um novo, o React remonta o HTML ao mudar a letra e apaga grifos e respostas
+  const conteudo = useMemo(() => ({ __html: html }), [html]);
+  return <div ref={raizRef} className="cad" style={{ fontSize: fonte }} dangerouslySetInnerHTML={conteudo} />;
 });
 
 export function CadernoLeitorPage() {
@@ -94,6 +112,16 @@ export function CadernoLeitorPage() {
   const [nota, setNota] = useState<{ id: string; texto: string } | null>(null);
   const [irAberto, setIrAberto] = useState(false);
   const [irValor, setIrValor] = useState("");
+  const [modo, setModo] = useState<Modo>(lerModo);
+  const modoRef = useRef(modo);
+  modoRef.current = modo;
+  const areaRef = useRef<HTMLDivElement | null>(null);
+  const folhaRef = useRef<HTMLDivElement | null>(null);
+  const janelaRef = useRef<HTMLDivElement | null>(null);
+  const paginaRef = useRef(1);
+  paginaRef.current = pagina;
+  const virandoRef = useRef(false);
+  const trechosRef = useRef<Trecho[]>([]);
   // tela cheia: some o topo, o menu e as abas do site e, onde o navegador deixa, a barra dele também
   const [cheia, setCheia] = useState(false);
   const lugarRef = useRef<{ el: HTMLElement; fracao: number; px: number } | null>(null);
@@ -123,15 +151,89 @@ export function CadernoLeitorPage() {
   // conteúdo montado → liga tudo
   useLayoutEffect(() => {
     if (conteudo?.html && raizRef.current) {
+      arrumarViradas(raizRef.current);
+      trechosRef.current = mapearPaginas(raizRef.current);
       setTotalQuestoes(raizRef.current.querySelectorAll(".q[data-q]:not(.exr)").length);
       setPronto(true);
     }
   }, [conteudo?.html]);
 
+  // modo páginas: só os blocos da página ficam montados (com o caderno inteiro atrás, virar trava no
+  // celular) e a janela corta na marca, para o caso de a página virar no meio de um quadro
+  const recortar = useCallback((n: number) => {
+    const raiz = raizRef.current;
+    const janela = janelaRef.current;
+    if (!raiz || !janela) return;
+    for (const t of trechosRef.current) t.el.classList.toggle("fora", n < t.de || n > t.ate);
+    const base = raiz.getBoundingClientRect().top;
+    const altura = (pg: number) => {
+      const m = raiz.querySelector<HTMLElement>(`.pgm[data-pg="${pg}"]`);
+      return m?.getClientRects().length ? m.getBoundingClientRect().top - base : null;
+    };
+    const ini = n > 1 ? altura(n) ?? 0 : 0;
+    const fim = altura(n + 1) ?? raiz.offsetHeight;
+    raiz.style.marginTop = `${-ini}px`;
+    janela.style.height = `${fim - ini}px`;
+  }, []);
+
+  const mostrarPagina = useCallback(
+    (n: number) => {
+      paginaRef.current = n;
+      setPagina(n);
+      setBarra(null);
+      recortar(n);
+      const folha = folhaRef.current;
+      if (!folha) return;
+      const alto = folha.getBoundingClientRect().top + window.scrollY - topoRef.current.cab - topoRef.current.barra - 8;
+      window.scrollTo({ top: Math.max(0, alto), behavior: "instant" });
+    },
+    [recortar]
+  );
+
+  /** Vira a página: +1 = próxima, -1 = anterior. `de` = quanto o dedo já arrastou (px). */
+  const virar = useCallback(
+    async (dir: 1 | -1, de = 0) => {
+      const janela = janelaRef.current;
+      const raiz = raizRef.current;
+      if (!janela || !raiz || virandoRef.current) return;
+      const n = paginaRef.current + dir;
+      const largura = janela.offsetWidth;
+      const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const andar = (a: number, b: number, ms: number) => {
+        janela.style.transform = b ? `translateX(${b}px)` : "";
+        if (parado) return Promise.resolve();
+        const anim = janela.animate([{ transform: `translateX(${a}px)` }, { transform: `translateX(${b}px)` }], {
+          duration: ms,
+          easing: "cubic-bezier(0.25, 0.7, 0.3, 1)",
+        });
+        // com a aba escondida a animação pode não terminar: não deixa a virada presa
+        return Promise.race([anim.finished.catch(() => {}), new Promise((r) => setTimeout(r, ms + 250))]);
+      };
+      if (!raiz.querySelector(`.pgm[data-pg="${n}"]`)) {
+        void andar(de, 0, 180); // primeira ou última página: volta para o lugar
+        return;
+      }
+      virandoRef.current = true;
+      await andar(de, -dir * largura, 150);
+      virandoRef.current = false;
+      if (modoRef.current !== "paginas" || !janela.isConnected) {
+        janela.style.transform = "";
+        return;
+      }
+      mostrarPagina(n);
+      void andar(dir * largura, 0, 210);
+    },
+    [mostrarPagina]
+  );
+
   const irPara = useCallback((n: number, comportamento: ScrollBehavior = "smooth") => {
+    if (modoRef.current === "paginas") {
+      mostrarPagina(n);
+      return;
+    }
     const el = raizRef.current?.querySelector<HTMLElement>(`#pg-${n}`);
     if (el) el.scrollIntoView({ behavior: comportamento, block: "start" });
-  }, []);
+  }, [mostrarPagina]);
 
   // trecho que está no alto da tela, para a leitura não sair do lugar quando a tela muda de tamanho
   const guardarLugar = useCallback(() => {
@@ -145,6 +247,127 @@ export function CadernoLeitorPage() {
       return;
     }
   }, []);
+
+  const voltarAoLugar = useCallback(() => {
+    const l = lugarRef.current;
+    if (!l?.el.isConnected) return false;
+    const r = l.el.getBoundingClientRect();
+    const d = r.top + l.fracao * r.height - l.px - (topoRef.current.cab + topoRef.current.barra);
+    if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" });
+    return true;
+  }, []);
+
+  function trocarModo() {
+    const novo: Modo = modo === "paginas" ? "rolagem" : "paginas";
+    guardarLugar();
+    setModo(novo);
+    try {
+      localStorage.setItem(CHAVE_MODO, novo);
+    } catch {
+      /* sem localStorage */
+    }
+  }
+
+  // troca de modo: recorta (ou solta) o caderno e continua no mesmo trecho
+  useLayoutEffect(() => {
+    const raiz = raizRef.current;
+    const janela = janelaRef.current;
+    if (!pronto || !raiz || !janela) return;
+    if (modo === "paginas") recortar(paginaRef.current);
+    else {
+      for (const t of trechosRef.current) t.el.classList.remove("fora");
+      raiz.style.marginTop = "";
+      janela.style.height = "";
+    }
+    voltarAoLugar();
+    const quadro = requestAnimationFrame(() => {
+      voltarAoLugar(); // o navegador ainda pode ajustar a rolagem no primeiro quadro
+      lugarRef.current = null;
+    });
+    if (modo !== "paginas") return () => cancelAnimationFrame(quadro);
+    // a página muda de altura ao abrir uma resposta, mudar a letra ou virar o aparelho
+    const ro = new ResizeObserver(() => recortar(paginaRef.current));
+    ro.observe(raiz);
+    return () => {
+      cancelAnimationFrame(quadro);
+      ro.disconnect();
+    };
+  }, [modo, pronto, recortar, voltarAoLugar]);
+
+  // modo páginas: arrastar para o lado (celular) ou usar as setas do teclado (computador)
+  useEffect(() => {
+    const area = areaRef.current;
+    const janela = janelaRef.current;
+    if (!pronto || modo !== "paginas" || !area || !janela) return;
+    let x0 = 0;
+    let y0 = 0;
+    let t0 = 0;
+    let dx = 0;
+    let fase: "nada" | "esperando" | "virando" = "nada";
+    const selecionando = () => !(window.getSelection()?.isCollapsed ?? true);
+    const desistir = () => {
+      if (fase === "virando") {
+        janela.style.transform = "";
+        janela.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: 160, easing: "ease-out" });
+      }
+      fase = "nada";
+    };
+    const comecar = (e: TouchEvent) => {
+      if (e.touches.length !== 1 || virandoRef.current || selecionando()) return desistir();
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+      t0 = e.timeStamp;
+      dx = 0;
+      fase = "esperando";
+    };
+    const mover = (e: TouchEvent) => {
+      if (fase === "nada") return;
+      if (selecionando()) return desistir(); // segurou para grifar
+      const x = e.touches[0].clientX - x0;
+      const y = e.touches[0].clientY - y0;
+      if (fase === "esperando") {
+        if (Math.hypot(x, y) < 10) return;
+        if (Math.abs(x) < Math.abs(y) * 1.2) {
+          fase = "nada"; // está rolando a página
+          return;
+        }
+        fase = "virando";
+        janela.getAnimations().forEach((a) => a.cancel());
+      }
+      const vizinha = raizRef.current?.querySelector(`.pgm[data-pg="${paginaRef.current + (x < 0 ? 1 : -1)}"]`);
+      dx = vizinha ? x : x * 0.25;
+      janela.style.transform = `translateX(${dx}px)`;
+    };
+    const soltar = (e: TouchEvent) => {
+      if (fase !== "virando") {
+        fase = "nada";
+        return;
+      }
+      const rapido = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, e.timeStamp - t0) > 0.25;
+      if (!rapido && Math.abs(dx) < janela.offsetWidth * 0.18) return desistir();
+      fase = "nada";
+      void virar(dx < 0 ? 1 : -1, dx);
+    };
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, select, [role=dialog]")) return;
+      void virar(e.key === "ArrowRight" ? 1 : -1);
+    };
+    area.addEventListener("touchstart", comecar, { passive: true });
+    area.addEventListener("touchmove", mover, { passive: true });
+    area.addEventListener("touchend", soltar);
+    area.addEventListener("touchcancel", desistir);
+    window.addEventListener("keydown", tecla);
+    return () => {
+      area.removeEventListener("touchstart", comecar);
+      area.removeEventListener("touchmove", mover);
+      area.removeEventListener("touchend", soltar);
+      area.removeEventListener("touchcancel", desistir);
+      window.removeEventListener("keydown", tecla);
+      janela.style.transform = "";
+    };
+  }, [pronto, modo, virar]);
 
   const alternarCheia = () => {
     guardarLugar();
@@ -175,11 +398,7 @@ export function CadernoLeitorPage() {
     const fim = performance.now() + 700;
     let raf = 0;
     const segurar = () => {
-      const l = lugarRef.current;
-      if (!l?.el.isConnected) return;
-      const r = l.el.getBoundingClientRect();
-      const d = r.top + l.fracao * r.height - l.px - (topoRef.current.cab + topoRef.current.barra);
-      if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" });
+      if (!voltarAoLugar()) return;
       if (performance.now() < fim) raf = requestAnimationFrame(segurar);
       else lugarRef.current = null;
     };
@@ -195,7 +414,7 @@ export function CadernoLeitorPage() {
       window.removeEventListener("wheel", soltar);
       document.documentElement.classList.remove("leitura-cheia");
     };
-  }, [cheia]);
+  }, [cheia, voltarAoLugar]);
 
   // o navegador não restaura a rolagem antiga por cima da página salva do caderno
   useEffect(() => {
@@ -220,7 +439,7 @@ export function CadernoLeitorPage() {
       Number(params.get("pg")) ||
       lerNumero(`caderno.pg.${caderno.id}`, 0) ||
       (caderno.pagina_atual > 0 ? Math.min(caderno.pagina_atual + 1, caderno.total_paginas) : 0);
-    if (alvo > 1) requestAnimationFrame(() => irPara(alvo, "instant"));
+    if (alvo > 1 || modoRef.current === "paginas") requestAnimationFrame(() => irPara(Math.max(1, alvo), "instant"));
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [pronto, caderno, params, irPara]);
 
@@ -248,6 +467,7 @@ export function CadernoLeitorPage() {
     let marcas = Array.from(raiz.querySelectorAll<HTMLElement>(".pgm[data-pg]"));
     let raf = 0;
     function medir() {
+      if (modoRef.current === "paginas") return; // aqui a página muda ao virar, não ao rolar
       if (!marcas[0]?.isConnected) marcas = Array.from(raizRef.current?.querySelectorAll<HTMLElement>(".pgm[data-pg]") ?? []);
       const linha = topoRef.current.cab + topoRef.current.barra + 40;
       let lo = 0;
@@ -465,23 +685,34 @@ export function CadernoLeitorPage() {
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-1">
+            <div className="flex rounded-xl border border-line/50">
+              <button
+                type="button"
+                onClick={() => mudarFonte(-1)}
+                disabled={fonte <= FONTE_MIN}
+                className="flex h-9 w-8 cursor-pointer items-center justify-center text-dim transition-colors hover:text-txt disabled:opacity-40"
+                aria-label="Diminuir a letra"
+              >
+                <Minus className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => mudarFonte(1)}
+                disabled={fonte >= FONTE_MAX}
+                className="flex h-9 w-8 cursor-pointer items-center justify-center text-dim transition-colors hover:text-txt disabled:opacity-40"
+                aria-label="Aumentar a letra"
+              >
+                <Plus className="size-4" />
+              </button>
+            </div>
             <button
               type="button"
-              onClick={() => mudarFonte(-1)}
-              disabled={fonte <= FONTE_MIN}
-              className="flex size-9 cursor-pointer items-center justify-center rounded-xl border border-line/50 text-dim transition-colors hover:text-txt disabled:opacity-40"
-              aria-label="Diminuir a letra"
+              onClick={trocarModo}
+              className="flex size-9 cursor-pointer items-center justify-center rounded-xl border border-line/50 text-dim transition-colors hover:text-txt"
+              aria-label={modo === "paginas" ? "Mudar para rolagem" : "Mudar para páginas"}
+              title={modo === "paginas" ? "Mudar para rolagem" : "Mudar para páginas (arrastar para o lado ou setas ← →)"}
             >
-              <Minus className="size-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => mudarFonte(1)}
-              disabled={fonte >= FONTE_MAX}
-              className="flex size-9 cursor-pointer items-center justify-center rounded-xl border border-line/50 text-dim transition-colors hover:text-txt disabled:opacity-40"
-              aria-label="Aumentar a letra"
-            >
-              <Plus className="size-4" />
+              {modo === "paginas" ? <ScrollText className="size-4" /> : <BookOpen className="size-4" />}
             </button>
             <button
               type="button"
@@ -530,8 +761,16 @@ export function CadernoLeitorPage() {
         )}
       </div>
 
-      <div style={{ ["--topo" as string]: `${topo.cab + topo.barra + 8}px` }}>
-        <Conteudo html={conteudo.html} fonte={fonte} raizRef={raizRef} />
+      <div
+        ref={areaRef}
+        className={`-mx-4 px-4 sm:-mx-6 sm:px-6 ${modo === "paginas" ? "area-paginas" : ""}`}
+        style={{ ["--topo" as string]: `${topo.cab + topo.barra + 8}px` }}
+      >
+        <div ref={folhaRef} className="folha-cad">
+          <div ref={janelaRef} className="janela-cad">
+            <Conteudo html={conteudo.html} fonte={fonte} raizRef={raizRef} />
+          </div>
+        </div>
       </div>
 
       {barra &&
