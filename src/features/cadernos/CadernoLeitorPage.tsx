@@ -2,7 +2,7 @@ import "./leitor.css";
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Link, useParams, useSearchParams } from "react-router";
-import { ArrowLeft, Minus, PencilLine, Plus, Trash2, X } from "lucide-react";
+import { ArrowLeft, Maximize, Minimize, Minus, PencilLine, Plus, Trash2, X } from "lucide-react";
 import { useCadernos } from "@/api/cadernos";
 import {
   useCadernoConteudo,
@@ -21,7 +21,8 @@ import { acertou, pintarQuestao, respostaDaQuestao, resumoRespostas } from "./qu
 
 /**
  * Caderno no site: o caderno impresso (mesmo conteúdo e mesmas páginas do PDF) para ler, grifar,
- * anotar e responder as questões. Fundo escuro; a resposta fica coberta até ele marcar uma letra.
+ * anotar e responder as questões. Fundo escuro; a resposta fica coberta até ele marcar uma letra
+ * (nos exemplos resolvidos, que não se respondem, até ele tocar na tampa).
  */
 
 const CORES = [
@@ -93,6 +94,9 @@ export function CadernoLeitorPage() {
   const [nota, setNota] = useState<{ id: string; texto: string } | null>(null);
   const [irAberto, setIrAberto] = useState(false);
   const [irValor, setIrValor] = useState("");
+  // tela cheia: some o topo, o menu e as abas do site e, onde o navegador deixa, a barra dele também
+  const [cheia, setCheia] = useState(false);
+  const lugarRef = useRef<{ el: HTMLElement; fracao: number; px: number } | null>(null);
 
   const respostasRef = useRef(new Map<string, CadernoResposta>());
   respostasRef.current = new Map((respostas ?? []).map((r) => [r.questao, r]));
@@ -128,6 +132,70 @@ export function CadernoLeitorPage() {
     const el = raizRef.current?.querySelector<HTMLElement>(`#pg-${n}`);
     if (el) el.scrollIntoView({ behavior: comportamento, block: "start" });
   }, []);
+
+  // trecho que está no alto da tela, para a leitura não sair do lugar quando a tela muda de tamanho
+  const guardarLugar = useCallback(() => {
+    const linha = topoRef.current.cab + topoRef.current.barra;
+    lugarRef.current = null;
+    for (const el of raizRef.current?.querySelectorAll<HTMLElement>("[data-b]") ?? []) {
+      const r = el.getBoundingClientRect();
+      if (r.height === 0 || r.bottom <= linha) continue;
+      lugarRef.current =
+        r.top < linha ? { el, fracao: (linha - r.top) / r.height, px: 0 } : { el, fracao: 0, px: r.top - linha };
+      return;
+    }
+  }, []);
+
+  const alternarCheia = () => {
+    guardarLugar();
+    setCheia(!cheia);
+    // no iPhone o navegador não oferece tela cheia: some só o que é do site
+    if (!cheia) document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  };
+
+  // saiu pelo botão voltar do celular ou pelo Esc
+  useEffect(() => {
+    const aoMudar = () => {
+      if (document.fullscreenElement || !document.documentElement.classList.contains("leitura-cheia")) return;
+      guardarLugar();
+      setCheia(false);
+    };
+    document.addEventListener("fullscreenchange", aoMudar);
+    return () => {
+      document.removeEventListener("fullscreenchange", aoMudar);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, [guardarLugar]);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("leitura-cheia", cheia);
+    window.dispatchEvent(new Event("resize")); // mede de novo o topo já sem (ou com) o cabeçalho
+    // o navegador ainda leva um instante para esconder a barra dele: segura o trecho no lugar até lá
+    const fim = performance.now() + 700;
+    let raf = 0;
+    const segurar = () => {
+      const l = lugarRef.current;
+      if (!l?.el.isConnected) return;
+      const r = l.el.getBoundingClientRect();
+      const d = r.top + l.fracao * r.height - l.px - (topoRef.current.cab + topoRef.current.barra);
+      if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" });
+      if (performance.now() < fim) raf = requestAnimationFrame(segurar);
+      else lugarRef.current = null;
+    };
+    const soltar = () => {
+      lugarRef.current = null;
+    };
+    raf = requestAnimationFrame(segurar);
+    window.addEventListener("touchmove", soltar, { passive: true });
+    window.addEventListener("wheel", soltar, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("touchmove", soltar);
+      window.removeEventListener("wheel", soltar);
+      document.documentElement.classList.remove("leitura-cheia");
+    };
+  }, [cheia]);
 
   // o navegador não restaura a rolagem antiga por cima da página salva do caderno
   useEffect(() => {
@@ -300,7 +368,7 @@ export function CadernoLeitorPage() {
         setBarra({ tipo: "grifo", id: mark.dataset.h! });
         return;
       }
-      const coberta = alvo.closest<HTMLElement>(".res[data-r]:not(.aberta):not(.exr), .cobre:not(.aberta)");
+      const coberta = alvo.closest<HTMLElement>(".res[data-r]:not(.aberta), .cobre:not(.aberta)");
       if (coberta) {
         coberta.classList.add("aberta");
         coberta.dataset.espiada = "1";
@@ -364,7 +432,7 @@ export function CadernoLeitorPage() {
       <div
         ref={barraTopoRef}
         className="sticky z-30 -mx-4 mb-3 border-b border-line/40 bg-navy-950/90 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6"
-        style={{ top: topo.cab }}
+        style={{ top: topo.cab, paddingTop: cheia ? "calc(0.5rem + env(safe-area-inset-top))" : undefined }}
       >
         <div className="flex items-center gap-2">
           <Link
@@ -415,6 +483,15 @@ export function CadernoLeitorPage() {
             >
               <Plus className="size-4" />
             </button>
+            <button
+              type="button"
+              onClick={alternarCheia}
+              className="flex size-9 cursor-pointer items-center justify-center rounded-xl border border-line/50 text-dim transition-colors hover:text-txt"
+              aria-label={cheia ? "Sair da tela cheia" : "Tela cheia"}
+              title={cheia ? "Sair da tela cheia" : "Tela cheia"}
+            >
+              {cheia ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
+            </button>
           </div>
         </div>
         {irAberto && (
@@ -459,7 +536,13 @@ export function CadernoLeitorPage() {
 
       {barra &&
         createPortal(
-          <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-3 md:bottom-6 md:left-60">
+          <div
+            className={`fixed inset-x-0 z-50 flex justify-center px-3 md:bottom-6 ${
+              cheia
+                ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]"
+                : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:left-60"
+            }`}
+          >
             <div className="w-full max-w-md rounded-2xl border border-line/60 bg-navy-800/95 p-2.5 shadow-pop backdrop-blur-xl">
               {barra.tipo === "grifo" && grifoAtivo?.nota && (
                 <p className="mb-2 max-h-28 overflow-y-auto whitespace-pre-wrap rounded-lg bg-navy-900/80 px-3 py-2 text-[13px] leading-snug text-txt">

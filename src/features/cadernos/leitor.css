@@ -275,9 +275,9 @@
 .cad .res .rh { font-size: 0.76em; font-weight: 800; letter-spacing: 0.07em; color: var(--verde); margin-bottom: 0.3em; }
 .cad .res p { margin-bottom: 0.4em; }
 .cad .gabsim .res { margin-bottom: 0.6em; }
-.cad .res[data-r]:not(.aberta):not(.exr),
+.cad .res[data-r]:not(.aberta),
 .cad .cobre:not(.aberta) { position: relative; max-height: 2.9em; overflow: hidden; cursor: pointer; border-color: transparent; }
-.cad .res[data-r]:not(.aberta):not(.exr)::after,
+.cad .res[data-r]:not(.aberta)::after,
 .cad .cobre:not(.aberta)::after { content: "Resposta coberta · toque para ver"; position: absolute; inset: 0; display: flex; align-items: center;
   justify-content: center; background: var(--postit); color: #4a3700; font-size: 0.74em; font-weight: 800; letter-spacing: 0.07em;
   text-transform: uppercase; border-radius: 10px; }
@@ -291,3 +291,10 @@
 .cad mark.gr-azul { background: rgb(79 157 222 / 0.4); }
 .cad mark.gr.tem-nota::after { content: "✎"; font-size: 0.72em; vertical-align: super; margin-left: 0.15em; color: var(--postit); }
 .cad ::selection { background: rgb(127 177 245 / 0.45); }
+
+/* Tela cheia do leitor: o topo, o menu e as abas do site somem e o caderno usa a largura toda. */
+html.leitura-cheia .some-na-leitura { display: none; }
+html.leitura-cheia main { margin-left: 0; padding-bottom: env(safe-area-inset-bottom); }
+@media (max-width: 639px) {
+  html.leitura-cheia .cad { margin-inline: -1rem; border-inline: 0; border-radius: 0; }
+}

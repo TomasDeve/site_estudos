@@ -272,7 +272,7 @@ export function ConcursoLayout() {
   return (
     <div className="min-h-dvh md:flex">
       {/* ===== Sidebar desktop — 100% sobre o concurso ativo ===== */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line/40 bg-gradient-to-b from-navy-900/95 to-navy-950/95 backdrop-blur-xl md:flex">
+      <aside className="some-na-leitura fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line/40 bg-gradient-to-b from-navy-900/95 to-navy-950/95 backdrop-blur-xl md:flex">
         {/* marca do site */}
         <Link
           to="/concursos"
@@ -540,7 +540,7 @@ export function ConcursoLayout() {
       </aside>
 
       {/* ===== Topo mobile ===== */}
-      <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-line/40 bg-navy-900/85 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
+      <header className="some-na-leitura sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-line/40 bg-navy-900/85 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
         <Link to="/concursos" className="flex min-w-0 items-center gap-2">
           <span
             className="flex size-8 shrink-0 items-center justify-center rounded-lg text-base"
@@ -624,7 +624,7 @@ export function ConcursoLayout() {
 
       {/* ===== Tab bar mobile — uma coluna por item (sem sobrar espaço vazio) ===== */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 grid border-t border-line/40 bg-navy-900/85 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+        className="some-na-leitura fixed inset-x-0 bottom-0 z-40 grid border-t border-line/40 bg-navy-900/85 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
         style={{ gridTemplateColumns: `repeat(${navMobile.length}, minmax(0, 1fr))` }}
       >
         {abasMobile}
