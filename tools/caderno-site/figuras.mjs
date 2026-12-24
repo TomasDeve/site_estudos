@@ -2,6 +2,7 @@
 // Uso: node tools/caderno-site/figuras.mjs <entrada.html> <figuras.json> <pasta das imagens> <saida.html>
 // As figuras ficam entre <!--fig--> e <!--/fig--> e não têm data-b: grifos e respostas continuam no lugar.
 // Cada figura: { b: bloco (data-b), onde: "depois" | "li" | "fora", imgs: [{ arq, rot, alt, w? }], leg? }
+//   rot = o caminho para chegar na tela, com os nomes do programa: guia › grupo › botão (ou atalho)
 //   depois = logo após o elemento do bloco · li = item novo na mesma lista · fora = após a lista/tabela inteira
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
