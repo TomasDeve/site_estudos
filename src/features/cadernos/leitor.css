@@ -309,3 +309,13 @@ html.leitura-cheia main { margin-left: 0; padding-bottom: env(safe-area-inset-bo
 @media (max-width: 639px) {
   html.leitura-cheia .folha-cad { margin-inline: -1rem; border-inline: 0; border-radius: 0; }
 }
+
+/* imagens das telas (Excel, Word, Windows…): cabem na coluna e abrem maiores com um toque */
+.cad .tela { margin: 0.6em 0 1.1em; padding: 0.6em; border: 1px solid var(--line); border-radius: 10px; background: rgb(255 255 255 / 0.03); }
+.cad .tela-l { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.7em 0.9em; }
+.cad .tela-i { flex: 0 1 var(--w, 100%); min-width: 0; max-width: 100%; }
+.cad .tela-r { display: block; margin-bottom: 0.25em; font-size: 0.8em; font-weight: 700; line-height: 1.35; color: #a9cbff; }
+.cad .tela img { display: block; width: 100%; height: auto; border-radius: 5px; border: 1px solid #3d5677; cursor: zoom-in; }
+.cad .tela figcaption { margin-top: 0.5em; font-size: 0.85em; line-height: 1.45; color: var(--muted); }
+.cad li.figli { list-style: none; margin-left: -1.3em; }
+.cad li.figli::before { content: none !important; }

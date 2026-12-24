@@ -6,6 +6,7 @@
 //   2. node tools/caderno-site/rodar.mjs <livro.html do mesmo build> <tmp>/linhas.json <tmp>/caderno.json
 //      (confere: "falhas []" e as 135 marcas; as páginas precisam casar com o PDF impresso)
 //   3. node tools/caderno-site/subir.mjs <tmp>/caderno.json <id do caderno>
+//   4. imagens das telas (Excel, Word…): antes de subir, passe o html por figuras.mjs com a lista figuras-<caderno>.json
 // Os grifos guardam (bloco data-b, posição); se o caderno mudar muito, confira-os pelo campo `texto`.
 import { readFileSync } from "node:fs";
 import path from "node:path";

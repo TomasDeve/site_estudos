@@ -125,6 +125,19 @@ export function CadernoLeitorPage() {
   paginaRef.current = pagina;
   const virandoRef = useRef(false);
   const trechosRef = useRef<Trecho[]>([]);
+  // imagem de uma tela (Excel, Word…) aberta grande
+  const [zoom, setZoom] = useState<{ src: string; alt: string; largura: number } | null>(null);
+  useEffect(() => {
+    if (!zoom) return;
+    // no captura: a seta não vira a página por trás e o Esc fecha só a imagem
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoom(null);
+      if (e.key.startsWith("Arrow")) e.stopPropagation();
+    };
+    window.addEventListener("keydown", tecla, true);
+    return () => window.removeEventListener("keydown", tecla, true);
+  }, [zoom]);
+
   // tela cheia: some o topo, o menu e as abas do site e, onde o navegador deixa, a barra dele também
   const [cheia, setCheia] = useState(false);
   const lugarRef = useRef<{ el: HTMLElement; fracao: number; px: number } | null>(null);
@@ -609,6 +622,11 @@ export function CadernoLeitorPage() {
       if (sel && !sel.isCollapsed && raiz!.contains(sel.anchorNode)) return; // está selecionando para grifar
       const alvo = e.target as HTMLElement;
       setBarra((b) => (b?.tipo === "grifo" ? null : b));
+      const tela = alvo.closest<HTMLImageElement>(".tela img");
+      if (tela) {
+        setZoom({ src: tela.currentSrc || tela.src, alt: tela.alt, largura: Number(tela.getAttribute("width")) });
+        return;
+      }
       const q = alvo.closest<HTMLElement>(".q[data-q]");
       const chave = q?.dataset.q ?? "";
       const atual = respostasRef.current.get(chave);
@@ -929,6 +947,20 @@ export function CadernoLeitorPage() {
                 </button>
               </div>
             </div>
+          </div>,
+          document.body
+        )}
+
+      {zoom &&
+        createPortal(
+          // no celular a imagem abre maior que a tela e rola para os lados; tocar fecha
+          <div className="fixed inset-0 z-50 flex cursor-zoom-out overflow-auto bg-black/85 p-3" onClick={() => setZoom(null)}>
+            <img
+              src={zoom.src}
+              alt={zoom.alt}
+              className="m-auto h-auto max-w-none rounded-lg"
+              style={{ width: `min(${zoom.largura}px, max(100%, ${Math.round(zoom.largura / 1.3)}px))` }}
+            />
           </div>,
           document.body
         )}

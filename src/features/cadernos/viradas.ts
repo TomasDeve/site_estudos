@@ -9,11 +9,18 @@ const TITULO = ".kh, h1, h2, h3, h4";
 /** Pouco texto entre duas marcas: a página ficaria vazia. */
 const MINIMO = 80;
 
+/** Texto do trecho sem as legendas das imagens: elas não existem no PDF e mudariam o lugar da virada. */
+function textoDe(r: Range): string {
+  const t = r.cloneContents();
+  t.querySelectorAll(".tela").forEach((e) => e.remove());
+  return t.textContent ?? "";
+}
+
 function letras(de: Node, ate: Node): number {
   const r = document.createRange();
   r.setStartAfter(de);
   r.setEndBefore(ate);
-  return r.toString().replace(/\s+/g, "").length;
+  return textoDe(r).replace(/\s+/g, "").length;
 }
 
 /** Põe a marca antes de `ref` (ou no fim de `pai`), subindo por cima de um título que ficaria para trás. */
@@ -40,10 +47,12 @@ export function arrumarViradas(raiz: HTMLElement) {
     const depoisDoBloco = bloco?.nextElementSibling ?? null;
     let comeco = true;
     if (bloco) {
-      const r = document.createRange();
-      r.setStart(bloco, 0);
-      r.setEndBefore(velha);
-      comeco = r.toString().length * 2 <= (bloco.textContent ?? "").length;
+      const antes = document.createRange();
+      antes.setStart(bloco, 0);
+      antes.setEndBefore(velha);
+      const inteiro = document.createRange();
+      inteiro.selectNodeContents(bloco);
+      comeco = textoDe(antes).length * 2 <= textoDe(inteiro).length;
     }
     // dentro de tabela ou lista a marca é <tr>/<li>/<span>: fora dela vira <div>
     const nova = document.createElement("div");
