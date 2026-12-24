@@ -20,6 +20,8 @@ import { ArrowLeft, BookOpen, Calculator, GripVertical, Plus, Sparkles, Target, 
 import { toast } from "sonner";
 import { useConcursoAtual } from "@/layouts/ConcursoLayout";
 import { etiquetaDeConcursoParado, etiquetaDoProprioConcurso, nomeDaArea } from "@/lib/concursoInfo";
+import { useCadernosNoSite } from "@/api/cadernoLeitor";
+import { useCadernos } from "@/api/cadernos";
 import { useConcursos } from "@/api/concursos";
 import {
   useConcursoMaterias,
@@ -68,6 +70,8 @@ export function MateriaPage() {
   const { data: logsMateria } = useQuestaoLogsPorMateria(materiaId);
   const { data: redacoes } = useRedacoes();
   const { data: concursos } = useConcursos();
+  const { data: cadernos } = useCadernos();
+  const { data: cadernosNoSite } = useCadernosNoSite();
 
   const criarTopico = useCriarTopico();
   const reordenarTopicos = useReordenarTopicos();
@@ -213,6 +217,11 @@ export function MateriaPage() {
   const etiquetaVisivel = (tag: string) =>
     !etiquetaDoProprioConcurso(tag, concurso.slug) && !etiquetaDeConcursoParado(tag, concursos ?? []);
 
+  // Caderno desta matéria que já dá para ler no site (hoje, só o de Informática).
+  const cadernoNoSite = (cadernos ?? []).find(
+    (c) => c.concurso_id === concurso.id && c.materia_id === materia.id && cadernosNoSite?.has(c.id)
+  );
+
   const ehRedacao = materia.tipo === "redacao";
   const redacoesDaMateria = (redacoes ?? []).filter(
     (r) => r.materia_id === materia.id && r.concurso_id === concurso.id
@@ -356,6 +365,15 @@ export function MateriaPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 max-sm:w-full sm:shrink-0 sm:justify-end">
+              {cadernoNoSite && (
+                <Link
+                  to={`/concurso/${concurso.id}/cadernos/${cadernoNoSite.id}`}
+                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-blue/40 bg-blue/10 px-3 text-sm font-semibold text-blue transition-colors hover:bg-blue/15 max-sm:h-10 max-sm:flex-1"
+                  title="Ler, grifar e responder o caderno desta matéria no site"
+                >
+                  <BookOpen className="size-3.5" /> Abrir caderno
+                </Link>
+              )}
               {!ehRedacao && questoesIA.length > 0 && (
                 <a
                   href={`/questoes/materia/${materia.id}`}

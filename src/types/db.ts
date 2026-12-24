@@ -368,6 +368,8 @@ export type Database = {
           concurso_id: string | null
           created_at: string
           id: string
+          leitura_em: string | null
+          leitura_pagina: number | null
           materia_id: string | null
           observacao: string
           ordem: number
@@ -382,6 +384,8 @@ export type Database = {
           concurso_id?: string | null
           created_at?: string
           id?: string
+          leitura_em?: string | null
+          leitura_pagina?: number | null
           materia_id?: string | null
           observacao?: string
           ordem?: number
@@ -396,6 +400,8 @@ export type Database = {
           concurso_id?: string | null
           created_at?: string
           id?: string
+          leitura_em?: string | null
+          leitura_pagina?: number | null
           materia_id?: string | null
           observacao?: string
           ordem?: number

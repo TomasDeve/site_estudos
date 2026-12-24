@@ -5,8 +5,10 @@ import { Link, useParams, useSearchParams } from "react-router";
 import { ArrowLeft, BookOpen, Maximize, Minimize, Minus, PencilLine, Plus, ScrollText, Trash2, X } from "lucide-react";
 import { useCadernos } from "@/api/cadernos";
 import {
+  salvarCadernoLeitura,
   useCadernoConteudo,
   useCadernoGrifos,
+  useCadernoLeitura,
   useCadernoRespostas,
   useGrifoMutations,
   useRespostaMutations,
@@ -92,6 +94,7 @@ export function CadernoLeitorPage() {
   const { data: cadernos } = useCadernos();
   const caderno = cadernos?.find((c) => c.id === cadernoId);
   const { data: conteudo, isLoading } = useCadernoConteudo(cadernoId);
+  const { data: leitura, isFetched: leituraPronta } = useCadernoLeitura(cadernoId);
   const { data: grifos } = useCadernoGrifos(cadernoId);
   const { data: respostas } = useCadernoRespostas(cadernoId);
   const gm = useGrifoMutations(cadernoId ?? "");
@@ -426,23 +429,87 @@ export function CadernoLeitorPage() {
     };
   }, []);
 
-  // ao abrir: ?pg=N, senão a última página lida aqui, senão a página seguinte à do plano.
-  // Só depois do salto a página atual passa a ser gravada (gravandoRef).
+  // onde a leitura parou: neste aparelho na hora; no banco logo depois, para valer nos outros
+  const parouRef = useRef({ pagina: 0, em: 0 });
+  const envioRef = useRef<{ timer: number; enviar: () => void } | null>(null);
+  const guardarPagina = useCallback((id: string, n: number, em = Date.now()) => {
+    parouRef.current = { pagina: n, em };
+    gravar(`caderno.pg.${id}`, n);
+    gravar(`caderno.pg.${id}.em`, em);
+    if (envioRef.current) clearTimeout(envioRef.current.timer);
+    const enviar = () => {
+      envioRef.current = null;
+      void salvarCadernoLeitura(id, n, em);
+    };
+    envioRef.current = { timer: window.setTimeout(enviar, 700), enviar };
+  }, []);
+
+  // saiu do caderno, trocou de aplicativo ou apagou a tela antes de enviar: envia já
+  useEffect(() => {
+    const enviarJa = () => {
+      if (!envioRef.current) return;
+      clearTimeout(envioRef.current.timer);
+      envioRef.current.enviar();
+    };
+    const aoEsconder = () => {
+      if (document.visibilityState === "hidden") enviarJa();
+    };
+    document.addEventListener("visibilitychange", aoEsconder);
+    return () => {
+      document.removeEventListener("visibilitychange", aoEsconder);
+      enviarJa();
+    };
+  }, []);
+
+  // ao abrir: ?pg=N, senão a página em que parou (a mais recente entre este aparelho e o banco),
+  // senão a página seguinte à do plano. Só depois do salto a página atual passa a ser gravada (gravandoRef).
   const abriuRef = useRef(false);
   const gravandoRef = useRef(false);
+  // internet ruim: não segura a leitura esperando o banco, abre na página deste aparelho
+  const [cansou, setCansou] = useState(false);
   useEffect(() => {
-    if (!pronto || abriuRef.current || !caderno) return;
+    if (!pronto) return;
+    const t = setTimeout(() => setCansou(true), 1200);
+    return () => clearTimeout(t);
+  }, [pronto]);
+  useEffect(() => {
+    if (!pronto || abriuRef.current || !caderno || !(leituraPronta || cansou)) return;
     abriuRef.current = true;
+    const aqui = {
+      pagina: lerNumero(`caderno.pg.${caderno.id}`, 0),
+      em: lerNumero(`caderno.pg.${caderno.id}.em`, 0),
+    };
+    // página guardada aqui antes de o banco também guardar (sem hora): vale se estiver mais adiante
+    const antiga = aqui.em === 0 && aqui.pagina > (leitura?.pagina ?? 0);
+    const parou = leitura && leitura.pagina > 0 && leitura.em >= aqui.em && !antiga ? leitura : aqui;
+    const pedida = Number(params.get("pg")) || 0;
+    const alvo = Math.max(
+      1,
+      pedida ||
+        parou.pagina ||
+        (caderno.pagina_atual > 0 ? Math.min(caderno.pagina_atual + 1, caderno.total_paginas) : 0)
+    );
+    // sem hora nenhuma e sem resposta do banco, fica 0: se ela chegar atrasada, vale a do banco
+    parouRef.current = { pagina: alvo, em: pedida ? Date.now() : parou.em || (leitura ? Date.now() : 0) };
     setTimeout(() => {
+      if (!raizRef.current?.isConnected) return; // já saiu do caderno
       gravandoRef.current = true;
+      const agora = paginaRef.current;
+      if (pedida || agora !== parouRef.current.pagina) guardarPagina(caderno.id, agora);
+      // o banco ficou para trás deste aparelho; sem resposta dele, espera virar a página para não apagar a de outro
+      else if (leitura && parou.em === 0) guardarPagina(caderno.id, agora);
+      else if (leitura && leitura.em < parou.em) guardarPagina(caderno.id, agora, parou.em);
     }, 800);
-    const alvo =
-      Number(params.get("pg")) ||
-      lerNumero(`caderno.pg.${caderno.id}`, 0) ||
-      (caderno.pagina_atual > 0 ? Math.min(caderno.pagina_atual + 1, caderno.total_paginas) : 0);
-    if (alvo > 1 || modoRef.current === "paginas") requestAnimationFrame(() => irPara(Math.max(1, alvo), "instant"));
+    if (alvo > 1 || modoRef.current === "paginas") requestAnimationFrame(() => irPara(alvo, "instant"));
     else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pronto, caderno, params, irPara]);
+  }, [pronto, caderno, params, irPara, leitura, leituraPronta, cansou, guardarPagina]);
+
+  // voltou para esta aba depois de ler mais em outro aparelho (ou o banco demorou): continua de lá
+  useEffect(() => {
+    if (!abriuRef.current || !leitura || leitura.pagina < 1 || leitura.em <= parouRef.current.em) return;
+    parouRef.current = leitura;
+    if (leitura.pagina !== paginaRef.current) irPara(leitura.pagina, "instant");
+  }, [leitura, irPara]);
 
   // grifos: desenha os novos, atualiza cor/nota e tira os apagados (também os vindos de outro aparelho)
   useEffect(() => {
@@ -498,8 +565,8 @@ export function CadernoLeitorPage() {
   }, [pronto]);
 
   useEffect(() => {
-    if (pronto && caderno && gravandoRef.current) gravar(`caderno.pg.${caderno.id}`, pagina);
-  }, [pagina, pronto, caderno]);
+    if (pronto && caderno && gravandoRef.current && pagina !== parouRef.current.pagina) guardarPagina(caderno.id, pagina);
+  }, [pagina, pronto, caderno, guardarPagina]);
 
   // seleção de texto dentro do caderno → barra de grifar
   useEffect(() => {

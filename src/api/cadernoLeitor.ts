@@ -32,6 +32,39 @@ export function useCadernoConteudo(cadernoId: string | undefined) {
   });
 }
 
+/**
+ * Página em que a leitura parou, guardada no banco para valer em todos os aparelhos. Busca sempre de
+ * novo ao abrir e ao voltar para a aba; sem rede, falha rápido e vale o que está neste aparelho.
+ */
+export function useCadernoLeitura(cadernoId: string | undefined) {
+  return useQuery({
+    queryKey: ["caderno_leitura", cadernoId],
+    enabled: !!cadernoId,
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+    networkMode: "always",
+    queryFn: async (): Promise<{ pagina: number; em: number }> => {
+      const { data, error } = await supabase
+        .from("cadernos")
+        .select("leitura_pagina, leitura_em")
+        .eq("id", cadernoId!)
+        .abortSignal(AbortSignal.timeout(4000))
+        .maybeSingle();
+      if (error) throw error;
+      return { pagina: data?.leitura_pagina ?? 0, em: data?.leitura_em ? Date.parse(data.leitura_em) : 0 };
+    },
+  });
+}
+
+/** Se falhar, tudo bem: a página fica neste aparelho e sobe na próxima vez que o caderno abrir. */
+export async function salvarCadernoLeitura(cadernoId: string, pagina: number, em: number) {
+  await supabase
+    .from("cadernos")
+    .update({ leitura_pagina: pagina, leitura_em: new Date(em).toISOString() })
+    .eq("id", cadernoId);
+}
+
 export function useCadernoGrifos(cadernoId: string | undefined) {
   return useQuery({
     queryKey: ["caderno_grifos", cadernoId],
