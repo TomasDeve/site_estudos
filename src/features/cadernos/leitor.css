@@ -146,8 +146,32 @@
 .cad td { border: 1px solid #2f4a6b; padding: 0.35em 0.6em; vertical-align: top; }
 /* fórmulas longas (=SOMASE(A2:A5;"furto";B2:B5)) quebram dentro da célula em vez de alargar a página no celular */
 .cad td, .cad th { overflow-wrap: anywhere; }
+/* a 1ª coluna traz o nome da coisa: não pode sair cortado no meio ("In-tr-an-et") */
+.cad td:first-child, .cad th:first-child { overflow-wrap: break-word; }
 @media (max-width: 480px) {
   .cad th, .cad td { padding: 0.3em 0.4em; }
+  /* tabela só de termos curtos continua tabela, com a letra limitada pela tela para nenhuma palavra partir */
+  .cad table.curtas { font-size: min(0.82em, 3.55vw); }
+  .cad table.curtas td, .cad table.curtas th { overflow-wrap: break-word; }
+  /* duas colunas: a 1ª tem largura garantida e, com a letra grande, não espreme a 2ª */
+  .cad table.regra:not(.curtas):not(:has(th:nth-child(3))) :is(td, th):first-child { overflow-wrap: anywhere; min-width: 8em; }
+  /* tabela de texto: a 1ª coluna vira faixa em cima da linha e as outras dividem a largura toda.
+     Com a letra grande as duas colunas não cabem e passam a ficar uma embaixo da outra (auto-fit) */
+  .cad table.regra.inteira:has(th:nth-child(3)), .cad table.regra:not(.curtas):has(th:nth-child(3)), .cad table.pega-t {
+    display: block; font-size: 0.86em;
+    & thead, & tbody { display: block; }
+    & tr:not(.pgm) { display: grid; grid-template-columns: var(--cols, repeat(auto-fit, minmax(min(100%, 8.6em), 1fr))); gap: 1px; background: #2f4a6b; border: 1px solid #2f4a6b; margin-top: -1px; }
+    & tr:not(.pgm) > :is(td, th) { border: 0; white-space: normal; }
+    & tbody tr:not(.pgm) > td { background: #131f33; }
+    & tr:not(.pgm) > :first-child, & tr:not(.pgm) > :nth-child(4) { grid-column: 1 / -1; }
+    & tbody tr:not(.pgm) > td:first-child { background: #1b3152; color: #fff; border-left: 4px solid var(--c, #2f63a8); }
+  }
+  .cad table.regra:not(.pega-t) tbody tr:not(.pgm) > td:first-child { font-weight: 700; }
+  /* funções do Excel: a fórmula ganha a linha inteira, para não partir no meio */
+  .cad table.regra:has(tr.sep) { --cols: minmax(0, 1fr); }
+  /* pegadinhas: a frase em cima; embaixo, gabarito e "o certo" */
+  .cad table.pega-t { --cols: 5.4em minmax(0, 1fr); }
+  .cad table.pega-t tbody tr:not(.pgm) > td { min-height: 2.3em; align-content: center; }
 }
 .cad tbody tr:nth-child(even) td { background: rgb(255 255 255 / 0.025); }
 .cad td:first-child { font-weight: 600; }
@@ -170,7 +194,12 @@
 .cad table.pega-t tbody tr:not(.vista):not(.pgm) td:nth-child(n + 2)::after { content: ""; position: absolute; inset: 3px; border-radius: 4px;
   background: var(--postit); }
 .cad table.pega-t tbody tr.vista td.cu { color: var(--amar); }
-/* no celular a coluna do gabarito (11% no PDF) não cabe "ERRADO": redistribui as larguras */
+/* na tela estreita a coluna do gabarito (11% no PDF) não cabe "ERRADO" e a última letra vazava do post-it: redistribui */
+@media (max-width: 1100px) {
+  .cad table.pega-t col:nth-child(1) { width: 52% !important; }
+  .cad table.pega-t col:nth-child(2) { width: 19% !important; }
+  .cad table.pega-t col:nth-child(3) { width: 29% !important; }
+}
 @media (max-width: 600px) {
   .cad table.pega-t col:nth-child(1) { width: 47% !important; }
   .cad table.pega-t col:nth-child(2) { width: 23% !important; }
