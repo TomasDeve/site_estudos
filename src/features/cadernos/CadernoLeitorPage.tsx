@@ -17,13 +17,13 @@ import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
 import { ancoraDe, apagarGrifo, desenharGrifo, grifosDesenhados, type Ancora } from "./ancoras";
-import { acertou, pintarQuestao, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
+import { acertou, pintarQuestao, prepararQuestoes, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
 import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
 
 /**
  * Caderno no site: o caderno impresso (mesmo conteúdo e mesmas páginas do PDF) para ler, grifar,
- * anotar e responder as questões. Fundo escuro; a resposta fica coberta até ele marcar uma letra
- * (nos exemplos resolvidos, que não se respondem, até ele tocar na tampa).
+ * anotar e responder as questões (as dos exemplos resolvidos também). Fundo escuro; a resposta fica
+ * coberta até ele escolher uma letra e tocar em "Responder".
  */
 
 const CORES = [
@@ -151,9 +151,10 @@ export function CadernoLeitorPage() {
   // conteúdo montado → liga tudo
   useLayoutEffect(() => {
     if (conteudo?.html && raizRef.current) {
+      prepararQuestoes(raizRef.current);
       arrumarViradas(raizRef.current);
       trechosRef.current = mapearPaginas(raizRef.current);
-      setTotalQuestoes(raizRef.current.querySelectorAll(".q[data-q]:not(.exr)").length);
+      setTotalQuestoes(raizRef.current.querySelectorAll(".q[data-q]").length);
       setPronto(true);
     }
   }, [conteudo?.html]);
@@ -457,7 +458,7 @@ export function CadernoLeitorPage() {
     const raiz = raizRef.current;
     if (!pronto || !raiz || !respostas) return;
     const mapa = new Map(respostas.map((r) => [r.questao, r]));
-    raiz.querySelectorAll<HTMLElement>(".q[data-q]:not(.exr)").forEach((q) => pintarQuestao(raiz, q, mapa.get(q.dataset.q!)));
+    raiz.querySelectorAll<HTMLElement>(".q[data-q]").forEach((q) => pintarQuestao(raiz, q, mapa.get(q.dataset.q!)));
   }, [pronto, respostas]);
 
   // página atual pela rolagem (última marca "pág. N" que já passou do topo)
@@ -532,7 +533,7 @@ export function CadernoLeitorPage() {
   const salvarResposta = rm.salvar.mutate;
   const apagarResposta = rm.refazer.mutate;
 
-  // toques no caderno: responder, riscar, refazer, espiar a resposta, abrir um grifo, sumário
+  // toques no caderno: escolher, responder, riscar, refazer, espiar a resposta, abrir um grifo, sumário
   useEffect(() => {
     const raiz = raizRef.current;
     if (!pronto || !raiz) return;
@@ -570,8 +571,16 @@ export function CadernoLeitorPage() {
         return;
       }
       const alt = alvo.closest<HTMLElement>("[data-l]");
-      if (alt && q && !q.classList.contains("exr") && !atual?.letra && !alt.classList.contains("riscada")) {
-        const letra = alt.dataset.l!;
+      if (alt && q && !atual?.letra && !alt.classList.contains("riscada")) {
+        // só escolhe: dá para trocar, desmarcar (tocando de novo) ou riscar antes de responder
+        if (q.dataset.escolha === alt.dataset.l) delete q.dataset.escolha;
+        else q.dataset.escolha = alt.dataset.l;
+        pintarQuestao(raiz!, q, atual);
+        return;
+      }
+      if (alvo.closest(".responder") && q) {
+        const letra = q.dataset.escolha;
+        if (!letra || atual?.letra) return;
         const r = {
           questao: chave,
           letra,

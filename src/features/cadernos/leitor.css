@@ -248,10 +248,11 @@
 .cad .q .alts li { position: relative; padding: 0.5em 2.9em 0.5em 0.7em; margin: 0 0 0.4em; border: 1px solid #2c4769; border-radius: 9px; line-height: 1.45; }
 .cad .q .alts li:last-child { margin-bottom: 0; }
 .cad .q .alts b { color: var(--azul); margin-right: 0.15em; }
-.cad .q:not(.exr):not(.respondida) .alts li[data-l] { cursor: pointer; transition: background-color 0.12s, border-color 0.12s; }
-.cad .q:not(.exr):not(.respondida) .alts li[data-l]:hover { background: rgb(255 255 255 / 0.05); border-color: #3d5f8a; }
+.cad .q:not(.respondida) .alts li[data-l] { cursor: pointer; transition: background-color 0.12s, border-color 0.12s; }
+.cad .q:not(.respondida) .alts li[data-l]:not(.escolhida):hover { background: rgb(255 255 255 / 0.05); border-color: #3d5f8a; }
 .cad .q .alts li.riscada { color: #7d8ea5; text-decoration: line-through; text-decoration-color: rgb(242 120 109 / 0.7); text-decoration-thickness: 2px; cursor: default !important; }
 .cad .q .alts li.riscada b { color: #7d8ea5; }
+.cad .q .alts li.escolhida { border-color: var(--azul); background: rgb(127 177 245 / 0.14); font-weight: 600; }
 .cad .q .alts li.certa { border-color: var(--verde); background: var(--verde-bg); }
 .cad .q .alts li.certa b { color: var(--verde); }
 .cad .q .alts li.errada { border-color: var(--verm); background: var(--verm-bg); }
@@ -269,6 +270,12 @@
 .cad .refazer { margin-left: 0.2em; font-size: 0.72em; font-weight: 700; color: var(--azul); border: 1px solid #34527a; border-radius: 999px;
   padding: 0.1em 0.6em; background: transparent; cursor: pointer; }
 .cad .refazer:hover { border-color: var(--azul); }
+.cad .ceb.escolhida { border-color: var(--azul); background: rgb(127 177 245 / 0.2); }
+.cad .responder { display: block; margin: 0.75em 0 0 auto; padding: 0.55em 1.5em; border: 1px solid transparent; border-radius: 9px; font-size: 0.9em;
+  font-weight: 700; color: #fff; background: var(--azul-forte); cursor: pointer; transition: background-color 0.12s, opacity 0.12s; }
+.cad .responder:hover:not(:disabled) { filter: brightness(1.12); }
+.cad .responder:disabled { background: transparent; border-color: #34527a; color: var(--muted); opacity: 0.7; cursor: default; }
+.cad .q.respondida .responder { display: none; }
 .cad .ceb { font-size: 0.8em; font-weight: 800; letter-spacing: 0.05em; border: 1px solid #34527a; border-radius: 8px; padding: 0.3em 0.9em; margin-right: 0.5em; color: var(--azul); background: transparent; cursor: pointer; }
 
 /* resposta: coberta como post-it até responder (ou tocar para ver) */
