@@ -2,7 +2,7 @@ import "./lei.css";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Check, Headphones, Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Headphones, ListChecks, Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
 import {
   salvarLeiLeitura,
   useLeiAudios,
@@ -14,10 +14,12 @@ import {
   type BlocoLei,
   type LeituraSalva,
 } from "@/api/leiSeca";
+import { useBateriaDaLei } from "@/api/baterias";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { useGrifar } from "@/features/cadernos/useGrifar";
+import { acertou, estaResolvida } from "@/features/conteudos/questaoModelo";
 import type { LeiLeitura } from "@/types/db";
 import { alternar, audioAgora, definirProximo, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
 import { RemissaoLei } from "./RemissaoLei";
@@ -128,6 +130,31 @@ export function LeiLeitorPage() {
       lista={lista}
       temAudio={!!audios?.has(bloco.id)}
     />
+  );
+}
+
+/** Atalho para as questões que se fazem depois de ler este bloco (só aparece quando há). */
+function QuestoesDaLei({ blocoId }: { blocoId: string }) {
+  const { data: b } = useBateriaDaLei(blocoId);
+  if (!b?.questoes.length) return null;
+  const total = b.questoes.length;
+  const feitas = b.questoes.filter((q) => estaResolvida(q));
+  const certas = feitas.filter((q) => acertou(q)).length;
+  return (
+    <Link
+      to={`/baterias/${b.id}`}
+      state={{ daLei: true }}
+      className="mt-3 flex items-center gap-3 rounded-xl border border-gold/50 bg-gold/10 px-3.5 py-3 transition-colors hover:bg-gold/15"
+    >
+      <ListChecks className="size-5 shrink-0 text-gold" aria-hidden />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-bold leading-snug text-txt">Questões: {b.nome.replace(/^[^·]*·\s*/, "")}</span>
+        <span className="mt-0.5 block text-xs text-dim">
+          {feitas.length ? `${feitas.length} de ${total} feitas · ${certas} ${certas === 1 ? "certa" : "certas"}` : `${total} questões`}
+        </span>
+      </span>
+      <ArrowRight className="size-4 shrink-0 text-gold" aria-hidden />
+    </Link>
   );
 }
 
@@ -695,6 +722,7 @@ function Leitor({
               ))}
           </p>
         )}
+        <QuestoesDaLei blocoId={bloco.id} />
         <Button className="mt-3 w-full !h-auto min-h-11 py-2" onClick={concluir}>
           <span className="min-w-0 text-balance">
             {completo ? "" : proximo ? "Concluir e ir para: " : "Concluir"}

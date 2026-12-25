@@ -64,6 +64,31 @@ export function useQuestoesDaBateria(bateriaId: string | undefined) {
   });
 }
 
+/** A bateria que se faz depois de ler um bloco da Lei seca, com o placar dela. */
+export function useBateriaDaLei(blocoId: string) {
+  return useQuery({
+    queryKey: ["topico_questoes", "bateria-da-lei", blocoId],
+    staleTime: 0,
+    queryFn: async () => {
+      const { data: b, error } = await supabase
+        .from("baterias")
+        .select("id, nome")
+        .eq("lei_bloco_id", blocoId)
+        .order("created_at")
+        .limit(1)
+        .maybeSingle();
+      if (error) throw error;
+      if (!b) return null;
+      const { data, error: erro } = await supabase
+        .from("topico_questoes")
+        .select("resposta,resposta_letra,tipo,gabarito,gabarito_letra,respondida_em")
+        .eq("bateria_id", b.id);
+      if (erro) throw erro;
+      return { ...b, questoes: data as Pick<TopicoQuestao, "resposta" | "resposta_letra" | "tipo" | "gabarito" | "gabarito_letra" | "respondida_em">[] };
+    },
+  });
+}
+
 /** Limpa as respostas de toda a bateria, para resolver a prova de novo. */
 export function useZerarBateria() {
   const qc = useQueryClient();

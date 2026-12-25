@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ArrowLeft, ChevronRight, Flag, ListChecks, Printer, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import type { Bateria, TopicoQuestao } from "@/types/db";
@@ -248,6 +248,8 @@ function ItemBateria({
 /** Uma bateria aberta: a correção pelo número da prova e a folha para imprimir. */
 function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBateria }) {
   const navigate = useNavigate();
+  // aberta pelo fim de uma leitura da Lei seca: o voltar leva de novo para a lei
+  const veioDaLei = !!(useLocation().state as { daLei?: boolean } | null)?.daLei;
   const { data: baterias, isLoading: carregandoBaterias } = useBaterias();
   const { data: questoes, isLoading: carregandoQuestoes } = useQuestoesDaBateria(bateriaId);
   const { data: topicos, isLoading: carregandoTopicos } = useTopicos();
@@ -375,7 +377,7 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
 
   // Volta para a seção da prova (um simulado aberto por um link antigo de /baterias vai para /simulados).
   const secao = SECAO[bateria?.tipo ?? tipo];
-  const irParaLista = () => navigate(secao.base);
+  const irParaLista = () => (veioDaLei ? navigate(-1) : navigate(secao.base));
 
   if (!bateria) {
     return (

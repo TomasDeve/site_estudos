@@ -155,6 +155,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          lei_bloco_id: string | null
           nome: string
           origem: string | null
           tipo: "bateria" | "simulado"
@@ -163,6 +164,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          lei_bloco_id?: string | null
           nome: string
           origem?: string | null
           tipo?: "bateria" | "simulado"
@@ -171,6 +173,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          lei_bloco_id?: string | null
           nome?: string
           origem?: string | null
           tipo?: "bateria" | "simulado"
