@@ -1,0 +1,132 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 50000, "f": "convenções, tratados e regras de direito internacional",
+      "t": "Convenções, tratados e regras internacionais", "s": "Imunidade de diplomatas e cônsules",
+      "r": "A regra é: crime cometido no Brasil, lei brasileira. Mas um **tratado** pode abrir exceção. Por isso se diz que a nossa territorialidade é **temperada** (ou mitigada).",
+      "c": [
+        { "t": "Diplomata estrangeiro", "e": "Convenção de Viena de 1961", "i": ["Não responde aqui por **nenhum crime**, nem fora do serviço", "Vale também para a **família** que vive com ele e não é brasileira", "Pode ser processado no **país dele**"] },
+        { "t": "Cônsul estrangeiro", "e": "Convenção de Viena de 1963", "i": ["Só tem imunidade nos atos **da função**", "Crime **fora da função**: responde aqui"] }
+      ],
+      "x": "Numa briga de trânsito em Brasília, um diplomata estrangeiro agride o outro motorista: não é processado aqui. Se fosse um cônsul, **seria**.",
+      "a": "Embaixada estrangeira no Brasil **é território brasileiro**. Quem comete crime lá dentro e não tem imunidade responde pela lei brasileira.",
+      "l": [
+        { "n": "Convenção sobre Relações Diplomáticas (Decreto 56.435/1965), art. 31 · Estado acreditado = país que recebe o diplomata", "itens": [
+          ["txt", "", "1. O agente diplomático gozará de imunidade de jurisdição penal do Estado acreditado. [...]"],
+          ["txt", "", "4. A imunidade de jurisdição de um agente diplomático no Estado acreditado não o isenta da jurisdição do Estado acreditante."]
+        ] },
+        { "n": "Convenção sobre Relações Consulares (Decreto 61.078/1967), art. 43", "itens": [
+          ["txt", "", "1. Os funcionários consulares e os empregados consulares não estão sujeitos à Jurisdição das autoridades judiciárias e administrativas do Estado receptor pelos atos realizados no exercício das funções consulares."]
+        ] }
+      ]
+    },
+    {
+      "b": 70100, "f": "inciso I",
+      "t": "Inciso I deste artigo", "s": "Extraterritorialidade incondicionada",
+      "r": "São os crimes que atingem **interesses maiores do Brasil**. A lei brasileira vale **sem nenhuma condição**, mesmo que o agente já tenha sido absolvido ou condenado lá fora.",
+      "c": [
+        { "t": "Presidente da República", "e": "alínea a", "i": ["Crime contra a **vida** ou a **liberdade** dele"] },
+        { "t": "Patrimônio e fé pública", "e": "alínea b", "i": ["Da União, dos estados, do DF, dos territórios e dos municípios", "Também de **empresa pública, sociedade de economia mista, autarquia e fundação pública**"] },
+        { "t": "Administração pública", "e": "alínea c", "i": ["Só se o agente **está a serviço** dela", "Ex.: servidor de consulado do Brasil que cobra propina"] },
+        { "t": "Genocídio", "e": "alínea d", "i": ["Só se o agente é **brasileiro** ou **domiciliado no Brasil**"] }
+      ],
+      "x": "Fora do Brasil, um estrangeiro tenta matar o Presidente da República e é absolvido lá. Mesmo assim, **pode ser punido aqui**.",
+      "a": "Crime contra a **honra** ou o **patrimônio** do Presidente não está na lista. E a pena já cumprida lá fora **conta**: diminui a daqui (art. 8º).",
+      "l": [{ "n": "Código Penal, art. 7º, inciso I", "bloco": "cp-1-12", "art": "7", "itens": ["I"] }]
+    },
+    {
+      "b": 70110, "f": "inciso II",
+      "t": "Inciso II deste artigo", "s": "Extraterritorialidade condicionada",
+      "r": "Nestes três casos, a lei brasileira só vale se as **5 condições** deste § 2º (alíneas a até e) acontecerem **todas juntas**. Se faltar uma, ela não se aplica.",
+      "c": [
+        { "t": "Tratado", "e": "alínea a", "i": ["Crime que o Brasil **se obrigou a reprimir** por tratado ou convenção", "Ex.: tráfico de pessoas"] },
+        { "t": "Brasileiro", "e": "alínea b", "i": ["Crime praticado **por** brasileiro", "Ex.: brasileiro que rouba em Portugal"] },
+        { "t": "Avião ou navio privado", "e": "alínea c", "i": ["Aeronave ou embarcação **brasileira**, em **território estrangeiro**", "E o crime **não foi julgado** lá"] }
+      ],
+      "x": "Um brasileiro comete roubo em Portugal e volta para o Recife. Se ainda não foi julgado lá, **pode ser punido aqui**. Se já cumpriu a pena lá, **não pode**.",
+      "a": "\"Concurso\" de condições quer dizer **todas ao mesmo tempo**. \"Uma das condições\" está errado.",
+      "l": [{ "n": "Código Penal, art. 7º, inciso II", "bloco": "cp-1-12", "art": "7", "itens": ["II"] }]
+    },
+    {
+      "b": 70140, "f": "a lei brasileira autoriza a extradição",
+      "t": "Art. 82 da Lei de Migração", "s": "Crimes que permitem extradição",
+      "r": "Extradição é **entregar uma pessoa a outro país** para ela ser processada ou cumprir pena. A lei que diz quando isso é proibido é a Lei 13.445/2017. Aqui, só importa saber se **aquele tipo de crime** permitiria a entrega.",
+      "c": [
+        { "t": "Permite", "i": ["É crime **no Brasil e no outro país**", "A pena de prisão no Brasil **não é inferior a 2 anos**"] },
+        { "t": "Não permite", "i": ["Crime **político** ou **de opinião**", "Pena de prisão no Brasil **inferior a 2 anos**"] }
+      ],
+      "x": "Um brasileiro comete injúria simples no exterior. A pena aqui é de no máximo 6 meses, então falta esta condição: a lei brasileira **não se aplica**.",
+      "a": "A condição olha o **crime**, não a pessoa. O brasileiro **nato** não pode ser extraditado (CF, art. 5º, LI), mas pode ser **punido aqui** pelo que fez lá fora.",
+      "l": [
+        { "n": "Lei 13.445/2017 (Lei de Migração), art. 82", "itens": [
+          ["art", "", "Não se concederá a extradição quando:"],
+          ["inc", "I", "o indivíduo cuja extradição é solicitada ao Brasil for brasileiro nato;"],
+          ["inc", "II", "o fato que motivar o pedido não for considerado crime no Brasil ou no Estado requerente;"],
+          ["inc", "III", "o Brasil for competente, segundo suas leis, para julgar o crime imputado ao extraditando;"],
+          ["inc", "IV", "a lei brasileira impuser ao crime pena de prisão inferior a 2 (dois) anos;"],
+          ["inc", "V", "o extraditando estiver respondendo a processo ou já houver sido condenado ou absolvido no Brasil pelo mesmo fato em que se fundar o pedido;"],
+          ["inc", "VI", "a punibilidade estiver extinta pela prescrição, segundo a lei brasileira ou a do Estado requerente;"],
+          ["inc", "VII", "o fato constituir crime político ou de opinião;"],
+          ["inc", "VIII", "o extraditando tiver de responder, no Estado requerente, perante tribunal ou juízo de exceção; ou"],
+          ["inc", "IX", "o extraditando for beneficiário de refúgio, nos termos da Lei nº 9.474, de 22 de julho de 1997, ou de asilo territorial."]
+        ] },
+        { "n": "Constituição Federal, art. 5º, LI", "bloco": "cf-5-xxxvii-lxvii", "art": "5", "itens": ["LI"] }
+      ]
+    },
+    {
+      "b": 70170, "f": "parágrafo anterior",
+      "t": "Parágrafo anterior = § 2º", "s": "Extraterritorialidade hipercondicionada",
+      "r": "É o crime de **estrangeiro contra brasileiro**, fora do Brasil. É o caso mais exigente: precisa das **5 condições do § 2º** e de **mais 2** deste § 3º, todas juntas.",
+      "c": [
+        { "t": "As 5 do § 2º", "e": "alíneas a até e", "i": ["O agente **entrou no Brasil**", "O fato é crime **também lá**", "O crime **permite extradição**", "**Não foi absolvido** nem **cumpriu a pena** lá", "**Não foi perdoado** lá, e ainda pode ser punido"] },
+        { "t": "Mais as 2 do § 3º", "e": "alíneas a e b", "i": ["A extradição **não foi pedida** ou **foi negada**", "O **Ministro da Justiça** fez a requisição"] }
+      ],
+      "x": "Fora do Brasil, um estrangeiro mata um turista brasileiro e depois vem morar no Recife. Só pode ser punido aqui com as **7 condições** cumpridas.",
+      "a": "Olhe quem é o brasileiro. **Vítima**: § 3º, com requisição do Ministro. **Autor**: inciso II, b, sem requisição.",
+      "l": [{ "n": "Código Penal, art. 7º", "bloco": "cp-1-12", "art": "7", "itens": ["§ 2º"] }]
+    },
+    {
+      "b": 90040, "f": "inciso I",
+      "t": "Inciso I deste artigo", "s": "Reparação do dano e efeitos civis",
+      "r": "É usar no Brasil a condenação de outro país para a vítima **receber o que lhe devem**. Como o interesse é particular, a parte interessada **precisa pedir**.",
+      "c": [
+        { "t": "Para que serve", "e": "inciso I", "i": ["**Reparar o dano**: pagar o prejuízo", "**Restituir**: devolver o que tirou", "Outros efeitos **civis**"] },
+        { "t": "O que precisa", "e": "parágrafo único, a", "i": ["**Pedido da parte interessada**", "Homologação pelo **STJ**, que é confirmar a sentença de fora para ela valer aqui"] }
+      ],
+      "x": "Alguém é condenado em outro país por um golpe e tem bens no Recife. A vítima pede a homologação para **cobrar o prejuízo** aqui.",
+      "a": "Quem homologa sentença estrangeira é o **STJ**, não o STF.",
+      "l": [
+        { "n": "Código Penal, art. 9º, inciso I", "bloco": "cp-1-12", "art": "9", "itens": ["I"] },
+        { "n": "Constituição Federal, art. 105, I (o que cabe ao STJ processar e julgar)", "bloco": "cf-104-110", "art": "105", "itens": ["i)"] }
+      ]
+    },
+    {
+      "b": 90050, "f": "outros efeitos",
+      "t": "Outros efeitos = inciso II", "s": "Medida de segurança",
+      "r": "Sobrou só o **inciso II**: sujeitar o condenado a **medida de segurança**. É a internação ou o tratamento, no lugar da prisão, de quem cometeu o fato por causa de **doença mental**.",
+      "c": [
+        { "t": "Com tratado de extradição", "i": ["O tratado com o país que condenou **já permite** a homologação"] },
+        { "t": "Sem tratado", "i": ["Precisa de **requisição do Ministro da Justiça**"] }
+      ],
+      "x": "A Justiça de outro país manda internar uma pessoa, que depois vem morar no Brasil. Se não há tratado de extradição com esse país, só com a **requisição do Ministro**.",
+      "a": "Não troque: efeitos **civis** → pedido da parte. **Medida de segurança** → tratado ou Ministro da Justiça.",
+      "l": [{ "n": "Código Penal, art. 9º, inciso II", "bloco": "cp-1-12", "art": "9", "itens": ["II"] }]
+    },
+    {
+      "b": 120000, "f": "lei especial",
+      "t": "Lei especial", "s": "Crimes fora do Código Penal",
+      "r": "É a lei que cria crimes **fora do Código**, como a de Drogas e o Estatuto do Desarmamento. As regras gerais do Código valem para ela, **menos no ponto em que ela diz diferente**.",
+      "c": [
+        { "t": "A lei especial não diz nada", "i": ["Vale o **Código Penal**", "Ex.: o tempo do crime, no tráfico, é o do art. 4º"] },
+        { "t": "A lei especial diz diferente", "i": ["Vale a **lei especial**", "Ex.: a tentativa de contravenção não é punida"] }
+      ],
+      "x": "O Código alcança crimes cometidos **fora do Brasil** (art. 7º). Já a Lei das Contravenções Penais só vale para a contravenção praticada **aqui**. Para as contravenções, vale a regra dela.",
+      "a": "A lei especial não afasta o Código **inteiro**: só a regra que ela trata de outro jeito.",
+      "l": [
+        { "n": "Lei das Contravenções Penais, art. 2º", "bloco": "cp-licp1-1_lcp1-17", "art": "lcp:2", "itens": ["caput"] },
+        { "n": "Lei das Contravenções Penais, art. 4º", "bloco": "cp-licp1-1_lcp1-17", "art": "lcp:4", "itens": ["caput"] }
+      ]
+    }
+  ]
+}

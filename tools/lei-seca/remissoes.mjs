@@ -2,7 +2,8 @@
 // citados (nada é redigitado) e grava em lei_blocos.remissoes.
 //   node tools/lei-seca/remissoes.mjs <bloco> [--ver]     (--ver só confere e mostra)
 // b = data-b do trecho; f = pedaço exato do trecho depois do qual entra o (!); l.itens = "caput",
-// "§ 4º"… do artigo citado, ou o próprio texto quando a lei não está no site.
+// "§ 4º", "II", "a)"… do artigo citado, ou o próprio texto quando a lei não está no site. Em bloco que
+// junta duas leis, art leva a sigla: "lcp:2".
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,16 +26,17 @@ async function bloco(k) {
   }
   return cache.get(k);
 }
-/** O dispositivo e o que está dentro dele (incisos, alíneas, pena), até o próximo parágrafo ou rubrica. */
+const NIVEL = { rub: 0, art: 1, par: 1, txt: 1, inc: 2, pena: 2, ali: 3, ite: 4 };
+/** O dispositivo e o que está dentro dele: do parágrafo, os incisos e a pena; do inciso, as alíneas. */
 async function buscar({ bloco: k, art, itens }) {
-  const a = (await bloco(k)).filter((x) => x.n === art);
+  const a = (await bloco(k)).filter((x) => (art.includes(":") ? `${x.f}:${x.n}` : x.n) === art);
   if (!a.length) throw new Error(`${k}: art. ${art} não existe`);
   const it = a.flatMap((x) => x.it);
   return itens.flatMap((alvo) => {
     const i = it.findIndex(([tipo, rot]) => (alvo === "caput" ? tipo === "art" : rot === alvo));
     if (i < 0) throw new Error(`${k} art. ${art}: não achei "${alvo}"`);
     let j = i + 1;
-    while (j < it.length && !["par", "rub", "art", "txt"].includes(it[j][0])) j++;
+    while (j < it.length && NIVEL[it[j][0]] > NIVEL[it[i][0]]) j++;
     return it.slice(i, j).map(([tipo, rot, texto]) => [tipo, rot, texto]);
   });
 }
