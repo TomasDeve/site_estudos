@@ -1,0 +1,223 @@
+/**
+ * Texto de lei da seção Lei seca: vira o HTML do leitor (os grifos mexem direto no DOM, como nos
+ * cadernos) e dá as contas de progresso. Cada trecho tem um número fixo (data-b): artigo × 10000 +
+ * posição no artigo × 10, e a observação do trecho soma 5. Os números crescem na ordem da tela (os
+ * grifos dependem disso) e corrigir um artigo no banco não desloca os grifos dos outros.
+ */
+
+/** Dispositivo: [tipo, rótulo, texto, extras]. */
+export type ItemLei = [
+  tipo: "art" | "par" | "inc" | "ali" | "ite" | "pena" | "rub" | "txt",
+  rotulo: string,
+  texto: string,
+  extra?: {
+    /** lei de 2025 ou 2026 que criou (i = 1) ou mudou (i = 0) o trecho */
+    n?: string;
+    i?: 0 | 1;
+    /** quantas questões reais do banco citam este trecho (só quando 3 ou mais) */
+    q?: number;
+    /** observação: decisão do STF que muda a leitura do texto */
+    o?: string;
+  },
+];
+
+export interface ArtigoLei {
+  /** número: "121", "147-A" */
+  n: string;
+  /** título curto do artigo */
+  r: string;
+  it: ItemLei[];
+  /** de que lei é, quando o bloco junta mais de uma (LICP e LCP) */
+  f?: string;
+  /** títulos e capítulos que começam neste artigo: [rótulo, nome] */
+  c?: [string, string][];
+  /** quantas questões reais do banco citam o artigo */
+  q?: number;
+  /** o artigo inteiro veio de uma lei de 2025 ou 2026: [lei, 1 = criou, 0 = mudou] */
+  nv?: [string, 0 | 1];
+  /** pedaço de um artigo longo: "XXXVII a LXVII" */
+  p?: string;
+  /** continuação: o caput está no bloco anterior */
+  cont?: 1;
+}
+
+export interface IndiceArtigo {
+  n: string;
+  r: string;
+  q?: number;
+  f?: string;
+}
+
+const PALAVRAS_POR_MINUTO = 170;
+/** A partir de quantas questões o número aparece ao lado do artigo. */
+const MINIMO_QUESTOES = 3;
+
+const SIGLAS: Record<string, string> = {
+  cf: "CF",
+  cp: "CP",
+  cpp: "CPP",
+  licp: "LICP",
+  lcp: "LCP",
+  l8069: "ECA",
+  l9503: "CTB",
+  cepe: "CE-PE",
+};
+
+export function siglaDaLei(lei: string, nome: string): string {
+  return SIGLAS[lei] ?? nome.replace(/\/\d{4}.*$/, "");
+}
+
+/** "9" → "9º", "8-A" → "8º-A", "147-A" → "147-A". */
+export function rotuloArtigo(n: string): string {
+  const m = n.match(/^(\d+)(.*)$/);
+  return m ? `${m[1]}${Number(m[1]) < 10 ? "º" : ""}${m[2]}` : n;
+}
+
+export function minutos(palavras: number): number {
+  return Math.max(1, Math.round(palavras / PALAVRAS_POR_MINUTO));
+}
+
+/** 75 → "1h15"; 40 → "40 min". */
+export function duracao(palavras: number): string {
+  const m = minutos(palavras);
+  if (m < 60) return `${m} min`;
+  return m % 60 === 0 ? `${m / 60}h` : `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
+}
+
+/** Artigo dentro do bloco: o número basta, menos nos blocos que juntam duas leis. */
+export function chaveArtigo(a: { n: string; f?: string }): string {
+  return a.f ? `${a.f}:${a.n}` : a.n;
+}
+
+export function palavrasDoArtigo(a: ArtigoLei): number {
+  return a.it.reduce((s, [, rot, t]) => s + t.split(/\s+/).length + (rot ? 1 : 0), 0);
+}
+
+/** Quantos artigos do bloco já foram lidos nesta volta (ignora número que não existe mais). */
+export function lidosDoBloco(indice: IndiceArtigo[], lidos: string[] | undefined): number {
+  if (!lidos?.length) return 0;
+  const s = new Set(lidos);
+  return indice.filter((a) => s.has(chaveArtigo(a))).length;
+}
+
+const simples = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+/** Procura por número ("155", "cp 155", "147-A") ou por palavras do título do artigo, sem acento. */
+export function procurarArtigos<B extends { lei: string; lei_nome: string; lei_desc: string; titulo: string; indice: IndiceArtigo[] }>(
+  blocos: B[],
+  busca: string,
+  limite = 40
+): { bloco: B; artigo: IndiceArtigo }[] {
+  const termos = simples(busca)
+    .replace(/\bart(s|igo|igos)?\b\.?/g, " ")
+    .replace(/[º°,;]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!termos.length) return [];
+  const achados: { bloco: B; artigo: IndiceArtigo; peso: number }[] = [];
+  for (const bloco of blocos) {
+    const lei = simples(`${siglaDaLei(bloco.lei, bloco.lei_nome)} ${bloco.lei} ${bloco.lei_nome} ${bloco.lei_desc}`);
+    const leiSemPonto = lei.replace(/\./g, "");
+    for (const artigo of bloco.indice) {
+      const titulo = simples(`${artigo.r} ${artigo.f ? siglaDaLei(artigo.f, artigo.f) : ""}`);
+      const n = artigo.n.toLowerCase();
+      let peso = 0;
+      const serve = termos.every((t) => {
+        if (n === t) peso += 4;
+        else if (/^\d+$/.test(t) && n.startsWith(`${t}-`)) peso += 2;
+        else if (titulo.includes(t)) peso += 2;
+        else if (lei.includes(t) || leiSemPonto.includes(t)) peso += 0;
+        else if (simples(bloco.titulo).includes(t)) peso += 1;
+        else return false;
+        return true;
+      });
+      if (serve && peso > 0) achados.push({ bloco, artigo, peso });
+    }
+  }
+  // empate: o mais cobrado primeiro
+  return achados
+    .sort((a, b) => b.peso - a.peso || (b.artigo.q ?? 0) - (a.artigo.q ?? 0))
+    .slice(0, limite)
+    .map(({ bloco, artigo }) => ({ bloco, artigo }));
+}
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Palavras que costumam virar a resposta da questão, com a cor de destaque; "Pena" em negrito. */
+function realcar(tipo: ItemLei[0], texto: string): string {
+  const t = esc(texto).replace(
+    /(?<![a-zà-ú])(salvo|exceto|ressalvad[oa]s?|vedad[oa]s?|somente|apenas|independentemente)(?![a-zà-ú])/gi,
+    '<i class="vira">$1</i>'
+  );
+  return tipo === "pena" ? t.replace(/^Penas?(?![a-z])/i, "<b>$&</b>") : t;
+}
+
+const CLASSE: Record<ItemLei[0], string> = {
+  art: "caput",
+  par: "par",
+  inc: "inc",
+  ali: "ali",
+  ite: "ite",
+  pena: "pena",
+  rub: "rub",
+  txt: "txt",
+};
+
+function rotuloItem(tipo: ItemLei[0], rot: string): string {
+  if (!rot) return "";
+  if (tipo === "inc") return `${rot} –`;
+  if (tipo === "par" && !rot.startsWith("§")) return `${rot}.`;
+  return rot;
+}
+
+const selo = ([lei, criou]: [string, 0 | 1 | undefined]) =>
+  `<span class="novo" data-nt>${criou ? "Novo" : "Mudou"} · ${esc(lei)}</span>`;
+
+const questoes = (q: number | undefined, oque: string) =>
+  q && q >= MINIMO_QUESTOES
+    ? `<span class="cai" data-nt title="${q} questões reais do seu banco citam ${oque}">★ ${q}</span>`
+    : "";
+
+function observacao(texto: string, b: number): string {
+  const m = texto.match(/^(STF[^:]{0,60}):\s*(.*)$/s);
+  const [titulo, resto] = m ? [m[1], m[2]] : ["Obs.", texto];
+  return `<p class="obs" data-b="${b}"><b>${esc(titulo)}:</b> ${esc(resto)}</p>`;
+}
+
+/** Um bloco inteiro em HTML. A sigla da lei só aparece no artigo quando o bloco junta mais de uma. */
+export function htmlDoBloco(artigos: ArtigoLei[]): string {
+  return artigos
+    .map((a, i) => {
+      const base = (i + 1) * 10_000;
+      const chave = chaveArtigo(a);
+      const nome = `${a.f ? `${siglaDaLei(a.f, a.f)}, art.` : "Art."} ${rotuloArtigo(a.n)}`;
+      const caps = (a.c ?? [])
+        .map(([rot, tit]) => `<p class="cap">${rot ? `<b>${esc(rot)}</b>` : ""}${tit ? `<span>${esc(tit)}</span>` : ""}</p>`)
+        .join("");
+      const itens = a.it
+        .map(([tipo, rot, texto, x], k) => {
+          const b = base + k * 10;
+          const r = rotuloItem(tipo, rot);
+          return (
+            `<p class="${CLASSE[tipo]}" data-b="${b}">${r ? `<b class="rot">${esc(r)}</b> ` : ""}${realcar(tipo, texto)}` +
+            `${questoes(x?.q, "este trecho")}${x?.n ? selo([x.n, x.i]) : ""}</p>` +
+            (x?.o ? observacao(x.o, b + 5) : "")
+          );
+        })
+        .join("");
+      return (
+        (caps ? `<div class="caps" data-nt>${caps}</div>` : "") +
+        `<section class="artigo" data-a="${esc(chave)}">` +
+        `<header data-nt><button type="button" class="tique" aria-pressed="false" aria-label="Marcar ${esc(nome)} como lido"></button>` +
+        `<h2><b>${esc(nome)}</b>${a.p ? ` <small>${esc(a.p)}</small>` : ""} <span>${esc(a.r)}</span></h2>${questoes(a.q, "este artigo")}</header>` +
+        (a.nv ? selo(a.nv) : "") +
+        itens +
+        `</section>`
+      );
+    })
+    .join("");
+}

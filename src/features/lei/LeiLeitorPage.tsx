@@ -1,0 +1,525 @@
+import "./lei.css";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, Check, Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
+import {
+  salvarLeiLeitura,
+  useLeiBlocos,
+  useLeiGrifoMutations,
+  useLeiGrifos,
+  useLeiLeitura,
+  useLeiTexto,
+  type BlocoLei,
+  type LeituraSalva,
+} from "@/api/leiSeca";
+import { Button } from "@/components/Button";
+import { EmptyState } from "@/components/EmptyState";
+import { FullScreenSpinner } from "@/components/Spinner";
+import { useGrifar } from "@/features/cadernos/useGrifar";
+import type { LeiLeitura } from "@/types/db";
+import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, siglaDaLei, type ArtigoLei } from "./textoLei";
+import { useTelaCheia } from "./useTelaCheia";
+
+/**
+ * Leitor de um bloco de lei: ler, grifar e acompanhar. Cada artigo é dado como lido sozinho, pelo
+ * tempo que ficou na tela (ou tocando no círculo), e a leitura reabre no trecho em que parou.
+ */
+
+const FONTE_MIN = 13;
+const FONTE_MAX = 23;
+const FONTE_PADRAO = 16;
+const CHAVE_FONTE = "lei.fonte";
+/** Ritmo máximo de quem está lendo de verdade: mais rápido que isso é só rolagem. */
+const PALAVRAS_POR_SEGUNDO = 8;
+/** Sem tocar na tela por esse tempo, a leitura para de contar. */
+const PARADO_MS = 120_000;
+
+function lerFonte(): number {
+  try {
+    const v = Number(localStorage.getItem(CHAVE_FONTE));
+    return v >= FONTE_MIN && v <= FONTE_MAX ? v : FONTE_PADRAO;
+  } catch {
+    return FONTE_PADRAO;
+  }
+}
+
+function lerLocal(id: string): LeituraSalva | null {
+  try {
+    const l = JSON.parse(localStorage.getItem(`lei.leitura.${id}`) ?? "null") as LeituraSalva | null;
+    return l && Array.isArray(l.lidos) ? l : null;
+  } catch {
+    return null;
+  }
+}
+
+function gravarLocal(l: LeituraSalva) {
+  try {
+    localStorage.setItem(`lei.leitura.${l.bloco_id}`, JSON.stringify(l));
+  } catch {
+    /* sem localStorage */
+  }
+}
+
+const hora = (l: { atualizado_em: string } | null | undefined) => (l ? Date.parse(l.atualizado_em) || 0 : 0);
+
+// O texto entra uma vez só; grifos e ✓ mexem direto no DOM (ver ancoras.ts).
+const Texto = memo(function Texto({
+  html,
+  fonte,
+  raizRef,
+}: {
+  html: string;
+  fonte: number;
+  raizRef: RefObject<HTMLDivElement | null>;
+}) {
+  // o objeto precisa ser o mesmo: com um novo, o React remonta o HTML ao mudar a letra e apaga os grifos
+  const conteudo = useMemo(() => ({ __html: html }), [html]);
+  return <div ref={raizRef} className="lei" style={{ fontSize: fonte }} dangerouslySetInnerHTML={conteudo} />;
+});
+
+export function LeiLeitorPage() {
+  const { blocoId, concursoId } = useParams();
+  const { data: blocos, isLoading: l1 } = useLeiBlocos();
+  const { data: texto, isLoading: l2 } = useLeiTexto(blocoId);
+  const bloco = blocos?.find((b) => b.id === blocoId);
+
+  if (l1 || l2) return <FullScreenSpinner />;
+  if (!bloco || !texto) {
+    return <EmptyState icon="⚖️" title="Texto não encontrado" message="Volte para a Lei seca e escolha outro bloco." />;
+  }
+  return (
+    <Leitor key={bloco.id} bloco={bloco} blocos={blocos ?? []} artigos={texto.artigos} lista={`/concurso/${concursoId}/lei-seca`} />
+  );
+}
+
+function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: BlocoLei[]; artigos: ArtigoLei[]; lista: string }) {
+  const qc = useQueryClient();
+  const navegar = useNavigate();
+  const [params] = useSearchParams();
+  const { data: leitura, isFetched: leituraPronta } = useLeiLeitura(bloco.id);
+  const { data: grifos } = useLeiGrifos(bloco.id);
+  const gravar = useLeiGrifoMutations(bloco.id);
+
+  const html = useMemo(() => htmlDoBloco(artigos), [artigos]);
+  const raizRef = useRef<HTMLDivElement | null>(null);
+  const barraRef = useRef<HTMLDivElement | null>(null);
+  const [topo, setTopo] = useState({ cab: 0, barra: 56 });
+  const topoRef = useRef(topo);
+  topoRef.current = topo;
+  const linha = useCallback(() => topoRef.current.cab + topoRef.current.barra, []);
+  const [pronto, setPronto] = useState(false);
+  const [fonte, setFonte] = useState(lerFonte);
+  const [cheia, alternarCheia] = useTelaCheia(raizRef, linha);
+  const { barra, fecharGrifo, abrirGrifo } = useGrifar({ raizRef, pronto, grifos, gravar, cheia });
+
+  useLayoutEffect(() => setPronto(true), []);
+
+  // a barra do leitor gruda logo abaixo do cabeçalho do site (que só existe no celular)
+  useLayoutEffect(() => {
+    const cab = document.querySelector<HTMLElement>("header.sticky");
+    const el = barraRef.current;
+    const medir = () =>
+      setTopo({
+        cab: cab && cab.offsetParent !== null ? cab.getBoundingClientRect().height : 0,
+        barra: el?.getBoundingClientRect().height ?? 56,
+      });
+    medir();
+    const ro = new ResizeObserver(medir);
+    if (cab) ro.observe(cab);
+    if (el) ro.observe(el);
+    window.addEventListener("resize", medir);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", medir);
+    };
+  }, []);
+
+  // ---- progresso: neste aparelho na hora; no banco logo depois, para valer nos outros
+  const [estado, setEstado] = useState<LeituraSalva>(() => ({
+    bloco_id: bloco.id,
+    lidos: [],
+    voltas: 0,
+    posicao: 0,
+    concluido_em: null,
+    atualizado_em: new Date(0).toISOString(),
+  }));
+  const estadoRef = useRef(estado);
+  const envioRef = useRef<{ timer: number; enviar: () => void } | null>(null);
+  const abriuRef = useRef(false);
+
+  const adotar = useCallback((l: LeituraSalva) => {
+    estadoRef.current = l;
+    setEstado(l);
+    gravarLocal(l); // também o que veio de outro aparelho: abre no lugar certo mesmo sem internet
+  }, []);
+
+  const enviarDepois = useCallback((l: LeituraSalva) => {
+    if (envioRef.current) clearTimeout(envioRef.current.timer);
+    const enviar = () => {
+      envioRef.current = null;
+      void salvarLeiLeitura(l);
+    };
+    envioRef.current = { timer: window.setTimeout(enviar, 700), enviar };
+  }, []);
+
+  const guardar = useCallback(
+    (mud: Partial<Pick<LeituraSalva, "lidos" | "voltas" | "posicao" | "concluido_em">>) => {
+      const l = { ...estadoRef.current, ...mud, atualizado_em: new Date().toISOString() };
+      adotar(l);
+      // a lista mostra o progresso novo sem buscar de novo
+      qc.setQueryData<LeiLeitura[]>(["lei_leituras"], (x) =>
+        x ? [...x.filter((y) => y.bloco_id !== bloco.id), { ...l, user_id: "" }] : x
+      );
+      enviarDepois(l);
+    },
+    [adotar, bloco.id, enviarDepois, qc]
+  );
+
+  // saiu do texto, trocou de aplicativo ou apagou a tela antes de enviar: envia já
+  useEffect(() => {
+    const enviarJa = () => {
+      if (!envioRef.current) return;
+      clearTimeout(envioRef.current.timer);
+      envioRef.current.enviar();
+    };
+    const aoEsconder = () => {
+      if (document.visibilityState === "hidden") enviarJa();
+    };
+    document.addEventListener("visibilitychange", aoEsconder);
+    return () => {
+      document.removeEventListener("visibilitychange", aoEsconder);
+      enviarJa();
+    };
+  }, []);
+
+  const total = bloco.indice.length;
+  const lidos = lidosDoBloco(bloco.indice, estado.lidos);
+  const completo = lidos >= total;
+
+  /** Troca os artigos lidos; fechar o bloco conta uma volta, reabrir desconta. */
+  const mudarLidos = useCallback(
+    (novos: string[]) => {
+      const antes = lidosDoBloco(bloco.indice, estadoRef.current.lidos) >= bloco.indice.length;
+      const agora = lidosDoBloco(bloco.indice, novos) >= bloco.indice.length;
+      const { voltas, concluido_em } = estadoRef.current;
+      if (agora && !antes) guardar({ lidos: novos, voltas: voltas + 1, concluido_em: new Date().toISOString() });
+      else if (!agora && antes) guardar({ lidos: novos, voltas: Math.max(0, voltas - 1), concluido_em: null });
+      else guardar({ lidos: novos, concluido_em });
+    },
+    [bloco.indice, guardar]
+  );
+
+  const irAoArtigo = useCallback(
+    (chave: string, comportamento: ScrollBehavior = "smooth") => {
+      const el = raizRef.current?.querySelector<HTMLElement>(`.artigo[data-a="${CSS.escape(chave)}"]`);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - linha() - 4, behavior: comportamento });
+    },
+    [linha]
+  );
+
+  const irAoTrecho = useCallback(
+    (b: number) => {
+      const el = raizRef.current?.querySelector<HTMLElement>(`[data-b="${b}"]`);
+      if (!el) return;
+      // no primeiro trecho do artigo, mostra também o título dele
+      const alvo = el.closest(".artigo")?.querySelector("[data-b]") === el ? (el.closest(".artigo") as HTMLElement) : el;
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - linha() - 8, behavior: "instant" });
+    },
+    [linha]
+  );
+
+  // o navegador não restaura a rolagem antiga por cima do trecho salvo
+  useEffect(() => {
+    const antes = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    return () => {
+      history.scrollRestoration = antes;
+    };
+  }, []);
+
+  // ao abrir: o artigo pedido na busca (?art=), senão o trecho em que parou (o mais recente entre este
+  // aparelho e o banco). Internet ruim não segura a leitura: abre com o que está aqui.
+  const [cansou, setCansou] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setCansou(true), 1200);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (!pronto || abriuRef.current || !(leituraPronta || cansou)) return;
+    abriuRef.current = true;
+    const aqui = lerLocal(bloco.id);
+    const vale = aqui && hora(aqui) > hora(leitura) ? aqui : leitura;
+    if (vale) {
+      const { bloco_id, lidos: li, voltas, posicao, concluido_em, atualizado_em } = vale;
+      adotar({ bloco_id, lidos: li, voltas, posicao, concluido_em, atualizado_em });
+      if (vale === aqui && leituraPronta) enviarDepois(aqui); // o banco ficou para trás deste aparelho
+    }
+    const pedido = params.get("art");
+    requestAnimationFrame(() => {
+      if (pedido) irAoArtigo(pedido, "instant");
+      else if (vale && vale.posicao > 0 && lidosDoBloco(bloco.indice, vale.lidos) < bloco.indice.length) irAoTrecho(vale.posicao);
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  }, [pronto, leituraPronta, cansou, leitura, bloco, params, adotar, enviarDepois, irAoArtigo, irAoTrecho]);
+
+  // leu mais em outro aparelho (ou o banco demorou a responder): continua de lá
+  useEffect(() => {
+    if (!abriuRef.current || !leitura || hora(leitura) <= hora(estadoRef.current)) return;
+    const { bloco_id, lidos: li, voltas, posicao, concluido_em, atualizado_em } = leitura;
+    const mudou = posicao !== estadoRef.current.posicao;
+    adotar({ bloco_id, lidos: li, voltas, posicao, concluido_em, atualizado_em });
+    if (mudou && posicao > 0 && !params.get("art")) irAoTrecho(posicao);
+  }, [leitura, adotar, irAoTrecho, params]);
+
+  // o ✓ de cada artigo acompanha o progresso
+  useEffect(() => {
+    const s = new Set(estado.lidos);
+    raizRef.current?.querySelectorAll<HTMLElement>(".artigo[data-a]").forEach((el) => {
+      const lido = s.has(el.dataset.a!);
+      el.classList.toggle("lido", lido);
+      el.querySelector(".tique")?.setAttribute("aria-pressed", String(lido));
+    });
+  }, [estado.lidos, pronto]);
+
+  // trecho no alto da tela, guardado quando a rolagem descansa
+  useEffect(() => {
+    let t = 0;
+    const anotar = () => {
+      if (!abriuRef.current || !raizRef.current?.isConnected) return;
+      const y = linha() + 6;
+      for (const el of raizRef.current.querySelectorAll<HTMLElement>("[data-b]")) {
+        if (el.getBoundingClientRect().bottom <= y) continue;
+        const b = Number(el.dataset.b);
+        if (b !== estadoRef.current.posicao && (window.scrollY > 40 || estadoRef.current.posicao > 0)) guardar({ posicao: b });
+        return;
+      }
+    };
+    const rolou = () => {
+      clearTimeout(t);
+      t = window.setTimeout(anotar, 350);
+    };
+    window.addEventListener("scroll", rolou, { passive: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("scroll", rolou);
+    };
+  }, [guardar, linha]);
+
+  // dá o artigo como lido pelo tempo de tela: o tempo vai para o primeiro artigo não lido que está à
+  // vista, e o fim dele precisa ter aparecido. Rolar depressa não marca nada.
+  useEffect(() => {
+    const precisa = new Map(artigos.map((a) => [chaveArtigo(a), palavrasDoArtigo(a) / PALAVRAS_POR_SEGUNDO]));
+    const tempo = new Map<string, number>();
+    const viuFim = new Set<string>();
+    let mexeu = Date.now();
+    const tocou = () => {
+      mexeu = Date.now();
+    };
+    const iv = setInterval(() => {
+      if (!abriuRef.current || document.visibilityState !== "visible" || Date.now() - mexeu > PARADO_MS) return;
+      const s = new Set(estadoRef.current.lidos);
+      const alto = linha();
+      const baixo = window.innerHeight;
+      let resta = 1;
+      const prontos: string[] = [];
+      for (const el of raizRef.current?.querySelectorAll<HTMLElement>(".artigo[data-a]") ?? []) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < alto) continue;
+        if (r.top > baixo) break;
+        const chave = el.dataset.a!;
+        if (s.has(chave)) continue;
+        if (r.bottom <= baixo + 8) viuFim.add(chave);
+        const falta = (precisa.get(chave) ?? 0) - (tempo.get(chave) ?? 0);
+        const usa = Math.min(resta, Math.max(0, falta));
+        tempo.set(chave, (tempo.get(chave) ?? 0) + usa);
+        resta -= usa;
+        if (falta - usa <= 0 && viuFim.has(chave)) prontos.push(chave);
+        if (resta <= 0) break;
+      }
+      if (prontos.length) mudarLidos([...estadoRef.current.lidos, ...prontos]);
+    }, 1000);
+    const eventos = ["scroll", "pointerdown", "keydown", "touchmove", "wheel"] as const;
+    eventos.forEach((e) => window.addEventListener(e, tocou, { passive: true }));
+    return () => {
+      clearInterval(iv);
+      eventos.forEach((e) => window.removeEventListener(e, tocou));
+    };
+  }, [artigos, linha, mudarLidos]);
+
+  // toques no texto: ✓ do artigo e abrir um grifo
+  useEffect(() => {
+    const raiz = raizRef.current;
+    if (!raiz) return;
+    function aoClicar(e: MouseEvent) {
+      const alvo = e.target as HTMLElement;
+      const tique = alvo.closest(".tique");
+      if (tique) {
+        const chave = tique.closest<HTMLElement>(".artigo")!.dataset.a!;
+        const atuais = estadoRef.current.lidos;
+        mudarLidos(atuais.includes(chave) ? atuais.filter((x) => x !== chave) : [...atuais, chave]);
+        return;
+      }
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && raiz!.contains(sel.anchorNode)) return; // está selecionando para grifar
+      const mark = alvo.closest<HTMLElement>("mark.gr[data-h]");
+      if (mark) abrirGrifo(mark.dataset.h!);
+      else fecharGrifo();
+    }
+    raiz.addEventListener("click", aoClicar);
+    return () => raiz.removeEventListener("click", aoClicar);
+  }, [mudarLidos, abrirGrifo, fecharGrifo]);
+
+  function mudarFonte(d: number) {
+    const n = Math.max(FONTE_MIN, Math.min(FONTE_MAX, fonte + d));
+    setFonte(n);
+    try {
+      localStorage.setItem(CHAVE_FONTE, String(n));
+    } catch {
+      /* sem localStorage */
+    }
+  }
+
+  const daMateria = blocos.filter((b) => b.materia_id === bloco.materia_id);
+  const aqui = daMateria.findIndex((b) => b.id === bloco.id);
+  const anterior = daMateria[aqui - 1];
+  const proximo = daMateria[aqui + 1];
+  const s = new Set(estado.lidos);
+  const faltam = bloco.indice.filter((a) => !s.has(chaveArtigo(a)));
+  const erroAoSalvar = gravar.criar.isError || gravar.editar.isError || gravar.apagar.isError;
+
+  function concluir() {
+    if (!completo) mudarLidos(bloco.indice.map(chaveArtigo));
+    navegar(proximo ? `${lista}/${proximo.id}` : lista);
+  }
+
+  return (
+    <div className="-mt-2 md:-mt-4">
+      <div
+        ref={barraRef}
+        className="sticky z-30 -mx-4 mb-3 border-b border-line/40 bg-navy-950/90 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6"
+        style={{ top: topo.cab, paddingTop: cheia ? "calc(0.5rem + env(safe-area-inset-top))" : undefined }}
+      >
+        <div className="flex items-center gap-2">
+          <Link
+            to={lista}
+            className="flex size-9 shrink-0 items-center justify-center rounded-xl text-dim transition-colors hover:bg-navy-700/50 hover:text-txt"
+            aria-label="Voltar para a lista de leis"
+          >
+            <ArrowLeft className="size-5" />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold text-txt">{bloco.titulo}</p>
+            <p className="truncate text-[11px] text-mut">
+              {siglaDaLei(bloco.lei, bloco.lei_nome)} · {bloco.faixa}
+            </p>
+          </div>
+          <span
+            className={`shrink-0 text-xs font-bold tabular-nums ${completo ? "text-green" : "text-dim"}`}
+            title={`${lidos} de ${total} artigos lidos`}
+          >
+            {lidos}/{total}
+          </span>
+          <div className="flex shrink-0 items-center gap-1">
+            <div className="flex rounded-xl border border-line/50">
+              <button
+                type="button"
+                onClick={() => mudarFonte(-1)}
+                disabled={fonte <= FONTE_MIN}
+                className="flex h-9 w-8 cursor-pointer items-center justify-center text-dim transition-colors hover:text-txt disabled:opacity-40"
+                aria-label="Diminuir a letra"
+              >
+                <Minus className="size-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => mudarFonte(1)}
+                disabled={fonte >= FONTE_MAX}
+                className="flex h-9 w-8 cursor-pointer items-center justify-center text-dim transition-colors hover:text-txt disabled:opacity-40"
+                aria-label="Aumentar a letra"
+              >
+                <Plus className="size-4" />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={alternarCheia}
+              className="flex size-9 cursor-pointer items-center justify-center rounded-xl border border-line/50 text-dim transition-colors hover:text-txt"
+              aria-label={cheia ? "Sair da tela cheia" : "Tela cheia"}
+              title={cheia ? "Sair da tela cheia" : "Tela cheia"}
+            >
+              {cheia ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
+            </button>
+          </div>
+        </div>
+        {erroAoSalvar && (
+          <p className="mt-1.5 text-[11px] font-semibold text-red">
+            O último grifo não foi salvo (sem internet?). Ele volta ao normal quando recarregar.
+          </p>
+        )}
+        <div className="absolute inset-x-0 bottom-0 h-0.5 overflow-hidden" aria-hidden>
+          <div
+            className="h-full bg-green transition-[width] duration-500"
+            style={{ width: `${total ? (lidos / total) * 100 : 0}%` }}
+          />
+        </div>
+      </div>
+
+      <div className="folha-lei">
+        <Texto html={html} fonte={fonte} raizRef={raizRef} />
+      </div>
+
+      <div className="mx-auto mt-4 max-w-[50rem] rounded-xl border border-line/50 bg-navy-800/60 p-4">
+        {completo ? (
+          <div className="flex items-center justify-between gap-3">
+            <p className="flex items-center gap-2 text-sm font-bold text-green">
+              <Check className="size-4" /> {estado.voltas > 1 ? `Lido ${estado.voltas} vezes` : "Bloco lido"}
+            </p>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                guardar({ lidos: [], posicao: 0, concluido_em: null });
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
+            >
+              <RotateCcw className="size-3.5" /> Ler de novo
+            </Button>
+          </div>
+        ) : (
+          <p className="text-sm text-dim">
+            {faltam.length === total ? "Nenhum artigo lido ainda." : faltam.length === 1 ? "Falta 1 artigo:" : `Faltam ${faltam.length} artigos:`}{" "}
+            {faltam.length < total &&
+              faltam.slice(0, 12).map((a) => (
+                <button
+                  key={chaveArtigo(a)}
+                  type="button"
+                  onClick={() => irAoArtigo(chaveArtigo(a))}
+                  className="mr-2 cursor-pointer font-semibold text-blue underline decoration-dotted underline-offset-2"
+                >
+                  {rotuloArtigo(a.n)}
+                </button>
+              ))}
+          </p>
+        )}
+        <Button className="mt-3 w-full !h-auto min-h-11 py-2" onClick={concluir}>
+          <span className="min-w-0 text-balance">
+            {completo ? "" : proximo ? "Concluir e ir para: " : "Concluir"}
+            {proximo ? proximo.titulo : completo ? "Voltar para a lista" : ""}
+          </span>
+          <ArrowRight className="size-4 shrink-0" />
+        </Button>
+        {anterior && (
+          <Link
+            to={`${lista}/${anterior.id}`}
+            className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-mut transition-colors hover:text-txt"
+          >
+            <ArrowLeft className="size-3.5 shrink-0" /> <span className="truncate">{anterior.titulo}</span>
+          </Link>
+        )}
+      </div>
+
+      {barra}
+    </div>
+  );
+}

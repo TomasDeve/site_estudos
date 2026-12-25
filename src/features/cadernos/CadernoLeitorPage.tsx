@@ -2,7 +2,7 @@ import "./leitor.css";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Link, useParams, useSearchParams } from "react-router";
-import { ArrowLeft, BookOpen, Maximize, Minimize, Minus, PencilLine, Plus, ScrollText, Trash2, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Maximize, Minimize, Minus, Plus, ScrollText } from "lucide-react";
 import { useCadernos } from "@/api/cadernos";
 import {
   salvarCadernoLeitura,
@@ -15,11 +15,10 @@ import {
 } from "@/api/cadernoLeitor";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { EmptyState } from "@/components/EmptyState";
-import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
-import { ancoraDe, apagarGrifo, desenharGrifo, grifosDesenhados, type Ancora } from "./ancoras";
 import { acertou, pintarQuestao, prepararQuestoes, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
+import { useGrifar } from "./useGrifar";
 import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
 
 /**
@@ -27,13 +26,6 @@ import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
  * anotar e responder as questões (as dos exemplos resolvidos também). Fundo escuro; a resposta fica
  * coberta até ele escolher uma letra e tocar em "Responder".
  */
-
-const CORES = [
-  { id: "amarelo", nome: "Amarelo", fundo: "rgb(240 200 80)" },
-  { id: "verde", nome: "Verde", fundo: "rgb(63 191 127)" },
-  { id: "rosa", nome: "Rosa", fundo: "rgb(236 72 153)" },
-  { id: "azul", nome: "Azul", fundo: "rgb(79 157 222)" },
-] as const;
 
 const FONTE_MIN = 13;
 const FONTE_MAX = 23;
@@ -53,8 +45,6 @@ function lerModo(): Modo {
   }
   return window.matchMedia("(pointer: coarse)").matches ? "paginas" : "rolagem";
 }
-
-type Barra = { tipo: "nova"; ini: Ancora; fim: Ancora; texto: string } | { tipo: "grifo"; id: string };
 
 function lerNumero(chave: string, padrao: number): number {
   try {
@@ -111,8 +101,6 @@ export function CadernoLeitorPage() {
   const [pagina, setPagina] = useState(1);
   const [totalQuestoes, setTotalQuestoes] = useState(0);
   const [fonte, setFonte] = useState(() => lerNumero("caderno.fonte", FONTE_PADRAO));
-  const [barra, setBarra] = useState<Barra | null>(null);
-  const [nota, setNota] = useState<{ id: string; texto: string } | null>(null);
   const [irAberto, setIrAberto] = useState(false);
   const [irValor, setIrValor] = useState("");
   const [modo, setModo] = useState<Modo>(lerModo);
@@ -140,6 +128,7 @@ export function CadernoLeitorPage() {
 
   // tela cheia: some o topo, o menu e as abas do site e, onde o navegador deixa, a barra dele também
   const [cheia, setCheia] = useState(false);
+  const { barra, fechar: fecharBarra, fecharGrifo, abrirGrifo } = useGrifar({ raizRef, pronto, grifos, gravar: gm, cheia });
   const lugarRef = useRef<{ el: HTMLElement; fracao: number; px: number } | null>(null);
 
   const respostasRef = useRef(new Map<string, CadernoResposta>());
@@ -204,11 +193,11 @@ export function CadernoLeitorPage() {
     (n: number) => {
       paginaRef.current = n;
       setPagina(n);
-      setBarra(null);
+      fecharBarra();
       recortar(n);
       irAoAlto();
     },
-    [recortar, irAoAlto]
+    [recortar, irAoAlto, fecharBarra]
   );
 
   /** Vira a página: +1 = próxima, -1 = anterior. `de` = quanto o dedo já arrastou (px). */
@@ -532,15 +521,6 @@ export function CadernoLeitorPage() {
     if (leitura.pagina !== paginaRef.current) irPara(leitura.pagina, "instant");
   }, [leitura, irPara]);
 
-  // grifos: desenha os novos, atualiza cor/nota e tira os apagados (também os vindos de outro aparelho)
-  useEffect(() => {
-    const raiz = raizRef.current;
-    if (!pronto || !raiz || !grifos) return;
-    const ids = new Set(grifos.map((g) => g.id));
-    for (const id of grifosDesenhados(raiz)) if (!ids.has(id)) apagarGrifo(raiz, id);
-    for (const g of grifos) desenharGrifo(raiz, g);
-  }, [pronto, grifos]);
-
   // respostas: pinta cada questão pelo que está salvo
   useEffect(() => {
     const raiz = raizRef.current;
@@ -589,35 +569,6 @@ export function CadernoLeitorPage() {
     if (pronto && caderno && gravandoRef.current && pagina !== parouRef.current.pagina) guardarPagina(caderno.id, pagina);
   }, [pagina, pronto, caderno, guardarPagina]);
 
-  // seleção de texto dentro do caderno → barra de grifar
-  useEffect(() => {
-    const raiz = raizRef.current;
-    if (!pronto || !raiz) return;
-    let raf = 0;
-    function avaliar() {
-      const sel = window.getSelection();
-      const limpar = () => setBarra((b) => (b?.tipo === "nova" ? null : b));
-      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return limpar();
-      const r = sel.getRangeAt(0);
-      if (!raiz!.contains(r.commonAncestorContainer)) return limpar();
-      const texto = r.toString().replace(/\s+/g, " ").trim();
-      if (!texto) return limpar();
-      const ini = ancoraDe(raiz!, r.startContainer, r.startOffset, false);
-      const fim = ancoraDe(raiz!, r.endContainer, r.endOffset, true);
-      if (!ini || !fim || ini.b > fim.b || (ini.b === fim.b && ini.o >= fim.o)) return limpar();
-      setBarra({ tipo: "nova", ini, fim, texto: texto.slice(0, 600) });
-    }
-    const agendar = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(avaliar);
-    };
-    document.addEventListener("selectionchange", agendar);
-    return () => {
-      document.removeEventListener("selectionchange", agendar);
-      cancelAnimationFrame(raf);
-    };
-  }, [pronto]);
-
   const salvarResposta = rm.salvar.mutate;
   const apagarResposta = rm.refazer.mutate;
 
@@ -629,7 +580,7 @@ export function CadernoLeitorPage() {
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed && raiz!.contains(sel.anchorNode)) return; // está selecionando para grifar
       const alvo = e.target as HTMLElement;
-      setBarra((b) => (b?.tipo === "grifo" ? null : b));
+      fecharGrifo();
       const tela = alvo.closest<HTMLImageElement>(".tela img");
       if (tela) {
         setZoom({ src: tela.currentSrc || tela.src, alt: tela.alt, largura: Number(tela.getAttribute("width")) });
@@ -687,7 +638,7 @@ export function CadernoLeitorPage() {
       }
       const mark = alvo.closest<HTMLElement>("mark.gr[data-h]");
       if (mark) {
-        setBarra({ tipo: "grifo", id: mark.dataset.h! });
+        abrirGrifo(mark.dataset.h!);
         return;
       }
       const coberta = alvo.closest<HTMLElement>(".res[data-r]:not(.aberta), .cobre:not(.aberta)");
@@ -701,29 +652,7 @@ export function CadernoLeitorPage() {
     }
     raiz.addEventListener("click", aoClicar);
     return () => raiz.removeEventListener("click", aoClicar);
-  }, [pronto, irPara, salvarResposta, apagarResposta]);
-
-  function criarGrifo(cor: string, comNota = false) {
-    const raiz = raizRef.current;
-    if (barra?.tipo !== "nova" || !raiz) return;
-    const g = {
-      id: crypto.randomUUID(),
-      ini_b: barra.ini.b,
-      ini_o: barra.ini.o,
-      fim_b: barra.fim.b,
-      fim_o: barra.fim.o,
-      texto: barra.texto,
-      cor,
-      nota: "",
-    };
-    window.getSelection()?.removeAllRanges();
-    desenharGrifo(raiz, g);
-    gm.criar.mutate(g);
-    if (comNota) {
-      setBarra({ tipo: "grifo", id: g.id });
-      setNota({ id: g.id, texto: "" });
-    } else setBarra(null);
-  }
+  }, [pronto, irPara, salvarResposta, apagarResposta, fecharGrifo, abrirGrifo]);
 
   function mudarFonte(d: number) {
     setFonte((f) => {
@@ -746,7 +675,6 @@ export function CadernoLeitorPage() {
 
   const { respondidas, certas } = resumoRespostas(respostas ?? []);
   const titulo = caderno.titulo.replace(/\s*\(.*\)\s*$/, "");
-  const grifoAtivo = barra?.tipo === "grifo" ? grifos?.find((g) => g.id === barra.id) : undefined;
   const erroAoSalvar = gm.criar.isError || gm.editar.isError || gm.apagar.isError || rm.salvar.isError || rm.refazer.isError;
 
   return (
@@ -875,89 +803,7 @@ export function CadernoLeitorPage() {
         </div>
       </div>
 
-      {barra &&
-        createPortal(
-          <div
-            className={`fixed inset-x-0 z-50 flex justify-center px-3 md:bottom-6 ${
-              cheia
-                ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]"
-                : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:left-60"
-            }`}
-          >
-            <div className="w-full max-w-md rounded-2xl border border-line/60 bg-navy-800/95 p-2.5 shadow-pop backdrop-blur-xl">
-              {barra.tipo === "grifo" && grifoAtivo?.nota && (
-                <p className="mb-2 max-h-28 overflow-y-auto whitespace-pre-wrap rounded-lg bg-navy-900/80 px-3 py-2 text-[13px] leading-snug text-txt">
-                  {grifoAtivo.nota}
-                </p>
-              )}
-              <div className="flex items-center gap-1.5">
-                <span className="pl-1 pr-0.5 text-[11px] font-bold uppercase tracking-wider text-mut">
-                  {barra.tipo === "nova" ? "Grifar" : "Grifo"}
-                </span>
-                {CORES.map((c) => {
-                  const ativa = barra.tipo === "grifo" && grifoAtivo?.cor === c.id;
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      aria-label={c.nome}
-                      title={c.nome}
-                      onPointerDown={(e) => {
-                        e.preventDefault();
-                        if (barra.tipo === "nova") criarGrifo(c.id);
-                        else if (grifoAtivo && grifoAtivo.cor !== c.id) gm.editar.mutate({ id: grifoAtivo.id, cor: c.id });
-                      }}
-                      className={`size-8 shrink-0 cursor-pointer rounded-full border-2 transition-transform active:scale-90 ${
-                        ativa ? "border-white" : "border-transparent"
-                      }`}
-                      style={{ background: c.fundo }}
-                    />
-                  );
-                })}
-                <span className="flex-1" />
-                <button
-                  type="button"
-                  onPointerDown={(e) => {
-                    e.preventDefault();
-                    if (barra.tipo === "nova") criarGrifo("amarelo", true);
-                    else if (grifoAtivo) setNota({ id: grifoAtivo.id, texto: grifoAtivo.nota });
-                  }}
-                  className="flex h-8 cursor-pointer items-center gap-1 rounded-lg px-2 text-xs font-semibold text-dim hover:bg-navy-700/60 hover:text-txt"
-                >
-                  <PencilLine className="size-4" />
-                  Nota
-                </button>
-                {barra.tipo === "grifo" && grifoAtivo && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (raizRef.current) apagarGrifo(raizRef.current, grifoAtivo.id);
-                      gm.apagar.mutate(grifoAtivo.id);
-                      setBarra(null);
-                    }}
-                    className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-dim hover:bg-navy-700/60 hover:text-red"
-                    aria-label="Apagar o grifo"
-                  >
-                    <Trash2 className="size-4" />
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onPointerDown={(e) => {
-                    e.preventDefault();
-                    if (barra.tipo === "nova") window.getSelection()?.removeAllRanges();
-                    setBarra(null);
-                  }}
-                  className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-dim hover:bg-navy-700/60 hover:text-txt"
-                  aria-label="Fechar"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+      {barra}
 
       {zoom &&
         createPortal(
@@ -972,37 +818,6 @@ export function CadernoLeitorPage() {
           </div>,
           document.body
         )}
-
-      <Modal
-        open={!!nota}
-        onClose={() => setNota(null)}
-        title="Nota no grifo"
-        footer={
-          <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setNota(null)}>
-              Cancelar
-            </Button>
-            <Button
-              onClick={() => {
-                if (nota) gm.editar.mutate({ id: nota.id, nota: nota.texto.trim() });
-                setNota(null);
-                setBarra(null);
-              }}
-            >
-              Salvar
-            </Button>
-          </div>
-        }
-      >
-        <textarea
-          value={nota?.texto ?? ""}
-          onChange={(e) => setNota((n) => (n ? { ...n, texto: e.target.value } : n))}
-          rows={4}
-          autoFocus
-          placeholder="Sua anotação sobre este trecho"
-          className="w-full rounded-xl border border-line/60 bg-navy-900 px-3 py-2 text-sm text-txt outline-none focus:border-gold"
-        />
-      </Modal>
     </div>
   );
 }

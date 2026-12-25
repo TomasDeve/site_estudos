@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import {
+  chaveArtigo,
+  duracao,
+  htmlDoBloco,
+  lidosDoBloco,
+  procurarArtigos,
+  rotuloArtigo,
+  siglaDaLei,
+  type ArtigoLei,
+} from "./textoLei";
+
+const furto: ArtigoLei = {
+  n: "155",
+  r: "Furto",
+  q: 14,
+  c: [["Capítulo I", "Do Furto"]],
+  it: [
+    ["art", "", "Subtrair, para si ou para outrem, coisa alheia móvel:"],
+    ["pena", "", "Pena - reclusão, de um a quatro anos, e multa."],
+    ["par", "§ 1º", "A pena aumenta-se de um terço, salvo disposição em contrário.", { q: 5, o: "STF, 01/07/2026: não vale mais." }],
+    ["inc", "I", "com destruição <de> obstáculo", { n: "Lei 15.397/2026", i: 1 }],
+  ],
+};
+
+describe("rótulos e tempo", () => {
+  it("ordinal só até o 9", () => {
+    expect(rotuloArtigo("5")).toBe("5º");
+    expect(rotuloArtigo("8-A")).toBe("8º-A");
+    expect(rotuloArtigo("10")).toBe("10");
+    expect(rotuloArtigo("147-A")).toBe("147-A");
+  });
+  it("sigla e duração", () => {
+    expect(siglaDaLei("cp", "Código Penal")).toBe("CP");
+    expect(siglaDaLei("l11343", "Lei 11.343/2006")).toBe("Lei 11.343");
+    expect(duracao(20)).toBe("1 min");
+    expect(duracao(170 * 60)).toBe("1h");
+    expect(duracao(170 * 75)).toBe("1h15");
+  });
+});
+
+describe("htmlDoBloco", () => {
+  const html = htmlDoBloco([furto, { n: "1", r: "Conceito", f: "licp", it: [["art", "", "Texto."]] }]);
+
+  it("os números dos trechos crescem na ordem da tela", () => {
+    // é a ordem que os grifos usam: a observação vem logo depois do trecho dela
+    const b = [...html.matchAll(/data-b="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(b).toEqual([10000, 10010, 10020, 10025, 10030, 20000]);
+  });
+  it("não deixa passar HTML do texto e destaca a palavra que vira a questão", () => {
+    expect(html).toContain("destruição &lt;de&gt; obstáculo");
+    expect(html).toContain('<i class="vira">salvo</i>');
+  });
+  it("mostra questões, lei nova e a decisão do STF", () => {
+    expect(html).toContain("★ 14");
+    expect(html).toContain("Novo · Lei 15.397/2026");
+    expect(html).toContain("<b>STF, 01/07/2026:</b>");
+  });
+  it("bloco com duas leis diz de qual é o artigo", () => {
+    expect(html).toContain("<h2><b>Art. 155</b>");
+    expect(html).toContain("<h2><b>LICP, art. 1º</b>");
+    expect(html).toContain('data-a="licp:1"');
+  });
+});
+
+describe("progresso e busca", () => {
+  const blocos = [
+    {
+      lei: "cp",
+      lei_nome: "Código Penal",
+      lei_desc: "Decreto-Lei 2.848/1940",
+      titulo: "Furto e roubo",
+      indice: [
+        { n: "155", r: "Furto", q: 14 },
+        { n: "157", r: "Roubo", q: 9 },
+      ],
+    },
+    {
+      lei: "cpp",
+      lei_nome: "Código de Processo Penal",
+      lei_desc: "Decreto-Lei 3.689/1941",
+      titulo: "Prova",
+      indice: [
+        { n: "155", r: "Livre convencimento", q: 4 },
+        { n: "158-A", r: "Cadeia de custódia" },
+        { n: "158", r: "Exame de corpo de delito" },
+      ],
+    },
+  ];
+  const achar = (b: string) => procurarArtigos(blocos, b).map((x) => `${x.bloco.lei} ${chaveArtigo(x.artigo)}`);
+
+  it("conta só artigo que existe no bloco", () => {
+    expect(lidosDoBloco(blocos[0].indice, ["155", "999"])).toBe(1);
+    expect(lidosDoBloco(blocos[0].indice, undefined)).toBe(0);
+  });
+  it("acha por número, por lei e por título sem acento", () => {
+    expect(achar("155")).toEqual(["cp 155", "cpp 155"]);
+    expect(achar("cpp art. 155")).toEqual(["cpp 155"]);
+    expect(achar("158")).toEqual(["cpp 158", "cpp 158-A"]);
+    expect(achar("cadeia de custodia")).toEqual(["cpp 158-A"]);
+    expect(achar("  ")).toEqual([]);
+    expect(achar("usucapião")).toEqual([]);
+  });
+});

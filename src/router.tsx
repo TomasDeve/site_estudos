@@ -25,6 +25,8 @@ const CadernosPage = lazy(() => import("@/features/cadernos/CadernosPage").then(
 const CadernoLeitorPage = lazy(() =>
   import("@/features/cadernos/CadernoLeitorPage").then((m) => ({ default: m.CadernoLeitorPage }))
 );
+const LeiSecaPage = lazy(() => import("@/features/lei/LeiSecaPage").then((m) => ({ default: m.LeiSecaPage })));
+const LeiLeitorPage = lazy(() => import("@/features/lei/LeiLeitorPage").then((m) => ({ default: m.LeiLeitorPage })));
 const FingerbotPage = lazy(() => import("@/features/fingerbot/FingerbotPage").then((m) => ({ default: m.FingerbotPage })));
 const ContabilidadePage = lazy(() => import("@/features/contabilidade/ContabilidadePage").then((m) => ({ default: m.ContabilidadePage })));
 
@@ -88,6 +90,9 @@ export const router = createBrowserRouter([
           { path: "cadernos", element: pagina(<CadernosPage />) },
           // o caderno para ler, grifar e responder no site
           { path: "cadernos/:cadernoId", element: pagina(<CadernoLeitorPage />) },
+          // lei seca: os textos de lei do edital por matéria, para ler, grifar e acompanhar a leitura
+          { path: "lei-seca", element: pagina(<LeiSecaPage />) },
+          { path: "lei-seca/:blocoId", element: pagina(<LeiLeitorPage />) },
           // seções removidas (Metas virou o plano do Painel; Ciclo, Métricas, Áudios e Rotina saíram): link salvo cai no Painel
           { path: "metas", element: <Navigate to=".." replace /> },
           { path: "ciclo", element: <Navigate to=".." replace /> },

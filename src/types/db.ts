@@ -864,6 +864,162 @@ export type Database = {
         }
         Relationships: []
       }
+      lei_blocos: {
+        Row: {
+          artigos: Json
+          atualizado_em: string
+          faixa: string
+          fonte: string
+          id: string
+          incidencia: number
+          indice: Json
+          lei: string
+          lei_desc: string
+          lei_nome: string
+          materia_id: string
+          ordem: number
+          palavras: number
+          tambem_em: string[]
+          titulo: string
+          user_id: string
+          versao: number
+        }
+        Insert: {
+          artigos: Json
+          atualizado_em?: string
+          faixa?: string
+          fonte?: string
+          id: string
+          incidencia?: number
+          indice?: Json
+          lei: string
+          lei_desc?: string
+          lei_nome: string
+          materia_id: string
+          ordem?: number
+          palavras?: number
+          tambem_em?: string[]
+          titulo: string
+          user_id?: string
+          versao?: number
+        }
+        Update: {
+          artigos?: Json
+          atualizado_em?: string
+          faixa?: string
+          fonte?: string
+          id?: string
+          incidencia?: number
+          indice?: Json
+          lei?: string
+          lei_desc?: string
+          lei_nome?: string
+          materia_id?: string
+          ordem?: number
+          palavras?: number
+          tambem_em?: string[]
+          titulo?: string
+          user_id?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lei_blocos_materia_id_fkey"
+            columns: ["materia_id"]
+            isOneToOne: false
+            referencedRelation: "materias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lei_grifos: {
+        Row: {
+          bloco_id: string
+          cor: string
+          created_at: string
+          fim_b: number
+          fim_o: number
+          id: string
+          ini_b: number
+          ini_o: number
+          nota: string
+          texto: string
+          user_id: string
+        }
+        Insert: {
+          bloco_id: string
+          cor?: string
+          created_at?: string
+          fim_b: number
+          fim_o: number
+          id?: string
+          ini_b: number
+          ini_o: number
+          nota?: string
+          texto?: string
+          user_id?: string
+        }
+        Update: {
+          bloco_id?: string
+          cor?: string
+          created_at?: string
+          fim_b?: number
+          fim_o?: number
+          id?: string
+          ini_b?: number
+          ini_o?: number
+          nota?: string
+          texto?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lei_grifos_bloco_id_fkey"
+            columns: ["bloco_id"]
+            isOneToOne: false
+            referencedRelation: "lei_blocos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lei_leituras: {
+        Row: {
+          atualizado_em: string
+          bloco_id: string
+          concluido_em: string | null
+          lidos: string[]
+          posicao: number
+          user_id: string
+          voltas: number
+        }
+        Insert: {
+          atualizado_em?: string
+          bloco_id: string
+          concluido_em?: string | null
+          lidos?: string[]
+          posicao?: number
+          user_id?: string
+          voltas?: number
+        }
+        Update: {
+          atualizado_em?: string
+          bloco_id?: string
+          concluido_em?: string | null
+          lidos?: string[]
+          posicao?: number
+          user_id?: string
+          voltas?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lei_leituras_bloco_id_fkey"
+            columns: ["bloco_id"]
+            isOneToOne: false
+            referencedRelation: "lei_blocos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       materia_aliases: {
         Row: {
           alias_normalizado: string
@@ -2175,6 +2331,10 @@ export interface CapituloCaderno {
 export type CadernoGrifo = Tables<"caderno_grifos">
 /** Letra marcada numa questão do caderno do site (questao = "q6") e as alternativas riscadas. */
 export type CadernoResposta = Tables<"caderno_respostas">
+/** Trecho grifado num texto de lei (seção Lei seca): mesmo formato do grifo de caderno. */
+export type LeiGrifo = Tables<"lei_grifos">
+/** Leitura de um bloco de lei: artigos lidos nesta volta, voltas completas e onde parou. */
+export type LeiLeitura = Tables<"lei_leituras">
 export type FingerbotHorario = Tables<"fingerbot_horarios">
 export type FingerbotAvulso = Tables<"fingerbot_avulsos">
 export type Bateria = Tables<"baterias">

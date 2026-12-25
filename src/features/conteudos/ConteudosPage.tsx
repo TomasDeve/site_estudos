@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { ChevronRight, NotebookText, Plus } from "lucide-react";
+import { ChevronRight, NotebookText, Plus, Scale } from "lucide-react";
 import { useCadernos } from "@/api/cadernos";
+import { useMateriasComLei } from "@/api/leiSeca";
 import { pctGeral } from "@/features/cadernos/progresso";
 import { useConcursoAtual } from "@/layouts/ConcursoLayout";
 import { nomeDaArea } from "@/lib/concursoInfo";
@@ -26,8 +27,11 @@ export function ConteudosPage() {
   const { data: vinculos, isLoading: l2 } = useConcursoMaterias();
   const { data: topicos, isLoading: l3 } = useTopicos();
   const { data: cadernos } = useCadernos();
+  const { data: comLei } = useMateriasComLei();
   const cadernosDoConcurso = (cadernos ?? []).filter((c) => c.concurso_id === concurso.id);
   const pctCadernos = cadernosDoConcurso.length > 0 ? pctGeral(cadernosDoConcurso) : null;
+
+  const temLei = (vinculos ?? []).some((v) => v.concurso_id === concurso.id && comLei?.has(v.materia_id));
 
   const [modalMateria, setModalMateria] = useState(false);
 
@@ -99,12 +103,12 @@ export function ConteudosPage() {
         </CardBody>
       </Card>
 
-      <div className="flex items-center justify-between">
-        <p className="text-xs text-mut">
+      <div className="flex items-center justify-between max-sm:justify-end">
+        <p className="text-xs text-mut max-sm:hidden">
           Escolha uma matéria para estudar sem distrações.
         </p>
         <div className="flex shrink-0 items-center gap-2">
-          {/* No celular, "Cadernos" não cabe nas abas nem no topo: o atalho fica aqui */}
+          {/* No celular, "Cadernos" e "Lei seca" não cabem nas abas nem no topo: o atalho fica aqui */}
           {pctCadernos !== null && (
             <Link
               to={`/concurso/${concurso.id}/cadernos`}
@@ -116,8 +120,16 @@ export function ConteudosPage() {
               </span>
             </Link>
           )}
+          {temLei && (
+            <Link
+              to={`/concurso/${concurso.id}/lei-seca`}
+              className="flex items-center gap-1.5 rounded-xl border border-line/60 bg-navy-700/60 px-2.5 py-1.5 text-xs font-semibold text-dim transition-colors hover:text-txt md:hidden"
+            >
+              <Scale className="size-4" /> Lei seca
+            </Link>
+          )}
           <Button variant="secondary" size="sm" onClick={() => setModalMateria(true)}>
-            <Plus className="size-4" /> Matéria
+            <Plus className="size-4" /> <span className={temLei ? "max-md:sr-only" : ""}>Matéria</span>
           </Button>
         </div>
       </div>

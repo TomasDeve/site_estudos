@@ -18,6 +18,7 @@ import {
   Pointer,
   Printer,
   Repeat2,
+  Scale,
   Shuffle,
   type LucideIcon,
 } from "lucide-react";
@@ -66,6 +67,8 @@ const NAV: {
   // cadernos impressos com a porcentagem ao lado; no celular o link fica no topo de Conteúdos
   // (o topo do celular já não tem espaço para mais um ícone)
   { to: "cadernos", label: "Cadernos", icon: NotebookText, end: false, soComputador: true },
+  // textos de lei do edital para ler e grifar; no celular o link fica no topo de Conteúdos
+  { to: "lei-seca", label: "Lei seca", icon: Scale, end: false, soComputador: true },
   // modo misturado: todas as questões do site, em aba própria como o caderno
   { to: "/questoes", label: "Questões", icon: Shuffle, end: false, novaAba: true },
   // questões marcadas (a caixinha 🖨 do card): folha para imprimir + correção, em aba própria

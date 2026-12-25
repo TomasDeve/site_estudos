@@ -323,22 +323,6 @@
   text-transform: uppercase; border-radius: 10px; }
 .cad .cobre:not(.aberta)::after { content: "Gabarito coberto · toque para ver"; border-radius: 6px; }
 
-/* grifos do aluno */
-.cad mark.gr { color: inherit; border-radius: 3px; padding: 0.02em 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
-.cad mark.gr-amarelo { background: rgb(240 200 80 / 0.36); }
-.cad mark.gr-verde { background: rgb(63 191 127 / 0.34); }
-.cad mark.gr-rosa { background: rgb(236 72 153 / 0.34); }
-.cad mark.gr-azul { background: rgb(79 157 222 / 0.4); }
-.cad mark.gr.tem-nota::after { content: "✎"; font-size: 0.72em; vertical-align: super; margin-left: 0.15em; color: var(--postit); }
-.cad ::selection { background: rgb(127 177 245 / 0.45); }
-
-/* Tela cheia do leitor: o topo, o menu e as abas do site somem e o caderno usa a largura toda. */
-html.leitura-cheia .some-na-leitura { display: none; }
-html.leitura-cheia main { margin-left: 0; padding-bottom: env(safe-area-inset-bottom); }
-@media (max-width: 639px) {
-  html.leitura-cheia .folha-cad { margin-inline: -1rem; border-inline: 0; border-radius: 0; }
-}
-
 /* imagens das telas (Excel, Word, Windows…): cabem na coluna e abrem maiores com um toque */
 .cad .tela { margin: 0.6em 0 1.1em; padding: 0.6em; border: 1px solid var(--line); border-radius: 10px; background: rgb(255 255 255 / 0.03); }
 .cad .tela-l { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.7em 0.9em; }

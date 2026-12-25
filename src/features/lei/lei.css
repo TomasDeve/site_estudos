@@ -1,0 +1,51 @@
+/* Lei seca — leitor. Tudo dentro de .lei, com medidas em em: o A−/A+ da barra muda tudo junto. */
+
+.folha-lei { max-width: 50rem; margin-inline: auto; background: #121e31; border: 1px solid rgb(37 64 95 / 0.6); border-radius: 12px; overflow: hidden; overflow: clip; }
+
+.lei { color: #dce5f0; line-height: 1.66; overflow-wrap: break-word; padding: 0.4em 1em 1.2em; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 640px) { .lei { padding: 1em 2.4em 2em; } }
+
+/* título e capítulo */
+.lei .caps { padding: 1.5em 0 0.3em; text-align: center; }
+.lei .cap { margin: 0 0 0.35em; font-size: 0.8em; line-height: 1.4; color: #93a6bd; }
+.lei .cap b { display: block; font-size: 0.86em; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #6f849e; }
+
+/* artigo */
+.lei .artigo { padding: 1.15em 0 0.75em; border-top: 1px solid rgb(37 64 95 / 0.7); }
+.lei .caps + .artigo, .lei .artigo:first-child { border-top: 0; }
+.lei .artigo > header { display: flex; align-items: flex-start; gap: 0.65em; margin-bottom: 0.55em; }
+.lei h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.02em; line-height: 1.42; font-weight: 600; color: #fff; text-wrap: pretty; }
+.lei h2 b { font-weight: 800; color: #f0c874; margin-right: 0.3em; white-space: nowrap; }
+.lei h2 small { font-size: 0.8em; font-weight: 600; color: #93a6bd; margin-right: 0.3em; }
+
+/* marcar como lido: círculo que vira ✓ verde. A área de toque é maior que o desenho */
+.lei .tique { position: relative; flex: none; width: 1.42em; height: 1.42em; margin: 0; padding: 0; border: 2px solid #3b5878; border-radius: 50%; background: transparent; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
+.lei .tique::before { content: ""; position: absolute; inset: -0.75em -0.6em; }
+.lei .tique:hover { border-color: #3fbf7f; }
+.lei .lido .tique { border-color: #3fbf7f; background: #3fbf7f; }
+.lei .lido .tique::after { content: ""; position: absolute; left: 50%; top: 44%; width: 0.3em; height: 0.62em; border: solid #0b1524; border-width: 0 0.17em 0.17em 0; transform: translate(-50%, -50%) rotate(43deg); }
+
+/* dispositivos */
+.lei .artigo > p { margin: 0 0 0.62em; }
+.lei .rot { font-weight: 700; color: #8fb8ff; }
+.lei .par { margin-top: 0.85em !important; }
+.lei .inc { margin-left: 0.95em !important; }
+.lei .ali { margin-left: 1.95em !important; }
+.lei .ite { margin-left: 2.95em !important; }
+.lei .rub { margin: 1.15em 0 0.35em !important; font-size: 0.94em; font-weight: 700; color: #f0c874; }
+.lei .pena { padding: 0.3em 0.75em; border-left: 3px solid #e5564b; border-radius: 0 8px 8px 0; background: rgb(229 86 75 / 0.1); }
+.lei .pena b { color: #ff9a90; }
+.lei .txt { color: #93a6bd; }
+/* palavra que muda a resposta da questão */
+.lei .vira { font-style: normal; color: #f0c874; }
+
+.lei .cai { display: inline-block; flex: none; font-size: 0.72rem; font-weight: 700; line-height: 1.5; color: #e0a83e; white-space: nowrap; }
+.lei header .cai { margin-top: 0.2rem; }
+.lei p .cai { margin-left: 0.55em; }
+.lei .novo { display: inline-block; font-size: 0.68rem; font-weight: 700; line-height: 1.5; padding: 0.06rem 0.5rem; border-radius: 99px; color: #7fe0ea; background: rgb(63 200 214 / 0.13); white-space: nowrap; }
+.lei p .novo { margin-left: 0.55em; vertical-align: 0.08em; }
+.lei header + .novo { margin-bottom: 0.65em; }
+
+/* decisão do STF que muda a leitura do trecho */
+.lei .obs { margin: -0.1em 0 0.95em !important; padding: 0.5em 0.8em; border-radius: 9px; font-size: 0.89em; line-height: 1.55; color: #d6cdfb; background: rgb(140 110 230 / 0.14); }
+.lei .obs b { color: #b9a2ff; }

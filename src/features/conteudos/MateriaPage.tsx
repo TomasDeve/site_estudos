@@ -16,11 +16,12 @@ import {
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { ArrowLeft, BookOpen, Calculator, GripVertical, Plus, Sparkles, Target, Unlink } from "lucide-react";
+import { ArrowLeft, BookOpen, Calculator, GripVertical, Plus, Scale, Sparkles, Target, Unlink } from "lucide-react";
 import { toast } from "sonner";
 import { useConcursoAtual } from "@/layouts/ConcursoLayout";
 import { etiquetaDeConcursoParado, etiquetaDoProprioConcurso, nomeDaArea } from "@/lib/concursoInfo";
 import { useCadernosNoSite } from "@/api/cadernoLeitor";
+import { useMateriasComLei } from "@/api/leiSeca";
 import { useCadernos } from "@/api/cadernos";
 import { useConcursos } from "@/api/concursos";
 import {
@@ -72,6 +73,7 @@ export function MateriaPage() {
   const { data: concursos } = useConcursos();
   const { data: cadernos } = useCadernos();
   const { data: cadernosNoSite } = useCadernosNoSite();
+  const { data: comLei } = useMateriasComLei();
 
   const criarTopico = useCriarTopico();
   const reordenarTopicos = useReordenarTopicos();
@@ -221,6 +223,8 @@ export function MateriaPage() {
   const cadernoNoSite = (cadernos ?? []).find(
     (c) => c.concurso_id === concurso.id && c.materia_id === materia.id && cadernosNoSite?.has(c.id)
   );
+
+  const temLei = !!comLei?.has(materia.id);
 
   const ehRedacao = materia.tipo === "redacao";
   const redacoesDaMateria = (redacoes ?? []).filter(
@@ -372,6 +376,15 @@ export function MateriaPage() {
                   title="Ler, grifar e responder o caderno desta matéria no site"
                 >
                   <BookOpen className="size-3.5" /> Abrir caderno
+                </Link>
+              )}
+              {temLei && (
+                <Link
+                  to={`/concurso/${concurso.id}/lei-seca?m=${materia.id}`}
+                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-blue/40 bg-blue/10 px-3 text-sm font-semibold text-blue transition-colors hover:bg-blue/15 max-sm:h-10 max-sm:flex-1"
+                  title="Ler e grifar os textos de lei desta matéria"
+                >
+                  <Scale className="size-3.5" /> Lei seca
                 </Link>
               )}
               {!ehRedacao && questoesIA.length > 0 && (

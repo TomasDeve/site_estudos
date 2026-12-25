@@ -1,0 +1,147 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/lib/supabase";
+import type { ArtigoLei, IndiceArtigo } from "@/features/lei/textoLei";
+import type { LeiGrifo, LeiLeitura, Tables } from "@/types/db";
+import type { NovoGrifo } from "./cadernoLeitor";
+
+/** Bloco de leitura (um assunto de uma lei) sem o texto: é o que a lista e a busca usam. */
+export type BlocoLei = Omit<Tables<"lei_blocos">, "artigos" | "indice" | "user_id" | "atualizado_em" | "versao" | "fonte"> & {
+  indice: IndiceArtigo[];
+};
+
+/** Todos os blocos, na ordem das matérias e das leis. O texto só vem quando o bloco abre. */
+export function useLeiBlocos() {
+  return useQuery({
+    queryKey: ["lei_blocos"],
+    staleTime: 60 * 60_000,
+    queryFn: async (): Promise<BlocoLei[]> => {
+      const { data, error } = await supabase
+        .from("lei_blocos")
+        .select("id, materia_id, tambem_em, lei, lei_nome, lei_desc, ordem, titulo, faixa, indice, palavras, incidencia")
+        .order("ordem");
+      if (error) throw error;
+      return data as unknown as BlocoLei[];
+    },
+  });
+}
+
+/** Matérias que têm lei seca: decide se o atalho aparece, sem baixar a lista toda. */
+export function useMateriasComLei() {
+  return useQuery({
+    queryKey: ["lei_blocos", "materias"],
+    staleTime: 60 * 60_000,
+    queryFn: async (): Promise<Set<string>> => {
+      const { data, error } = await supabase.from("lei_blocos").select("materia_id");
+      if (error) throw error;
+      return new Set(data.map((b) => b.materia_id));
+    },
+  });
+}
+
+/** O texto de um bloco. Não muda durante a leitura. */
+export function useLeiTexto(blocoId: string | undefined) {
+  return useQuery({
+    queryKey: ["lei_blocos", blocoId, "texto"],
+    enabled: !!blocoId,
+    staleTime: Infinity,
+    queryFn: async (): Promise<{ artigos: ArtigoLei[]; fonte: string } | null> => {
+      const { data, error } = await supabase.from("lei_blocos").select("artigos, fonte").eq("id", blocoId!).maybeSingle();
+      if (error) throw error;
+      return data as unknown as { artigos: ArtigoLei[]; fonte: string } | null;
+    },
+  });
+}
+
+/** O progresso de todos os blocos (só tem linha quem já foi aberto). */
+export function useLeiLeituras() {
+  return useQuery({
+    queryKey: ["lei_leituras"],
+    queryFn: async (): Promise<LeiLeitura[]> => {
+      const { data, error } = await supabase.from("lei_leituras").select("*");
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+/**
+ * O progresso do bloco aberto. Busca sempre de novo ao abrir e ao voltar para a aba, para continuar
+ * o que foi lido em outro aparelho; sem rede, falha rápido e vale o que está neste aparelho.
+ */
+export function useLeiLeitura(blocoId: string | undefined) {
+  return useQuery({
+    queryKey: ["lei_leitura", blocoId],
+    enabled: !!blocoId,
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+    networkMode: "always",
+    queryFn: async (): Promise<LeiLeitura | null> => {
+      const { data, error } = await supabase
+        .from("lei_leituras")
+        .select("*")
+        .eq("bloco_id", blocoId!)
+        .abortSignal(AbortSignal.timeout(4000))
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export type LeituraSalva = Pick<LeiLeitura, "bloco_id" | "lidos" | "voltas" | "posicao" | "concluido_em" | "atualizado_em">;
+
+/** Se falhar, tudo bem: a leitura fica neste aparelho e sobe na próxima vez que o bloco abrir. */
+export async function salvarLeiLeitura(l: LeituraSalva) {
+  const { data } = await supabase.auth.getSession();
+  const user_id = data.session?.user.id;
+  if (!user_id) return;
+  await supabase.from("lei_leituras").upsert({ ...l, user_id }, { onConflict: "user_id,bloco_id" });
+}
+
+export function useLeiGrifos(blocoId: string | undefined) {
+  return useQuery({
+    queryKey: ["lei_grifos", blocoId],
+    enabled: !!blocoId,
+    queryFn: async (): Promise<LeiGrifo[]> => {
+      const { data, error } = await supabase.from("lei_grifos").select("*").eq("bloco_id", blocoId!).order("created_at");
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+/** Mesmo esquema dos grifos de caderno: a tela desenha na hora e o banco vem atrás. */
+export function useLeiGrifoMutations(blocoId: string) {
+  const qc = useQueryClient();
+  const chave = ["lei_grifos", blocoId];
+  const mexer = (f: (l: LeiGrifo[]) => LeiGrifo[]) => qc.setQueryData<LeiGrifo[]>(chave, (l) => f(l ?? []));
+  const onError = () => qc.invalidateQueries({ queryKey: chave });
+
+  const criar = useMutation({
+    mutationFn: async (g: NovoGrifo) => {
+      const { error } = await supabase.from("lei_grifos").insert({ ...g, bloco_id: blocoId });
+      if (error) throw error;
+    },
+    onError,
+    onMutate: (g) =>
+      mexer((l) => [...l, { ...g, bloco_id: blocoId, user_id: "", created_at: new Date().toISOString() }]),
+  });
+  const editar = useMutation({
+    mutationFn: async ({ id, ...mud }: { id: string; cor?: string; nota?: string }) => {
+      const { error } = await supabase.from("lei_grifos").update(mud).eq("id", id);
+      if (error) throw error;
+    },
+    onError,
+    onMutate: ({ id, ...mud }) => mexer((l) => l.map((g) => (g.id === id ? { ...g, ...mud } : g))),
+  });
+  const apagar = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("lei_grifos").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onError,
+    onMutate: (id) => mexer((l) => l.filter((g) => g.id !== id)),
+  });
+  return { criar, editar, apagar };
+}
