@@ -9,6 +9,7 @@ import { buscarFaixa, enderecoDoAudio, type FaixaLei } from "@/api/leiSeca";
 
 export const VELOCIDADES = [1, 1.25, 1.5, 1.75, 2, 0.85];
 const CHAVE_VELOCIDADE = "lei.audio.velocidade";
+const CHAVE_EMENDAR = "lei.audio.emendar";
 /** Já passou disto do trecho: "voltar" recomeça o trecho; antes disso, vai para o anterior. */
 const VOLTA_NO_MESMO = 1.5;
 
@@ -26,6 +27,8 @@ export interface EstadoAudio {
   velocidade: number;
   /** do trecho tal ao trecho tal, sem parar */
   repetir: [number, number] | null;
+  /** acabou o bloco: passa sozinho para o próximo (senão, para nele) */
+  emendar: boolean;
 }
 
 function lerVelocidade(): number {
@@ -37,8 +40,16 @@ function lerVelocidade(): number {
   }
 }
 
+function lerEmendar(): boolean {
+  try {
+    return localStorage.getItem(CHAVE_EMENDAR) !== "nao";
+  } catch {
+    return true;
+  }
+}
+
 const FECHADO = { blocoId: null, tocando: false, carregando: false, erro: false, i: 0, trecho: null, tempo: 0, duracao: 0, repetir: null };
-let estado: EstadoAudio = { ...FECHADO, velocidade: 1 };
+let estado: EstadoAudio = { ...FECHADO, velocidade: 1, emendar: true };
 let som: HTMLAudioElement | null = null;
 let faixa: FaixaLei | null = null;
 let renovou = false;
@@ -152,12 +163,12 @@ function criarSom(): HTMLAudioElement {
   return a;
 }
 
-/** Fim do arquivo: repete, ou emenda no bloco seguinte da matéria. */
+/** Fim do arquivo: repete, emenda no bloco seguinte da matéria ou para, conforme a opção dele. */
 function acabou() {
   if (!faixa) return;
   if (estado.repetir) return recomecar();
   ouviu(estado.i, faixa.marcas.length);
-  const prox = proximoDe(faixa.blocoId);
+  const prox = estado.emendar ? proximoDe(faixa.blocoId) : null;
   if (prox) void tocarBloco(prox);
   else mudar({ tocando: false, tempo: faixa.duracao });
 }
@@ -227,7 +238,7 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
     const k = b === undefined ? 0 : posicaoDoTrecho(f.marcas, b);
     mudar({ duracao: f.duracao, i: k, trecho: f.marcas[k][0], tempo: f.marcas[k][1] });
     carregarNoSom(f, k === 0 ? 0 : f.marcas[k][1]);
-    const prox = proximoDe(blocoId);
+    const prox = estado.emendar ? proximoDe(blocoId) : null;
     if (prox) prepararAudio(prox).catch(() => {});
   }
   if (!faixa) return;
@@ -296,6 +307,17 @@ export function alternarRepeticao() {
   mudar({ repetir: estado.repetir ? null : [estado.i, estado.i] });
 }
 
+/** Liga ou desliga o passar sozinho para o próximo bloco. */
+export function alternarEmendar() {
+  const emendar = !estado.emendar;
+  mudar({ emendar });
+  try {
+    localStorage.setItem(CHAVE_EMENDAR, emendar ? "sim" : "nao");
+  } catch {
+    /* sem localStorage */
+  }
+}
+
 export function fecharAudio() {
   clearTimeout(volta);
   faixa = null;
@@ -314,3 +336,4 @@ export function definirProximo(f: (blocoId: string) => string | null) {
 }
 
 estado.velocidade = lerVelocidade();
+estado.emendar = lerEmendar();

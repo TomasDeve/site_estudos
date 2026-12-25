@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Loader2, LocateFixed, Pause, Play, Repeat, SkipBack, SkipForward, X } from "lucide-react";
-import { alternar, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, useAudioLei, voltar } from "./audioLei";
+import { alternar, alternarEmendar, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, useAudioLei, voltar } from "./audioLei";
 
 /** Espaço que o tocador ocupa no rodapé (a barra de grifar sobe isto quando os dois aparecem). */
 export const ALTURA_TOCADOR = 92;
@@ -25,8 +25,16 @@ export function TocadorLei({
   aoLocalizar: () => void;
   cheia: boolean;
 }) {
-  const { tocando, carregando, erro, trecho, tempo, duracao, velocidade, repetir } = useAudioLei((e) => e);
+  const { tocando, carregando, erro, trecho, tempo, duracao, velocidade, repetir, emendar } = useAudioLei((e) => e);
   const rotulo = (trecho !== null && rotulos.get(trecho)) || titulo;
+
+  // ao marcar ou desmarcar "Próximo", diz por um instante o que vai acontecer
+  const [aviso, setAviso] = useState(false);
+  useEffect(() => {
+    if (!aviso) return;
+    const t = window.setTimeout(() => setAviso(false), 2600);
+    return () => window.clearTimeout(t);
+  }, [aviso, emendar]);
 
   // tela bloqueada e fone: mostra o trecho que está sendo lido
   useEffect(() => {
@@ -45,6 +53,10 @@ export function TocadorLei({
         <div className="flex h-5 items-center gap-2 px-1">
           {erro ? (
             <p className="min-w-0 flex-1 truncate text-xs font-semibold text-red">O áudio não carregou. Toque em ▶ para tentar de novo.</p>
+          ) : aviso ? (
+            <p className="min-w-0 flex-1 truncate text-xs font-semibold text-gold" role="status">
+              {emendar ? "No fim, passa para o próximo bloco" : "No fim, para neste bloco"}
+            </p>
           ) : (
             <button
               type="button"
@@ -104,6 +116,23 @@ export function TocadorLei({
             title={repetir ? "Parar de repetir" : "Repetir este trecho"}
           >
             <Repeat className="size-5" />
+          </button>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={emendar}
+            onClick={() => {
+              alternarEmendar();
+              setAviso(true);
+            }}
+            className="flex h-10 w-[52px] shrink-0 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-xl transition-colors hover:bg-navy-700/60"
+            aria-label="Passar sozinho para o próximo bloco"
+            title={emendar ? "No fim, passa para o próximo bloco" : "No fim, para neste bloco"}
+          >
+            <span className={`relative h-4 w-7 rounded-full transition-colors ${emendar ? "bg-gold" : "bg-navy-600"}`} aria-hidden>
+              <span className={`absolute left-0.5 top-0.5 size-3 rounded-full transition-transform ${emendar ? "translate-x-3 bg-navy-950" : "bg-dim"}`} />
+            </span>
+            <span className={`text-[10px] font-semibold leading-none ${emendar ? "text-txt" : "text-mut"}`}>Próximo</span>
           </button>
           <button type="button" onClick={fecharAudio} className={botao} aria-label="Fechar o áudio">
             <X className="size-5" />
