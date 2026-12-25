@@ -171,7 +171,7 @@
       "l": [{ "n": "Código Penal, art. 121-A", "bloco": "cp-121-128", "art": "121-A", "itens": ["§ 1º"] }]
     },
     {
-      "b": 10040, "j": "DOUTRINA OCUPAÇÕES HABITUAIS",
+      "b": 10040, "j": "Doutrina (ocupações habituais)",
       "d": "Não é só trabalho: vale para criança, estudante e aposentado.",
       "t": "Ocupações habituais",
       "s": "O que conta como ocupação",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "b": 10180, "j": "DOUTRINA CRIME PRETERDOLOSO",
+      "b": 10180, "j": "Doutrina (crime preterdoloso)",
       "d": "Quis ferir e a morte veio por culpa. Se quis matar, é homicídio.",
       "t": "Crime preterdoloso",
       "s": "Dolo na lesão, culpa na morte",
@@ -266,8 +266,8 @@
       ]
     },
     {
-      "b": 10480, "j": "STJ SÚMULA 542",
-      "d": "Lesão na violência doméstica contra a mulher: a ação não depende da vontade dela.",
+      "b": 10480, "j": "STJ Súmula 542",
+      "d": "Na violência doméstica contra a mulher, a ação não depende da vontade dela.",
       "t": "Súmula 542 do STJ",
       "s": "Ação pública incondicionada",
       "r": "A polícia investiga e o Ministério Público denuncia **mesmo que a mulher não queira**. Vale até para lesão **leve**.",
@@ -284,8 +284,8 @@
       ]
     },
     {
-      "b": 10480, "j": "STJ SÚMULA 589",
-      "d": "Não existe insignificância na violência doméstica contra a mulher.",
+      "b": 10480, "j": "STJ Súmula 589",
+      "d": "Não há insignificância na violência doméstica contra a mulher.",
       "t": "Súmula 589 do STJ",
       "s": "Sem princípio da insignificância",
       "r": "Por **menor** que seja a agressão, ela nunca é tratada como algo sem importância. O fato **continua sendo crime**.",
@@ -296,8 +296,8 @@
       ]
     },
     {
-      "b": 10480, "j": "STJ SÚMULA 588",
-      "d": "A prisão não pode ser trocada por pena restritiva de direitos.",
+      "b": 10480, "j": "STJ Súmula 588",
+      "d": "A prisão não pode virar pena restritiva de direitos.",
       "t": "Súmula 588 do STJ",
       "s": "Sem troca por pena alternativa",
       "r": "Se houve **violência ou grave ameaça** contra a mulher no ambiente doméstico, o juiz não pode trocar a prisão por **pena restritiva de direitos**.",

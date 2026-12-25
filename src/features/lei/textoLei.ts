@@ -51,13 +51,13 @@ export interface IndiceArtigo {
 /**
  * O que abre um quadro no meio do texto. **Negrito** dentro dos textos. São dois tipos:
  * - referência a outro dispositivo (f): (!) dourado colado no pedaço do texto que cita;
- * - entendimento (j e d): caixa roxa logo abaixo do trecho, "STF SÚMULA 711: a ideia".
+ * - entendimento (j e d): caixa roxa logo abaixo do trecho, "STF Súmula 711: a ideia".
  */
 export interface Remissao {
   /** trecho (data-b) e o pedaço dele que faz a referência: o (!) entra logo depois */
   b: number;
   f?: string;
-  /** de quem é o entendimento ("STF SÚMULA 711", "DOUTRINA ULTRATIVIDADE") e a ideia em uma linha */
+  /** de quem é o entendimento ("STF Súmula 711", "Doutrina (ultratividade)") e a ideia em uma linha */
   j?: string;
   d?: string;
   /** o que é citado ("§§ 4º e 6º do art. 121") e o nome disso ("Aumentos de pena do homicídio") */

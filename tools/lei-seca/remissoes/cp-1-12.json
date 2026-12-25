@@ -129,7 +129,7 @@
       ]
     },
     {
-      "b": 10000, "j": "DOUTRINA RESERVA LEGAL",
+      "b": 10000, "j": "Doutrina (reserva legal)",
       "d": "Só lei cria crime e pena. Medida provisória não pode.",
       "t": "Princípio da legalidade",
       "s": "Só a lei cria crime e pena",
@@ -146,8 +146,8 @@
       ]
     },
     {
-      "b": 20000, "j": "DOUTRINA ABOLITIO CRIMINIS",
-      "d": "Deixou de ser crime: some a pena, mas continua o dever de indenizar.",
+      "b": 20000, "j": "Doutrina (abolitio criminis)",
+      "d": "Some a pena, mas fica o dever de indenizar.",
       "t": "Abolitio criminis",
       "s": "A lei nova deixou de punir o fato",
       "r": "A lei nova diz que aquilo **não é mais crime**. O processo ou a pena **acaba**, mesmo depois da condenação definitiva. Isso **extingue a punibilidade**.",
@@ -162,8 +162,8 @@
       ]
     },
     {
-      "b": 20010, "j": "STF SÚMULA 711",
-      "d": "Crime permanente ou continuado: vale a lei mais grave que chegou antes de ele acabar.",
+      "b": 20010, "j": "STF Súmula 711",
+      "d": "No crime que ainda está acontecendo, vale a lei mais grave.",
       "t": "Súmula 711 do STF",
       "s": "Lei mais grave no crime que ainda está acontecendo",
       "r": "Se o crime **ainda estava acontecendo** quando a lei mais grave entrou em vigor, vale a lei **mais grave**, mesmo sendo pior para o réu.",
@@ -178,8 +178,8 @@
       ]
     },
     {
-      "b": 20010, "j": "STF SÚMULA 611",
-      "d": "Depois da condenação definitiva, quem aplica a lei melhor é o juízo das execuções.",
+      "b": 20010, "j": "STF Súmula 611",
+      "d": "Após a condenação definitiva, quem aplica a lei melhor é o juízo das execuções.",
       "t": "Súmula 611 do STF",
       "s": "Quem aplica a lei melhor depois da condenação",
       "r": "A lei melhor vale **mesmo depois** da condenação definitiva. O que muda é **quem** aplica.",
@@ -194,8 +194,8 @@
       ]
     },
     {
-      "b": 20010, "j": "STJ SÚMULA 501",
-      "d": "Não pode juntar a parte boa da lei velha com a parte boa da nova.",
+      "b": 20010, "j": "STJ Súmula 501",
+      "d": "Não pode juntar a parte boa de cada lei.",
       "t": "Súmula 501 do STJ",
       "s": "Proibido combinar leis",
       "r": "O juiz compara as duas leis **inteiras** e aplica só **uma**: a que der o melhor resultado para o réu. Misturar as duas criaria uma terceira lei (**lex tertia**).",
@@ -210,8 +210,8 @@
       ]
     },
     {
-      "b": 30000, "j": "DOUTRINA ULTRATIVIDADE",
-      "d": "A lei acaba, mas ainda pune quem praticou o fato enquanto ela valia.",
+      "b": 30000, "j": "Doutrina (ultratividade)",
+      "d": "A lei acaba, mas ainda pune o que foi feito enquanto ela valia.",
       "t": "Ultratividade",
       "s": "A lei que pune mesmo depois de acabar",
       "r": "Essas duas leis são **ultra-ativas**: mesmo depois de acabarem, servem para julgar o que foi feito **durante** elas. Sem isso, bastaria enrolar o processo até a lei acabar.",
@@ -223,8 +223,8 @@
       "a": "O fim dessas leis **não é** abolitio criminis. Elas são **autorrevogáveis**: acabam sozinhas, sem precisar de outra lei."
     },
     {
-      "b": 40000, "j": "DOUTRINA TEORIA DA ATIVIDADE",
-      "d": "Tempo do crime é a hora da ação ou omissão, não a do resultado.",
+      "b": 40000, "j": "Doutrina (teoria da atividade)",
+      "d": "Vale a hora da ação ou omissão, não a do resultado.",
       "t": "Teoria da atividade",
       "s": "Quando o crime aconteceu",
       "r": "O que conta é **quando a pessoa agiu**. É nesse dia que se vê a **idade** dela e qual **lei** estava valendo. Para não trocar com o lugar do crime: **LUTA**.",
@@ -239,8 +239,8 @@
       ]
     },
     {
-      "b": 60000, "j": "DOUTRINA TEORIA DA UBIQUIDADE",
-      "d": "Lugar do crime é onde agiu e também onde deu, ou daria, o resultado.",
+      "b": 60000, "j": "Doutrina (teoria da ubiquidade)",
+      "d": "Vale onde agiu e também onde deu, ou daria, o resultado.",
       "t": "Teoria da ubiquidade",
       "s": "Onde o crime aconteceu",
       "r": "Serve para o crime que **passa por mais de um país**. Basta um pedaço dele tocar o Brasil para valer a lei brasileira.",
@@ -253,7 +253,7 @@
       "a": "Isso diz qual **país** pune. Para saber qual **cidade** julga, a regra é outra: em geral, onde o crime **se consumou** (CPP, art. 70)."
     },
     {
-      "b": 100000, "j": "DOUTRINA PRAZO PENAL",
+      "b": 100000, "j": "Doutrina (prazo penal)",
       "d": "O primeiro dia conta. No prazo processual, não conta.",
       "t": "Prazo penal e prazo processual",
       "s": "O primeiro dia entra na conta?",

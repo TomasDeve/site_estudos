@@ -25,7 +25,7 @@ const COR = { lei: { texto: "text-gold", ponto: "bg-gold" }, juris: { texto: "te
 const cor = (r: Remissao) => (r.j ? COR.juris : COR.lei);
 
 function tituloDoTexto(r: Remissao): string {
-  if (r.j?.includes("SÚMULA")) return "O que diz a súmula";
+  if (r.j?.includes("Súmula")) return "O que diz a súmula";
   const tribunal = r.j?.match(/^(STF|STJ)/)?.[1];
   if (tribunal) return `O que o ${tribunal} decidiu`;
   return r.l.some((c) => /^ST[FJ],/.test(c.n)) ? "A lei e o julgado" : "O que diz a lei";

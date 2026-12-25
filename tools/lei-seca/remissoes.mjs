@@ -4,7 +4,7 @@
 // b = data-b do trecho; f = pedaço exato do trecho depois do qual entra o (!); l.itens = "caput",
 // "§ 4º", "II", "a)"… do artigo citado, ou o próprio texto quando a lei não está no site. Em bloco que
 // junta duas leis, art leva a sigla: "lcp:2".
-// Entendimento (caixa roxa embaixo do trecho): em vez de f, tem j = dono ("STF SÚMULA 711") e d = a ideia
+// Entendimento (caixa roxa embaixo do trecho): em vez de f, tem j = dono ("STF Súmula 711") e d = a ideia
 // em uma linha; l pode faltar. O texto citado à mão, quando tem bloco, é conferido com o do banco.
 import fs from "node:fs";
 import path from "node:path";
