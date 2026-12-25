@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
-import type { ArtigoLei, IndiceArtigo } from "@/features/lei/textoLei";
+import type { ArtigoLei, IndiceArtigo, Remissao } from "@/features/lei/textoLei";
 import type { LeiGrifo, LeiLeitura, Tables } from "@/types/db";
 import type { NovoGrifo } from "./cadernoLeitor";
 
 /** Bloco de leitura (um assunto de uma lei) sem o texto: é o que a lista e a busca usam. */
-export type BlocoLei = Omit<Tables<"lei_blocos">, "artigos" | "indice" | "user_id" | "atualizado_em" | "versao" | "fonte"> & {
+export type BlocoLei = Omit<Tables<"lei_blocos">, "artigos" | "remissoes" | "indice" | "user_id" | "atualizado_em" | "versao" | "fonte"> & {
   indice: IndiceArtigo[];
 };
 
@@ -38,16 +38,22 @@ export function useMateriasComLei() {
   });
 }
 
+interface TextoDaLei {
+  artigos: ArtigoLei[];
+  remissoes: Remissao[];
+  fonte: string;
+}
+
 /** O texto de um bloco. Não muda durante a leitura. */
 export function useLeiTexto(blocoId: string | undefined) {
   return useQuery({
     queryKey: ["lei_blocos", blocoId, "texto"],
     enabled: !!blocoId,
     staleTime: Infinity,
-    queryFn: async (): Promise<{ artigos: ArtigoLei[]; fonte: string } | null> => {
-      const { data, error } = await supabase.from("lei_blocos").select("artigos, fonte").eq("id", blocoId!).maybeSingle();
+    queryFn: async (): Promise<TextoDaLei | null> => {
+      const { data, error } = await supabase.from("lei_blocos").select("artigos, remissoes, fonte").eq("id", blocoId!).maybeSingle();
       if (error) throw error;
-      return data as unknown as { artigos: ArtigoLei[]; fonte: string } | null;
+      return data as unknown as TextoDaLei | null;
     },
   });
 }

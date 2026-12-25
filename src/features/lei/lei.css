@@ -53,3 +53,16 @@
 /* trecho que a voz está lendo: só cor e sombra, para o texto não se mexer */
 .lei [data-b] { transition: background-color 0.2s, box-shadow 0.2s; }
 .lei .falando { border-radius: 4px; background: rgb(240 200 116 / 0.13); box-shadow: 0 0 0 0.3em rgb(240 200 116 / 0.13); }
+
+/* (!) depois de uma referência a outro artigo. A área de toque é maior que o desenho */
+.lei .cola { white-space: nowrap; }
+.lei .nota { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em; margin: 0 0.15em 0 0.35em; padding: 0; border: 0; border-radius: 50%; font-size: 0.8em; line-height: 1; vertical-align: 0.12em; color: #0b1524; background: #f0c874; cursor: pointer; transition: transform 0.12s, box-shadow 0.15s; }
+.lei .nota::before { content: "!"; font-weight: 800; }
+.lei .nota::after { content: ""; position: absolute; inset: -0.6em -0.45em; }
+.lei .nota:hover { box-shadow: 0 0 0 0.28em rgb(240 200 116 / 0.25); }
+.lei .nota:active { transform: scale(0.9); }
+
+/* o texto citado, dentro do quadro do (!) */
+.lei.citada { padding: 0; font-size: 0.875rem; line-height: 1.6; }
+.lei.citada > p { margin: 0 0 0.6em; }
+.lei.citada > p:last-child { margin-bottom: 0; }

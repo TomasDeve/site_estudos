@@ -19,9 +19,10 @@ import { EmptyState } from "@/components/EmptyState";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { useGrifar } from "@/features/cadernos/useGrifar";
 import type { LeiLeitura } from "@/types/db";
-import { audioAgora, definirProximo, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
+import { alternar, audioAgora, definirProximo, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
+import { RemissaoLei } from "./RemissaoLei";
 import { ALTURA_TOCADOR, TocadorLei } from "./TocadorLei";
-import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, rotulosDosTrechos, siglaDaLei, type ArtigoLei } from "./textoLei";
+import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, rotulosDosTrechos, siglaDaLei, type ArtigoLei, type Remissao } from "./textoLei";
 import { useTelaCheia } from "./useTelaCheia";
 
 /**
@@ -123,6 +124,7 @@ export function LeiLeitorPage() {
       bloco={bloco}
       blocos={blocos ?? []}
       artigos={texto.artigos}
+      remissoes={texto.remissoes}
       lista={lista}
       temAudio={!!audios?.has(bloco.id)}
     />
@@ -133,12 +135,14 @@ function Leitor({
   bloco,
   blocos,
   artigos,
+  remissoes,
   lista,
   temAudio,
 }: {
   bloco: BlocoLei;
   blocos: BlocoLei[];
   artigos: ArtigoLei[];
+  remissoes: Remissao[];
   lista: string;
   temAudio: boolean;
 }) {
@@ -149,7 +153,7 @@ function Leitor({
   const { data: grifos } = useLeiGrifos(bloco.id);
   const gravar = useLeiGrifoMutations(bloco.id);
 
-  const html = useMemo(() => htmlDoBloco(artigos), [artigos]);
+  const html = useMemo(() => htmlDoBloco(artigos, remissoes), [artigos, remissoes]);
   const raizRef = useRef<HTMLDivElement | null>(null);
   const barraRef = useRef<HTMLDivElement | null>(null);
   const [topo, setTopo] = useState({ cab: 0, barra: 56 });
@@ -163,6 +167,14 @@ function Leitor({
   const trecho = useAudioLei((e) => (e.blocoId === bloco.id ? e.trecho : null));
   const tocando = useAudioLei((e) => e.blocoId === bloco.id && e.tocando);
   const [seguindo, setSeguindo] = useState(true);
+  // o (!) aberto; se a voz estava lendo, ela espera e continua quando fechar
+  const [remissao, setRemissao] = useState<Remissao | null>(null);
+  const calouRef = useRef(false);
+  const fecharRemissao = useCallback(() => {
+    setRemissao(null);
+    if (calouRef.current && audioAgora().blocoId === bloco.id && !audioAgora().tocando) alternar();
+    calouRef.current = false;
+  }, [bloco.id]);
   const { barra, fecharGrifo, abrirGrifo, grifoAberto } = useGrifar({
     raizRef,
     pronto,
@@ -508,6 +520,13 @@ function Leitor({
     if (!raiz) return;
     function aoClicar(e: MouseEvent) {
       const alvo = e.target as HTMLElement;
+      const nota = alvo.closest<HTMLElement>(".nota");
+      if (nota) {
+        fecharGrifo();
+        calouRef.current = audioAgora().blocoId === bloco.id && audioAgora().tocando;
+        if (calouRef.current) alternar();
+        return setRemissao(remissoes[Number(nota.dataset.r)] ?? null);
+      }
       const tique = alvo.closest(".tique");
       if (tique) {
         const chave = tique.closest<HTMLElement>(".artigo")!.dataset.a!;
@@ -529,7 +548,7 @@ function Leitor({
     }
     raiz.addEventListener("click", aoClicar);
     return () => raiz.removeEventListener("click", aoClicar);
-  }, [bloco.id, mudarLidos, abrirGrifo, fecharGrifo, grifoAberto]);
+  }, [bloco.id, remissoes, mudarLidos, abrirGrifo, fecharGrifo, grifoAberto]);
 
   function mudarFonte(d: number) {
     const n = Math.max(FONTE_MIN, Math.min(FONTE_MAX, fonte + d));
@@ -708,6 +727,7 @@ function Leitor({
         />
       )}
       {barra}
+      <RemissaoLei remissao={remissao} aoFechar={fecharRemissao} lista={lista} />
     </div>
   );
 }

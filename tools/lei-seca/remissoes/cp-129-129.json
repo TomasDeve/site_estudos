@@ -1,0 +1,174 @@
+{
+  "comuns": {
+    "marco": {
+      "t": "Art. 2º da Lei 15.358/2026",
+      "s": "Domínio social estruturado",
+      "r": "É o crime de **facção, grupo paramilitar ou milícia** que usa a força para **mandar num território** ou atacar o Estado e os serviços. São 10 condutas:",
+      "c": [
+        { "t": "Mandar na população", "e": "incisos I e IV", "i": ["Intimidar moradores ou agentes públicos para **controlar uma área**", "Impor regras ao **comércio e aos serviços** à força"] },
+        { "t": "Enfrentar o Estado", "e": "incisos III e VI", "i": ["**Barricadas**, bloqueios e incêndios contra a polícia", "Atacar **presídios**"] },
+        { "t": "Armas e grandes ataques", "e": "incisos II e V", "i": ["Usar ou ameaçar com armas de fogo, explosivos ou gases, com **perigo para todos**", "Atacar **bancos e carros-fortes** ou fechar vias para travar a polícia"] },
+        { "t": "Parar serviços", "e": "incisos VII a X", "i": ["Tomar, queimar ou destruir **ônibus** e outros transportes, ou tomar aeronaves", "Paralisar **hospitais, escolas, portos ou energia**", "Derrubar **sistemas e bancos de dados** públicos"] }
+      ],
+      "a": "Para esta lei, facção são **3 ou mais** pessoas (§ 2º). Na Lei 12.850/2013, organização criminosa são **4 ou mais**.",
+      "l": [{ "n": "Lei 15.358/2026, art. 2º", "itens": [
+        ["art", "", "Constitui crime, independentemente de suas razões ou motivações, a prática, por integrante de organização criminosa ultraviolenta, grupo paramilitar ou milícia privada, nos termos do § 2º deste artigo, de qualquer das seguintes condutas:"],
+        ["inc", "I", "utilizar violência ou grave ameaça para intimidar, coagir ou constranger a população ou agentes públicos, com o propósito de impor ou exercer o controle, o domínio ou a influência, total ou parcial, sobre áreas geográficas, comunidades ou territórios;"],
+        ["inc", "II", "empregar ou ameaçar por meio da utilização de armas de fogo, explosivos, gases tóxicos, venenos, agentes biológicos, químicos ou nucleares, expondo a perigo a paz e a incolumidade pública;"],
+        ["inc", "III", "impedir, dificultar, obstruir ou criar embaraços à atuação das forças de segurança pública, à perseguição policial ou às operações de manutenção da ordem, mediante a colocação de barricadas, bloqueios, obstáculos físicos, incêndios, destruição de vias, uso de artefatos ou qualquer outro meio destinado a restringir o deslocamento, a visibilidade ou a ação policial;"],
+        ["inc", "IV", "impor, mediante violência ou grave ameaça, qualquer tipo de controle social para o exercício de atividade econômica, comercial, de serviços públicos ou comunitários;"],
+        ["inc", "V", "usar explosivos, armas de fogo ou equipamentos para prática de crimes contra instituições financeiras de qualquer natureza, base de valores ou carros-fortes ou para interromper, total ou parcialmente, fluxo terrestre, aéreo ou aquaviário, com o objetivo de obstruir, dificultar ou postergar a atuação preventiva ou repressiva do Estado;"],
+        ["inc", "VI", "promover ataques, com violência ou grave ameaça, contra instituições prisionais;"],
+        ["inc", "VII", "apoderar-se ilicitamente de meios de transporte ou danificá-los, depredá-los, incendiá-los, destruí-los, saqueá-los, explodi-los ou inutilizá-los, total ou parcialmente;"],
+        ["inc", "VIII", "apoderar-se ilicitamente de aeronaves ou sabotá-las, expondo a perigo a vida ou a integridade física de uma ou mais pessoas ou comprometendo a segurança da aviação civil;"],
+        ["inc", "IX", "apoderar-se do funcionamento, sabotá-lo ou inutilizá-lo, total ou parcialmente, ainda que de modo temporário, de portos, aeroportos, estações e linhas férreas ou rodoviárias, hospitais, casas de saúde, escolas, estádios esportivos, instalações públicas ou locais onde funcionem serviços públicos essenciais, instalações de geração, transmissão ou distribuição de energia, unidades militares ou instalações de exploração, refino e processamento de petróleo e gás;"],
+        ["inc", "X", "interromper, danificar, perturbar ou dificultar o restabelecimento dos bancos de dados públicos, bem como dos serviços informático, telegráfico, radiotelegráfico, telefônico ou telemático governamentais ou de interesse coletivo, com o fim de desorientar o funcionamento, subtrair informações sigilosas ou obter vantagem de qualquer natureza."],
+        ["pena", "", "Pena - reclusão, de 20 (vinte) a 40 (quarenta) anos, sem prejuízo das sanções correspondentes à ameaça, à violência ou a de outros crimes previstos na legislação penal."],
+        ["par", "§ 2º", "Para os fins desta Lei, considera-se organização criminosa ultraviolenta, denominada facção criminosa, o agrupamento de 3 (três) ou mais pessoas que emprega violência, grave ameaça ou coação para impor controle territorial ou social, intimidar populações ou autoridades ou atacar serviços, infraestrutura ou equipamentos essenciais ou que pratica atos destinados à execução dos crimes tipificados nesta Lei."]
+      ] }]
+    },
+    "domestica": {
+      "t": "§ 9º deste artigo",
+      "s": "Violência doméstica",
+      "r": "É a lesão contra alguém **da família ou da convivência**, ou praticada **aproveitando-se** dessa relação.",
+      "c": [
+        { "t": "Quem é a vítima", "i": ["Pais, avós, filhos, netos e **irmãos**", "**Cônjuge ou companheiro**", "Pessoa com relação de **trabalho doméstico**", "Quem convive ou **já conviveu** com o agente"] },
+        { "t": "Ou o agente se aproveita da relação", "i": ["Doméstica ou de trabalho doméstico", "De **coabitação**: moram no mesmo lugar", "De **hospitalidade**: visita ou hóspede"] }
+      ],
+      "a": "A vítima pode ser **homem ou mulher**. Se for contra a mulher por razões da condição do sexo feminino, vale o **§ 13**.",
+      "l": [{ "n": "Código Penal, art. 129", "bloco": "cp-129-129", "art": "129", "itens": ["§ 9º"] }]
+    }
+  },
+  "remissoes": [
+    {
+      "b": 10190, "f": "§ 3º deste artigo",
+      "t": "§ 3º deste artigo", "s": "Lesão corporal seguida de morte",
+      "r": "O agente **quis machucar**, mas a vítima **morreu**, sem que ele quisesse a morte nem aceitasse esse risco. É dolo na lesão e culpa na morte.",
+      "c": [
+        { "t": "Caso comum", "e": "§ 3º", "i": ["Reclusão de **4 a 12 anos**"] },
+        { "t": "No contexto do crime organizado", "e": "§ 3º-A", "i": ["Reclusão de **20 a 40 anos**"] }
+      ],
+      "x": "Dá um soco na briga; a vítima cai, bate a cabeça no meio-fio e morre.",
+      "a": "Se ele **quis** a morte ou **assumiu o risco** dela, é homicídio doloso.",
+      "l": [{ "n": "Código Penal, art. 129", "bloco": "cp-129-129", "art": "129", "itens": ["§ 3º"] }]
+    },
+    {
+      "b": 10190, "f": "art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil", "usa": "marco",
+      "x": "Para tomar o bairro, a facção espanca um morador que resistiu. Ele morre, sem que quisessem matar: pena de **20 a 40 anos**."
+    },
+    {
+      "b": 10250, "f": "parágrafo anterior",
+      "t": "Parágrafo anterior = § 4º", "s": "Lesão corporal privilegiada",
+      "r": "São os casos em que o motivo do agente é **menos reprovável**. Pelo § 4º, a pena cai de **1/6 a 1/3**. Pelo § 5º, se a lesão for **leve**, o juiz ainda pode trocar a detenção por **multa**.",
+      "c": [
+        { "t": "Relevante valor social", "i": ["O motivo interessa à **comunidade**", "Ex.: agride quem vendia droga na porta da escola"] },
+        { "t": "Relevante valor moral", "i": ["O motivo é **pessoal**, mas nobre", "Ex.: o pai bate em quem abusou da filha"] },
+        { "t": "Violenta emoção", "i": ["Está **dominado** pela emoção e reage **logo em seguida** a uma provocação injusta da vítima", "Ex.: é humilhado na frente da família e reage na hora"] }
+      ],
+      "a": "Se a emoção só **influenciou**, ou se a reação veio **bem depois**, não é este caso. Pode ser apenas atenuante (art. 65, III, c).",
+      "l": [{ "n": "Código Penal, art. 129", "bloco": "cp-129-129", "art": "129", "itens": ["§ 4º"] }]
+    },
+    {
+      "b": 10310, "f": "§§ 4º e 6º do art. 121",
+      "t": "§§ 4º e 6º do art. 121", "s": "Aumentos de pena do homicídio",
+      "r": "O § 7º **pega emprestadas** estas situações do homicídio. Basta acontecer **uma** delas para a pena da lesão aumentar **1/3**.",
+      "c": [
+        { "t": "Lesão culposa (sem querer)", "e": "§ 4º, 1ª parte", "i": ["Não seguiu **regra técnica** da profissão, arte ou ofício", "**Não socorreu** a vítima na hora", "Não tentou **diminuir as consequências** do que fez", "**Fugiu** para não ser preso em flagrante"] },
+        { "t": "Lesão dolosa (de propósito)", "e": "§ 4º, 2ª parte", "i": ["Vítima **menor de 14** anos", "Vítima **maior de 60** anos"] },
+        { "t": "Milícia ou extermínio", "e": "§ 6º", "i": ["**Milícia privada**, com a desculpa de prestar serviço de segurança", "**Grupo de extermínio**"] }
+      ],
+      "x": "O eletricista ignora a norma de segurança e, por isso, o cliente leva um choque e se fere: lesão culposa, com a pena aumentada em **1/3**.",
+      "a": "No homicídio, o aumento do § 6º vai de **1/3 até a metade**. Na lesão, é sempre **1/3**.",
+      "l": [{ "n": "Código Penal, art. 121", "bloco": "cp-121-128", "art": "121", "itens": ["§ 4º", "§ 6º"] }]
+    },
+    {
+      "b": 10320, "f": "§ 5º do art. 121",
+      "t": "§ 5º do art. 121", "s": "Perdão judicial",
+      "r": "O juiz pode **deixar de aplicar a pena** quando o próprio agente já sofreu tanto com o que causou que puni-lo **não faz mais sentido**.",
+      "c": [
+        { "t": "Quando cabe", "i": ["Só na lesão **culposa**", "A consequência atingiu o **próprio agente** de forma muito grave"] },
+        { "t": "O que acontece", "i": ["O juiz **não aplica** a pena", "**Extingue a punibilidade**, sem nenhum efeito de condenação (Súmula 18 do STJ)"] }
+      ],
+      "x": "O pai dá ré sem olhar e atinge o próprio filho, que perde uma perna.",
+      "a": "Na lesão **dolosa** não cabe, nem quando ela é leve.",
+      "l": [{ "n": "Código Penal, art. 121", "bloco": "cp-121-128", "art": "121", "itens": ["§ 5º"] }]
+    },
+    {
+      "b": 10330, "f": "§ 3º-A deste artigo",
+      "t": "§ 3º-A deste artigo", "s": "Lesão seguida de morte no crime organizado",
+      "r": "Quando a lesão acaba em **morte** nesse contexto, a pena **já é própria e bem maior**. Por isso ela fica **fora** do aumento de 2/3: seria punir duas vezes pelo mesmo motivo.",
+      "c": [
+        { "t": "A vítima morreu", "e": "§ 3º-A", "i": ["Reclusão de **20 a 40 anos**", "**Sem** o aumento de 2/3"] },
+        { "t": "A vítima não morreu", "e": "§ 8º-A", "i": ["Pena da lesão praticada", "**Com** o aumento de 2/3"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 129", "bloco": "cp-129-129", "art": "129", "itens": ["§ 3º-A"] }]
+    },
+    {
+      "b": 10330, "f": "art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil", "usa": "marco",
+      "x": "A milícia surra o comerciante que se recusou a pagar a \"taxa de segurança\": pena da lesão **mais 2/3**."
+    },
+    {
+      "b": 10370, "f": "§§ 1º a 3º deste artigo",
+      "t": "§§ 1º a 3º deste artigo", "s": "Lesão grave, gravíssima e seguida de morte",
+      "r": "São as três formas **mais graves** da lesão, separadas pelo **resultado** na vítima. Na violência doméstica, cada uma recebe **mais 1/3**.",
+      "c": [
+        { "t": "Grave", "e": "§ 1º · 1 a 5 anos", "i": ["Mais de **30 dias** sem as ocupações habituais", "**Perigo** de vida", "**Debilidade** permanente", "**Aceleração** de parto"] },
+        { "t": "Gravíssima", "e": "§ 2º · 2 a 8 anos", "i": ["Incapacidade **permanente** para o trabalho", "Enfermidade **incurável**", "**Perda ou inutilização** de membro, sentido ou função", "**Deformidade** permanente", "**Aborto**"] },
+        { "t": "Seguida de morte", "e": "§ 3º · 4 a 12 anos", "i": ["Quis só machucar, mas a vítima **morreu**"] }
+      ],
+      "a": "**Debilidade** é grave; **perda ou inutilização** é gravíssima. **Aceleração de parto** é grave; **aborto** é gravíssima.",
+      "l": [{ "n": "Código Penal, art. 129", "bloco": "cp-129-129", "art": "129", "itens": ["§ 1º", "§ 2º", "§ 3º"] }]
+    },
+    {
+      "b": 10370, "f": "§ 9º deste artigo", "usa": "domestica",
+      "x": "O filho quebra o braço do pai, que passa 40 dias sem poder fazer suas atividades: lesão **grave** (§ 1º), com a pena aumentada em **1/3**."
+    },
+    {
+      "b": 10380, "f": "§ 9º deste artigo", "usa": "domestica",
+      "x": "Agride o irmão que tem deficiência visual e causa lesão leve: pena do § 9º, com aumento de **1/3**."
+    },
+    {
+      "b": 10410, "f": "arts. 142 e 144 da Constituição Federal",
+      "t": "Arts. 142 e 144 da Constituição", "s": "Forças Armadas e segurança pública",
+      "r": "São os **militares das Forças Armadas** e os **órgãos da segurança pública**. Ferir um deles **por causa da função** aumenta a pena de **1/3 a 2/3**.",
+      "c": [
+        { "t": "Forças Armadas", "e": "art. 142", "i": ["Marinha", "Exército", "Aeronáutica"] },
+        { "t": "Segurança pública", "e": "art. 144", "i": ["Polícia Federal", "Polícia Rodoviária Federal", "Polícia Ferroviária Federal", "**Polícias Civis**", "Polícias Militares e Bombeiros Militares", "Polícias Penais"] },
+        { "t": "Também entram", "e": "alínea a", "i": ["Integrantes do sistema prisional e da **Força Nacional**", "Cônjuge, companheiro e parente **consanguíneo** até o 3º grau, por causa do cargo"] }
+      ],
+      "x": "O policial civil, de folga, é agredido por alguém que ele prendeu: **entra**. Se a briga foi de trânsito, sem ligação com o cargo: **não entra**.",
+      "a": "Aqui só vale o parente **consanguíneo**. Na alínea b (juiz, promotor, defensor), vale também o parente **por afinidade**, como o cunhado.",
+      "l": [
+        { "n": "Constituição Federal, art. 142", "bloco": "cf-142-143", "art": "142", "itens": ["caput"] },
+        { "n": "Constituição Federal, art. 144", "bloco": "cf-144-144", "art": "144", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 10420, "f": "arts. 131 e 132 da Constituição Federal",
+      "t": "Arts. 131 e 132 da Constituição", "s": "Advocacia Pública",
+      "r": "São os **advogados do poder público**: defendem a União, os Estados e o DF na Justiça e dão consultoria jurídica.",
+      "c": [
+        { "t": "União", "e": "art. 131", "i": ["**Advocacia-Geral da União** (AGU)", "Procuradoria-Geral da Fazenda Nacional, na cobrança de tributos"] },
+        { "t": "Estados e DF", "e": "art. 132", "i": ["**Procuradores dos Estados**", "Procuradores do Distrito Federal"] },
+        { "t": "Também entram", "e": "alínea b", "i": ["Membros do **Judiciário**, do **Ministério Público** e da **Defensoria**", "**Oficial de justiça**", "Cônjuge, companheiro e parente até o 3º grau, **inclusive por afinidade**, por causa do cargo"] }
+      ],
+      "x": "Na saída da audiência, o réu agride o procurador do Estado por causa do processo.",
+      "a": "**Procurador do Município** não aparece nesses dois artigos.",
+      "l": [
+        { "n": "Constituição Federal, art. 131", "bloco": "cf-127-135", "art": "131", "itens": ["caput", "§ 3º"] },
+        { "n": "Constituição Federal, art. 132", "bloco": "cf-127-135", "art": "132", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 10470, "f": "§ 1º do art. 121-A",
+      "t": "§ 1º do art. 121-A", "s": "Razões da condição do sexo feminino",
+      "r": "A lei só considera que o crime foi **por ela ser mulher** em **duas situações**. Basta **uma** delas.",
+      "c": [
+        { "t": "Violência doméstica e familiar", "e": "inciso I", "i": ["Em casa, na família ou numa relação íntima de afeto, atual ou passada", "Ex.: marido, ex-namorado, irmão"] },
+        { "t": "Menosprezo ou discriminação", "e": "inciso II", "i": ["Desprezo por ela ser mulher, mesmo **sem relação** entre os dois", "Ex.: agride a colega porque não aceita mulher como chefe"] }
+      ],
+      "a": "Contra a mulher, por essas razões: **§ 13**. Violência doméstica contra homem: **§ 9º**. A pena é a mesma: reclusão de **2 a 5 anos**.",
+      "l": [{ "n": "Código Penal, art. 121-A", "bloco": "cp-121-128", "art": "121-A", "itens": ["§ 1º"] }]
+    }
+  ]
+}

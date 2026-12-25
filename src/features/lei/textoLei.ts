@@ -48,6 +48,25 @@ export interface IndiceArtigo {
   f?: string;
 }
 
+/** Referência a outro dispositivo, com a explicação que abre no (!). **Negrito** dentro dos textos. */
+export interface Remissao {
+  /** trecho (data-b) e o pedaço dele que faz a referência: o (!) entra logo depois */
+  b: number;
+  f: string;
+  /** o que é citado ("§§ 4º e 6º do art. 121") e o nome disso ("Aumentos de pena do homicídio") */
+  t: string;
+  s: string;
+  /** em poucas palavras */
+  r: string;
+  /** os casos: nome, de onde vem e itens */
+  c?: { t: string; e?: string; i: string[] }[];
+  /** exemplo e cuidado para a prova */
+  x?: string;
+  a?: string;
+  /** o texto citado; com bloco e artigo quando dá para abrir em outra página da Lei seca */
+  l: { n: string; it: ItemLei[]; bloco?: string; art?: string }[];
+}
+
 const PALAVRAS_POR_MINUTO = 170;
 /** A partir de quantas questões o número aparece ao lado do artigo. */
 const MINIMO_QUESTOES = 3;
@@ -147,6 +166,31 @@ export function procurarArtigos<B extends { lei: string; lei_nome: string; lei_d
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+/** Dispositivos citados, sem numeração nem selos. */
+export function htmlDosItens(itens: ItemLei[]): string {
+  return itens
+    .map(([tipo, rot, texto]) => {
+      const r = rotuloItem(tipo, rot);
+      return `<p class="${CLASSE[tipo]}">${r ? `<b class="rot">${esc(r)}</b> ` : ""}${realcar(tipo, texto)}</p>`;
+    })
+    .join("");
+}
+
+/** O (!) fica colado na última palavra da referência, para nunca cair sozinho na linha de baixo. */
+function comRemissoes(html: string, daqui: [Remissao, number][]): string {
+  if (!daqui.length) return html;
+  // primeiro só marca o lugar de cada uma; os botões entram no fim, para um não cair dentro do outro
+  const marcado = daqui.reduce((h, [r], i) => {
+    const f = esc(r.f);
+    const corte = f.lastIndexOf(" ") + 1;
+    return h.replace(f, () => `${f.slice(0, corte)}\uE000${f.slice(corte)}\uE001${i}\uE002`);
+  }, html);
+  return marcado.replace(/\uE000/g, '<span class="cola">').replace(/\uE001(\d+)\uE002/g, (_, i) => {
+    const [r, k] = daqui[Number(i)];
+    return `<button type="button" class="nota" data-nt data-r="${k}" aria-label="O que é: ${esc(r.t)}"></button></span>`;
+  });
+}
+
 /** Palavras que costumam virar a resposta da questão, com a cor de destaque; "Pena" em negrito. */
 function realcar(tipo: ItemLei[0], texto: string): string {
   const t = esc(texto).replace(
@@ -211,7 +255,7 @@ export function rotulosDosTrechos(artigos: ArtigoLei[]): Map<number, string> {
 }
 
 /** Um bloco inteiro em HTML. A sigla da lei só aparece no artigo quando o bloco junta mais de uma. */
-export function htmlDoBloco(artigos: ArtigoLei[]): string {
+export function htmlDoBloco(artigos: ArtigoLei[], remissoes: Remissao[] = []): string {
   return artigos
     .map((a, i) => {
       const base = (i + 1) * 10_000;
@@ -224,8 +268,9 @@ export function htmlDoBloco(artigos: ArtigoLei[]): string {
         .map(([tipo, rot, texto, x], k) => {
           const b = base + k * 10;
           const r = rotuloItem(tipo, rot);
+          const daqui = remissoes.map((x, i): [Remissao, number] => [x, i]).filter(([x]) => x.b === b);
           return (
-            `<p class="${CLASSE[tipo]}" data-b="${b}">${r ? `<b class="rot">${esc(r)}</b> ` : ""}${realcar(tipo, texto)}` +
+            `<p class="${CLASSE[tipo]}" data-b="${b}">${r ? `<b class="rot">${esc(r)}</b> ` : ""}${comRemissoes(realcar(tipo, texto), daqui)}` +
             `${questoes(x?.q, "este trecho")}${x?.n ? selo([x.n, x.i]) : ""}</p>` +
             (x?.o ? observacao(x.o, b + 5) : "")
           );

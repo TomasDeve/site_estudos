@@ -1,0 +1,65 @@
+// O (!) das referências: lê tools/lei-seca/remissoes/<bloco>.json, busca no banco o texto dos artigos
+// citados (nada é redigitado) e grava em lei_blocos.remissoes.
+//   node tools/lei-seca/remissoes.mjs <bloco> [--ver]     (--ver só confere e mostra)
+// b = data-b do trecho; f = pedaço exato do trecho depois do qual entra o (!); l.itens = "caput",
+// "§ 4º"… do artigo citado, ou o próprio texto quando a lei não está no site.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const aqui = path.dirname(fileURLToPath(import.meta.url));
+const env = Object.fromEntries(
+  fs.readFileSync(path.join(aqui, "../../.env.local"), "utf8").split(/\r?\n/).filter((l) => l.includes("=")).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim().replace(/^"|"$/g, "")])
+);
+const base = `${env.VITE_SUPABASE_URL}/rest/v1/lei_blocos`;
+const cab = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, "content-type": "application/json" };
+const [id, ver] = process.argv.slice(2);
+const spec = JSON.parse(fs.readFileSync(path.join(aqui, "remissoes", `${id}.json`), "utf8"));
+
+const cache = new Map();
+async function bloco(k) {
+  if (!cache.has(k)) {
+    const [b] = await (await fetch(`${base}?select=artigos&id=eq.${k}`, { headers: cab })).json();
+    if (!b) throw new Error(`Bloco ${k} não existe`);
+    cache.set(k, b.artigos);
+  }
+  return cache.get(k);
+}
+/** O dispositivo e o que está dentro dele (incisos, alíneas, pena), até o próximo parágrafo ou rubrica. */
+async function buscar({ bloco: k, art, itens }) {
+  const a = (await bloco(k)).filter((x) => x.n === art);
+  if (!a.length) throw new Error(`${k}: art. ${art} não existe`);
+  const it = a.flatMap((x) => x.it);
+  return itens.flatMap((alvo) => {
+    const i = it.findIndex(([tipo, rot]) => (alvo === "caput" ? tipo === "art" : rot === alvo));
+    if (i < 0) throw new Error(`${k} art. ${art}: não achei "${alvo}"`);
+    let j = i + 1;
+    while (j < it.length && !["par", "rub", "art", "txt"].includes(it[j][0])) j++;
+    return it.slice(i, j).map(([tipo, rot, texto]) => [tipo, rot, texto]);
+  });
+}
+
+const meu = await bloco(id);
+const saida = [];
+for (const r0 of spec.remissoes) {
+  const { usa, ...resto } = r0;
+  const r = { ...(usa ? spec.comuns[usa] : {}), ...resto };
+  const item = meu[Math.floor(r.b / 10_000) - 1]?.it[(r.b % 10_000) / 10];
+  if (!item || item[2].split(r.f).length !== 2) throw new Error(`${r.b}: "${r.f}" precisa aparecer uma vez em "${item?.[2]}"`);
+  if (!r.t || !r.s || !r.r || !r.l?.length) throw new Error(`${r.b}: falta título, resumo ou lei`);
+  for (const s of JSON.stringify(r).match(/"(?:[^"\\]|\\.)*"/g)) if ((s.match(/\*\*/g) ?? []).length % 2) throw new Error(`Negrito aberto: ${s}`);
+  const l = [];
+  for (const c of r.l) {
+    if (Array.isArray(c.itens[0])) l.push({ n: c.n, it: c.itens });
+    else l.push({ n: c.n, it: await buscar(c), ...(c.bloco === id ? {} : { bloco: c.bloco, art: c.art }) });
+  }
+  saida.push({ ...r, l });
+}
+saida.sort((a, b) => a.b - b.b);
+if (ver) {
+  for (const r of saida) console.log(`${r.b} ${r.t} — ${r.s}\n   ${r.l.map((c) => `${c.n}: ${c.it.map(([t, rot, x]) => `[${rot || t}] ${x.slice(0, 60)}`).join(" | ")}`).join("\n   ")}`);
+} else {
+  const r = await fetch(`${base}?id=eq.${id}`, { method: "PATCH", headers: { ...cab, Prefer: "return=minimal" }, body: JSON.stringify({ remissoes: saida }) });
+  if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+}
+console.log(`${saida.length} referências em ${id}, ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB${ver ? " (só conferência)" : " gravadas"}`);

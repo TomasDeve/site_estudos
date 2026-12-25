@@ -9,6 +9,7 @@ import {
   rotuloArtigo,
   siglaDaLei,
   type ArtigoLei,
+  type Remissao,
 } from "./textoLei";
 
 const furto: ArtigoLei = {
@@ -125,5 +126,17 @@ describe("áudio", () => {
     ]);
     const naTela = [...htmlDoBloco(artigos).matchAll(/data-b="(\d+)"/g)].map((m) => Number(m[1]));
     expect([...r.keys()]).toEqual(naTela);
+  });
+});
+
+describe("referência a outro artigo", () => {
+  const artigos: ArtigoLei[] = [{ n: "129", r: "Lesão", it: [["art", "", "Aumenta-se a pena nas hipóteses dos §§ 4º e 6º do art. 121 deste Código."], ["par", "§ 1º", "No § 3º, salvo o do art. 2º."]] }];
+  const r = (b: number, f: string): Remissao => ({ b, f, t: f, s: "", r: "", l: [] });
+  it("põe o (!) colado na última palavra, sem mudar o texto que os grifos contam", () => {
+    const h = htmlDoBloco(artigos, [r(10_000, "§§ 4º e 6º do art. 121"), r(10_010, "§ 3º"), r(10_010, "art. 2º")]);
+    expect(h).toContain('do art. <span class="cola">121<button type="button" class="nota" data-nt data-r="0" aria-label="O que é: §§ 4º e 6º do art. 121"></button></span> deste Código.');
+    expect([...h.matchAll(/data-r="(\d)"/g)].map((m) => m[1])).toEqual(["0", "1", "2"]);
+    const texto = (x: string) => x.replace(/<[^>]+>/g, "");
+    expect(texto(h)).toBe(texto(htmlDoBloco(artigos)));
   });
 });
