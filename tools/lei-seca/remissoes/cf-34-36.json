@@ -1,0 +1,71 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (quem intervém em quem)",
+      "d": "União no estado. Estado no município.",
+      "t": "Intervenção é exceção",
+      "s": "A União não pula o degrau",
+      "r": "A regra é a **autonomia**. A União **não** intervém em município de estado, só em município de **território**.",
+      "a": "Quem decreta é sempre o **chefe do Executivo**, que envia o decreto ao Legislativo em **24 horas**."
+    },
+    {
+      "b": 10000,
+      "j": "Doutrina (Constituição congelada)",
+      "d": "Com intervenção federal, não há emenda.",
+      "t": "Limite circunstancial",
+      "s": "Art. 60, § 1º",
+      "r": "Em **intervenção federal**, **estado de defesa** ou **estado de sítio**, a Constituição não pode ser emendada.",
+      "x": "Foi assim no Rio de Janeiro em 2018, na intervenção da segurança pública.",
+      "l": [
+        {"n":"Constituição Federal, art. 60","bloco":"cf-59-69","art":"60","itens":["§ 1º"]}
+      ]
+    },
+    {
+      "b": 10090,
+      "j": "Doutrina (princípios sensíveis)",
+      "d": "Ferir um destes pode trazer a intervenção.",
+      "t": "Princípios constitucionais sensíveis",
+      "s": "Inciso VII",
+      "r": "São **cinco**. Aqui a intervenção depende do **PGR** e do **STF**.",
+      "a": "Não confunda com as **cláusulas pétreas** do art. 60, § 4º.",
+      "l": [
+        {"n":"Constituição Federal, art. 60","bloco":"cf-59-69","art":"60","itens":["§ 4º","I","II","III","IV"]}
+      ]
+    },
+    {
+      "b": 30010,
+      "f": "art. 34, IV",
+      "t": "Art. 34, IV, da Constituição",
+      "s": "Um Poder do estado está sendo impedido",
+      "r": "Quem pede depende de **qual Poder** sofre a pressão.",
+      "c": [
+        {"t":"Legislativo ou Executivo","i":["**Solicita**: o Presidente avalia"]},
+        {"t":"Judiciário","i":["O STF **requisita**: o Presidente é obrigado"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 34","bloco":"cf-34-36","art":"34","itens":["IV"]}
+      ]
+    },
+    {
+      "b": 30030,
+      "f": "art. 34, VII",
+      "t": "Art. 34, VII, da Constituição",
+      "s": "Princípios sensíveis",
+      "r": "O **PGR** pede ao **STF**. Se o STF aceitar, o Presidente decreta.",
+      "l": [
+        {"n":"Constituição Federal, art. 34","bloco":"cf-34-36","art":"34","itens":["VII","a)","b)","c)","d)","e)"]}
+      ]
+    },
+    {
+      "b": 30060,
+      "f": "art. 34, VI e VII",
+      "t": "Art. 34, VI e VII, da Constituição",
+      "s": "Quando o Congresso não precisa aprovar",
+      "r": "Se a intervenção veio de **decisão judicial**, não passa pelo Congresso. Se **suspender o ato** já resolve, o decreto fica só nisso.",
+      "l": [
+        {"n":"Constituição Federal, art. 34","bloco":"cf-34-36","art":"34","itens":["VI","VII"]}
+      ]
+    }
+  ]
+}

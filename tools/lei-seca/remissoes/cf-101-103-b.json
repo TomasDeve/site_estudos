@@ -1,0 +1,113 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (Somos Time de Futebol)",
+      "d": "11 ministros, de 35 a 70 anos, todos natos.",
+      "t": "Composição do STF",
+      "s": "STF, um time de 11",
+      "r": "O **Presidente** escolhe e o **Senado** aprova por **maioria absoluta**.",
+      "a": "Não precisa ser **juiz** nem advogado. E **não** há lista: a escolha é livre.",
+      "l": [
+        {"n":"Constituição Federal, art. 12","bloco":"cf-12-13","art":"12","itens":["§ 3º","IV"]}
+      ]
+    },
+    {
+      "b": 20020,
+      "j": "Doutrina (qual ação para qual lei?)",
+      "d": "Lei municipal não cabe na ADI.",
+      "t": "ADI, ADC e ADPF",
+      "s": "O tipo de lei decide",
+      "r": "Cada ação aceita certas leis.",
+      "c": [
+        {"t":"ADI","i":["Lei **federal** e **estadual**"]},
+        {"t":"ADC","i":["Só lei **federal**"]},
+        {"t":"ADPF","i":["Cobre o resto: lei **municipal** e lei **anterior a 1988**"]}
+      ]
+    },
+    {
+      "b": 20030,
+      "j": "Doutrina (quem o STF julga)",
+      "d": "No crime comum, os chefes dos Poderes e o PGR.",
+      "t": "Foro no STF",
+      "s": "Alíneas b e c",
+      "r": "O tipo de crime muda a **lista**.",
+      "c": [
+        {"t":"Só crime comum","i":["**Presidente** e Vice","**Deputados e senadores**","**Ministros do STF** e **PGR**"]},
+        {"t":"Crime comum e de responsabilidade","i":["**Ministros de Estado**","**Comandantes** militares","Ministros do **STJ**, TST, TSE, STM e **TCU**"]}
+      ]
+    },
+    {
+      "b": 20080,
+      "j": "Doutrina (STF ou STJ?)",
+      "d": "Extradição, STF. Sentença estrangeira, STJ.",
+      "t": "Troca clássica entre STF e STJ",
+      "s": "Mudou em 2004",
+      "r": "A **homologação** de sentença estrangeira passou do STF para o **STJ**.",
+      "l": [
+        {"n":"Constituição Federal, art. 105","bloco":"cf-104-110","art":"105","itens":["i)"]}
+      ]
+    },
+    {
+      "b": 20200,
+      "j": "Doutrina (crime político)",
+      "d": "Juiz federal julga, e o recurso vai direto ao STF.",
+      "t": "Crime político",
+      "s": "Pula dois tribunais",
+      "r": "Quem julga primeiro é o **juiz federal**. O recurso não passa pelo TRF nem pelo STJ.",
+      "l": [
+        {"n":"Constituição Federal, art. 109","bloco":"cf-104-110","art":"109","itens":["IV"]}
+      ]
+    },
+    {
+      "b": 20270,
+      "j": "Doutrina (quem obedece)",
+      "d": "Obriga juízes e governo, não quem faz a lei.",
+      "t": "Efeito vinculante",
+      "s": "Quem precisa obedecer",
+      "r": "O Congresso pode **aprovar de novo** uma lei igual. Ela poderá cair outra vez.",
+      "c": [
+        {"t":"Fica preso","i":["Os outros **juízes e tribunais**","A **administração** pública, inclusive a polícia"]},
+        {"t":"Não fica","i":["O **Legislativo**, ao fazer leis","O próprio **plenário do STF**"]}
+      ]
+    },
+    {
+      "b": 30000,
+      "j": "Doutrina (3 mesas, 3 pessoas, 3 grupos)",
+      "d": "Só três precisam mostrar interesse.",
+      "t": "Quem propõe a ação direta",
+      "s": "Nove, de três em três",
+      "r": "Uns podem atacar **qualquer** lei. Outros só a lei que **mexe com eles**.",
+      "a": "**Prefeito** e a Mesa do **Congresso** não estão na lista.",
+      "c": [
+        {"t":"3 mesas","i":["**Senado**","**Câmara**","**Assembleia**: precisa de interesse"]},
+        {"t":"3 pessoas","i":["**Presidente**","**PGR**","**Governador**: precisa de interesse"]},
+        {"t":"3 grupos","i":["**OAB** (Conselho Federal)","**Partido** com deputado ou senador","**Confederação sindical** ou entidade nacional: precisa de interesse"]}
+      ]
+    },
+    {
+      "b": 40000,
+      "j": "Doutrina (8 dos 11)",
+      "d": "Súmula vinculante precisa de 8 votos.",
+      "t": "Súmula vinculante",
+      "s": "Dois terços do STF",
+      "r": "Só sobre matéria **constitucional** e depois de **várias decisões** iguais.",
+      "a": "Quem desobedece leva **reclamação** direto no STF. A súmula **não** obriga o Congresso ao fazer lei."
+    },
+    {
+      "b": 50200,
+      "j": "STF ADI 4.638",
+      "d": "O CNJ pode punir juiz sem esperar o tribunal dele.",
+      "t": "ADI 4.638 do STF",
+      "s": "Não é só recurso",
+      "r": "O CNJ age **ao mesmo tempo** que a corregedoria do tribunal.",
+      "c": [
+        {"t":"Pode aplicar","i":["**Remoção**","**Disponibilidade**"]},
+        {"t":"Não pode","i":["**Demitir** juiz vitalício: isso é só por sentença"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 4.638 (cautelar referendada), Plenário, 2012 (resumo)","itens":[["txt","","A competência do CNJ para processar e punir magistrados é concorrente com a dos tribunais, e não subsidiária."]]}
+      ]
+    }
+  ]
+}

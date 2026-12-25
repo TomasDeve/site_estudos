@@ -1,0 +1,172 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (a lista é fechada)",
+      "d": "O estado não pode inventar outra polícia.",
+      "t": "Órgãos da segurança pública",
+      "s": "Rol taxativo",
+      "r": "Só estes **seis incisos**. A Constituição do estado não acrescenta outro órgão.",
+      "c": [
+        {"t":"Não estão nos incisos","i":["**Guarda municipal**","**Detran**","**Polícia científica**"]},
+        {"t":"Mesmo assim podem existir","i":["Perícia **autônoma**, fora da polícia civil (**ADIs 2.575 e 6.621**)"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 2.575, Plenário, 2020 (resumo)","itens":[["txt","","O estado pode criar órgão autônomo de perícia (polícia científica), que não integra o rol dos órgãos de segurança pública do art. 144."]]}
+      ]
+    },
+    {
+      "b": 10000,
+      "j": "STF Tema 541",
+      "d": "Quem trabalha na segurança pública não faz greve.",
+      "t": "Tema 541 do STF",
+      "s": "Todas as polícias",
+      "r": "A proibição é **total**, para qualquer forma de paralisação.",
+      "c": [
+        {"t":"Pode","i":["**Sindicato** de policial civil","**Mediação** com o governo, que é obrigado a participar"]},
+        {"t":"Não pode","i":["**Greve** de policial civil, federal, rodoviário, penal ou militar"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 541 (ARE 654.432), Plenário, 2017 (resumo)","itens":[["txt","","O exercício do direito de greve, sob qualquer forma ou modalidade, é vedado aos policiais civis e a todos os servidores que atuem diretamente na área de segurança pública."]]}
+      ]
+    },
+    {
+      "b": 10000,
+      "j": "STF ADI 5.243",
+      "d": "Arma menos letal vem antes da arma de fogo.",
+      "t": "ADI 5.243 do STF",
+      "s": "Lei 13.060/2014",
+      "r": "A lei federal vale para **todas** as polícias.",
+      "c": [
+        {"t":"Não é legítimo atirar","i":["Em quem **foge desarmado**","Em **carro que fura a blitz**, sem ameaça à vida"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 5.243, Plenário, 2019 (resumo)","itens":[["txt","","É constitucional a Lei 13.060/2014, que disciplina o uso de instrumentos de menor potencial ofensivo pelos agentes de segurança pública em todo o território nacional."]]}
+      ]
+    },
+    {
+      "b": 10080,
+      "j": "Doutrina (crime em dois estados)",
+      "d": "A PF pode entrar, e a civil continua.",
+      "t": "Lei 10.446/2002",
+      "s": "Crimes que passam de um estado para outro",
+      "r": "A Polícia Federal apura **junto** com a estadual, sem tirar a competência dela.",
+      "x": "Quadrilha que rouba carga em Pernambuco e na Bahia.",
+      "l": [
+        {"n":"Lei 10.446/2002, art. 1º","itens":[["art","","Na forma do inciso I do § 1º do art. 144 da Constituição, quando houver repercussão interestadual ou internacional que exija repressão uniforme, poderá o Departamento de Polícia Federal do Ministério da Justiça, sem prejuízo da responsabilidade dos órgãos de segurança pública arrolados no art. 144 da Constituição Federal, em especial das Polícias Militares e Civis dos Estados, proceder à investigação, dentre outras, das seguintes infrações penais:"]]}
+      ]
+    },
+    {
+      "b": 10090,
+      "j": "Doutrina (tráfico não é só da PF)",
+      "d": "A polícia civil também apura tráfico.",
+      "t": "Drogas",
+      "s": "A palavra exclusividade não está aqui",
+      "r": "Dentro do país, quem apura é a **civil**. Tráfico **internacional** é da **federal**.",
+      "a": "**Exclusividade** só aparece no inciso IV: polícia judiciária **da União**."
+    },
+    {
+      "b": 10140,
+      "j": "Doutrina (quem investiga o quê)",
+      "d": "A civil apura todo crime que sobra.",
+      "t": "O que sobra é da polícia civil",
+      "s": "Competência residual",
+      "r": "Tira-se o que é da **União** e o que é **militar**. O resto é da **civil**.",
+      "a": "O chefe tem de ser **delegado de carreira**. Não pode ser oficial da PM nem político.",
+      "c": [
+        {"t":"Polícia civil","i":["**Investiga** e é polícia judiciária"]},
+        {"t":"Polícia militar","i":["**Previne**: policiamento na rua"]},
+        {"t":"Polícia federal","i":["Crimes contra a **União** e internacionais"]}
+      ]
+    },
+    {
+      "b": 10140,
+      "j": "STF ADI 5.522",
+      "d": "Delegado não tem independência funcional.",
+      "t": "ADI 5.522 do STF",
+      "s": "Polícia civil não é função essencial à Justiça",
+      "r": "A Constituição do estado não pode dar ao delegado as **garantias do juiz e do promotor**, porque a polícia responde ao **governador**.",
+      "a": "Na investigação, o delegado age com **autonomia técnica**. O que não existe é a garantia constitucional.",
+      "l": [
+        {"n":"STF, ADIs 5.517, 5.522 e 5.528, Plenário, 2022 (resumo)","itens":[["txt","","É inconstitucional norma estadual que atribui à polícia civil a natureza de função essencial à justiça e aos delegados a independência funcional."]]}
+      ]
+    },
+    {
+      "b": 10140,
+      "j": "STF ADI 5.637",
+      "d": "A PM também pode lavrar termo circunstanciado.",
+      "t": "ADI 5.637 do STF",
+      "s": "Termo circunstanciado não é investigação",
+      "r": "O TCO só **registra** o fato de menor potencial ofensivo. Por isso, não é só da polícia civil.",
+      "c": [
+        {"t":"Pode lavrar","i":["**Polícia civil**","**PM**, se a lei do estado permitir","**PRF** (ADI 6.264)"]},
+        {"t":"Só a civil ou a federal","i":["**Inquérito** policial"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 5.637, Plenário, 2022 (resumo)","itens":[["txt","","O termo circunstanciado não é procedimento investigativo e, por isso, não é atribuição privativa da polícia judiciária. Lei estadual pode autorizar a Polícia Militar a lavrá-lo."]]}
+      ]
+    },
+    {
+      "b": 10150,
+      "j": "STF HC 208.240",
+      "d": "A cor da pele não justifica revista.",
+      "t": "HC 208.240 do STF",
+      "s": "Perfilamento racial",
+      "r": "A busca pessoal precisa de **fato concreto**: volume na cintura, atitude ligada a crime.",
+      "a": "Raça, sexo, orientação sexual ou **aparência** não são fundada suspeita.",
+      "l": [
+        {"n":"STF, HC 208.240, Plenário, 2024 (resumo)","itens":[["txt","","A busca pessoal sem mandado deve estar fundada em elementos indiciários objetivos de posse de arma proibida ou de objetos que constituam corpo de delito, não sendo lícita a medida com base na raça, sexo, orientação sexual, cor da pele ou aparência física."]]}
+      ]
+    },
+    {
+      "b": 10160,
+      "j": "Doutrina (só dentro do presídio)",
+      "d": "Polícia penal cuida da unidade, não investiga.",
+      "t": "Polícia penal",
+      "s": "Criada em 2019",
+      "r": "Faz a **segurança dos presídios**. Quem apura o crime cometido lá dentro é a **polícia civil**.",
+      "c": [
+        {"t":"Existe","i":["**Federal**, **estadual** e **distrital**"]},
+        {"t":"Ligada a","i":["Órgão que administra o **sistema penal**"]}
+      ]
+    },
+    {
+      "b": 10170,
+      "j": "Doutrina (governador e Exército)",
+      "d": "Polícia civil não é reserva do Exército.",
+      "t": "Subordinação",
+      "s": "Todas as polícias do estado",
+      "r": "Civil, militar, penal e bombeiros respondem ao **governador**.",
+      "c": [
+        {"t":"Força auxiliar e reserva do Exército","i":["**PM**","**Bombeiros**"]},
+        {"t":"Não são","i":["**Polícia civil**","**Polícia penal**"]}
+      ]
+    },
+    {
+      "b": 10190,
+      "j": "STF Tema 656",
+      "d": "A guarda pode policiar a rua, mas não investigar.",
+      "t": "Tema 656 do STF",
+      "s": "Mudou em fevereiro de 2025",
+      "r": "A guarda municipal pode fazer policiamento **ostensivo e comunitário**.",
+      "a": "Ela fica sob o **controle externo do MP** e integra o Sistema Único de Segurança Pública (**ADPF 995**).",
+      "c": [
+        {"t":"Pode","i":["**Patrulhar** a rua","Prender em **flagrante**","**Multar** no trânsito (**Tema 472**)"]},
+        {"t":"Não pode","i":["**Investigar** crime: isso é da polícia judiciária"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 656, Plenário, 2025 (resumo)","itens":[["txt","","É constitucional o exercício de ações de segurança urbana pelas guardas municipais, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos e excluída a atividade de polícia judiciária, sob controle externo do Ministério Público."]]}
+      ]
+    },
+    {
+      "b": 10200,
+      "f": "§ 4º do art. 39",
+      "t": "Art. 39, § 4º, da Constituição",
+      "s": "Salário do policial",
+      "r": "O policial recebe por **subsídio**: uma parcela única, sem gratificação somada.",
+      "l": [
+        {"n":"Constituição Federal, art. 39","bloco":"cf-39-43","art":"39","itens":["§ 4º"]}
+      ]
+    }
+  ]
+}

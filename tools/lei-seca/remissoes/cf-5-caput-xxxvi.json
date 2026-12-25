@@ -1,0 +1,465 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "STF ADI 4.277",
+      "d": "União entre pessoas do mesmo sexo também é família.",
+      "t": "ADI 4.277 do STF",
+      "s": "Igualdade na vida em família",
+      "r": "O casal homoafetivo tem os **mesmos direitos** do casal de homem e mulher.",
+      "x": "O policial morre e deixa um companheiro: ele recebe a **pensão** como qualquer viúvo.",
+      "l": [
+        {"n":"STF, ADI 4.277 e ADPF 132, Plenário, 2011 (resumo)","itens":[["txt","","A união contínua, pública e duradoura entre pessoas do mesmo sexo é entidade familiar, com as mesmas regras e consequências da união estável heteroafetiva."]]}
+      ]
+    },
+    {
+      "b": 10000,
+      "j": "Doutrina (e o turista?)",
+      "d": "Estrangeiro de passagem também tem estes direitos.",
+      "t": "Estrangeiro sem residência",
+      "s": "A letra fala só em residente",
+      "r": "O STF lê o artigo de forma **ampla**: vale também para quem está **só de passagem**.",
+      "x": "Turista preso em Porto de Galinhas pode ficar **calado** e pedir **habeas corpus**.",
+      "a": "Se a questão copiar a lei (\"brasileiros e estrangeiros residentes\"), ela está certa. Se disser que o turista **não tem** direito nenhum, está errada."
+    },
+    {
+      "b": 10020,
+      "j": "Doutrina (dois lados)",
+      "d": "O particular pode o que a lei não proíbe.",
+      "t": "Legalidade do cidadão e do Estado",
+      "s": "A mesma palavra, sentidos opostos",
+      "r": "Para o cidadão, a lei é **limite**. Para o servidor, é **ordem**.",
+      "c": [
+        {"t":"Cidadão","e":"art. 5º, II","i":["Faz **tudo** o que a lei não proíbe"]},
+        {"t":"Administração","e":"art. 37","i":["Só faz o que a lei **autoriza ou manda**"]}
+      ]
+    },
+    {
+      "b": 10030,
+      "j": "Doutrina (sem exceção)",
+      "d": "Tortura não vale nem em guerra.",
+      "t": "Proibição absoluta",
+      "s": "Quase todo direito tem limite, este não",
+      "r": "Nem ordem do chefe, nem guerra, nem crime bárbaro **justificam** a tortura.",
+      "x": "Bater no preso para achar a vítima do sequestro continua sendo **crime de tortura**.",
+      "l": [
+        {"n":"Lei 9.455/1997, art. 1º","bloco":"l9455-1-2","art":"1","itens":["caput"]}
+      ]
+    },
+    {
+      "b": 10040,
+      "j": "Doutrina (denúncia anônima)",
+      "d": "Sozinha, não abre inquérito. Precisa conferir.",
+      "t": "Disque-denúncia",
+      "s": "O anonimato não vira prova",
+      "r": "A denúncia sem nome serve de **pista**. A polícia faz uma **checagem** antes de abrir o inquérito ou pedir medida ao juiz.",
+      "a": "No processo disciplinar também é assim: o STJ aceita a denúncia anônima, se houver **investigação antes**.",
+      "c": [
+        {"t":"Pode","i":["Ir ao local, **observar** e levantar dados"]},
+        {"t":"Não pode, só com ela","i":["**Entrar** na casa","**Grampear** o telefone"]}
+      ],
+      "l": [
+        {"n":"Súmula 611 do STJ","itens":[["txt","","Desde que devidamente motivada e com amparo em investigação ou sindicância, é permitida a instauração de processo administrativo disciplinar com base em denúncia anônima, em face do poder-dever de autotutela imposto à Administração."]]}
+      ]
+    },
+    {
+      "b": 10060,
+      "j": "STF Tema 1.086",
+      "d": "Crucifixo em prédio público é permitido.",
+      "t": "Tema 1.086 do STF",
+      "s": "Estado laico e símbolo religioso",
+      "r": "O símbolo pode ficar se mostra a **tradição cultural** do povo. Isso não torna o Estado religioso.",
+      "l": [
+        {"n":"STF, Tema 1.086, Plenário, 2024 (resumo)","itens":[["txt","","A presença de símbolos religiosos em prédios públicos não viola a laicidade do Estado, desde que tenha o objetivo de manifestar a tradição cultural da sociedade brasileira."]]}
+      ]
+    },
+    {
+      "b": 10060,
+      "j": "STF Tema 1.069",
+      "d": "Testemunha de Jeová adulta pode recusar sangue.",
+      "t": "Tema 1.069 do STF",
+      "s": "Recusa de transfusão",
+      "r": "Vale a escolha de quem é **maior, capaz e bem informado**.",
+      "c": [
+        {"t":"Pode recusar","i":["O **próprio** paciente adulto e consciente"]},
+        {"t":"Não pode","i":["O pai recusar pelo **filho menor** em risco"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 1.069, Plenário, 2024 (resumo)","itens":[["txt","","Testemunhas de Jeová, quando maiores e capazes, têm o direito de recusar procedimento médico que envolva transfusão de sangue, com base na autonomia individual e na liberdade religiosa."]]}
+      ]
+    },
+    {
+      "b": 10080,
+      "f": "fixada em lei",
+      "t": "Recusou também a alternativa",
+      "s": "Art. 15, IV, da Constituição",
+      "r": "Ele pode dizer não à obrigação por causa da crença. Mas aí cumpre a **prestação alternativa**.",
+      "x": "O jovem não quer o quartel por motivo religioso e presta serviço administrativo no lugar: tudo certo.",
+      "c": [
+        {"t":"Recusou só a obrigação","i":["Cumpre a alternativa e **não perde nada**"]},
+        {"t":"Recusou as duas","i":["Fica **sem os direitos políticos**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 15","bloco":"cf-14-17","art":"15","itens":["caput","IV"]}
+      ]
+    },
+    {
+      "b": 10080,
+      "j": "STF Tema 386",
+      "d": "Por crença, dá para mudar o dia da prova do concurso.",
+      "t": "Tema 386 do STF",
+      "s": "Prova no sábado",
+      "r": "O candidato que guarda o sábado pode pedir **outro dia ou horário**, se der para fazer sem quebrar a igualdade.",
+      "c": [
+        {"t":"Condições","i":["Ser **razoável**","Manter a **igualdade** entre os candidatos","Não pesar demais para a administração"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 386, Plenário, 2020 (resumo)","itens":[["txt","","É possível realizar etapas de concurso em datas e horários diferentes dos previstos no edital, por escusa de consciência religiosa, se houver razoabilidade, igualdade entre os candidatos e ausência de ônus desproporcional, em decisão fundamentada."]]}
+      ]
+    },
+    {
+      "b": 10090,
+      "j": "STF ADI 4.815",
+      "d": "Biografia não precisa de autorização.",
+      "t": "ADI 4.815 do STF",
+      "s": "Livro sobre a vida de alguém",
+      "r": "Exigir licença do biografado ou da família seria **censura prévia**. Quem se sentir ofendido pede **indenização depois**.",
+      "l": [
+        {"n":"STF, ADI 4.815, Plenário, 2015 (resumo)","itens":[["txt","","É inexigível o consentimento da pessoa biografada, ou de seus familiares, para obras biográficas literárias ou audiovisuais."]]}
+      ]
+    },
+    {
+      "b": 10100,
+      "j": "STF Tema 786",
+      "d": "Não existe direito ao esquecimento no Brasil.",
+      "t": "Tema 786 do STF",
+      "s": "Fato antigo e verdadeiro",
+      "r": "Ninguém pode **proibir** a notícia só porque o tempo passou. O **abuso** se resolve caso a caso.",
+      "x": "A família de vítima de crime dos anos 1950 não pôde impedir o programa de TV sobre o caso.",
+      "l": [
+        {"n":"STF, Tema 786, Plenário, 2021 (resumo)","itens":[["txt","","É incompatível com a Constituição a ideia de um direito ao esquecimento que permita impedir, pela passagem do tempo, a divulgação de fatos verídicos e obtidos licitamente."]]}
+      ]
+    },
+    {
+      "b": 10100,
+      "j": "STJ Súmula 227",
+      "d": "Empresa também pode sofrer dano moral.",
+      "t": "Súmula 227 do STJ",
+      "s": "A empresa tem nome a zelar",
+      "r": "Ela não sente dor, mas tem **reputação**.",
+      "l": [
+        {"n":"Súmula 227 do STJ","itens":[["txt","","A pessoa jurídica pode sofrer dano moral."]]}
+      ]
+    },
+    {
+      "b": 10100,
+      "j": "STF Tema 990",
+      "d": "O Coaf pode mandar dados à polícia sem ordem do juiz.",
+      "t": "Tema 990 do STF",
+      "s": "Sigilo bancário e fiscal",
+      "r": "O relatório do **Coaf** (UIF) e o da **Receita** podem ir para a polícia e para o Ministério Público, por canal oficial e com **sigilo mantido**.",
+      "c": [
+        {"t":"Sem juiz","i":["Receber o **relatório** pronto do Coaf ou da Receita"]},
+        {"t":"Só com juiz","i":["A polícia pedir ao **banco** o extrato do investigado"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 990, Plenário, 2019 (resumo)","itens":[["txt","","É constitucional o compartilhamento dos relatórios da UIF e do procedimento fiscalizatório da Receita com os órgãos de persecução penal, sem autorização judicial prévia, resguardado o sigilo."]]}
+      ]
+    },
+    {
+      "b": 10110,
+      "f": "durante o dia",
+      "t": "Até que horas entra com mandado",
+      "s": "Lei de Abuso de Autoridade, art. 22",
+      "r": "Com ordem do juiz, só **de dia**. A lei pune quem cumpre o mandado **depois das 21h ou antes das 5h**.",
+      "a": "Se a entrada começou de dia, a busca pode **terminar à noite**.",
+      "c": [
+        {"t":"A qualquer hora","i":["**Flagrante**","**Desastre**","**Socorro**","**Consentimento** do morador"]},
+        {"t":"Só de dia","i":["**Mandado** judicial"]}
+      ],
+      "l": [
+        {"n":"Lei 13.869/2019, art. 22","bloco":"l13869-9-39","art":"22","itens":["caput","§ 1º"]}
+      ]
+    },
+    {
+      "b": 10110,
+      "j": "STF Tema 280",
+      "d": "Sem mandado, só com motivo concreto de que há crime lá dentro.",
+      "t": "Tema 280 do STF",
+      "s": "Entrada na casa em flagrante",
+      "r": "Pode entrar **de dia ou de noite**, mas é preciso ter **fundadas razões antes** de cruzar a porta. Depois, a polícia **justifica por escrito**.",
+      "c": [
+        {"t":"Dá para entrar","i":["Viu a venda de droga pela janela","Ouviu gritos de socorro"]},
+        {"t":"Não basta","i":["Só **denúncia anônima**","Só \"atitude suspeita\" ou nervosismo"]}
+      ],
+      "x": "Depois da denúncia, a equipe faz campana, vê a venda na porta e entra: **regular**.",
+      "a": "Achar droga **não conserta** a entrada ilegal. A prova cai do mesmo jeito.",
+      "l": [
+        {"n":"Tema 280 do STF (RE 603.616)","itens":[["txt","","A entrada forçada em domicílio sem mandado judicial só é lícita, mesmo em período noturno, quando amparada em fundadas razões, devidamente justificadas a posteriori, que indiquem que dentro da casa ocorre situação de flagrante delito, sob pena de responsabilidade disciplinar, civil e penal do agente ou da autoridade, e de nulidade dos atos praticados."]]}
+      ]
+    },
+    {
+      "b": 10110,
+      "j": "STJ HC 598.051",
+      "d": "Se o morador deixou entrar, é a polícia que tem de provar.",
+      "t": "HC 598.051 do STJ",
+      "s": "Consentimento do morador",
+      "r": "O \"pode entrar\" tem de ser **livre**. Na dúvida, quem prova é o **Estado**, não o morador.",
+      "x": "Dez policiais armados na porta de madrugada, e o relatório diz só que o morador \"autorizou\". Sem outra prova, a entrada é ilegal.",
+      "a": "Gravar ou colher assinatura é o jeito mais seguro. Mas o STF não deixou isso virar **obrigação** para todas as polícias (RE 1.342.077).",
+      "l": [
+        {"n":"STJ, HC 598.051/SP, 6ª Turma, 2021 (resumo)","itens":[["txt","","A prova de que o consentimento do morador foi livre e voluntário cabe ao Estado, em caso de dúvida."]]}
+      ]
+    },
+    {
+      "b": 10110,
+      "j": "STF RHC 90.376",
+      "d": "Quarto de hotel ocupado é casa. Carro, em regra, não é.",
+      "t": "RHC 90.376 do STF",
+      "s": "O que conta como casa",
+      "r": "Casa é todo lugar **fechado** em que alguém **vive ou trabalha**. Nele, a polícia segue as mesmas regras de entrada.",
+      "c": [
+        {"t":"É casa","i":["**Quarto de hotel** ou pensão ocupado","Consultório e escritório, na parte **fechada ao público**","Barraco, trailer ou barco em que se **mora**","Quintal e garagem"]},
+        {"t":"Não é casa","i":["**Carro** e boleia de caminhão, em regra","Bar, loja e recepção **abertos ao público**"]}
+      ],
+      "x": "A polícia entra sem mandado e sem flagrante no quarto em que o suspeito está hospedado: a prova é **ilícita**.",
+      "l": [
+        {"n":"STF, RHC 90.376/RJ, 2ª Turma, 2007 (resumo)","itens":[["txt","","O conceito de casa é amplo e abrange qualquer aposento ocupado de habitação coletiva, como o quarto de hotel. Sem mandado ou flagrante, a prova obtida ali é ilícita."]]}
+      ]
+    },
+    {
+      "b": 10120,
+      "f": "que a lei estabelecer",
+      "t": "Lei 9.296/1996",
+      "s": "Interceptação telefônica",
+      "r": "O grampo é a **última saída**. Só o **juiz** autoriza, e só para crime punido com **reclusão**.",
+      "x": "Ameaça tem pena de detenção: **não** cabe grampo só por ela.",
+      "a": "**Processo administrativo** e ação civil não autorizam grampo.",
+      "c": [
+        {"t":"Precisa ter","i":["**Indícios** de autoria ou participação","Prova que **não** se consegue de outro jeito","Crime com **reclusão**"]},
+        {"t":"Prazo","i":["Até **15 dias**, renováveis"]}
+      ],
+      "l": [
+        {"n":"Lei 9.296/1996, art. 2º","itens":[["art","","Não será admitida a interceptação de comunicações telefônicas quando ocorrer qualquer das seguintes hipóteses:"],["inc","I","não houver indícios razoáveis da autoria ou participação em infração penal;"],["inc","II","a prova puder ser feita por outros meios disponíveis;"],["inc","III","o fato investigado constituir infração penal punida, no máximo, com pena de detenção."]]}
+      ]
+    },
+    {
+      "b": 10120,
+      "j": "STF Tema 977",
+      "d": "Pode apreender o celular, mas não abrir sem juiz ou consentimento.",
+      "t": "Tema 977 do STF",
+      "s": "Apreender não é acessar",
+      "r": "Guardar o aparelho no flagrante **pode**. Ler as conversas depende do **sim livre** do dono ou de **decisão judicial**.",
+      "c": [
+        {"t":"Celular do preso","i":["Apreende sem ordem","Para ver os dados: **consentimento** ou **juiz**"]},
+        {"t":"Celular perdido na cena do crime","i":["Pode olhar **só** para descobrir o autor ou o dono","**Justifica** depois"]},
+        {"t":"Enquanto espera a ordem","i":["Pode **preservar** os dados, como pôr em modo avião"]}
+      ],
+      "x": "O ladrão foge e deixa cair o celular. O agente olha a tela para saber de quem é e registra o motivo: **pode**.",
+      "l": [
+        {"n":"STF, Tema 977 (ARE 1.042.075), 2025 (resumo)","itens":[["txt","","A apreensão do celular não depende de decisão judicial, mas o acesso aos dados do aparelho apreendido com o suspeito exige consentimento expresso e livre do titular ou decisão judicial prévia. No encontro fortuito, o acesso só para esclarecer a autoria ou o dono é permitido, com justificativa posterior."]]}
+      ]
+    },
+    {
+      "b": 10120,
+      "j": "STF Tema 1.041",
+      "d": "Abrir carta ou pacote sem ordem do juiz torna a prova ilícita.",
+      "t": "Tema 1.041 do STF",
+      "s": "Carta, pacote e encomenda",
+      "r": "A regra é precisar de **ordem judicial**. O STF abriu **duas** exceções.",
+      "c": [
+        {"t":"Dentro do presídio","i":["Pode abrir com **fundados indícios** de crime"]},
+        {"t":"Encomenda nos Correios","i":["Pode abrir com **fundados indícios** de crime","Tem de **registrar** tudo, para controle depois"]}
+      ],
+      "x": "O raio X dos Correios mostra uma arma dentro da caixa. O pacote é aberto, e o ato é registrado: prova **lícita**.",
+      "l": [
+        {"n":"STF, Tema 1.041 (RE 1.116.949) (resumo)","itens":[["txt","","Sem autorização judicial ou fora das hipóteses legais, é ilícita a prova obtida com a abertura de carta, telegrama ou pacote, salvo em estabelecimento penitenciário, com fundados indícios de atividade ilícita. A abertura de encomenda postada nos Correios é lícita se houver fundados indícios de atividade ilícita, com registro das providências."]]}
+      ]
+    },
+    {
+      "b": 10120,
+      "j": "STF Tema 661",
+      "d": "O juiz pode renovar o grampo mais de uma vez.",
+      "t": "Tema 661 do STF",
+      "s": "15 dias e mais 15, e mais 15",
+      "r": "Não há número máximo de renovações. Cada uma precisa de **decisão fundamentada**, mesmo curta.",
+      "a": "Decisão **copiada e colada**, sem ligação com o caso, é nula.",
+      "l": [
+        {"n":"STF, Tema 661, Plenário, 2022 (resumo)","itens":[["txt","","São lícitas as sucessivas renovações da interceptação telefônica, se verificados os requisitos da Lei 9.296 e demonstrada a necessidade, com motivação legítima, ainda que sucinta."]]}
+      ]
+    },
+    {
+      "b": 10130,
+      "j": "STF RE 511.961",
+      "d": "Jornalista não precisa de diploma.",
+      "t": "RE 511.961 do STF",
+      "s": "Profissão livre ou com exigência",
+      "r": "A regra é a **liberdade**. A lei só pode exigir qualificação quando o trabalho mal feito põe os outros em **risco**.",
+      "a": "É norma de eficácia **contida**: vale já, e a lei pode restringir depois.",
+      "c": [
+        {"t":"Não precisa","i":["**Jornalista**: diploma","**Músico**: registro na Ordem dos Músicos"]},
+        {"t":"Precisa","i":["**Advogado**: exame da OAB"]}
+      ],
+      "l": [
+        {"n":"STF, RE 511.961, Plenário, 2009 (resumo)","itens":[["txt","","A exigência de diploma de curso superior para o exercício da profissão de jornalista não foi recebida pela Constituição de 1988."]]}
+      ]
+    },
+    {
+      "b": 10160,
+      "j": "STF Tema 855",
+      "d": "O aviso da reunião não precisa ser formal.",
+      "t": "Tema 855 do STF",
+      "s": "Avisar não é pedir licença",
+      "r": "Basta que o poder público **fique sabendo**, até por rede social ou imprensa, para organizar o trânsito e a segurança.",
+      "a": "Autorização **nunca** é exigida. Aviso, sim.",
+      "l": [
+        {"n":"STF, Tema 855, Plenário, 2021 (resumo)","itens":[["txt","","A exigência de aviso prévio é satisfeita com a veiculação de informação que permita ao poder público zelar para que a reunião seja pacífica e não frustre outra no mesmo local."]]}
+      ]
+    },
+    {
+      "b": 10160,
+      "j": "STF ADPF 187",
+      "d": "Marcha da Maconha é permitida.",
+      "t": "ADPF 187 do STF",
+      "s": "Defender mudança da lei",
+      "r": "Pedir que a lei mude é **manifestação de ideia**, não apologia ao crime.",
+      "c": [
+        {"t":"Pode","i":["Fazer passeata pela **legalização**"]},
+        {"t":"Não pode","i":["**Usar droga** na marcha ou incentivar o uso"]}
+      ],
+      "l": [
+        {"n":"STF, ADPF 187, Plenário, 2011 (resumo)","itens":[["txt","","A defesa pública da legalização das drogas, em manifestação pacífica, está protegida pelas liberdades de reunião e de expressão e não configura apologia ao crime."]]}
+      ]
+    },
+    {
+      "b": 10190,
+      "j": "Doutrina (qual decisão?)",
+      "d": "Suspender: o juiz manda. Dissolver: só no fim.",
+      "t": "Fechar uma associação",
+      "s": "O grau da medida muda a exigência",
+      "r": "As duas dependem do **juiz**. Só a mais grave espera o **trânsito em julgado**.",
+      "a": "Delegado, prefeito ou promotor **não** fecham associação.",
+      "c": [
+        {"t":"Suspender as atividades","i":["Qualquer **decisão judicial**, até liminar"]},
+        {"t":"Dissolver de vez","i":["Só com **trânsito em julgado**"]}
+      ]
+    },
+    {
+      "b": 10210,
+      "j": "STF Tema 82",
+      "d": "Para processar pelo filiado, precisa de autorização.",
+      "t": "Tema 82 do STF",
+      "s": "Representar não é substituir",
+      "r": "O estatuto genérico **não basta**. O filiado autoriza, sozinho ou em **assembleia**.",
+      "c": [
+        {"t":"Ação comum","i":["**Precisa** de autorização expressa"]},
+        {"t":"Mandado de segurança coletivo","i":["**Não** precisa (STF, Súmula 629)"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 82, Plenário, 2014 (resumo)","itens":[["txt","","A previsão genérica no estatuto não é suficiente para a associação defender em juízo direitos dos filiados: é indispensável a autorização expressa, ainda que deliberada em assembleia."]]}
+      ]
+    },
+    {
+      "b": 10240,
+      "f": "os casos previstos nesta Constituição",
+      "t": "Quando não paga em dinheiro",
+      "s": "Arts. 184 e 243 da Constituição",
+      "r": "A regra é indenização **justa, prévia e em dinheiro**. Há exceções.",
+      "a": "Tomar a terra da maconha se chama **expropriação** ou confisco.",
+      "c": [
+        {"t":"Paga em títulos","i":["Terra improdutiva para **reforma agrária**","Imóvel urbano que descumpre o **plano diretor**"]},
+        {"t":"Não paga nada","i":["Terra com **plantação de droga**","Terra com **trabalho escravo**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 184","itens":[["art","","Compete à União desapropriar por interesse social, para fins de reforma agrária, o imóvel rural que não esteja cumprindo sua função social, mediante prévia e justa indenização em títulos da dívida agrária, com cláusula de preservação do valor real, resgatáveis no prazo de até vinte anos, a partir do segundo ano de sua emissão, e cuja utilização será definida em lei."]]},
+        {"n":"Constituição Federal, art. 243","itens":[["art","","As propriedades rurais e urbanas de qualquer região do País onde forem localizadas culturas ilegais de plantas psicotrópicas ou a exploração de trabalho escravo na forma da lei serão expropriadas e destinadas à reforma agrária e a programas de habitação popular, sem qualquer indenização ao proprietário e sem prejuízo de outras sanções previstas em lei, observado, no que couber, o disposto no art. 5º."]]}
+      ]
+    },
+    {
+      "b": 10250,
+      "j": "Doutrina (requisição)",
+      "d": "Usa na hora e paga depois, só se houver dano.",
+      "t": "Requisição administrativa",
+      "s": "O policial e o carro do particular",
+      "r": "No **perigo iminente**, o agente usa o bem **sem pedir ao juiz** e sem pagar antes.",
+      "x": "O policial pega o carro de alguém para perseguir o sequestrador. Bateu? O Estado **indeniza**. Devolveu inteiro? Não paga nada."
+    },
+    {
+      "b": 10350,
+      "f": "no prazo da lei",
+      "t": "Lei de Acesso à Informação",
+      "s": "Lei 12.527/2011, art. 11",
+      "r": "Se dá para entregar na hora, **entrega na hora**. Se não dá, tem prazo.",
+      "a": "Quem pede **não precisa dizer o motivo**.",
+      "c": [
+        {"t":"Prazo","i":["**20 dias**","Mais **10**, com justificativa"]}
+      ],
+      "l": [
+        {"n":"Lei 12.527/2011, art. 11","itens":[["art","","O órgão ou entidade pública deverá autorizar ou conceder o acesso imediato à informação disponível."]]}
+      ]
+    },
+    {
+      "b": 10350,
+      "j": "STF Tema 483",
+      "d": "Salário de servidor pode sair na internet, com o nome.",
+      "t": "Tema 483 do STF",
+      "s": "Portal da transparência",
+      "r": "Quem é pago com dinheiro público presta contas. **Nome e valor** podem ser publicados.",
+      "a": "Endereço, CPF e documento pessoal **não** entram.",
+      "l": [
+        {"n":"STF, Tema 483 (tese)","itens":[["txt","","É legítima a publicação, inclusive em sítio eletrônico mantido pela Administração Pública, dos nomes dos seus servidores e do valor dos correspondentes vencimentos e vantagens pecuniárias."]]}
+      ]
+    },
+    {
+      "b": 10370,
+      "j": "STF Súmula Vinculante 21",
+      "d": "Recorrer ao governo não pode custar depósito.",
+      "t": "Súmula Vinculante 21 do STF",
+      "s": "Recurso administrativo é de graça",
+      "r": "Exigir dinheiro ou bem em garantia **impede** a pessoa de se defender.",
+      "x": "Para recorrer da multa, o órgão não pode exigir que você pague **antes**.",
+      "l": [
+        {"n":"Súmula Vinculante 21 do STF","itens":[["txt","","É inconstitucional a exigência de depósito ou arrolamento prévios de dinheiro ou bens para admissibilidade de recurso administrativo."]]}
+      ]
+    },
+    {
+      "b": 10380,
+      "j": "Doutrina (negaram a certidão)",
+      "d": "O remédio é o mandado de segurança.",
+      "t": "Certidão negada",
+      "s": "Parece habeas data, mas não é",
+      "r": "O que foi ferido é o **direito à certidão**, e não o acesso aos dados pessoais.",
+      "c": [
+        {"t":"Negaram a certidão","i":["**Mandado de segurança**"]},
+        {"t":"Negaram ver ou corrigir os seus dados","i":["**Habeas data**"]}
+      ]
+    },
+    {
+      "b": 10390,
+      "j": "STF Tema 350",
+      "d": "Contra o INSS, primeiro peça ao INSS.",
+      "t": "Tema 350 do STF",
+      "s": "Precisa tentar antes na repartição?",
+      "r": "A regra é **não**: pode ir direto ao juiz. Há poucas exceções.",
+      "a": "Basta **pedir**. Não precisa esperar acabar todos os recursos.",
+      "c": [
+        {"t":"Pedir antes","i":["Benefício do **INSS**","**Habeas data**","**Justiça desportiva**"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 350, Plenário, 2014 (resumo)","itens":[["txt","","A concessão de benefício previdenciário depende de requerimento do interessado. A exigência de prévio requerimento não se confunde com o esgotamento das vias administrativas."]]}
+      ]
+    },
+    {
+      "b": 10400,
+      "j": "STF Tema 41",
+      "d": "Servidor não tem direito a manter o regime antigo.",
+      "t": "Tema 41 do STF",
+      "s": "A regra do cargo pode mudar",
+      "r": "A lei pode mudar a carreira e as vantagens de quem já é servidor. Só não pode **baixar o total** que ele recebe.",
+      "x": "A lei troca o adicional por subsídio: vale, se o **valor final** não cair.",
+      "l": [
+        {"n":"STF, Tema 41 (tese)","itens":[["txt","","Não há direito adquirido a regime jurídico, desde que respeitado o princípio constitucional da irredutibilidade de vencimentos."]]}
+      ]
+    }
+  ]
+}

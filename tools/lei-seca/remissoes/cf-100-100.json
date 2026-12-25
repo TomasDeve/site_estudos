@@ -1,0 +1,17 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (a fila do governo)",
+      "d": "O governo condenado paga por ordem de chegada.",
+      "t": "Precatório",
+      "s": "Bem público não vai a leilão",
+      "r": "Quem ganha do governo na Justiça entra numa **fila**. Furar a fila é proibido, e ninguém escolhe caso ou pessoa.",
+      "c": [
+        {"t":"Fora da fila","i":["Dívida de **pequeno valor**"]},
+        {"t":"Na frente","i":["**Alimentar**: salário, pensão, indenização por morte"]},
+        {"t":"Mais à frente ainda","i":["Credor de dívida alimentar com **60 anos**, **doença grave** ou **deficiência**"]}
+      ]
+    }
+  ]
+}

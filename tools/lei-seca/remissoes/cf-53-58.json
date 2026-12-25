@@ -1,0 +1,145 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (dentro e fora da Casa)",
+      "d": "Lá fora, a fala tem de ser do mandato.",
+      "t": "Imunidade material",
+      "s": "Opiniões, palavras e votos",
+      "r": "Protege o que se diz **por causa do mandato**, até em entrevista e rede social. Ofensa pessoal **sem ligação** com o cargo não é protegida.",
+      "a": "Não cobre quem está junto: a imunidade não passa para o **corréu** (**STF, Súmula 245**).",
+      "l": [
+        {"n":"Súmula 245 do STF","itens":[["txt","","A imunidade parlamentar não se estende ao co-réu sem essa prerrogativa."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF AP 937",
+      "d": "Foro só para crime do mandato e ligado a ele.",
+      "t": "AP 937 do STF",
+      "s": "Duas condições juntas",
+      "r": "O crime tem de ser cometido **durante** o cargo e **por causa** dele.",
+      "c": [
+        {"t":"Vai ao STF","i":["Deputado que cobra **propina** por emenda"]},
+        {"t":"Juiz comum","i":["Deputado que bate na esposa","Crime de **antes** do mandato"]}
+      ],
+      "l": [
+        {"n":"STF, AP 937 (questão de ordem), Plenário, 2018 (resumo)","itens":[["txt","","O foro por prerrogativa de função aplica-se apenas aos crimes cometidos durante o exercício do cargo e relacionados às funções desempenhadas."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF HC 232.627",
+      "d": "Saiu do cargo, o foro continua.",
+      "t": "HC 232.627 do STF",
+      "s": "Mudou em março de 2025",
+      "r": "Se o crime foi do cargo, o tribunal continua julgando **mesmo depois** da renúncia ou do fim do mandato.",
+      "l": [
+        {"n":"STF, HC 232.627, Plenário, 2025 (resumo)","itens":[["txt","","A prerrogativa de foro para crimes praticados no cargo e em razão das funções subsiste mesmo após o afastamento do cargo, ainda que o inquérito ou a ação penal comece depois."]]}
+      ]
+    },
+    {
+      "b": 10020,
+      "j": "STF ADI 5.526",
+      "d": "Afastar deputado passa pela Casa em 24 horas.",
+      "t": "ADI 5.526 do STF",
+      "s": "Medidas que travam o mandato",
+      "r": "O STF pode aplicar medida cautelar. Se ela **atrapalha o mandato**, a Casa decide se mantém.",
+      "c": [
+        {"t":"Prisão antes da condenação","i":["Só em **flagrante** de crime **inafiançável**"]},
+        {"t":"Depois da condenação definitiva","i":["Pode **prender** normalmente"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 5.526, Plenário, 2017 (resumo)","itens":[["txt","","O Judiciário pode impor medidas cautelares a parlamentares. Se a medida impedir, direta ou indiretamente, o exercício do mandato, a decisão é remetida à Casa em 24 horas."]]}
+      ]
+    },
+    {
+      "b": 10030,
+      "j": "Doutrina (a Casa só freia)",
+      "d": "Processa sem licença. A Casa pode parar depois.",
+      "t": "Parar o processo",
+      "s": "Desde 2001 não há licença prévia",
+      "r": "Um **partido** pede e a **maioria** da Casa vota, até a decisão final.",
+      "c": [
+        {"t":"Só vale para","i":["Crime cometido **depois da diplomação**"]},
+        {"t":"Efeito","i":["Para o processo e **para a prescrição**"]}
+      ]
+    },
+    {
+      "b": 20000,
+      "j": "Doutrina (diploma ou posse?)",
+      "d": "Contrato, no diploma. Outro mandato, na posse.",
+      "t": "O que o parlamentar não pode",
+      "s": "Dois momentos",
+      "r": "As proibições chegam em **duas etapas**.",
+      "c": [
+        {"t":"Desde o diploma","i":["Ter **contrato** com órgão público","**Aceitar** cargo ou emprego público"]},
+        {"t":"Desde a posse","i":["Ser **dono** de empresa favorecida por contrato público","Ter **mais de um mandato**"]}
+      ]
+    },
+    {
+      "b": 30080,
+      "f": "incisos I, II e VI",
+      "t": "Art. 55, I, II e VI, da Constituição",
+      "s": "Quando a Casa vota",
+      "r": "Nestes três casos, a Casa **decide**. Nos outros, só **declara**.",
+      "c": [
+        {"t":"A Casa decide","e":"maioria absoluta","i":["Fez o que era **proibido**","Quebrou o **decoro**","**Condenação criminal** definitiva"]},
+        {"t":"A Mesa declara","i":["**Faltou** a um terço das sessões","Perdeu os **direitos políticos**","Decisão da **Justiça Eleitoral**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 55","bloco":"cf-53-58","art":"55","itens":["I","II","VI"]}
+      ]
+    },
+    {
+      "b": 50000,
+      "j": "Doutrina (legislatura ou sessão?)",
+      "d": "Legislatura: 4 anos. Sessão: 1 ano.",
+      "t": "Os tempos do Congresso",
+      "s": "Nomes parecidos",
+      "r": "Uma **legislatura** tem quatro sessões legislativas. Cada sessão tem dois **períodos**.",
+      "x": "2 de fevereiro a 17 de julho e 1º de agosto a 22 de dezembro."
+    },
+    {
+      "b": 50080,
+      "j": "STF ADI 6.524",
+      "d": "Presidente da Casa não se reelege na mesma legislatura.",
+      "t": "ADI 6.524 do STF",
+      "s": "Reeleição da Mesa",
+      "r": "Só pode repetir o cargo se for em **legislaturas diferentes**.",
+      "l": [
+        {"n":"STF, ADI 6.524, Plenário, 2020 (resumo)","itens":[["txt","","Não é possível a recondução dos presidentes da Câmara e do Senado para o mesmo cargo na eleição seguinte, dentro da mesma legislatura."]]}
+      ]
+    },
+    {
+      "b": 60090,
+      "j": "STF MS 23.452",
+      "d": "CPI quebra sigilo bancário, mas não faz grampo.",
+      "t": "MS 23.452 do STF",
+      "s": "O que a CPI faz sozinha",
+      "r": "Ela investiga como um juiz, mas alguns atos são **só do juiz**.",
+      "a": "A CPI **não condena** nem denuncia: manda as conclusões ao **Ministério Público**.",
+      "c": [
+        {"t":"Pode sozinha","i":["Quebrar sigilo **bancário, fiscal** e de **registros** telefônicos","Ouvir **testemunha**","Prender em **flagrante**"]},
+        {"t":"Só com juiz","i":["**Interceptação** telefônica","**Busca** em domicílio","Prisão **preventiva**","**Bloqueio** de bens"]}
+      ],
+      "l": [
+        {"n":"STF, MS 23.452, Plenário, 1999 (resumo)","itens":[["txt","","A CPI pode decretar, com fundamentação, a quebra dos sigilos bancário, fiscal e telefônico, mas não os atos reservados à decisão judicial, como a busca domiciliar, a interceptação e a prisão, salvo flagrante."]]}
+      ]
+    },
+    {
+      "b": 60090,
+      "j": "STF MS 37.760",
+      "d": "Com um terço das assinaturas, a CPI tem de abrir.",
+      "t": "MS 37.760 do STF",
+      "s": "Direito da minoria",
+      "r": "O presidente da Casa **não pode engavetar** o pedido.",
+      "c": [
+        {"t":"Três requisitos","i":["**1/3** dos membros","**Fato** determinado","**Prazo** certo"]}
+      ],
+      "l": [
+        {"n":"STF, MS 37.760, Plenário, 2021 (resumo)","itens":[["txt","","A instalação de comissão parlamentar de inquérito depende apenas dos três requisitos do art. 58, § 3º, sem espaço para juízo de conveniência do presidente da Casa."]]}
+      ]
+    }
+  ]
+}

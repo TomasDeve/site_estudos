@@ -1,0 +1,126 @@
+{
+  "remissoes": [
+    {
+      "b": 10010,
+      "j": "Doutrina (o que sobra)",
+      "d": "O que não é da União nem do município é do estado.",
+      "t": "Competência residual",
+      "s": "O estado não tem lista",
+      "r": "A Constituição lista o que é da **União** e do **município**. O **resto** fica com o estado.",
+      "x": "O transporte entre cidades do mesmo estado é do estado."
+    },
+    {
+      "b": 30000,
+      "j": "Doutrina (a conta de Pernambuco)",
+      "d": "25 deputados federais dão 49 estaduais.",
+      "t": "Quantos deputados estaduais",
+      "s": "O triplo, até um ponto",
+      "r": "Até 12 federais, multiplica por **3**. Passou de 12, soma **36** com o que excede 12.",
+      "x": "Pernambuco: 36 + (25 − 12) = **49**."
+    },
+    {
+      "b": 30010,
+      "f": "imunidades",
+      "t": "Art. 53 da Constituição",
+      "s": "Deputado estadual",
+      "r": "Tem as **mesmas imunidades** do deputado federal: opinião, prisão e processo.",
+      "a": "**Vereador** só tem a de opinião, e **dentro do município**.",
+      "l": [
+        {"n":"Constituição Federal, art. 53","bloco":"cf-53-58","art":"53","itens":["caput","§ 2º","§ 3º"]}
+      ]
+    },
+    {
+      "b": 50000,
+      "j": "Doutrina (regra dos três D)",
+      "d": "Dois turnos, dez dias, dois terços.",
+      "t": "Lei orgânica",
+      "s": "D-D-D",
+      "r": "Vale para o **município** e para o **DF**.",
+      "a": "A **emenda à Constituição** é diferente: dois turnos e **três quintos**.",
+      "c": [
+        {"t":"D-D-D","i":["**D**ois turnos","**D**ez dias entre eles, no mínimo","**D**ois terços dos votos"]}
+      ]
+    },
+    {
+      "b": 50380,
+      "j": "STF Tema 469",
+      "d": "Vereador só é imune na cidade e pelo mandato.",
+      "t": "Tema 469 do STF",
+      "s": "Imunidade do vereador",
+      "r": "Precisa das **duas coisas**: falar **dentro do município** e sobre algo **ligado ao mandato**.",
+      "a": "Vereador pode ser **preso** como qualquer pessoa. Ele não tem imunidade de prisão.",
+      "l": [
+        {"n":"STF, Tema 469, Plenário, 2015 (resumo)","itens":[["txt","","Nos limites da circunscrição do município e havendo pertinência com o exercício do mandato, os vereadores são imunes por suas palavras, opiniões e votos."]]}
+      ]
+    },
+    {
+      "b": 50400,
+      "j": "STF Súmula 702",
+      "d": "O crime diz qual tribunal julga o prefeito.",
+      "t": "Súmula 702 do STF",
+      "s": "O foro do prefeito",
+      "r": "Sempre no **segundo grau**. Qual tribunal depende do crime.",
+      "a": "Verba federal com **prestação de contas** à União: TRF (**STJ, Súmula 208**). Verba já do município: TJ (**Súmula 209**).",
+      "c": [
+        {"t":"Crime comum","i":["**Tribunal de Justiça**"]},
+        {"t":"Crime federal","i":["**TRF**"]},
+        {"t":"Crime eleitoral","i":["**TRE**"]}
+      ],
+      "l": [
+        {"n":"Súmula 702 do STF","itens":[["txt","","A competência do Tribunal de Justiça para julgar Prefeitos restringe-se aos crimes de competência da Justiça comum estadual; nos demais casos, a competência originária caberá ao respectivo tribunal de segundo grau."]]}
+      ]
+    },
+    {
+      "b": 70010,
+      "j": "STF Súmula Vinculante 38",
+      "d": "Horário do comércio é o município que decide.",
+      "t": "Súmula Vinculante 38 do STF",
+      "s": "Assunto de interesse local",
+      "r": "Loja, bar e farmácia seguem a lei **municipal**.",
+      "a": "**Banco** é exceção: o horário é da **União** (STJ, Súmula 19).",
+      "l": [
+        {"n":"Súmula Vinculante 38 do STF","itens":[["txt","","É competente o Município para fixar o horário de funcionamento de estabelecimento comercial."]]}
+      ]
+    },
+    {
+      "b": 70010,
+      "j": "STF Súmula Vinculante 49",
+      "d": "Não pode proibir duas farmácias na mesma rua.",
+      "t": "Súmula Vinculante 49 do STF",
+      "s": "Livre concorrência",
+      "r": "A lei municipal não pode **impedir** loja do mesmo ramo por perto.",
+      "l": [
+        {"n":"Súmula Vinculante 49 do STF","itens":[["txt","","Ofende o princípio da livre concorrência lei municipal que impede a instalação de estabelecimentos comerciais do mesmo ramo em determinada área."]]}
+      ]
+    },
+    {
+      "b": 80020,
+      "j": "STF Tema 835",
+      "d": "Quem julga as contas do prefeito é a Câmara.",
+      "t": "Tema 835 do STF",
+      "s": "O Tribunal de Contas só opina",
+      "r": "O tribunal dá um **parecer**. Ele só cai com **2/3** dos vereadores.",
+      "l": [
+        {"n":"STF, Tema 835, Plenário, 2016 (resumo)","itens":[["txt","","A apreciação das contas de prefeito, de governo e de gestão, para fins de inelegibilidade, é feita pela Câmara Municipal, com o auxílio do Tribunal de Contas, cujo parecer só deixa de prevalecer por decisão de dois terços dos vereadores."]]}
+      ]
+    },
+    {
+      "b": 90010,
+      "j": "Doutrina (dois em um)",
+      "d": "O DF faz lei de estado e lei de município.",
+      "t": "Distrito Federal",
+      "s": "Soma, com um porém",
+      "r": "Junta as competências **estaduais e municipais**. Mas não pode ser dividido em **municípios**."
+    },
+    {
+      "b": 90040,
+      "f": "Lei federal",
+      "t": "Art. 21, XIV, da Constituição",
+      "s": "Polícia do Distrito Federal",
+      "r": "A **União** organiza e paga. O **governador do DF** usa, na forma da lei federal.",
+      "l": [
+        {"n":"Constituição Federal, art. 21","bloco":"cf-18-24","art":"21","itens":["XIV"]}
+      ]
+    }
+  ]
+}

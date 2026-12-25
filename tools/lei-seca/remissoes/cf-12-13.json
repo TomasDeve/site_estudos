@@ -1,0 +1,148 @@
+{
+  "remissoes": [
+    {
+      "b": 10020,
+      "j": "Doutrina (filho de estrangeiro)",
+      "d": "Nasceu aqui, é nato, salvo filho de diplomata.",
+      "t": "Nascido em solo brasileiro",
+      "s": "Vale o lugar do nascimento",
+      "r": "Filho de **turista** ou de **imigrante irregular** nascido no Brasil é **nato**.",
+      "c": [
+        {"t":"É nato","i":["Filho de casal francês **em férias** no Recife"]},
+        {"t":"Não é","i":["Filho de casal de diplomatas franceses **a serviço da França**"]},
+        {"t":"Atenção","i":["Pais argentinos aqui a serviço do **Uruguai**: o filho **é** nato"]}
+      ]
+    },
+    {
+      "b": 10030,
+      "j": "Doutrina (a serviço do Brasil)",
+      "d": "Um dos pais a serviço do Brasil já resolve.",
+      "t": "Filho de quem trabalha para o Brasil lá fora",
+      "s": "Alínea b",
+      "r": "Nasceu no exterior, mas o pai **ou** a mãe estava a **serviço do Brasil**: é nato, **sem precisar de registro** no consulado.",
+      "x": "Policial federal em missão na França tem uma filha lá: ela é nata.",
+      "a": "Serviço do Brasil inclui estado, município, autarquia e empresa pública."
+    },
+    {
+      "b": 10040,
+      "j": "Doutrina (dois caminhos)",
+      "d": "Registro no consulado ou morar aqui e optar.",
+      "t": "Nascido fora, filho de brasileiro",
+      "s": "Alínea c",
+      "r": "Um dos dois **já basta**.",
+      "a": "A opção corre na **Justiça Federal** (art. 109, X).",
+      "c": [
+        {"t":"Caminho 1","i":["Registro no **consulado** brasileiro"]},
+        {"t":"Caminho 2","i":["Vir **morar no Brasil**","Escolher ser brasileiro depois dos **18 anos**, a qualquer tempo"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 109","bloco":"cf-104-110","art":"109","itens":["X"]}
+      ]
+    },
+    {
+      "b": 10060,
+      "f": "na forma da lei",
+      "t": "Lei de Migração, art. 65",
+      "s": "Naturalização ordinária",
+      "r": "A regra geral pede **quatro coisas**. Quem vem de país de língua portuguesa tem o caminho curto.",
+      "a": "Cumprir tudo isso **não obriga** o governo a dar a naturalização ordinária.",
+      "c": [
+        {"t":"Estrangeiro em geral","i":["Ser **capaz**","Morar aqui por **4 anos**","Falar **português**","**Sem** condenação penal, ou já reabilitado"]},
+        {"t":"País de língua portuguesa","i":["**1 ano** sem interrupção","Idoneidade moral"]}
+      ],
+      "l": [
+        {"n":"Lei 13.445/2017, art. 65","itens":[["art","","Será concedida a naturalização ordinária àquele que preencher as seguintes condições:"],["inc","I","ter capacidade civil, segundo a lei brasileira;"],["inc","II","ter residência em território nacional, pelo prazo mínimo de 4 (quatro) anos;"],["inc","III","comunicar-se em língua portuguesa, consideradas as condições do naturalizando; e"],["inc","IV","não possuir condenação penal ou estiver reabilitado, nos termos da lei."]]}
+      ]
+    },
+    {
+      "b": 10070,
+      "j": "Doutrina (15 anos)",
+      "d": "Aqui o governo é obrigado a conceder.",
+      "t": "Naturalização extraordinária",
+      "s": "Ordinária ou extraordinária?",
+      "r": "Com **15 anos** sem interrupção, sem condenação penal e com o pedido feito, a pessoa tem **direito**.",
+      "c": [
+        {"t":"Ordinária","e":"alínea a","i":["O governo **decide** se dá"]},
+        {"t":"Extraordinária","e":"alínea b","i":["Cumpriu, o governo **tem de dar**"]}
+      ]
+    },
+    {
+      "b": 10080,
+      "j": "Doutrina (português equiparado)",
+      "d": "Vira como naturalizado, sem se naturalizar.",
+      "t": "Português que mora no Brasil",
+      "s": "Quase nacionalidade",
+      "r": "Ele **continua português** e ganha direitos de brasileiro **naturalizado**, se Portugal fizer o mesmo com os brasileiros.",
+      "a": "Não pode ser **Presidente da República**, porque isso é só do nato."
+    },
+    {
+      "b": 10090,
+      "f": "nos casos previstos nesta Constituição",
+      "t": "Onde nato e naturalizado são diferentes",
+      "s": "Só a Constituição pode separar",
+      "r": "**Lei nenhuma** pode criar outra diferença. São estas:",
+      "c": [
+        {"t":"Cargos","e":"art. 12, § 3º","i":["Alguns são só do **nato**"]},
+        {"t":"Conselho da República","e":"art. 89, VII","i":["6 cidadãos **natos**"]},
+        {"t":"Extradição","e":"art. 5º, LI","i":["Nato: **nunca**","Naturalizado: crime comum **antes** ou tráfico"]},
+        {"t":"Rádio e jornal","e":"art. 222","i":["Dono nato ou naturalizado há mais de **10 anos**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 89","bloco":"cf-76-91","art":"89","itens":["VII"]},
+        {"n":"Constituição Federal, art. 5º","bloco":"cf-5-xxxvii-lxvii","art":"5","itens":["LI"]}
+      ]
+    },
+    {
+      "b": 10100,
+      "j": "Doutrina (macete MP3.COM)",
+      "d": "Ministro do STF, 3 presidentes e mais três.",
+      "t": "MP3.COM",
+      "s": "Cargos só de brasileiro nato",
+      "r": "Cada letra é um cargo.",
+      "a": "Naturalizado pode ser **deputado**, **senador**, ministro da **Justiça**, ministro do **STJ** e **policial**. Só não pode presidir as Casas.",
+      "c": [
+        {"t":"M","i":["**M**inistro do **STF**"]},
+        {"t":"P3","i":["**P**residente e Vice da **República**","**P**residente da **Câmara**","**P**residente do **Senado**"]},
+        {"t":".COM","i":["**C**arreira diplomática","**O**ficial das Forças Armadas","**M**inistro da **Defesa**"]}
+      ]
+    },
+    {
+      "b": 10180,
+      "j": "Doutrina (mudou em 2023)",
+      "d": "Ter outra nacionalidade não faz perder a brasileira.",
+      "t": "Emenda Constitucional 131/2023",
+      "s": "Questão antiga está desatualizada",
+      "r": "Antes, quem virava cidadão de outro país podia perder a brasileira. **Isso acabou.**",
+      "a": "O pedido é negado se a pessoa ficar **sem pátria** (apátrida).",
+      "c": [
+        {"t":"Perde hoje","i":["**Cancelamento** da naturalização por fraude ou atentado à democracia","**Pedido expresso** da própria pessoa"]}
+      ]
+    },
+    {
+      "b": 10190,
+      "j": "Doutrina (só o juiz cancela)",
+      "d": "Governo não cancela naturalização. Só sentença.",
+      "t": "Cancelar a naturalização",
+      "s": "E o nato?",
+      "r": "Precisa de **sentença judicial**, e só atinge o **naturalizado**.",
+      "a": "O brasileiro **nato** só perde a nacionalidade se **ele mesmo pedir**."
+    },
+    {
+      "b": 10210,
+      "j": "Doutrina (arrependeu, volta)",
+      "d": "Quem renunciou pode recuperar a nacionalidade.",
+      "t": "Renúncia não é para sempre",
+      "s": "Novidade de 2023",
+      "r": "Quem abriu mão pode **recuperar** a nacionalidade brasileira de origem, nos termos da lei."
+    },
+    {
+      "b": 20010,
+      "j": "Doutrina (BAHS)",
+      "d": "Bandeira, armas, hino e selo. A língua não entra.",
+      "t": "Os quatro símbolos",
+      "s": "B-A-H-S",
+      "r": "**B**andeira, **A**rmas, **H**ino e **S**elo nacionais.",
+      "a": "A língua portuguesa é o **idioma oficial**, e não um símbolo."
+    }
+  ]
+}

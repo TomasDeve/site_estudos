@@ -1,0 +1,133 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "STF ADI 2.135",
+      "d": "Regime jurídico único deixou de ser obrigatório.",
+      "t": "ADI 2.135 do STF",
+      "s": "Mudou em novembro de 2024",
+      "r": "O STF validou a emenda de 1998. União, estados e municípios podem contratar também pela **CLT**.",
+      "c": [
+        {"t":"Continua valendo","i":["O **concurso público**"]},
+        {"t":"Não muda","i":["Quem **já é** estatutário continua assim"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 2.135, Plenário, 2024 (resumo)","itens":[["txt","","É constitucional a EC 19/1998 na parte que extinguiu a obrigatoriedade do regime jurídico único. A decisão vale para o futuro e veda a transposição de regime dos atuais servidores."]]}
+      ]
+    },
+    {
+      "b": 10060,
+      "f": "XXII e XXX",
+      "t": "Art. 7º da Constituição",
+      "s": "Direitos do trabalhador que o servidor tem",
+      "r": "O servidor recebe **parte** da lista do art. 7º.",
+      "c": [
+        {"t":"Tem","i":["**13º**, férias com 1/3, hora extra, noturno","Licença à **gestante** e à **paternidade**"]},
+        {"t":"Não tem","i":["**FGTS**","**Seguro-desemprego**","**Aviso prévio**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 7º","bloco":"cf-6-11","art":"7","itens":["IV","VIII","XVI","XVII","XVIII","XIX"]}
+      ]
+    },
+    {
+      "b": 10060,
+      "j": "STF Súmula Vinculante 16",
+      "d": "O mínimo se confere no total, não no básico.",
+      "t": "Súmula Vinculante 16 do STF",
+      "s": "Servidor e salário mínimo",
+      "r": "O salário-base pode ser **menor** que o mínimo, se a **soma** com as vantagens passar dele.",
+      "l": [
+        {"n":"Súmula Vinculante 16 do STF","itens":[["txt","","Os artigos 7º, IV, e 39, § 3º (redação da EC 19/98), da Constituição, referem-se ao total da remuneração percebida pelo servidor público."]]}
+      ]
+    },
+    {
+      "b": 20030,
+      "f": "na forma de lei complementar",
+      "t": "Lei Complementar 152/2015",
+      "s": "Aposentadoria compulsória",
+      "r": "A lei fixou **75 anos** para todos os servidores efetivos.",
+      "a": "Quem só tem **cargo em comissão** não se aposenta à força (**STF, Tema 763**).",
+      "l": [
+        {"n":"LC 152/2015, art. 2º","itens":[["art","","Serão aposentados compulsoriamente, com proventos proporcionais ao tempo de contribuição, aos 75 (setenta e cinco) anos de idade:"],["inc","I","os servidores titulares de cargos efetivos da União, dos Estados, do Distrito Federal e dos Municípios, incluídas suas autarquias e fundações;"]]}
+      ]
+    },
+    {
+      "b": 20090,
+      "j": "Doutrina (aposentadoria do policial)",
+      "d": "A idade menor depende de lei do estado.",
+      "t": "Regra própria para a polícia",
+      "s": "Lei complementar de cada ente",
+      "r": "A Constituição **permite** idade e tempo diferentes para policial civil, penal e federal. Quem fixa é a **lei complementar** do estado ou da União.",
+      "a": "**Policial militar** não está aqui: ele tem um sistema próprio."
+    },
+    {
+      "b": 30000,
+      "j": "Doutrina (estável ou vitalício?)",
+      "d": "Servidor, 3 anos. Juiz e promotor, 2 anos.",
+      "t": "Estabilidade e vitaliciedade",
+      "s": "Prazos e força diferentes",
+      "r": "O **vitalício** só perde o cargo por **sentença definitiva**. O estável também perde por processo administrativo.",
+      "a": "Cargo em **comissão** nunca gera estabilidade.",
+      "c": [
+        {"t":"Estável","e":"servidor efetivo","i":["**3 anos** e avaliação"]},
+        {"t":"Vitalício","e":"juiz e promotor","i":["**2 anos**"]}
+      ]
+    },
+    {
+      "b": 30000,
+      "j": "STF Súmula 21",
+      "d": "Estágio probatório: exonerar exige processo.",
+      "t": "Súmula 21 do STF",
+      "s": "Nem estável, nem desprotegido",
+      "r": "Quem está nos três anos de teste também tem direito de **se defender** antes de sair.",
+      "l": [
+        {"n":"Súmula 21 do STF","itens":[["txt","","Funcionário em estágio probatório não pode ser exonerado nem demitido sem inquérito ou sem as formalidades legais de apuração de sua capacidade."]]}
+      ]
+    },
+    {
+      "b": 30010,
+      "j": "Doutrina (há um quarto caso)",
+      "d": "Excesso de gasto com pessoal também tira o cargo.",
+      "t": "Quando o estável perde o cargo",
+      "s": "Três aqui e um no art. 169",
+      "r": "O art. 169 deixa cortar servidor estável se o governo passar do **limite de gasto com pessoal**, depois de cortar os outros antes.",
+      "c": [
+        {"t":"Aqui, no art. 41","i":["**Sentença** definitiva","**Processo** administrativo","**Avaliação** ruim de desempenho"]},
+        {"t":"Art. 169, § 4º","i":["**Excesso de despesa**"]}
+      ]
+    },
+    {
+      "b": 30050,
+      "j": "Doutrina (quem volta e quem sai)",
+      "d": "Demitido: reintegrado. Ocupante: reconduzido.",
+      "t": "Reintegração e recondução",
+      "s": "Dois nomes para dois servidores",
+      "r": "A demissão era ilegal e caiu. Cada um tem o seu verbo.",
+      "c": [
+        {"t":"Reintegração","i":["**Volta** quem foi demitido errado, com o que deixou de ganhar"]},
+        {"t":"Recondução","i":["**Retorna ao cargo antigo** quem estava no lugar dele","**Sem** indenização"]}
+      ]
+    },
+    {
+      "b": 40010,
+      "f": "art. 14, § 8º",
+      "t": "Art. 14, § 8º, da Constituição",
+      "s": "Policial militar candidato",
+      "r": "Vale a mesma linha dos **10 anos**: menos, sai da carreira; mais, fica agregado.",
+      "l": [
+        {"n":"Constituição Federal, art. 14","bloco":"cf-14-17","art":"14","itens":["§ 8º","I","II"]}
+      ]
+    },
+    {
+      "b": 40030,
+      "f": "art. 37, inciso XVI",
+      "t": "Art. 37, XVI, da Constituição",
+      "s": "PM e bombeiro podem acumular",
+      "r": "Desde 2019, o militar **do estado** pode ter outro cargo nos mesmos casos do servidor civil. A **atividade militar vem primeiro**.",
+      "x": "Sargento da PM que dá aula na rede estadual.",
+      "l": [
+        {"n":"Constituição Federal, art. 37","bloco":"cf-37-38","art":"37","itens":["XVI","a)","b)","c)"]}
+      ]
+    }
+  ]
+}

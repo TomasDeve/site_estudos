@@ -1,0 +1,75 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "STF ADI 6.457",
+      "d": "Forças Armadas não são poder moderador.",
+      "t": "ADI 6.457 do STF",
+      "s": "Quem resolve briga entre os Poderes",
+      "r": "O art. 142 não autoriza usar os militares **contra** o Congresso, o STF ou o Presidente. A ordem parte do **Presidente**, para proteger os três Poderes.",
+      "l": [
+        {"n":"STF, ADI 6.457, Plenário, 2024 (resumo)","itens":[["txt","","A missão das Forças Armadas não abrange o exercício de poder moderador entre os Poderes. O emprego para garantia dos poderes constitucionais não autoriza a sua utilização contra os próprios Poderes."]]}
+      ]
+    },
+    {
+      "b": 10020,
+      "j": "STF RE 338.840",
+      "d": "Se a punição for ilegal, cabe habeas corpus.",
+      "t": "RE 338.840 do STF",
+      "s": "Mérito não, legalidade sim",
+      "r": "O juiz não discute se a punição foi **justa**. Mas olha se seguiu a **lei**.",
+      "c": [
+        {"t":"O juiz pode ver","i":["Quem puniu tinha **poder** para isso","Houve **defesa**","A pena existe na **lei**"]},
+        {"t":"O juiz não vê","i":["Se a punição foi **pesada demais**"]}
+      ],
+      "l": [
+        {"n":"STF, RE 338.840, 2ª Turma, 2003 (resumo)","itens":[["txt","","Não viola o art. 142, § 2º, da Constituição o habeas corpus contra punição disciplinar militar que examina apenas os pressupostos de legalidade, sem entrar no mérito."]]}
+      ]
+    },
+    {
+      "b": 10050,
+      "f": "art. 37, inciso XVI, alínea \"c\"",
+      "t": "Art. 37, XVI, c, da Constituição",
+      "s": "Profissional de saúde",
+      "r": "O militar **da área da saúde** pode ter outro cargo na saúde sem ir para a reserva.",
+      "a": "Já o **PM e o bombeiro** podem acumular também com cargo de **professor** (art. 42, § 3º).",
+      "l": [
+        {"n":"Constituição Federal, art. 37","bloco":"cf-37-38","art":"37","itens":["XVI","c)"]}
+      ]
+    },
+    {
+      "b": 10070,
+      "j": "Doutrina (militar e policial civil)",
+      "d": "Militar: nem sindicato, nem greve.",
+      "t": "Sindicato, greve e partido",
+      "s": "O que muda para o policial civil",
+      "r": "A regra do militar é **mais dura**.",
+      "c": [
+        {"t":"Militar","i":["Sem **sindicato**","Sem **greve**","Sem **filiação** a partido, na ativa"]},
+        {"t":"Policial civil","i":["**Pode** ter sindicato","Sem **greve**","**Pode** se filiar a partido"]}
+      ]
+    },
+    {
+      "b": 10110,
+      "f": "art. 7º, incisos VIII, XII, XVII, XVIII, XIX e XXV",
+      "t": "Direitos do trabalhador que o militar tem",
+      "s": "Art. 7º da Constituição",
+      "r": "São **seis**: 13º, salário-família, férias, licença à gestante, licença-paternidade e creche.",
+      "a": "**Hora extra** e adicional **noturno** não estão na lista.",
+      "l": [
+        {"n":"Constituição Federal, art. 7º","bloco":"cf-6-11","art":"7","itens":["VIII","XII","XVII","XVIII","XIX","XXV"]}
+      ]
+    },
+    {
+      "b": 20010,
+      "f": "imperativo de consciência",
+      "t": "Art. 5º, VIII, da Constituição",
+      "s": "Escusa de consciência no quartel",
+      "r": "Quem não quer o quartel por **crença** ou **convicção** presta **serviço alternativo**. Só perde direitos se recusar os dois.",
+      "l": [
+        {"n":"Constituição Federal, art. 5º","bloco":"cf-5-caput-xxxvi","art":"5","itens":["VIII"]},
+        {"n":"Constituição Federal, art. 15","bloco":"cf-14-17","art":"15","itens":["IV"]}
+      ]
+    }
+  ]
+}

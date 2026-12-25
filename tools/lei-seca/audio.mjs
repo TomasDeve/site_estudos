@@ -1,6 +1,6 @@
 // Lei em áudio: grava os blocos da Lei seca com a voz do Google (Chirp 3 HD) e sobe para o site.
 //   node tools/lei-seca/audio.mjs <pasta de trabalho> <bloco> [<bloco>…]   ou   --todos
-//   --voz Charon (padrão)   --so-gerar (não sobe)   --max 1500000 (trava de caracteres cobrados)
+//   --voz <nome> (padrão: a voz da matéria, em VOZ_DA_MATERIA; sem ela, Charon)   --so-gerar (não sobe)   --max 1500000 (trava de caracteres cobrados)
 // Cada trecho é uma gravação; a pasta guarda todas, então repetir não paga de novo. Precisa de
 // GOOGLE_TTS_KEY no .env.local. O que muda no texto é regravado só no trecho que mudou.
 import { createHash } from "node:crypto";
@@ -13,7 +13,9 @@ import { montarM4a, pacotesOgg, SEGUNDOS_POR_PACOTE, SILENCIO } from "./opus.mjs
 const args = process.argv.slice(2);
 const opcao = (n, v) => { const i = args.indexOf(n); return i < 0 ? v : args.splice(i, 2)[1]; };
 const tem = (n) => { const i = args.indexOf(n); return i >= 0 && !!args.splice(i, 1); };
-const voz = opcao("--voz", "Charon"), max = Number(opcao("--max", "1500000")), soGerar = tem("--so-gerar"), todos = tem("--todos");
+// voz escolhida por ele para cada matéria; Penal ficou na Charon
+const VOZ_DA_MATERIA = { "adea9d21-65fc-4995-a12b-564b56126be0": "Kore" /* Direito Constitucional */ };
+const vozPedida = opcao("--voz", ""), max = Number(opcao("--max", "1500000")), soGerar = tem("--so-gerar"), todos = tem("--todos");
 const [pasta, ...pedidos] = args;
 if (!pasta || (!todos && !pedidos.length)) throw new Error("uso: node audio.mjs <pasta> <bloco…> | --todos");
 
@@ -28,7 +30,7 @@ const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(path.join(pasta, "trechos"), { recursive: true });
 
 // 200 pedidos por minuto é o limite da voz; fica um pouco abaixo
-let vez = 0, cobrados = 0;
+let vez = 0, cobrados = 0, voz = "";
 async function esperarVez() {
   const agora = Date.now();
   vez = Math.max(vez + 340, agora);
@@ -87,7 +89,7 @@ async function emParalelo(lista, n, f) {
 }
 
 const filtro = todos ? "" : `&id=in.(${pedidos.join(",")})`;
-const resp = await fetch(`${URL_SB}/rest/v1/lei_blocos?select=id,user_id,titulo,artigos&order=ordem${filtro}`, { headers: cab });
+const resp = await fetch(`${URL_SB}/rest/v1/lei_blocos?select=id,user_id,materia_id,titulo,artigos&order=ordem${filtro}`, { headers: cab });
 if (!resp.ok) throw new Error(`banco ${resp.status}`);
 const blocos = await resp.json();
 const prontos = soGerar ? new Map() : new Map((await (await fetch(`${URL_SB}/rest/v1/lei_audios?select=bloco_id,assinatura`, { headers: cab })).json()).map((a) => [a.bloco_id, a.assinatura]));
@@ -95,6 +97,7 @@ const prontos = soGerar ? new Map() : new Map((await (await fetch(`${URL_SB}/res
 let feitos = 0;
 for (const b of blocos) {
   const T = trechos(b);
+  voz = vozPedida || VOZ_DA_MATERIA[b.materia_id] || "Charon";
   const assinatura = createHash("sha1").update(`v1|${voz}|${JSON.stringify(T)}`).digest("hex").slice(0, 12);
   if (prontos.get(b.id) === assinatura) { feitos++; continue; }
   const sons = await emParalelo(T, 12, (x) => gravar(x.t));

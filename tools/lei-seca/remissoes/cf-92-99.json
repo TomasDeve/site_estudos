@@ -1,0 +1,90 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (quem fica de fora)",
+      "d": "Tribunal de Contas e MP não são do Judiciário.",
+      "t": "Órgãos do Judiciário",
+      "s": "Troca comum na lista",
+      "r": "O nome \"tribunal\" engana. Só é do Judiciário quem está nesta **lista**.",
+      "c": [
+        {"t":"Não está na lista","i":["**Tribunal de Contas**","**Ministério Público**","**Defensoria**","**Justiça desportiva**"]},
+        {"t":"Não existe","i":["Judiciário **municipal**"]}
+      ]
+    },
+    {
+      "b": 10020,
+      "j": "STF ADI 3.367",
+      "d": "O CNJ é do Judiciário, mas não julga processos.",
+      "t": "ADI 3.367 do STF",
+      "s": "Órgão administrativo",
+      "r": "Ele fiscaliza **juízes e tribunais**: dinheiro e conduta. Não muda sentença.",
+      "a": "O CNJ **não controla o STF**.",
+      "l": [
+        {"n":"STF, ADI 3.367, Plenário, 2005 (resumo)","itens":[["txt","","O Conselho Nacional de Justiça é órgão administrativo do Poder Judiciário, sem função jurisdicional, e não tem competência sobre o Supremo Tribunal Federal e seus ministros."]]}
+      ]
+    },
+    {
+      "b": 20160,
+      "j": "STF Tema 339",
+      "d": "Decisão curta vale. Sem motivo, é nula.",
+      "t": "Tema 339 do STF",
+      "s": "Fundamentar as decisões",
+      "r": "O juiz tem de dizer **por quê**. Não precisa responder **cada argumento**, um por um.",
+      "l": [
+        {"n":"STF, Tema 339, Plenário, 2010 (resumo)","itens":[["txt","","O art. 93, IX, da Constituição exige que a decisão seja fundamentada, ainda que sucintamente, sem determinar o exame pormenorizado de cada alegação ou prova."]]}
+      ]
+    },
+    {
+      "b": 30000,
+      "j": "Doutrina (quinto ou terço?)",
+      "d": "Quinto no TJ e no TRF. No STJ é um terço.",
+      "t": "Quinto constitucional",
+      "s": "Vagas de advogado e de promotor",
+      "r": "São precisos **mais de 10 anos** de carreira ou de advocacia.",
+      "c": [
+        {"t":"O caminho","i":["A classe indica **seis**","O tribunal escolhe **três**","O chefe do **Executivo** nomeia **um**"]}
+      ]
+    },
+    {
+      "b": 40090,
+      "j": "Doutrina (quarentena)",
+      "d": "O ex-juiz espera 3 anos para advogar no tribunal dele.",
+      "t": "Quarentena de saída",
+      "s": "Só no lugar de onde saiu",
+      "r": "Em **outro** tribunal ele pode advogar logo.",
+      "a": "Vale igual para o **promotor**."
+    },
+    {
+      "b": 50130,
+      "j": "Doutrina (juiz e promotor)",
+      "d": "Cometeram crime? Quem julga é o TJ.",
+      "t": "Foro do juiz e do promotor",
+      "s": "Do estado",
+      "r": "O **TJ** julga até crime que seria **federal**. A exceção é o **crime eleitoral**, que vai ao TRE."
+    },
+    {
+      "b": 60000,
+      "j": "STF Súmula Vinculante 10",
+      "d": "Turma não pode deixar a lei de lado sozinha.",
+      "t": "Súmula Vinculante 10 do STF",
+      "s": "Reserva de plenário",
+      "r": "Só o **plenário** ou o **órgão especial** declara a lei inconstitucional. Fugir da lei sem dizer isso também viola a regra.",
+      "a": "O juiz de **primeiro grau** pode, sozinho, porque a regra é só para **tribunal**.",
+      "l": [
+        {"n":"Súmula Vinculante 10 do STF","itens":[["txt","","Viola a cláusula de reserva de plenário (CF, artigo 97) a decisão de órgão fracionário de Tribunal que, embora não declare expressamente a inconstitucionalidade de lei ou ato normativo do poder público, afasta sua incidência, no todo ou em parte."]]}
+      ]
+    },
+    {
+      "b": 70010,
+      "f": "infrações penais de menor potencial ofensivo",
+      "t": "Lei 9.099/1995, art. 61",
+      "s": "O que é menor potencial ofensivo",
+      "r": "Toda **contravenção** e o crime com pena máxima de até **2 anos**.",
+      "a": "Violência **doméstica contra a mulher** nunca vai para o juizado.",
+      "l": [
+        {"n":"Lei 9.099/1995, art. 61","bloco":"l9099-60-76","art":"61","itens":["caput"]}
+      ]
+    }
+  ]
+}

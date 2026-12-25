@@ -1,0 +1,366 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (LIMPE)",
+      "d": "Os cinco princípios escritos formam LIMPE.",
+      "t": "LIMPE",
+      "s": "Expressos no caput",
+      "r": "**L**egalidade, **I**mpessoalidade, **M**oralidade, **P**ublicidade e **E**ficiência.",
+      "a": "**Eficiência** entrou só em 1998. Razoabilidade e supremacia do interesse público **não** estão escritas aqui."
+    },
+    {
+      "b": 10000,
+      "j": "STF Súmula Vinculante 13",
+      "d": "Parente até o 3º grau não entra em cargo de confiança.",
+      "t": "Súmula Vinculante 13 do STF",
+      "s": "Nepotismo",
+      "r": "Fere a **moralidade** e a **impessoalidade**, mesmo sem lei que proíba.",
+      "c": [
+        {"t":"Proibido","i":["Nomear **sobrinho**, **cunhado** ou sogro","**Troca** entre chefes: você nomeia o meu, eu nomeio o seu"]},
+        {"t":"Não é nepotismo","i":["**Primo** (4º grau)","Parente **aprovado em concurso**"]}
+      ],
+      "l": [
+        {"n":"Súmula Vinculante 13 do STF","itens":[["txt","","A nomeação de cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, inclusive, da autoridade nomeante ou de servidor da mesma pessoa jurídica investido em cargo de direção, chefia ou assessoramento, para o exercício de cargo em comissão ou de confiança ou, ainda, de função gratificada na administração pública direta e indireta em qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios, compreendido o ajuste mediante designações recíprocas, viola a Constituição Federal."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF Súmula Vinculante 44",
+      "d": "Psicotécnico só com previsão em lei.",
+      "t": "Súmula Vinculante 44 do STF",
+      "s": "O edital sozinho não basta",
+      "r": "O exame precisa de **lei**, de critério **objetivo** e de direito a **recurso**.",
+      "l": [
+        {"n":"Súmula Vinculante 44 do STF","itens":[["txt","","Só por lei se pode sujeitar a exame psicotécnico a habilitação de candidato a cargo público."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF Súmula 683",
+      "d": "Limite de idade vale se o cargo justificar.",
+      "t": "Súmula 683 do STF",
+      "s": "Idade em concurso",
+      "r": "O limite precisa estar na **lei** e ter ligação com o **trabalho** do cargo.",
+      "x": "Limite para soldado, que corre e persegue: pode. Para contador: não.",
+      "l": [
+        {"n":"Súmula 683 do STF","itens":[["txt","","O limite de idade para a inscrição em concurso público só se legitima em face do art. 7º, XXX, da Constituição, quando possa ser justificado pela natureza das atribuições do cargo a ser preenchido."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF Tema 838",
+      "d": "Tatuagem não reprova, salvo se ofender a Constituição.",
+      "t": "Tema 838 do STF",
+      "s": "Tatuagem em concurso",
+      "r": "O que conta é o **conteúdo**, e não o tamanho nem o lugar.",
+      "c": [
+        {"t":"Não reprova","i":["Nome do filho no braço"]},
+        {"t":"Pode reprovar","i":["Símbolo de **facção**","Mensagem **racista** ou de violência"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 838, Plenário, 2016 (resumo)","itens":[["txt","","Editais de concurso público não podem estabelecer restrição a pessoas com tatuagem, salvo situações excepcionais, em razão de conteúdo que viole valores constitucionais."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF Tema 1.424",
+      "d": "Altura mínima: 1,60 m o homem e 1,55 m a mulher.",
+      "t": "Tema 1.424 do STF",
+      "s": "Altura em concurso de polícia",
+      "r": "A exigência precisa estar em **lei** e não pode passar da medida do **Exército**.",
+      "x": "A lei do estado pedia 1,60 m para mulher na PM: inconstitucional.",
+      "c": [
+        {"t":"Limite máximo que a lei pode exigir","i":["Homem: **1,60 m**","Mulher: **1,55 m**"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 1.424, Plenário, 2025 (resumo)","itens":[["txt","","A exigência de altura mínima para cargos da segurança pública depende de lei e deve seguir os parâmetros da carreira do Exército (Lei 12.705/2012): 1,60 m para homens e 1,55 m para mulheres."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STJ Súmula 266",
+      "d": "O diploma é cobrado na posse, não na inscrição.",
+      "t": "Súmula 266 do STJ",
+      "s": "Quando mostrar o diploma",
+      "r": "Quem ainda está terminando a faculdade pode **fazer a prova**. Só precisa ter o diploma no dia da **posse**.",
+      "l": [
+        {"n":"Súmula 266 do STJ","itens":[["txt","","O diploma ou habilitação legal para o exercício do cargo deve ser exigido na posse e não na inscrição para o concurso público."]]}
+      ]
+    },
+    {
+      "b": 10020,
+      "j": "STF Súmula Vinculante 43",
+      "d": "Para mudar de carreira, só com novo concurso.",
+      "t": "Súmula Vinculante 43 do STF",
+      "s": "Fim da ascensão funcional",
+      "r": "O servidor não pode **pular** para um cargo de outra carreira por concurso interno.",
+      "x": "O agente administrativo não vira agente de polícia sem fazer o concurso da polícia.",
+      "l": [
+        {"n":"Súmula Vinculante 43 do STF","itens":[["txt","","É inconstitucional toda modalidade de provimento que propicie ao servidor investir-se, sem prévia aprovação em concurso público destinado ao seu provimento, em cargo que não integra a carreira na qual anteriormente investido."]]}
+      ]
+    },
+    {
+      "b": 10040,
+      "j": "STF Tema 161",
+      "d": "Aprovado dentro das vagas tem direito à nomeação.",
+      "t": "Tema 161 do STF",
+      "s": "Vaga prometida é vaga devida",
+      "r": "O governo escolhe o **momento**, dentro da validade do concurso. Mas tem de chamar.",
+      "c": [
+        {"t":"Tem direito","i":["Passou **dentro das vagas**","Alguém foi chamado **fora da ordem**"]},
+        {"t":"Em regra, não","i":["**Cadastro de reserva**, salvo se o governo o deixar de lado sem motivo (**Tema 784**)"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 161 (RE 598.099), Plenário, 2011 (resumo)","itens":[["txt","","O candidato aprovado dentro do número de vagas previsto no edital tem direito subjetivo à nomeação, salvo situação excepcional, imprevisível, grave e necessária, devidamente motivada."]]}
+      ]
+    },
+    {
+      "b": 10050,
+      "j": "Doutrina (confiança ou comissão?)",
+      "d": "Função, só efetivo. Comissão, qualquer um.",
+      "t": "Função de confiança e cargo em comissão",
+      "s": "Os dois são só para direção, chefia e assessoramento",
+      "r": "Muda **quem** pode ocupar.",
+      "a": "Tarefa **técnica ou burocrática** não pode virar cargo em comissão.",
+      "c": [
+        {"t":"Função de confiança","i":["**Só** servidor de cargo efetivo"]},
+        {"t":"Cargo em comissão","i":["Qualquer pessoa","A lei reserva um **mínimo** para servidor de carreira"]}
+      ]
+    },
+    {
+      "b": 10070,
+      "j": "STF Tema 541",
+      "d": "Nenhum policial pode fazer greve.",
+      "t": "Tema 541 do STF",
+      "s": "Vale para toda a segurança pública",
+      "r": "A segurança **não pode parar**. A proibição é total, em qualquer forma de paralisação.",
+      "c": [
+        {"t":"Pode","i":["Ter **sindicato**, se não for militar","Exigir **mediação** com o governo"]},
+        {"t":"Não pode","i":["**Greve**, nem parcial"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 541 (ARE 654.432), Plenário, 2017 (resumo)","itens":[["txt","","O exercício do direito de greve, sob qualquer forma ou modalidade, é vedado aos policiais civis e a todos os servidores que atuem diretamente na área de segurança pública."]]}
+      ]
+    },
+    {
+      "b": 10070,
+      "j": "STF Tema 531",
+      "d": "Servidor em greve pode ter os dias descontados.",
+      "t": "Tema 531 do STF",
+      "s": "Greve do servidor comum",
+      "r": "Parou, **desconta**. Pode haver acordo para **compensar** as horas.",
+      "c": [
+        {"t":"Não desconta","i":["Se a greve foi causada por **erro do governo**, como atraso de salário"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 531, Plenário, 2016 (resumo)","itens":[["txt","","A administração deve descontar os dias de paralisação decorrentes de greve, permitida a compensação por acordo. O desconto é incabível se a greve foi provocada por conduta ilícita do poder público."]]}
+      ]
+    },
+    {
+      "b": 10080,
+      "j": "STJ Súmula 377",
+      "d": "Quem enxerga de um olho só concorre como PCD.",
+      "t": "Súmula 377 do STJ",
+      "s": "Vaga reservada",
+      "r": "A visão **monocular** conta como deficiência no concurso.",
+      "l": [
+        {"n":"Súmula 377 do STJ","itens":[["txt","","O portador de visão monocular tem direito de concorrer, em concurso público, às vagas reservadas aos deficientes."]]}
+      ]
+    },
+    {
+      "b": 10110,
+      "j": "STF Temas 377 e 384",
+      "d": "Dois cargos: cada um tem o seu teto.",
+      "t": "Temas 377 e 384 do STF",
+      "s": "Teto de quem acumula",
+      "r": "Se a acumulação é **permitida**, o teto se aplica a **cada salário sozinho**, e não à soma.",
+      "l": [
+        {"n":"STF, Temas 377 e 384, Plenário, 2017 (resumo)","itens":[["txt","","Nos casos autorizados de acumulação de cargos, o teto é considerado em cada um dos vínculos, afastada a soma dos ganhos do agente público."]]}
+      ]
+    },
+    {
+      "b": 10130,
+      "j": "STF Súmula Vinculante 37",
+      "d": "Juiz não aumenta salário por isonomia.",
+      "t": "Súmula Vinculante 37 do STF",
+      "s": "Quem dá aumento é a lei",
+      "r": "Se uma carreira ganha mais que a outra, o juiz **não pode igualar**. Só a **lei** muda o salário.",
+      "l": [
+        {"n":"Súmula Vinculante 37 do STF","itens":[["txt","","Não cabe ao Poder Judiciário, que não tem função legislativa, aumentar vencimentos de servidores públicos sob o fundamento de isonomia."]]}
+      ]
+    },
+    {
+      "b": 10130,
+      "j": "STF Súmula Vinculante 42",
+      "d": "Salário do estado não segue índice federal.",
+      "t": "Súmula Vinculante 42 do STF",
+      "s": "Reajuste automático",
+      "r": "O estado perderia o controle do próprio gasto. O reajuste precisa de **lei do estado**.",
+      "l": [
+        {"n":"Súmula Vinculante 42 do STF","itens":[["txt","","É inconstitucional a vinculação do reajuste de vencimentos de servidores estaduais ou municipais a índices federais de correção monetária."]]}
+      ]
+    },
+    {
+      "b": 10160,
+      "f": "inciso XI",
+      "t": "Art. 37, XI, da Constituição",
+      "s": "Teto na acumulação",
+      "r": "Mesmo acumulando, existe **teto**. Ele é contado em **cada cargo**.",
+      "l": [
+        {"n":"Constituição Federal, art. 37","bloco":"cf-37-38","art":"37","itens":["XI"]}
+      ]
+    },
+    {
+      "b": 10160,
+      "j": "STF Tema 1.081",
+      "d": "Não há limite de 60 horas para acumular.",
+      "t": "Tema 1.081 do STF",
+      "s": "O que importa é o horário",
+      "r": "Lei ou parecer não pode fixar um **total de horas** por semana. Só se confere se os horários **cabem um no outro**.",
+      "l": [
+        {"n":"STF, Tema 1.081, Plenário, 2020 (resumo)","itens":[["txt","","A acumulação de cargos prevista na Constituição sujeita-se apenas à compatibilidade de horários, verificada no caso concreto, ainda que haja norma que limite a jornada semanal."]]}
+      ]
+    },
+    {
+      "b": 10180,
+      "j": "Doutrina (mudou em dezembro de 2025)",
+      "d": "Professor acumula com qualquer cargo.",
+      "t": "Emenda Constitucional 138/2025",
+      "s": "Questão antiga está desatualizada",
+      "r": "Antes, o outro cargo tinha de ser **técnico ou científico**. Agora pode ser de **qualquer natureza**, se os horários couberem.",
+      "x": "Agente de polícia que também é professor da rede pública: **pode**."
+    },
+    {
+      "b": 10220,
+      "j": "Doutrina (cria ou autoriza?)",
+      "d": "Autarquia a lei cria. As outras a lei autoriza.",
+      "t": "Como nasce cada entidade",
+      "s": "Troca clássica",
+      "r": "A autarquia já nasce **com a lei**. As outras precisam ainda do **registro**.",
+      "c": [
+        {"t":"A lei cria","i":["**Autarquia**"]},
+        {"t":"A lei autoriza","i":["**Empresa pública**","**Sociedade de economia mista**","**Fundação**, com áreas definidas em **lei complementar**"]}
+      ]
+    },
+    {
+      "b": 10260,
+      "j": "STF RE 191.668",
+      "d": "Nem o slogan pessoal do prefeito pode aparecer.",
+      "t": "RE 191.668 do STF",
+      "s": "Propaganda do governo",
+      "r": "A obra é do **município**, e não do prefeito. Nome, foto, símbolo e **slogan** da pessoa ou do partido ficam de fora.",
+      "l": [
+        {"n":"STF, RE 191.668, 1ª Turma, 2008 (resumo)","itens":[["txt","","A publicidade oficial não pode conter nome, símbolo, imagem ou slogan que permita ligar a mensagem à pessoa do governante ou ao seu partido."]]}
+      ]
+    },
+    {
+      "b": 10300,
+      "f": "art. 5º, X e XXXIII",
+      "t": "Art. 5º, X e XXXIII, da Constituição",
+      "s": "Transparência e seus dois limites",
+      "r": "O usuário vê os registros do governo, respeitados a **vida privada** e o **sigilo** da segurança do Estado.",
+      "l": [
+        {"n":"Constituição Federal, art. 5º","bloco":"cf-5-caput-xxxvi","art":"5","itens":["X","XXXIII"]}
+      ]
+    },
+    {
+      "b": 10320,
+      "j": "Doutrina (Su-Per-I-R)",
+      "d": "Suspensão, perda, indisponibilidade e ressarcimento.",
+      "t": "As quatro consequências",
+      "s": "Quem comete improbidade vai SUPERIR",
+      "r": "**Su**spensão dos direitos políticos, **Per**da da função, **I**ndisponibilidade dos bens e **R**essarcimento.",
+      "a": "**Prisão** não está na lista. Improbidade não é crime, mas pode correr **junto** com a ação penal."
+    },
+    {
+      "b": 10320,
+      "j": "STF Tema 1.199",
+      "d": "Sem dolo não há improbidade.",
+      "t": "Tema 1.199 do STF",
+      "s": "Culpa não basta",
+      "r": "Desde 2021, só existe improbidade com **intenção**. Erro e descuido não contam.",
+      "l": [
+        {"n":"STF, Tema 1.199, Plenário, 2022 (resumo)","itens":[["txt","","É necessária a comprovação de dolo para a tipificação dos atos de improbidade dos arts. 9º, 10 e 11 da Lei 8.429/1992."]]}
+      ]
+    },
+    {
+      "b": 10330,
+      "j": "STF Tema 897",
+      "d": "Devolver o que tirou com dolo não prescreve.",
+      "t": "Tema 897 do STF",
+      "s": "Só a devolução, só com dolo",
+      "r": "As **punições** prescrevem. A **devolução** do dinheiro por improbidade **dolosa**, não.",
+      "c": [
+        {"t":"Não prescreve","i":["Ressarcimento por improbidade **dolosa**"]},
+        {"t":"Prescreve","i":["Dano por **ilícito civil** comum, como batida de carro (**Tema 666**)","Multa e outras punições"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 897 (tese)","itens":[["txt","","São imprescritíveis as ações de ressarcimento ao erário fundadas na prática de ato doloso tipificado na Lei de Improbidade Administrativa."]]}
+      ]
+    },
+    {
+      "b": 10340,
+      "j": "STF Tema 940",
+      "d": "A vítima processa o Estado, não o servidor.",
+      "t": "Tema 940 do STF",
+      "s": "Dupla garantia",
+      "r": "A vítima cobra do **Estado**. Depois, o Estado cobra do **servidor**, se houve dolo ou culpa.",
+      "x": "O policial bate a viatura no seu carro: a ação é contra o Estado de Pernambuco.",
+      "l": [
+        {"n":"STF, Tema 940, Plenário, 2019 (resumo)","itens":[["txt","","A ação por danos causados por agente público deve ser ajuizada contra o Estado ou a pessoa jurídica prestadora de serviço público, sendo parte ilegítima o autor do ato, assegurado o direito de regresso nos casos de dolo ou culpa."]]}
+      ]
+    },
+    {
+      "b": 10340,
+      "j": "STF Tema 1.237",
+      "d": "Bala perdida em operação policial: o Estado responde.",
+      "t": "Tema 1.237 do STF",
+      "s": "Quem prova é o Estado",
+      "r": "Morte ou ferimento em operação gera indenização, mesmo com **perícia inconclusiva**. O Estado é que tem de **provar** que não foi ele.",
+      "l": [
+        {"n":"STF, Tema 1.237, Plenário, 2024 (resumo)","itens":[["txt","","O Estado é responsável, na esfera cível, por morte ou ferimento decorrente de operações de segurança pública. Cabe a ele provar as excludentes. A perícia inconclusiva sobre a origem do disparo não basta para afastar a responsabilidade."]]}
+      ]
+    },
+    {
+      "b": 10340,
+      "j": "STF Tema 362",
+      "d": "Crime de foragido, em regra, o Estado não paga.",
+      "t": "Tema 362 do STF",
+      "s": "Falta a ligação direta",
+      "r": "Só há dever de indenizar se o crime veio **logo da fuga**, com ligação direta.",
+      "c": [
+        {"t":"Paga","i":["Roubou o carro **para fugir**"]},
+        {"t":"Não paga","i":["Roubou **meses depois**"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 362, Plenário, 2020 (resumo)","itens":[["txt","","Não se caracteriza a responsabilidade objetiva do Estado por crime praticado por pessoa foragida do sistema prisional quando não demonstrado o nexo causal direto entre o momento da fuga e a conduta praticada."]]}
+      ]
+    },
+    {
+      "b": 10340,
+      "j": "STF Tema 130",
+      "d": "Empresa de ônibus responde até por quem não é passageiro.",
+      "t": "Tema 130 do STF",
+      "s": "Concessionária de serviço público",
+      "r": "O ônibus atropela um **ciclista**: a empresa responde **sem precisar provar culpa**, mesmo ele não sendo usuário.",
+      "l": [
+        {"n":"STF, Tema 130, Plenário, 2009 (resumo)","itens":[["txt","","A responsabilidade civil das pessoas jurídicas de direito privado prestadoras de serviço público é objetiva em relação a terceiros usuários e não usuários do serviço."]]}
+      ]
+    },
+    {
+      "b": 20020,
+      "j": "Doutrina (prefeito escolhe, vereador soma)",
+      "d": "Vereador pode ficar com os dois.",
+      "t": "Servidor eleito",
+      "s": "Três regras",
+      "r": "Depende do **mandato**.",
+      "a": "O tempo de afastamento conta para tudo, **menos** para promoção por merecimento.",
+      "c": [
+        {"t":"Federal, estadual ou distrital","i":["**Afasta-se** e recebe só o do mandato"]},
+        {"t":"Prefeito","i":["**Afasta-se** e **escolhe** o salário"]},
+        {"t":"Vereador","i":["Horário combina: fica com **os dois**","Não combina: regra do **prefeito**"]}
+      ]
+    }
+  ]
+}

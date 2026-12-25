@@ -1,0 +1,179 @@
+{
+  "remissoes": [
+    {
+      "b": 20000,
+      "j": "Doutrina (faltou o povo)",
+      "d": "O povo não propõe emenda, e ninguém sanciona.",
+      "t": "Quem propõe emenda",
+      "s": "Lista fechada",
+      "r": "Cidadão **não** apresenta proposta de emenda. E o Presidente **não sanciona nem veta**: a promulgação é das Mesas.",
+      "c": [
+        {"t":"Podem propor","i":["**1/3** da Câmara **ou** do Senado","O **Presidente**","Mais da **metade das Assembleias**"]}
+      ]
+    },
+    {
+      "b": 20070,
+      "j": "Doutrina (a palavra é abolir)",
+      "d": "Cláusula pétrea pode mudar, só não pode acabar.",
+      "t": "FoDi VoSe",
+      "s": "As quatro cláusulas pétreas",
+      "r": "**Fo**rma federativa, **Di**reitos e garantias individuais, **Vo**to e **Se**paração dos Poderes.",
+      "c": [
+        {"t":"Pode","i":["Emenda que **amplia** um direito"]},
+        {"t":"Não está na lista","i":["**República**","**Voto obrigatório**","**Presidencialismo**"]}
+      ]
+    },
+    {
+      "b": 20110,
+      "j": "STF ADI 939",
+      "d": "Há cláusula pétrea fora do art. 5º.",
+      "t": "ADI 939 do STF",
+      "s": "Direito individual espalhado",
+      "r": "O STF protegeu a regra de que o imposto novo só vale **no ano seguinte**, que está no art. 150.",
+      "l": [
+        {"n":"STF, ADI 939, Plenário, 1993 (resumo)","itens":[["txt","","O princípio da anterioridade tributária é garantia individual do contribuinte e não pode ser afastado por emenda à Constituição."]]}
+      ]
+    },
+    {
+      "b": 30010,
+      "j": "STF Tema 917",
+      "d": "Vereador pode criar despesa por lei.",
+      "t": "Tema 917 do STF",
+      "s": "Nem todo gasto é assunto do prefeito",
+      "r": "Só é privativo do Executivo mexer na **estrutura dos órgãos** e na **vida do servidor**.",
+      "x": "Vereador propôs câmeras nas escolas: a lei gera gasto e **vale**.",
+      "a": "Projeto sobre **servidor** feito por deputado é nulo. A **sanção não conserta** o defeito.",
+      "l": [
+        {"n":"STF, Tema 917, Plenário, 2016 (resumo)","itens":[["txt","","Não usurpa a competência privativa do chefe do Executivo lei que, embora crie despesa, não trata da estrutura ou da atribuição de seus órgãos nem do regime jurídico de servidores."]]}
+      ]
+    },
+    {
+      "b": 30080,
+      "f": "art. 84, VI",
+      "t": "Art. 84, VI, da Constituição",
+      "s": "Lei ou decreto?",
+      "r": "Criar ou acabar com **órgão** precisa de **lei**. O decreto só **organiza** o que já existe e extingue cargo **vago**.",
+      "l": [
+        {"n":"Constituição Federal, art. 84","bloco":"cf-76-91","art":"84","itens":["VI","a)","b)"]}
+      ]
+    },
+    {
+      "b": 30100,
+      "j": "Doutrina (1, 5 e 0,3)",
+      "d": "1% do eleitorado, 5 estados, 0,3% em cada um.",
+      "t": "Projeto do povo",
+      "s": "Os três números",
+      "r": "Vai para a **Câmara dos Deputados**.",
+      "x": "A Lei da Ficha Limpa nasceu com assinaturas do povo.",
+      "a": "No **município**, é **5%** do eleitorado (art. 29, XIII)."
+    },
+    {
+      "b": 40000,
+      "j": "Doutrina (60 mais 60)",
+      "d": "Vale na hora. Sem votação em 60 + 60 dias, cai.",
+      "t": "Medida provisória",
+      "s": "Os números",
+      "r": "Tem **força de lei** desde a publicação. O prazo **para** no recesso do Congresso.",
+      "a": "**Governador** também pode, se a Constituição do estado permitir.",
+      "c": [
+        {"t":"45 dias","i":["Passa a **trancar** a pauta"]},
+        {"t":"60 dias","i":["**Prorroga** sozinha mais 60"]},
+        {"t":"120 dias","i":["Sem votação, **perde a eficácia** desde o começo"]}
+      ]
+    },
+    {
+      "b": 40040,
+      "j": "Doutrina (crime só por lei)",
+      "d": "Medida provisória não cria crime nem muda processo.",
+      "t": "O que a MP não alcança",
+      "s": "Lista curta para decorar",
+      "r": "**Penal**, **processo penal** e **processo civil** ficam de fora.",
+      "c": [
+        {"t":"Também não pode","i":["**Nacionalidade**, direitos políticos e eleitoral","**Lei complementar**","**Confisco** de poupança"]},
+        {"t":"Pode","i":["Direito **civil**, **administrativo** e tributário"]}
+      ]
+    },
+    {
+      "b": 40170,
+      "j": "STF ADI 4.029",
+      "d": "Sem a comissão mista, a lei da MP é inválida.",
+      "t": "ADI 4.029 do STF",
+      "s": "Parecer obrigatório",
+      "r": "A comissão de deputados e senadores **tem de dar parecer** antes do plenário.",
+      "l": [
+        {"n":"STF, ADI 4.029, Plenário, 2012 (resumo)","itens":[["txt","","A emissão de parecer pela comissão mista é fase indispensável do processo legislativo de conversão da medida provisória em lei."]]}
+      ]
+    },
+    {
+      "b": 40200,
+      "j": "STF ADI 5.127",
+      "d": "Jabuti na medida provisória é proibido.",
+      "t": "ADI 5.127 do STF",
+      "s": "Emenda sem ligação com o tema",
+      "r": "O deputado não pode enfiar na MP um assunto **que nada tem a ver** com ela.",
+      "l": [
+        {"n":"STF, ADI 5.127, Plenário, 2015 (resumo)","itens":[["txt","","Viola a Constituição incluir, por emenda parlamentar, no processo de conversão de medida provisória em lei, matéria sem relação temática com o objeto da medida provisória."]]}
+      ]
+    },
+    {
+      "b": 80010,
+      "j": "Doutrina (veto em números)",
+      "d": "15 dias úteis, 48 horas, 30 dias, maioria absoluta.",
+      "t": "Veto",
+      "s": "Dois motivos possíveis",
+      "r": "O veto é sempre **justificado**.",
+      "c": [
+        {"t":"Motivo jurídico","i":["É **inconstitucional**"]},
+        {"t":"Motivo político","i":["Contraria o **interesse público**"]},
+        {"t":"Passo a passo","i":["**15 dias úteis** para vetar","**48 horas** para avisar o Senado","**30 dias** para o Congresso votar","Cai com **maioria absoluta**"]}
+      ]
+    },
+    {
+      "b": 80020,
+      "j": "Doutrina (palavra não se veta)",
+      "d": "Cai o artigo ou o inciso inteiro.",
+      "t": "Veto parcial",
+      "s": "Evita mudar o sentido",
+      "r": "Tirar só um \"**não**\" inverteria a lei. Por isso, cai o **texto inteiro** do artigo, parágrafo, inciso ou alínea.",
+      "a": "Já o **STF** pode cortar só uma palavra, se não mudar o sentido."
+    },
+    {
+      "b": 80030,
+      "j": "Doutrina (quem cala sanciona)",
+      "d": "Passou o prazo sem resposta, está sancionado.",
+      "t": "Sanção tácita",
+      "s": "O silêncio do Presidente",
+      "r": "São **15 dias úteis**. Se ele não falar nada, vale como **sanção**.",
+      "a": "Não existe **veto tácito**."
+    },
+    {
+      "b": 90000,
+      "j": "Doutrina (o que pode voltar?)",
+      "d": "Lei rejeitada pode voltar. Emenda e MP, não.",
+      "t": "Projeto rejeitado",
+      "s": "Na mesma sessão legislativa",
+      "r": "A lei tem uma **saída**. As outras duas, nenhuma.",
+      "c": [
+        {"t":"Projeto de lei","i":["Volta com **maioria absoluta** de uma Casa"]},
+        {"t":"Emenda","i":["**Não** volta no mesmo ano"]},
+        {"t":"Medida provisória","i":["**Não** pode ser reeditada no mesmo ano"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 60","bloco":"cf-59-69","art":"60","itens":["§ 5º"]},
+        {"n":"Constituição Federal, art. 62","bloco":"cf-59-69","art":"62","itens":["§ 10"]}
+      ]
+    },
+    {
+      "b": 110000,
+      "j": "Doutrina (complementar manda?)",
+      "d": "Não. Muda o assunto e o número de votos.",
+      "t": "Lei complementar e lei ordinária",
+      "s": "Duas diferenças",
+      "r": "Mudam o **assunto** e o **número de votos**. Uma não manda na outra.",
+      "c": [
+        {"t":"Complementar","i":["Só quando a Constituição **pede**","Maioria **absoluta**"]},
+        {"t":"Ordinária","i":["O **resto**","Maioria **simples**"]}
+      ]
+    }
+  ]
+}

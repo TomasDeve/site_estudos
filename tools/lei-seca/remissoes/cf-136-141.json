@@ -1,0 +1,96 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (defesa ou sítio?)",
+      "d": "Defesa: decreta e avisa. Sítio: pede antes.",
+      "t": "Estado de defesa e estado de sítio",
+      "s": "O quadro que mais cai",
+      "r": "O de **sítio** é o mais grave. Por isso o Congresso fala **antes**.",
+      "a": "Nos dois, o Presidente **ouve** os dois Conselhos, e a Constituição **não pode ser emendada**.",
+      "c": [
+        {"t":"Estado de defesa","i":["Lugar **restrito**: calamidade ou crise institucional","**30 dias**, prorrogável **uma vez**","Congresso **aprova depois**, em 10 dias"]},
+        {"t":"Estado de sítio","i":["Crise **nacional**, guerra ou defesa que não funcionou","**30 dias** de cada vez, sem limite de vezes; na guerra, enquanto durar","Congresso **autoriza antes**"]}
+      ]
+    },
+    {
+      "b": 10020,
+      "j": "Doutrina (restringe, não acaba)",
+      "d": "Só três direitos ficam restritos aqui.",
+      "t": "Direitos no estado de defesa",
+      "s": "Reunião e dois sigilos",
+      "r": "**Reunião**, sigilo de **correspondência** e sigilo de **telefone**.",
+      "a": "**Busca** em casa sem juiz e censura à **imprensa** não entram: são do estado de sítio."
+    },
+    {
+      "b": 10110,
+      "j": "Doutrina (até 10 dias)",
+      "d": "Prisão sem juiz dura no máximo 10 dias.",
+      "t": "Prisão no estado de defesa",
+      "s": "Exceção rara",
+      "r": "Quem manda prender é o **executor da medida**, que avisa o juiz **na hora**. O juiz pode **soltar** ou autorizar prazo maior."
+    },
+    {
+      "b": 10120,
+      "j": "Doutrina (se nem aqui pode)",
+      "d": "Preso incomunicável não existe, nem no inquérito.",
+      "t": "Incomunicabilidade",
+      "s": "Art. 21 do CPP não vale mais",
+      "r": "Se a Constituição proíbe **na crise**, com mais razão proíbe em tempo normal.",
+      "x": "O delegado não pode impedir o preso de falar com o **advogado**.",
+      "a": "O texto do art. 21 do CPP continua na lei, mas **não foi recebido** pela Constituição.",
+      "l": [
+        {"n":"Constituição Federal, art. 5º","bloco":"cf-5-xxxvii-lxvii","art":"5","itens":["LXII","LXIII"]}
+      ]
+    },
+    {
+      "b": 20000,
+      "j": "Doutrina (dois tipos de sítio)",
+      "d": "Na guerra, o sítio pode ir além da lista.",
+      "t": "Incisos I e II",
+      "s": "A lista do art. 139 é só do inciso I",
+      "r": "O motivo define o **prazo** e o tamanho das restrições.",
+      "c": [
+        {"t":"Comoção grave ou defesa ineficaz","e":"inciso I","i":["Até **30 dias** por vez","Só as medidas do **art. 139**"]},
+        {"t":"Guerra ou ataque estrangeiro","e":"inciso II","i":["**Enquanto durar**","Pode atingir outros direitos, se o Congresso autorizar"]}
+      ]
+    },
+    {
+      "b": 30010,
+      "f": "art. 137, I",
+      "t": "Art. 137, I, da Constituição",
+      "s": "Comoção grave ou defesa que falhou",
+      "r": "Este é o sítio de **30 dias**, renovável quantas vezes precisar.",
+      "l": [
+        {"n":"Constituição Federal, art. 137","bloco":"cf-136-141","art":"137","itens":["I"]}
+      ]
+    },
+    {
+      "b": 40000,
+      "f": "art. 137, I",
+      "t": "Art. 137, I, da Constituição",
+      "s": "A lista vale só para este caso",
+      "r": "Contra as pessoas só cabem as **sete medidas** abaixo. Na **guerra** (inciso II), a lista não prende.",
+      "l": [
+        {"n":"Constituição Federal, art. 137","bloco":"cf-136-141","art":"137","itens":["I"]}
+      ]
+    },
+    {
+      "b": 40020,
+      "j": "Doutrina (preso no estádio)",
+      "d": "Detido, mas nunca em cela com criminoso comum.",
+      "t": "Detenção no estado de sítio",
+      "s": "Lugar separado",
+      "r": "A pessoa fica em prédio que **não** é de acusado ou condenado por crime comum.",
+      "x": "Um ginásio ou um quartel."
+    },
+    {
+      "b": 60000,
+      "j": "Doutrina (a conta vem depois)",
+      "d": "Acabou a crise, quem abusou responde.",
+      "t": "Responsabilidade",
+      "s": "Exceção não é carta branca",
+      "r": "As medidas **param** na hora. Os abusos do executor e dos agentes continuam **puníveis**, e o Presidente presta contas ao Congresso."
+    }
+  ]
+}

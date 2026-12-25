@@ -1,0 +1,146 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (duas Casas só na União)",
+      "d": "Estado e município têm uma Casa só.",
+      "t": "Bicameral e unicameral",
+      "s": "Congresso = Câmara + Senado",
+      "r": "Só a **União** tem duas Casas. O estado tem a **Assembleia** e o município tem a **Câmara de Vereadores**."
+    },
+    {
+      "b": 30000,
+      "j": "Doutrina (povo ou estados?)",
+      "d": "Câmara representa o povo. Senado, os estados.",
+      "t": "Câmara e Senado",
+      "s": "Quatro diferenças",
+      "r": "Uma Casa olha para a **população** e a outra trata os estados **por igual**.",
+      "c": [
+        {"t":"Câmara dos Deputados","i":["Representa o **povo**","Eleição **proporcional**","De **8 a 70** por estado, mandato de **4 anos**"]},
+        {"t":"Senado Federal","i":["Representa os **estados e o DF**","Eleição **majoritária**","**3** por estado, mandato de **8 anos**"]}
+      ]
+    },
+    {
+      "b": 40000,
+      "j": "Doutrina (presentes ou votos?)",
+      "d": "Metade da Casa presente e maioria de quem votou.",
+      "t": "Maioria simples",
+      "s": "A regra das votações",
+      "r": "Primeiro conta quem está **presente**. Depois conta os **votos**.",
+      "x": "Câmara com 513: precisa de 257 presentes. Se 257 votam, 129 votos já aprovam."
+    },
+    {
+      "b": 60000,
+      "j": "Doutrina (com ou sem sanção?)",
+      "d": "Aqui o Presidente não sanciona.",
+      "t": "Arts. 48 e 49",
+      "s": "Lei ou decreto legislativo",
+      "r": "O art. 49 é o que o Congresso faz **sozinho**.",
+      "c": [
+        {"t":"Art. 48","i":["Por **lei**, com **sanção** do Presidente"]},
+        {"t":"Art. 49","i":["Por **decreto legislativo**, **sem** sanção"]}
+      ]
+    },
+    {
+      "b": 60040,
+      "j": "Doutrina (aprova ou autoriza?)",
+      "d": "Sítio, o Congresso autoriza antes.",
+      "t": "Defesa, intervenção e sítio",
+      "s": "Antes ou depois",
+      "r": "No estado de **sítio**, o mais grave, o Congresso fala **primeiro**.",
+      "c": [
+        {"t":"Aprova depois","i":["**Estado de defesa**","**Intervenção federal**"]},
+        {"t":"Autoriza antes","i":["**Estado de sítio**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 136","bloco":"cf-136-141","art":"136","itens":["§ 4º"]},
+        {"n":"Constituição Federal, art. 137","bloco":"cf-136-141","art":"137","itens":["caput"]}
+      ]
+    },
+    {
+      "b": 60050,
+      "j": "Doutrina (susta, não revoga)",
+      "d": "O Congresso barra o decreto que foi além da lei.",
+      "t": "Sustar ato normativo",
+      "s": "Freio do Legislativo sobre o Executivo",
+      "r": "Só vale para ato **normativo** que passou do limite: regulamento ou lei delegada.",
+      "a": "**Ato concreto**, como uma nomeação, o Congresso não susta por aqui."
+    },
+    {
+      "b": 60090,
+      "j": "Doutrina (quem julga as contas)",
+      "d": "O TCU opina. O Congresso julga.",
+      "t": "Contas do Presidente",
+      "s": "Três verbos para não trocar",
+      "r": "Cada órgão faz uma parte.",
+      "c": [
+        {"t":"Presidente","i":["**Presta** as contas"]},
+        {"t":"TCU","i":["Dá o **parecer** em 60 dias"]},
+        {"t":"Congresso","i":["**Julga**"]},
+        {"t":"Câmara","i":["**Toma** as contas se ele não prestar em 60 dias"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 51","bloco":"cf-44-52","art":"51","itens":["II"]},
+        {"n":"Constituição Federal, art. 71","bloco":"cf-70-75","art":"71","itens":["I"]}
+      ]
+    },
+    {
+      "b": 80010,
+      "j": "STF ADPF 378",
+      "d": "No impeachment, a Câmara autoriza e o Senado decide.",
+      "t": "ADPF 378 do STF",
+      "s": "O Senado não é obrigado a abrir",
+      "r": "A Câmara só dá a **licença**, com 2/3. O **Senado** ainda vota se **abre** o processo.",
+      "l": [
+        {"n":"STF, ADPF 378, Plenário, 2015 (resumo)","itens":[["txt","","Cabe à Câmara autorizar a instauração do processo de impeachment e ao Senado decidir sobre a instauração, por maioria simples. O Presidente só é afastado depois disso."]]}
+      ]
+    },
+    {
+      "b": 80050,
+      "f": "art. 89, VII",
+      "t": "Art. 89, VII, da Constituição",
+      "s": "Cidadãos do Conselho da República",
+      "r": "São **6 cidadãos natos** com mais de 35 anos: **2** escolhidos pelo Presidente, **2** pelo Senado e **2** pela Câmara.",
+      "l": [
+        {"n":"Constituição Federal, art. 89","bloco":"cf-76-91","art":"89","itens":["VII"]}
+      ]
+    },
+    {
+      "b": 90020,
+      "j": "Doutrina (quem o Senado julga)",
+      "d": "Presidente, STF, conselhos, PGR e AGU.",
+      "t": "Crimes de responsabilidade no Senado",
+      "s": "Tribunal político",
+      "r": "O Senado julga as **autoridades mais altas**.",
+      "a": "Ministro do **STJ** é julgado no **STF**, e não no Senado.",
+      "c": [
+        {"t":"Sempre no Senado","i":["**Presidente** e Vice","**Ministros do STF**","Membros do **CNJ** e do **CNMP**","**PGR** e **AGU**"]},
+        {"t":"Só se ligado ao do Presidente","i":["**Ministros de Estado**","**Comandantes** militares"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 102","bloco":"cf-101-103-b","art":"102","itens":["c)"]}
+      ]
+    },
+    {
+      "b": 90160,
+      "j": "Doutrina (só no caso concreto)",
+      "d": "Na ação direta, a decisão já vale para todos.",
+      "t": "Senado e lei inconstitucional",
+      "s": "Quando o Senado entra",
+      "r": "O Senado suspende a lei que o STF derrubou ao julgar um **processo comum**.",
+      "a": "Se foi em **ação direta**, não precisa do Senado."
+    },
+    {
+      "b": 90220,
+      "j": "Doutrina (a pena)",
+      "d": "Perde o cargo e fica 8 anos sem função pública.",
+      "t": "Pena do impeachment",
+      "s": "O Senado não prende",
+      "r": "Quem preside a sessão é o **presidente do STF**. Precisa de **2/3** dos senadores.",
+      "c": [
+        {"t":"O Senado aplica","i":["**Perda do cargo**","**8 anos** sem função pública"]},
+        {"t":"O Senado não aplica","i":["**Prisão** ou multa: isso é com a Justiça"]}
+      ]
+    }
+  ]
+}

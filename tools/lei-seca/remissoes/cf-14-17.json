@@ -1,0 +1,249 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (sufrágio, voto, escrutínio)",
+      "d": "O direito, o ato e o modo.",
+      "t": "Três palavras parecidas",
+      "s": "Cada uma é uma coisa",
+      "r": "**Sufrágio** é o direito. **Voto** é o ato. **Escrutínio** é a forma de votar.",
+      "a": "O voto **obrigatório** não é cláusula pétrea. Direto, secreto, universal e periódico, sim.",
+      "c": [
+        {"t":"Sufrágio","e":"universal","i":["Direito de votar e ser votado, sem exigir renda ou estudo"]},
+        {"t":"Voto","e":"direto, secreto e igual","i":["Cada pessoa vale **um**"]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "Doutrina (antes ou depois?)",
+      "d": "Plebiscito vem antes da lei. Referendo, depois.",
+      "t": "Plebiscito e referendo",
+      "s": "P vem antes de R",
+      "r": "No **plebiscito**, o povo decide e depois se faz a lei. No **referendo**, a lei já existe e o povo diz se vale.",
+      "c": [
+        {"t":"Plebiscito","i":["O Congresso **convoca**"]},
+        {"t":"Referendo","i":["O Congresso **autoriza**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 49","bloco":"cf-44-52","art":"49","itens":["XV"]}
+      ]
+    },
+    {
+      "b": 10060,
+      "j": "Doutrina (a faixa do meio)",
+      "d": "Obrigatório dos 18 aos 70, para quem sabe ler.",
+      "t": "Quem é obrigado a votar",
+      "s": "Três situações",
+      "r": "Fora da faixa, o voto é **escolha**.",
+      "c": [
+        {"t":"Obrigado","i":["De **18 a 70** anos, alfabetizado"]},
+        {"t":"Facultativo","i":["**Analfabeto**","Maior de **70**","**16 e 17** anos"]},
+        {"t":"Proibido","i":["**Estrangeiro**","**Conscrito**"]}
+      ]
+    },
+    {
+      "b": 10100,
+      "j": "Doutrina (militar vota?)",
+      "d": "Militar vota. Só o recruta não.",
+      "t": "Conscrito",
+      "s": "Quem está no serviço obrigatório",
+      "r": "Conscrito é o jovem cumprindo o **serviço militar obrigatório**. O militar **de carreira** vota normalmente."
+    },
+    {
+      "b": 10170,
+      "j": "Doutrina (3530-2118)",
+      "d": "Presidente 35, governador 30, deputado 21, vereador 18.",
+      "t": "Idades mínimas",
+      "s": "Disque 3530-2118",
+      "r": "Quatro idades na ordem do telefone.",
+      "a": "**Senador** é 35, igual ao Presidente, e não 30.",
+      "c": [
+        {"t":"35","i":["**Presidente**, Vice e **senador**"]},
+        {"t":"30","i":["**Governador** e Vice"]},
+        {"t":"21","i":["**Deputado**, **prefeito** e juiz de paz"]},
+        {"t":"18","i":["**Vereador**"]}
+      ]
+    },
+    {
+      "b": 10220,
+      "j": "Doutrina (vota, mas não é votado)",
+      "d": "O analfabeto pode votar, mas não se eleger.",
+      "t": "Inelegibilidade absoluta",
+      "s": "Não podem ser candidatos a nada",
+      "r": "São os **inalistáveis** (estrangeiro e conscrito) e os **analfabetos**."
+    },
+    {
+      "b": 10230,
+      "j": "STF Tema 564",
+      "d": "Prefeito de dois mandatos não tenta em outra cidade.",
+      "t": "Tema 564 do STF",
+      "s": "Prefeito itinerante",
+      "r": "Dois mandatos seguidos e acabou, **mesmo mudando de município**.",
+      "x": "Foi prefeito duas vezes em Olinda: não pode sair para prefeito do Recife na eleição seguinte.",
+      "l": [
+        {"n":"STF, Tema 564, Plenário, 2012 (resumo)","itens":[["txt","","Quem já exerceu dois mandatos consecutivos de chefe do Executivo municipal fica inelegível para o cargo da mesma natureza, ainda que em município diverso."]]}
+      ]
+    },
+    {
+      "b": 10240,
+      "j": "Doutrina (reeleição não exige)",
+      "d": "Só renuncia quem vai disputar outro cargo.",
+      "t": "Sair seis meses antes",
+      "s": "Regra só do Executivo",
+      "r": "Presidente, governador e prefeito saem **6 meses antes** para concorrer a **outro cargo**.",
+      "c": [
+        {"t":"Governador quer o Senado","i":["**Renuncia**"]},
+        {"t":"Governador quer a reeleição","i":["**Fica** no cargo"]},
+        {"t":"Deputado quer o governo","i":["**Não** precisa sair"]}
+      ]
+    },
+    {
+      "b": 10250,
+      "j": "STF Súmula Vinculante 18",
+      "d": "Divorciar durante o mandato não libera o ex.",
+      "t": "Súmula Vinculante 18 do STF",
+      "s": "Divórcio de fachada",
+      "r": "A mulher do governador se separa no meio do mandato para se candidatar no estado: **continua inelegível**.",
+      "a": "Se o casamento acabou por **morte**, a súmula não se aplica (**STF, Tema 678**).",
+      "l": [
+        {"n":"Súmula Vinculante 18 do STF","itens":[["txt","","A dissolução da sociedade ou do vínculo conjugal, no curso do mandato, não afasta a inelegibilidade prevista no § 7º do artigo 14 da Constituição Federal."]]}
+      ]
+    },
+    {
+      "b": 10260,
+      "j": "Doutrina (a linha dos 10 anos)",
+      "d": "Menos de 10 anos sai. Mais de 10, só se afasta.",
+      "t": "Militar candidato",
+      "s": "O tempo de serviço decide",
+      "r": "O militar pode ser eleito, mas o que acontece com a carreira muda.",
+      "c": [
+        {"t":"Menos de 10 anos","i":["**Afasta-se** da atividade de vez"]},
+        {"t":"Mais de 10 anos","i":["Fica **agregado**","Se eleito, vai para a **inatividade** na diplomação"]}
+      ]
+    },
+    {
+      "b": 10290,
+      "j": "STF ADCs 29 e 30",
+      "d": "Ficha Limpa vale sem esperar o fim do processo.",
+      "t": "ADCs 29 e 30 do STF",
+      "s": "Condenado por órgão colegiado",
+      "r": "A decisão de um **tribunal** já deixa a pessoa inelegível. Isso não é pena, é **requisito** para ser candidato.",
+      "l": [
+        {"n":"STF, ADCs 29 e 30, Plenário, 2012 (resumo)","itens":[["txt","","É constitucional a Lei da Ficha Limpa (LC 135/2010), inclusive quanto à inelegibilidade por condenação de órgão colegiado e a fatos anteriores à lei."]]}
+      ]
+    },
+    {
+      "b": 20000,
+      "j": "Doutrina (perde ou suspende?)",
+      "d": "Perda não tem prazo. Suspensão um dia acaba.",
+      "t": "Perda e suspensão",
+      "s": "Cassação nunca",
+      "r": "**Cassar** direitos políticos é proibido. O que existe é perder ou suspender.",
+      "a": "Na recusa (inciso IV) há autores que falam em suspensão. A maioria diz **perda**.",
+      "c": [
+        {"t":"Perda","i":["**Cancelamento** da naturalização","**Recusa** da obrigação e da alternativa"]},
+        {"t":"Suspensão","i":["**Incapacidade** civil absoluta","**Condenação criminal** definitiva","**Improbidade**"]}
+      ]
+    },
+    {
+      "b": 20030,
+      "j": "STF Tema 370",
+      "d": "Pena alternativa também suspende o voto.",
+      "t": "Tema 370 do STF",
+      "s": "Mesmo sem ir para a cadeia",
+      "r": "Quem foi condenado e presta **serviço à comunidade** fica sem votar até acabar a pena.",
+      "c": [
+        {"t":"Vota","i":["**Preso provisório**, sem condenação definitiva"]},
+        {"t":"Não vota","i":["**Condenado** em definitivo, preso ou solto"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 370, Plenário, 2019 (resumo)","itens":[["txt","","A suspensão de direitos políticos do art. 15, III, da Constituição aplica-se no caso de substituição da pena privativa de liberdade pela restritiva de direitos."]]}
+      ]
+    },
+    {
+      "b": 20030,
+      "j": "STF Tema 1.190",
+      "d": "Condenado pode tomar posse em concurso.",
+      "t": "Tema 1.190 do STF",
+      "s": "Aprovado no concurso, com pena a cumprir",
+      "r": "Estar sem direitos políticos **não impede** a posse, se o crime **não for incompatível** com o cargo e o horário permitir.",
+      "a": "Para a **polícia** o crime costuma ser incompatível.",
+      "l": [
+        {"n":"STF, Tema 1.190, Plenário, 2023 (resumo)","itens":[["txt","","A suspensão dos direitos políticos por condenação criminal não impede a nomeação e a posse de candidato aprovado em concurso, desde que não haja incompatibilidade entre o cargo e a infração penal praticada nem conflito de horários."]]}
+      ]
+    },
+    {
+      "b": 20040,
+      "f": "art. 5º, VIII",
+      "t": "Art. 5º, VIII, da Constituição",
+      "s": "Escusa de consciência",
+      "r": "Só perde quem recusa **as duas coisas**: a obrigação e a **prestação alternativa**.",
+      "l": [
+        {"n":"Constituição Federal, art. 5º","bloco":"cf-5-caput-xxxvi","art":"5","itens":["VIII"]}
+      ]
+    },
+    {
+      "b": 20050,
+      "f": "art. 37, § 4º",
+      "t": "Art. 37, § 4º, da Constituição",
+      "s": "Improbidade administrativa",
+      "r": "O parágrafo traz **quatro consequências**. Nos direitos políticos é **suspensão**, e nunca perda.",
+      "c": [
+        {"t":"Su-Per-I-R","i":["**Su**spensão dos direitos políticos","**Per**da da função","**I**ndisponibilidade dos bens","**R**essarcimento"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 37","bloco":"cf-37-38","art":"37","itens":["§ 4º"]}
+      ]
+    },
+    {
+      "b": 30000,
+      "j": "STF ADI 3.685",
+      "d": "A espera de um ano vale até para emenda.",
+      "t": "ADI 3.685 do STF",
+      "s": "Anterioridade eleitoral",
+      "r": "A lei **entra em vigor na hora**, mas só se aplica à eleição depois de **um ano**. É garantia do eleitor, uma cláusula pétrea.",
+      "l": [
+        {"n":"STF, ADI 3.685, Plenário, 2006 (resumo)","itens":[["txt","","A regra da anualidade eleitoral é garantia individual do cidadão eleitor e, por isso, cláusula pétrea, oponível até à emenda constitucional."]]}
+      ]
+    },
+    {
+      "b": 40020,
+      "j": "STF ADI 4.650",
+      "d": "Empresa não pode doar para campanha.",
+      "t": "ADI 4.650 do STF",
+      "s": "Dinheiro na eleição",
+      "r": "Quem vota é **pessoa**. A doação de empresa desequilibra a disputa.",
+      "c": [
+        {"t":"Não pode doar","i":["**Empresa**","**Governo ou entidade estrangeira**"]},
+        {"t":"Pode","i":["**Pessoa física**, com limite"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 4.650, Plenário, 2015 (resumo)","itens":[["txt","","São inconstitucionais as contribuições de pessoas jurídicas às campanhas eleitorais."]]}
+      ]
+    },
+    {
+      "b": 40060,
+      "j": "Doutrina (dois registros)",
+      "d": "O partido nasce no cartório e depois vai ao TSE.",
+      "t": "Partido é pessoa de direito privado",
+      "s": "A ordem importa",
+      "r": "Primeiro a **lei civil** dá a personalidade. Depois o estatuto é registrado no **TSE**.",
+      "a": "Partido **não** é órgão público nem autarquia."
+    },
+    {
+      "b": 40120,
+      "j": "STF ADI 5.081",
+      "d": "Senador que troca de partido não perde o mandato.",
+      "t": "ADI 5.081 do STF",
+      "s": "Fidelidade partidária",
+      "r": "Depende de como a pessoa foi **eleita**.",
+      "c": [
+        {"t":"Perde se sair sem justa causa","i":["**Deputado** e **vereador**"]},
+        {"t":"Não perde","i":["**Presidente, governador, prefeito e senador**"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 5.081, Plenário, 2015 (resumo)","itens":[["txt","","A perda do mandato por mudança de partido não se aplica aos candidatos eleitos pelo sistema majoritário."]]}
+      ]
+    }
+  ]
+}

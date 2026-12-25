@@ -1,0 +1,173 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (dois chapéus)",
+      "d": "O Presidente chefia o Estado e o governo.",
+      "t": "Chefe de Estado e de governo",
+      "s": "Isso é o presidencialismo",
+      "r": "Um chapéu olha para **fora**, o outro para **dentro**.",
+      "c": [
+        {"t":"Chefe de Estado","i":["Assina **tratados**","Declara **guerra**"]},
+        {"t":"Chefe de governo","i":["Nomeia **ministros**","Dirige a **administração** federal"]}
+      ]
+    },
+    {
+      "b": 50000,
+      "j": "Doutrina (quem fica de vez)",
+      "d": "Só o Vice assume de vez. Os outros são provisórios.",
+      "t": "A fila da Presidência",
+      "s": "Vice, Câmara, Senado, STF",
+      "r": "O **Vice** substitui e também **sucede**. Os três seguintes só ocupam **por um tempo**.",
+      "a": "A ordem cai muito: **Câmara** vem antes do **Senado**."
+    },
+    {
+      "b": 50000,
+      "j": "STF ADPF 402",
+      "d": "Réu no STF não substitui o Presidente.",
+      "t": "ADPF 402 do STF",
+      "s": "Presidente da Câmara ou do Senado réu",
+      "r": "Ele **continua** presidindo a Casa, mas é **pulado** na fila da Presidência da República.",
+      "l": [
+        {"n":"STF, ADPF 402 (referendo), Plenário, 2016 (resumo)","itens":[["txt","","Os substitutos eventuais do Presidente da República que sejam réus em ação penal no STF ficam impossibilitados de exercer a Presidência, mas podem continuar na chefia de seu órgão."]]}
+      ]
+    },
+    {
+      "b": 60000,
+      "j": "Doutrina (direta ou indireta?)",
+      "d": "Vagou no começo, o povo. No fim, o Congresso.",
+      "t": "Presidência vaga",
+      "s": "Saíram Presidente e Vice",
+      "r": "Quem entra só **completa** o mandato.",
+      "a": "É o único caso de eleição **indireta** na Constituição.",
+      "c": [
+        {"t":"Dois primeiros anos","i":["Eleição **direta** em **90 dias**"]},
+        {"t":"Dois últimos anos","i":["Eleição **indireta**, pelo Congresso, em **30 dias**"]}
+      ]
+    },
+    {
+      "b": 90060,
+      "j": "Doutrina (decreto autônomo)",
+      "d": "Decreto não cria órgão nem extingue cargo ocupado.",
+      "t": "O que o decreto faz sozinho",
+      "s": "Só duas coisas",
+      "r": "Fora daqui, precisa de **lei**.",
+      "c": [
+        {"t":"Por decreto","i":["**Organizar** a administração, sem gasto novo","**Extinguir cargo vago**"]},
+        {"t":"Só por lei","i":["**Criar ou extinguir órgão**","**Aumentar** despesa","Extinguir cargo **ocupado**"]}
+      ]
+    },
+    {
+      "b": 90140,
+      "j": "STF ADI 5.874",
+      "d": "Indulto é escolha do Presidente, com limites.",
+      "t": "ADI 5.874 do STF",
+      "s": "O que o juiz pode olhar",
+      "r": "O juiz não troca o critério do Presidente. Só confere se a **Constituição** foi respeitada.",
+      "c": [
+        {"t":"Não pode perdoar","i":["**Tortura**, **tráfico**, **terrorismo** e **hediondos**"]},
+        {"t":"Nulo","i":["Perdão com **desvio de finalidade** (**ADPF 964**, 2023)"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 5.874, Plenário, 2019 (resumo)","itens":[["txt","","O indulto é ato discricionário e privativo do Presidente da República. O Judiciário verifica apenas a constitucionalidade, e não o mérito da concessão."]]},
+        {"n":"Constituição Federal, art. 5º","bloco":"cf-5-xxxvii-lxvii","art":"5","itens":["XLIII"]}
+      ]
+    },
+    {
+      "b": 90280,
+      "f": "art. 62",
+      "t": "Art. 62 da Constituição",
+      "s": "Medida provisória",
+      "r": "Só em caso de **relevância e urgência**, e vai logo para o Congresso.",
+      "l": [
+        {"n":"Constituição Federal, art. 62","bloco":"cf-59-69","art":"62","itens":["caput"]}
+      ]
+    },
+    {
+      "b": 90310,
+      "f": "incisos VI, XII e XXV, primeira parte",
+      "t": "O que o Presidente pode delegar",
+      "s": "Art. 84, VI, XII e XXV",
+      "r": "Só **três** atribuições, para **três** autoridades.",
+      "a": "**Extinguir** cargo ocupado não se delega: é a segunda parte do inciso XXV.",
+      "c": [
+        {"t":"O quê","e":"D-I-P","i":["**D**ecreto autônomo","**I**ndulto e comutação","**P**rover cargos, o que inclui **demitir**"]},
+        {"t":"Para quem","i":["**Ministros** de Estado","**PGR**","**AGU**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 84","bloco":"cf-76-91","art":"84","itens":["VI","XII","XXV"]}
+      ]
+    },
+    {
+      "b": 100080,
+      "f": "lei especial",
+      "t": "Lei 1.079/1950",
+      "s": "Lei do impeachment",
+      "r": "A lei diz **quais atos** são crime de responsabilidade e **como** se julga. É lei **federal**.",
+      "a": "Crime de responsabilidade é infração **política**: não dá cadeia.",
+      "l": [
+        {"n":"Lei 1.079/1950, art. 1º","itens":[["art","","São crimes de responsabilidade os que esta lei especifica."]]}
+      ]
+    },
+    {
+      "b": 110000,
+      "j": "Doutrina (quem julga o Presidente)",
+      "d": "Crime comum, STF. Responsabilidade, Senado.",
+      "t": "Processo contra o Presidente",
+      "s": "A Câmara abre a porta",
+      "r": "Nos dois casos, a Câmara autoriza com **2/3**.",
+      "a": "O afastamento dura até **180 dias**. Passou disso, ele **volta** e o processo continua.",
+      "c": [
+        {"t":"Crime comum","i":["**STF** julga","Afastado quando o STF **recebe** a denúncia"]},
+        {"t":"Crime de responsabilidade","i":["**Senado** julga","Afastado quando o Senado **abre** o processo"]}
+      ]
+    },
+    {
+      "b": 110000,
+      "j": "STF ADI 5.540",
+      "d": "Governador é processado sem licença da Assembleia.",
+      "t": "ADI 5.540 do STF",
+      "s": "O governador não tem o escudo do Presidente",
+      "r": "O **STJ** recebe a denúncia direto. O afastamento **não é automático**: o STJ decide.",
+      "l": [
+        {"n":"STF, ADI 5.540, Plenário, 2017 (resumo)","itens":[["txt","","Os estados não podem condicionar a ação penal contra o governador, por crime comum, à autorização da Assembleia Legislativa. Cabe ao STJ decidir, com fundamentação, sobre medidas cautelares, inclusive o afastamento."]]}
+      ]
+    },
+    {
+      "b": 110050,
+      "j": "Doutrina (nem em flagrante)",
+      "d": "O Presidente só é preso depois de condenado.",
+      "t": "Presidente não vai preso antes",
+      "s": "Mais forte que a do deputado",
+      "r": "Não cabe **flagrante**, **preventiva** nem **temporária** contra ele.",
+      "c": [
+        {"t":"Presidente","i":["Só com **condenação** no crime comum"]},
+        {"t":"Deputado e senador","i":["Pode em **flagrante** de crime inafiançável"]},
+        {"t":"Governador","i":["**Não** tem essa proteção"]}
+      ]
+    },
+    {
+      "b": 110060,
+      "j": "Doutrina (ato fora da função)",
+      "d": "Crime fora do cargo espera o fim do mandato.",
+      "t": "Imunidade temporária",
+      "s": "Não é perdão",
+      "r": "O processo fica **parado**, e a prescrição também. Depois do mandato, ele responde na **justiça comum**.",
+      "x": "O Presidente agride um vizinho por briga pessoal: só responde depois.",
+      "a": "Vale só para o **crime**. Ação civil e tributária corre normalmente."
+    },
+    {
+      "b": 160000,
+      "j": "Doutrina (os dois só opinam)",
+      "d": "O Presidente ouve, mas não é obrigado a seguir.",
+      "t": "Conselho da República e de Defesa",
+      "s": "Consulta obrigatória, resposta livre",
+      "r": "Antes do estado de **defesa** ou de **sítio**, ele tem de **ouvir** os dois.",
+      "a": "O Vice, os presidentes da Câmara e do Senado e o ministro da **Justiça** estão nos **dois**.",
+      "c": [
+        {"t":"Só no da República","i":["**Líderes** da Câmara e do Senado","**6 cidadãos** natos"]},
+        {"t":"Só no de Defesa","i":["Ministros da **Defesa**, **Relações Exteriores** e **Planejamento**","**Comandantes** militares"]}
+      ]
+    }
+  ]
+}

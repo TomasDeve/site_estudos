@@ -1,0 +1,109 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "STF Tema 548",
+      "d": "Vaga em creche pode ser exigida na Justiça.",
+      "t": "Tema 548 do STF",
+      "s": "Educação é dever já",
+      "r": "A **creche** (0 a 3 anos) e a **pré-escola** (4 e 5 anos) são dever do poder público. A falta de vaga dá direito a **ação**.",
+      "l": [
+        {"n":"STF, Tema 548, Plenário, 2022 (resumo)","itens":[["txt","","A educação básica, em todas as fases, é direito fundamental de aplicação imediata. A oferta de creche e pré-escola pelo poder público pode ser exigida individualmente."]]}
+      ]
+    },
+    {
+      "b": 10000,
+      "j": "STF Tema 220",
+      "d": "O juiz pode mandar reformar o presídio.",
+      "t": "Tema 220 do STF",
+      "s": "Falta de dinheiro não é desculpa",
+      "r": "Para proteger a **vida e a integridade** do preso, o juiz pode ordenar a obra. O Estado não escapa dizendo que **não tem verba**.",
+      "l": [
+        {"n":"STF, Tema 220, Plenário, 2015 (resumo)","itens":[["txt","","É lícito ao Judiciário impor à Administração obras emergenciais em estabelecimentos prisionais, para garantir a dignidade e a integridade dos detentos, sem que se possa opor a reserva do possível nem a separação dos poderes."]]}
+      ]
+    },
+    {
+      "b": 20040,
+      "j": "STF Súmula Vinculante 4",
+      "d": "Salário mínimo não serve de base para gratificação.",
+      "t": "Súmula Vinculante 4 do STF",
+      "s": "Sem indexador",
+      "r": "Lei não pode dizer que o adicional do servidor é \"tantos por cento do **salário mínimo**\".",
+      "l": [
+        {"n":"Súmula Vinculante 4 do STF","itens":[["txt","","Salvo nos casos previstos na Constituição, o salário mínimo não pode ser usado como indexador de base de cálculo de vantagem de servidor público ou de empregado, nem ser substituído por decisão judicial."]]}
+      ]
+    },
+    {
+      "b": 20040,
+      "j": "STF Súmula Vinculante 6",
+      "d": "Recruta pode ganhar menos que o salário mínimo.",
+      "t": "Súmula Vinculante 6 do STF",
+      "s": "Serviço militar obrigatório",
+      "r": "Quem presta o serviço militar **inicial** cumpre um dever. Não é emprego.",
+      "l": [
+        {"n":"Súmula Vinculante 6 do STF","itens":[["txt","","Não viola a Constituição o estabelecimento de remuneração inferior ao salário mínimo para as praças prestadoras de serviço militar inicial."]]}
+      ]
+    },
+    {
+      "b": 20180,
+      "j": "STF Tema 542",
+      "d": "Cargo em comissão também tem licença e estabilidade.",
+      "t": "Tema 542 do STF",
+      "s": "Servidora grávida",
+      "r": "Vale para **contrato temporário** e para **cargo em comissão**.",
+      "c": [
+        {"t":"Garante","i":["Licença-maternidade","Estabilidade da gravidez até **5 meses** após o parto"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 542, Plenário, 2023 (resumo)","itens":[["txt","","A trabalhadora gestante tem direito à licença-maternidade e à estabilidade provisória, qualquer que seja o regime jurídico, ainda que ocupe cargo em comissão ou seja contratada por tempo determinado."]]}
+      ]
+    },
+    {
+      "b": 20180,
+      "j": "STF Tema 782",
+      "d": "Quem adota tem a mesma licença de quem dá à luz.",
+      "t": "Tema 782 do STF",
+      "s": "Mãe adotante",
+      "r": "O prazo é **igual**, e não muda pela **idade** da criança adotada.",
+      "l": [
+        {"n":"STF, Tema 782, Plenário, 2016 (resumo)","itens":[["txt","","Os prazos da licença adotante não podem ser inferiores aos da licença gestante, e não é possível fixar prazos diversos em função da idade da criança adotada."]]}
+      ]
+    },
+    {
+      "b": 30020,
+      "j": "Doutrina (um só por área)",
+      "d": "Um sindicato por categoria, no mínimo por município.",
+      "t": "Unicidade sindical",
+      "s": "Livre para criar, com um limite",
+      "r": "O Estado não autoriza nem interfere. Mas não pode haver **dois sindicatos** da mesma categoria na mesma área.",
+      "a": "A área mínima é o **município**, não o bairro."
+    },
+    {
+      "b": 30040,
+      "j": "STF Súmula Vinculante 40",
+      "d": "Contribuição confederativa só se cobra do filiado.",
+      "t": "Súmula Vinculante 40 do STF",
+      "s": "Quem não é do sindicato",
+      "r": "Quem **não se filiou** não paga essa contribuição.",
+      "l": [
+        {"n":"Súmula Vinculante 40 do STF","itens":[["txt","","A contribuição confederativa de que trata o art. 8º, IV, da Constituição Federal, só é exigível dos filiados ao sindicato respectivo."]]}
+      ]
+    },
+    {
+      "b": 40000,
+      "j": "STF Tema 541",
+      "d": "Policial civil não pode fazer greve.",
+      "t": "Tema 541 do STF",
+      "s": "A greve do art. 9º tem limite",
+      "r": "A proibição alcança **todos** os que trabalham direto com segurança pública.",
+      "a": "Policial civil **pode se sindicalizar**. Militar, não.",
+      "c": [
+        {"t":"Não pode","i":["Polícia **civil**, federal, rodoviária e penal","**Militares**"]},
+        {"t":"Em troca","i":["O poder público é obrigado a participar de **mediação** com o sindicato"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 541 (ARE 654.432), Plenário, 2017 (resumo)","itens":[["txt","","O exercício do direito de greve, sob qualquer forma ou modalidade, é vedado aos policiais civis e a todos os servidores que atuem diretamente na área de segurança pública."]]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (não é um quarto Poder)",
+      "d": "O MP não faz parte de nenhum dos três Poderes.",
+      "t": "O lugar do Ministério Público",
+      "s": "Função essencial à Justiça",
+      "r": "Ele é **independente**: não obedece ao Presidente, ao Congresso nem ao Judiciário.",
+      "a": "Defende interesse **indisponível**. Interesse disponível de um particular, não."
+    },
+    {
+      "b": 10010,
+      "j": "Doutrina (promotor e delegado)",
+      "d": "Só o promotor tem independência funcional.",
+      "t": "Unidade, indivisibilidade e independência",
+      "s": "U-I-I",
+      "r": "Ninguém manda no que o promotor **conclui**. O delegado não tem essa garantia: a polícia civil responde ao **governador**.",
+      "c": [
+        {"t":"Unidade","i":["Todos formam **uma** instituição"]},
+        {"t":"Indivisibilidade","i":["Um pode **substituir** o outro no processo"]},
+        {"t":"Independência funcional","i":["Cada um decide pela **própria convicção**"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 5.522, Plenário, 2022 (resumo)","itens":[["txt","","É inconstitucional norma estadual que atribui à polícia civil a natureza de função essencial à justiça e aos delegados a independência funcional."]]}
+      ]
+    },
+    {
+      "b": 20070,
+      "j": "Doutrina (PGR e PGJ)",
+      "d": "PGR pode repetir várias vezes. PGJ, uma só.",
+      "t": "Chefes do Ministério Público",
+      "s": "Mandato de dois anos",
+      "r": "Os dois são da **carreira** e ficam **2 anos**.",
+      "c": [
+        {"t":"PGR","e":"União","i":["Presidente escolhe","**Senado** aprova","Reconduções **sem limite**"]},
+        {"t":"PGJ","e":"estado","i":["Governador escolhe de **lista tríplice**","**Sem** aprovação da Assembleia","**Uma** recondução"]}
+      ]
+    },
+    {
+      "b": 20230,
+      "f": "art. 95, parágrafo único, V",
+      "t": "Art. 95, parágrafo único, V, da Constituição",
+      "s": "Quarentena do promotor",
+      "r": "Quem sai do MP espera **3 anos** para advogar no juízo ou tribunal onde atuava.",
+      "l": [
+        {"n":"Constituição Federal, art. 95","bloco":"cf-92-99","art":"95","itens":["V"]}
+      ]
+    },
+    {
+      "b": 30010,
+      "j": "Doutrina (e a vítima?)",
+      "d": "Se o MP perder o prazo, a vítima pode acusar.",
+      "t": "Ação penal pública",
+      "s": "Privativa, com uma exceção",
+      "r": "Só o MP denuncia. Se ele **não faz nada** no prazo, a vítima entra com a **queixa subsidiária**.",
+      "a": "Se o MP pediu **arquivamento** no prazo, ele agiu. A vítima **não** pode acusar.",
+      "l": [
+        {"n":"Constituição Federal, art. 5º","bloco":"cf-5-xxxvii-lxvii","art":"5","itens":["LIX"]}
+      ]
+    },
+    {
+      "b": 30030,
+      "j": "Doutrina (inquérito civil)",
+      "d": "Só o MP abre. O delegado, não.",
+      "t": "Inquérito civil",
+      "s": "Não confunda com o policial",
+      "r": "Serve para juntar provas para a **ação civil pública**. É **opcional**.",
+      "c": [
+        {"t":"Inquérito civil","i":["Só o **MP**"]},
+        {"t":"Ação civil pública","i":["**MP**, Defensoria, União, estados, municípios, associações"]}
+      ]
+    },
+    {
+      "b": 30070,
+      "j": "Doutrina (fiscaliza, não manda)",
+      "d": "O MP controla a polícia, mas não é chefe dela.",
+      "t": "Controle externo da atividade policial",
+      "s": "Tema quente para polícia",
+      "r": "O promotor verifica se a **investigação e as prisões** seguem a lei.",
+      "a": "O controle **interno** é da **Corregedoria**. O MP não a substitui.",
+      "c": [
+        {"t":"Pode","i":["Visitar **delegacia** e presídio","Ver **inquéritos** e registros da investigação"]},
+        {"t":"Não pode","i":["**Punir** policial em processo disciplinar","Mandar na **escala** ou na compra de viatura"]}
+      ]
+    },
+    {
+      "b": 30080,
+      "j": "STF Tema 184",
+      "d": "O MP pode investigar crime por conta própria.",
+      "t": "Tema 184 do STF",
+      "s": "Mas não preside inquérito policial",
+      "r": "Ele abre um **procedimento próprio**. O inquérito **policial** continua com o delegado.",
+      "c": [
+        {"t":"Limites","i":["Avisar o **juiz** ao abrir e ao encerrar","Seguir os **mesmos prazos** do inquérito","Respeitar os direitos do investigado"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 184 (RE 593.727), Plenário, 2015 (resumo)","itens":[["txt","","O Ministério Público pode promover, por autoridade própria e por prazo razoável, investigações penais, respeitados os direitos e garantias do investigado e a reserva de jurisdição."]]},
+        {"n":"STF, ADIs 2.943, 3.309 e 3.318, Plenário, 2024 (resumo)","itens":[["txt","","A investigação pelo Ministério Público deve ser comunicada ao juiz na abertura e no encerramento e segue os prazos do inquérito policial."]]}
+      ]
+    },
+    {
+      "b": 30080,
+      "j": "Doutrina (requisição é ordem)",
+      "d": "O MP requisitou o inquérito, o delegado abre.",
+      "t": "Requisitar não é pedir",
+      "s": "Mas não é hierarquia",
+      "r": "A **requisição** se baseia na lei e só se recusa se for claramente **ilegal**. O **requerimento** da vítima o delegado pode negar.",
+      "l": [
+        {"n":"CPP, art. 5º","bloco":"cpp-4-23","art":"5","itens":["II"]}
+      ]
+    },
+    {
+      "b": 50000,
+      "j": "Doutrina (14 e 15)",
+      "d": "CNMP tem 14 membros. CNJ tem 15.",
+      "t": "Dois conselhos parecidos",
+      "s": "Um a menos",
+      "r": "Os dois controlam **dinheiro e deveres**, e não a decisão do caso.",
+      "c": [
+        {"t":"CNMP","i":["**14**, preside o **PGR**"]},
+        {"t":"CNJ","i":["**15**, preside o **presidente do STF**"]}
+      ]
+    },
+    {
+      "b": 60000,
+      "j": "Doutrina (AGU)",
+      "d": "Defende os três Poderes, mas só orienta o Executivo.",
+      "t": "Advocacia-Geral da União",
+      "s": "Dois papéis",
+      "r": "A AGU **defende** os três Poderes no processo. **Consultoria** ela só dá ao **Executivo**.",
+      "a": "O chefe da AGU é de **livre nomeação** do Presidente, sem Senado."
+    },
+    {
+      "b": 80000,
+      "j": "Doutrina (nem sempre precisa)",
+      "d": "Habeas corpus e juizado aceitam ir sem advogado.",
+      "t": "Advogado indispensável",
+      "s": "Com exceções",
+      "r": "A lei pode **dispensar** o advogado em alguns casos.",
+      "c": [
+        {"t":"Sem advogado","i":["**Habeas corpus**","**Juizado cível** até 20 salários mínimos","Justiça do **Trabalho**, na Vara e no TRT"]},
+        {"t":"Com advogado","i":["Juizado **criminal**","**Ação penal**"]}
+      ]
+    },
+    {
+      "b": 90000,
+      "j": "STF Tema 1.074",
+      "d": "Defensor público não precisa de registro na OAB.",
+      "t": "Tema 1.074 do STF",
+      "s": "Defensoria Pública",
+      "r": "O defensor atua por força da **posse no cargo**, e não da carteira da Ordem.",
+      "l": [
+        {"n":"STF, Tema 1.074 (tese)","itens":[["txt","","É inconstitucional a exigência de inscrição do Defensor Público nos quadros da Ordem dos Advogados do Brasil."]]}
+      ]
+    }
+  ]
+}

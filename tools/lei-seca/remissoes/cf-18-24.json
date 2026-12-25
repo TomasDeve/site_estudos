@@ -1,0 +1,186 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (são quatro)",
+      "d": "União, estados, DF e municípios. Território, não.",
+      "t": "Quem forma a federação",
+      "s": "Todos autônomos, nenhum soberano",
+      "r": "Os quatro têm **autonomia**: fazem leis, elegem governo e cuidam do próprio dinheiro.",
+      "a": "**Soberania** é só do Brasil como um todo. A União também é apenas **autônoma**."
+    },
+    {
+      "b": 10020,
+      "j": "Doutrina (território)",
+      "d": "É só uma parte da União, com governador nomeado.",
+      "t": "Território federal",
+      "s": "Hoje não existe nenhum",
+      "r": "Não é ente da federação. É uma espécie de **autarquia** da União.",
+      "c": [
+        {"t":"Tem","i":["**4** deputados federais"]},
+        {"t":"Não tem","i":["**Senador**"]}
+      ]
+    },
+    {
+      "b": 10030,
+      "j": "STF ADI 2.650",
+      "d": "Para dividir o estado, vota o estado inteiro.",
+      "t": "ADI 2.650 do STF",
+      "s": "População diretamente interessada",
+      "r": "Votam os dois lados: quem quer sair **e quem fica**.",
+      "c": [
+        {"t":"Criar estado","i":["**Plebiscito**","**Lei complementar** do Congresso"]},
+        {"t":"Criar município","i":["**Estudo de viabilidade**","**Plebiscito**","**Lei estadual**, no período da lei complementar federal"]}
+      ],
+      "l": [
+        {"n":"STF, ADI 2.650, Plenário, 2011 (resumo)","itens":[["txt","","Deve ser consultada, no plebiscito, toda a população do estado, e não apenas a da área a ser desmembrada."]]}
+      ]
+    },
+    {
+      "b": 20010,
+      "j": "Doutrina (Estado laico)",
+      "d": "Não sustenta igreja, mas pode fazer parceria.",
+      "t": "Religião e governo",
+      "s": "A exceção está no próprio inciso",
+      "r": "O governo não paga culto nem atrapalha culto. Pode **colaborar** quando há **interesse público**, na forma da lei.",
+      "x": "Convênio com um hospital mantido por igreja."
+    },
+    {
+      "b": 30040,
+      "f": "art. 26, II",
+      "t": "Art. 26, II, da Constituição",
+      "s": "Ilhas que são do estado",
+      "r": "Parte das ilhas do **mar** e da **costa** pertence ao estado, a município ou a particular.",
+      "l": [
+        {"n":"Constituição Federal, art. 26","bloco":"cf-25-33","art":"26","itens":["II"]}
+      ]
+    },
+    {
+      "b": 40200,
+      "j": "STF Súmula Vinculante 39",
+      "d": "Salário da polícia do DF é a União que define.",
+      "t": "Súmula Vinculante 39 do STF",
+      "s": "Quem paga a polícia do Distrito Federal",
+      "r": "A **União** organiza e mantém a polícia civil, a penal, a militar e os bombeiros **do DF**. Nos estados, é o próprio **estado**.",
+      "l": [
+        {"n":"Súmula Vinculante 39 do STF","itens":[["txt","","Compete privativamente à União legislar sobre vencimentos dos membros das polícias civil e militar e do corpo de bombeiros militar do Distrito Federal."]]}
+      ]
+    },
+    {
+      "b": 50010,
+      "j": "STF Súmula Vinculante 46",
+      "d": "Só a União cria crime de responsabilidade.",
+      "t": "Súmula Vinculante 46 do STF",
+      "s": "Estado não cria crime",
+      "r": "Nem lei estadual nem Constituição do estado pode definir esse crime ou o **processo** dele.",
+      "l": [
+        {"n":"Súmula Vinculante 46 do STF","itens":[["txt","","A definição das condutas típicas de crime de responsabilidade e o estabelecimento das respectivas normas de processo e julgamento são de competência legislativa privativa da União."]]}
+      ]
+    },
+    {
+      "b": 50010,
+      "j": "Doutrina (macete CAPACETE de PM)",
+      "d": "Penal e processual são da União.",
+      "t": "CAPACETE de PM",
+      "s": "O inciso I em uma palavra",
+      "r": "**C**ivil, **A**grário, **P**enal, **A**eronáutico, **C**omercial, **E**leitoral, **T**rabalho, **E**spacial, **P**rocessual e **M**arítimo.",
+      "a": "Direito **penitenciário** e **procedimento** são concorrentes (art. 24, I e XI).",
+      "l": [
+        {"n":"Constituição Federal, art. 24","bloco":"cf-18-24","art":"24","itens":["I","XI"]}
+      ]
+    },
+    {
+      "b": 50040,
+      "j": "STF ADI 5.356",
+      "d": "Estado não obriga operadora a bloquear celular.",
+      "t": "ADI 5.356 do STF",
+      "s": "Bloqueador no presídio",
+      "r": "A lei estadual mandava as **operadoras** cortarem o sinal nos presídios. Caiu, porque telefonia é assunto da **União**.",
+      "l": [
+        {"n":"STF, ADI 5.356, Plenário, 2016 (resumo)","itens":[["txt","","É inconstitucional lei estadual que obriga operadoras de telefonia a instalar bloqueadores de sinal em presídios, por invadir a competência da União sobre telecomunicações."]]}
+      ]
+    },
+    {
+      "b": 50200,
+      "j": "STF Súmula Vinculante 2",
+      "d": "Estado não faz lei sobre bingo e loteria.",
+      "t": "Súmula Vinculante 2 do STF",
+      "s": "Legislar é uma coisa, explorar é outra",
+      "r": "Criar as **regras** é da União. Mas o estado pode **ter a própria loteria**, seguindo a lei federal (**ADPFs 492 e 493**, 2020).",
+      "l": [
+        {"n":"Súmula Vinculante 2 do STF","itens":[["txt","","É inconstitucional a lei ou ato normativo estadual ou distrital que disponha sobre sistemas de consórcios e sorteios, inclusive bingos e loterias."]]}
+      ]
+    },
+    {
+      "b": 50270,
+      "f": "art. 37, XXI",
+      "t": "Art. 37, XXI, da Constituição",
+      "s": "Licitação",
+      "r": "A União faz as **normas gerais**. Estado e município completam com regras próprias.",
+      "l": [
+        {"n":"Constituição Federal, art. 37","bloco":"cf-37-38","art":"37","itens":["XXI"]}
+      ]
+    },
+    {
+      "b": 50310,
+      "j": "Doutrina (privativa ou exclusiva?)",
+      "d": "Privativa se delega. Exclusiva, não.",
+      "t": "Arts. 21 e 22",
+      "s": "Fazer e legislar",
+      "r": "O art. 21 trata de **fazer** (exclusiva). O art. 22 trata de **legislar** (privativa).",
+      "a": "**Município** não recebe essa delegação.",
+      "c": [
+        {"t":"Para delegar o art. 22","i":["**Lei complementar**","Para **todos** os estados e o DF","Só **questão específica**"]}
+      ]
+    },
+    {
+      "b": 60000,
+      "j": "Doutrina (comum ou concorrente?)",
+      "d": "Comum é fazer. Concorrente é fazer lei.",
+      "t": "Arts. 23 e 24",
+      "s": "O verbo entrega",
+      "r": "A lista do art. 23 começa com **verbos**: zelar, cuidar, proteger. A do art. 24 traz **matérias**.",
+      "c": [
+        {"t":"Comum","e":"art. 23","i":["**Todos**, com o município"]},
+        {"t":"Concorrente","e":"art. 24","i":["União, estados e DF. **Sem município**"]}
+      ]
+    },
+    {
+      "b": 70010,
+      "j": "Doutrina (macete PUFET)",
+      "d": "Penitenciário é concorrente. Penal é da União.",
+      "t": "PUFET",
+      "s": "O inciso I do art. 24",
+      "r": "**P**enitenciário, **U**rbanístico, **F**inanceiro, **E**conômico e **T**ributário.",
+      "x": "O estado pode fazer lei sobre a rotina do presídio, mas não pode criar crime."
+    },
+    {
+      "b": 70160,
+      "j": "Doutrina (civil ou militar?)",
+      "d": "Polícia civil é concorrente. PM segue a União.",
+      "t": "Leis sobre as polícias",
+      "s": "Troca clássica de prova",
+      "r": "Cada polícia está em um artigo.",
+      "c": [
+        {"t":"Polícia civil","e":"art. 24, XVI","i":["**Concorrente**: organização, garantias, direitos e deveres"]},
+        {"t":"PM e bombeiros","e":"art. 22, XXI","i":["**União**: normas gerais"]},
+        {"t":"PF, PRF e ferroviária","e":"art. 22, XXII","i":["**União**: competência"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 22","bloco":"cf-18-24","art":"22","itens":["XXI","XXII"]}
+      ]
+    },
+    {
+      "b": 70200,
+      "j": "Doutrina (suspende, não revoga)",
+      "d": "Chegou a lei federal, a do estado só dorme.",
+      "t": "União geral, estado específico",
+      "s": "Como as duas leis convivem",
+      "r": "A União faz a **norma geral** e o estado **completa**. Sem lei federal, o estado legisla por **inteiro**.",
+      "c": [
+        {"t":"Depois vem a lei federal geral","i":["A lei estadual fica **suspensa**, só no que for **contrário**"]},
+        {"t":"Se a federal for revogada","i":["A estadual **volta a valer**"]}
+      ]
+    }
+  ]
+}

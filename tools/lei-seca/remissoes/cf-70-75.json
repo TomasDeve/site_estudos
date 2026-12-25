@@ -1,0 +1,64 @@
+{
+  "remissoes": [
+    {
+      "b": 20010,
+      "j": "Doutrina (aprecia ou julga?)",
+      "d": "Do Presidente, parecer. Dos outros, julgamento.",
+      "t": "O TCU e as contas",
+      "s": "Incisos I e II",
+      "r": "O verbo muda conforme a **pessoa**.",
+      "a": "O TCU **não** faz parte do Judiciário e não é subordinado ao Congresso: ele **auxilia**.",
+      "c": [
+        {"t":"Contas do Presidente","i":["TCU **aprecia**","Congresso **julga**"]},
+        {"t":"Contas dos demais responsáveis","i":["TCU **julga**"]}
+      ]
+    },
+    {
+      "b": 20030,
+      "j": "STF Súmula Vinculante 3",
+      "d": "Aposentadoria no TCU: sem defesa no primeiro registro.",
+      "t": "Súmula Vinculante 3 do STF",
+      "s": "Quando há direito de defesa",
+      "r": "Se o TCU vai **tirar** algo que a pessoa já tem, precisa ouvi-la. No **primeiro registro** da aposentadoria, não.",
+      "a": "O tribunal tem **5 anos** para registrar, contados da chegada do processo (**STF, Tema 445**).",
+      "l": [
+        {"n":"Súmula Vinculante 3 do STF","itens":[["txt","","Nos processos perante o Tribunal de Contas da União asseguram-se o contraditório e a ampla defesa quando da decisão puder resultar anulação ou revogação de ato administrativo que beneficie o interessado, excetuada a apreciação da legalidade do ato de concessão inicial de aposentadoria, reforma e pensão."]]}
+      ]
+    },
+    {
+      "b": 20120,
+      "j": "Doutrina (ato ou contrato?)",
+      "d": "Ato, o TCU para. Contrato, quem para é o Congresso.",
+      "t": "Sustar",
+      "s": "Quem segura o quê",
+      "r": "No **contrato**, o TCU só decide se o Congresso ficar **90 dias** parado.",
+      "c": [
+        {"t":"Ato irregular","i":["TCU **susta** e avisa a Câmara e o Senado"]},
+        {"t":"Contrato irregular","i":["**Congresso** susta"]}
+      ]
+    },
+    {
+      "b": 20140,
+      "j": "STF Tema 899",
+      "d": "Cobrar decisão do Tribunal de Contas prescreve.",
+      "t": "Tema 899 do STF",
+      "s": "Débito e multa",
+      "r": "A decisão do TCU vale como **título** para cobrar na Justiça, mas o prazo **corre**.",
+      "a": "Diferente da improbidade **dolosa**, que não prescreve (**Tema 897**).",
+      "l": [
+        {"n":"STF, Tema 899 (tese)","itens":[["txt","","É prescritível a pretensão de ressarcimento ao erário fundada em decisão de Tribunal de Contas."]]}
+      ]
+    },
+    {
+      "b": 60010,
+      "j": "STF Súmula 653",
+      "d": "Dos 7 conselheiros do estado, 4 são da Assembleia.",
+      "t": "Súmula 653 do STF",
+      "s": "Tribunal de Contas do estado",
+      "r": "Sete conselheiros: **4** da Assembleia e **3** do governador.",
+      "l": [
+        {"n":"Súmula 653 do STF","itens":[["txt","","No Tribunal de Contas estadual, composto por sete conselheiros, quatro devem ser escolhidos pela Assembléia Legislativa e três pelo Chefe do Poder Executivo estadual, cabendo a este indicar um dentre auditores e outro dentre membros do Ministério Público, e um terceiro à sua livre escolha."]]}
+      ]
+    }
+  ]
+}

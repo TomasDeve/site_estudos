@@ -1,0 +1,63 @@
+{
+  "remissoes": [
+    {
+      "b": 110000,
+      "j": "STF Inq 4.435",
+      "d": "Crime comum junto de eleitoral vai para o eleitoral.",
+      "t": "Inquérito 4.435 do STF",
+      "s": "Crimes ligados",
+      "r": "Corrupção ou lavagem **ligada a caixa dois** de campanha é julgada pela Justiça **Eleitoral**.",
+      "l": [
+        {"n":"STF, Inq 4.435 (agravo), Plenário, 2019 (resumo)","itens":[["txt","","Compete à Justiça Eleitoral processar e julgar os crimes eleitorais e os crimes comuns que lhes forem conexos."]]}
+      ]
+    },
+    {
+      "b": 140000,
+      "j": "Doutrina (e o civil?)",
+      "d": "A da União pode julgar civil. A do estado, nunca.",
+      "t": "Justiça Militar da União e do estado",
+      "s": "Diferença que mais cai",
+      "r": "A da **União** cuida das Forças Armadas. A do **estado** cuida da PM e dos bombeiros.",
+      "c": [
+        {"t":"União","e":"art. 124","i":["Só **crimes** militares","Militar e **civil**"]},
+        {"t":"Estado","e":"art. 125","i":["Crimes militares e **ações contra punição** disciplinar","Só **militar**"]}
+      ]
+    },
+    {
+      "b": 150040,
+      "j": "Doutrina (PM que mata civil)",
+      "d": "Matou civil com intenção, vai a júri popular.",
+      "t": "Competência do júri",
+      "s": "Vítima civil",
+      "r": "Se o PM mata **de propósito** um civil, quem julga é o **júri**, na Justiça comum.",
+      "a": "Nas **Forças Armadas**, a missão oficial pode levar o caso à Justiça Militar da União.",
+      "c": [
+        {"t":"Vai a júri","i":["PM mata **civil** com dolo"]},
+        {"t":"Fica na Justiça Militar","i":["PM mata outro **PM** em serviço","PM **fere** um civil em serviço"]}
+      ]
+    },
+    {
+      "b": 150040,
+      "j": "STJ Súmula 53",
+      "d": "Civil que ataca a PM é julgado na Justiça comum.",
+      "t": "Súmula 53 do STJ",
+      "s": "O civil não vai à Justiça Militar do estado",
+      "r": "Mesmo que o crime seja **contra o quartel** da PM.",
+      "l": [
+        {"n":"Súmula 53 do STJ","itens":[["txt","","Compete à Justiça Comum Estadual processar e julgar civil acusado de prática de crime contra instituições militares estaduais."]]}
+      ]
+    },
+    {
+      "b": 150050,
+      "j": "Doutrina (juiz só ou conselho?)",
+      "d": "Vítima civil: o juiz decide sozinho.",
+      "t": "Quem julga na Justiça Militar do estado",
+      "s": "Juiz de direito e Conselho",
+      "r": "O **Conselho** reúne o juiz e oficiais. Quem preside é sempre o **juiz de direito**.",
+      "c": [
+        {"t":"Juiz sozinho","i":["Crime militar contra **civil**","Ação contra **punição** disciplinar"]},
+        {"t":"Conselho de Justiça","i":["**Todos os outros** crimes militares"]}
+      ]
+    }
+  ]
+}

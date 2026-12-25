@@ -1,0 +1,129 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (forma e sistema)",
+      "d": "Estado: federação. Governo: república.",
+      "t": "Federação, república e presidente",
+      "s": "Três palavras que a banca troca",
+      "r": "Cada palavra responde a uma **pergunta diferente**.",
+      "a": "Só a **federação** é cláusula pétrea expressa. A república não está na lista do art. 60, § 4º.",
+      "c": [
+        {"t":"Forma de Estado","i":["**Federação**: o poder se divide entre União, estados, DF e municípios"]},
+        {"t":"Forma de governo","i":["**República**: mandato com prazo e prestação de contas"]},
+        {"t":"Sistema de governo","i":["**Presidencialismo**: o Presidente chefia o Estado e o governo"]},
+        {"t":"Regime","i":["**Democracia**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 60","bloco":"cf-59-69","art":"60","itens":["§ 4º"]}
+      ]
+    },
+    {
+      "b": 10030,
+      "j": "STF ADPF 779",
+      "d": "A tese da legítima defesa da honra é proibida no júri.",
+      "t": "ADPF 779 do STF",
+      "s": "Matar por traição não é defesa",
+      "r": "A tese fere a **dignidade**, a **vida** e a **igualdade** da mulher. Nem a defesa, nem a acusação, nem a polícia, nem o juiz podem usá-la.",
+      "x": "O marido mata a esposa e alega que foi traído: se a defesa usar a tese, o **julgamento é anulado**.",
+      "l": [
+        {"n":"STF, ADPF 779, Plenário, 2023 (resumo)","itens":[["txt","","A tese da legítima defesa da honra é inconstitucional, por contrariar a dignidade da pessoa humana, a proteção à vida e a igualdade de gênero."]]}
+      ]
+    },
+    {
+      "b": 10050,
+      "j": "Doutrina (SO-CI-DI-VA-PLU)",
+      "d": "São cinco fundamentos, e nenhum tem verbo.",
+      "t": "Fundamento, objetivo ou princípio?",
+      "s": "O que cai é a troca entre as listas",
+      "r": "**SO**berania, **CI**dadania, **DI**gnidade, **VA**lores sociais do trabalho e da livre iniciativa, **PLU**ralismo político.",
+      "a": "**Soberania** é fundamento. **Independência nacional** é princípio das relações internacionais.",
+      "c": [
+        {"t":"Fundamentos","e":"art. 1º","i":["São **substantivos**: a base do país"]},
+        {"t":"Objetivos","e":"art. 3º","i":["Começam com **verbo**: construir, garantir, erradicar, promover"]},
+        {"t":"Relações internacionais","e":"art. 4º","i":["Falam do Brasil com **outros países**"]}
+      ]
+    },
+    {
+      "b": 10060,
+      "f": "nos termos desta Constituição",
+      "t": "Como o povo decide direto",
+      "s": "Art. 14 da Constituição",
+      "r": "A democracia é **semidireta**: o povo elege representantes e, às vezes, **decide ele mesmo**.",
+      "c": [
+        {"t":"Plebiscito","i":["O povo decide **antes** da lei"]},
+        {"t":"Referendo","i":["O povo confirma ou rejeita **depois** da lei"]},
+        {"t":"Iniciativa popular","i":["O povo **apresenta** o projeto"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 14","bloco":"cf-14-17","art":"14","itens":["caput","I","II","III"]}
+      ]
+    },
+    {
+      "b": 20000,
+      "j": "Doutrina (freios e contrapesos)",
+      "d": "Um Poder controla o outro, sem mandar nele.",
+      "t": "Independentes e harmônicos",
+      "s": "Controle, e não hierarquia",
+      "r": "Nenhum Poder está acima do outro, mas cada um pode **frear** o abuso do vizinho.",
+      "a": "Cada Poder tem a função **típica** e também funções **atípicas**: o Senado julga o Presidente, e o tribunal faz concurso.",
+      "c": [
+        {"t":"Executivo freia","i":["**Veta** o projeto do Legislativo"]},
+        {"t":"Legislativo freia","i":["**Julga** o Presidente e derruba o veto"]},
+        {"t":"Judiciário freia","i":["**Anula** a lei inconstitucional"]}
+      ]
+    },
+    {
+      "b": 30000,
+      "j": "Doutrina (objetivo tem verbo)",
+      "d": "Construir, garantir, erradicar e promover.",
+      "t": "Os quatro objetivos",
+      "s": "Con-Ga-Erra-Pro",
+      "r": "São **metas** do país. Se a questão trouxer um **verbo**, é objetivo.",
+      "c": [
+        {"t":"Certo na prova","i":["**Erradicar** a pobreza","**Reduzir** as desigualdades sociais e regionais"]},
+        {"t":"Troca comum","i":["Dizer que a lei manda **erradicar** as desigualdades: é só **reduzir**"]}
+      ]
+    },
+    {
+      "b": 30040,
+      "j": "STF ADC 41",
+      "d": "Cota racial em concurso público é constitucional.",
+      "t": "ADC 41 do STF",
+      "s": "Tratar diferente para igualar",
+      "r": "Reservar vagas para negros **corrige** uma desigualdade antiga. Isso é igualdade **material**, a de verdade, e não privilégio.",
+      "a": "Cota em universidade também vale (**ADPF 186**).",
+      "c": [
+        {"t":"Pode","i":["A pessoa **se declarar** negra","A comissão **conferir** a aparência, com respeito e direito de defesa"]}
+      ],
+      "l": [
+        {"n":"STF, ADC 41, Plenário, 2017 (resumo)","itens":[["txt","","É constitucional a reserva de vagas a pessoas negras nos concursos públicos. É legítimo usar, além da autodeclaração, critérios subsidiários de heteroidentificação, respeitados a dignidade da pessoa e o contraditório."]]}
+      ]
+    },
+    {
+      "b": 40000,
+      "j": "Doutrina (macete)",
+      "d": "AINDA NÃO COMPREI RECOS: são dez princípios.",
+      "t": "AInDa Não ComPreI ReCoS",
+      "s": "Os dez princípios do art. 4º",
+      "r": "Cada pedaço da frase lembra um princípio.",
+      "c": [
+        {"t":"A-In-Da","i":["**A**utodeterminação dos povos","**In**dependência nacional","**D**efesa da paz"]},
+        {"t":"Não-Com-Pre-I","i":["**Não** intervenção","**Co**operação entre os povos","**Pre**valência dos direitos humanos","**I**gualdade entre os Estados"]},
+        {"t":"Re-Co-S","i":["**Re**púdio ao terrorismo e ao racismo","**Co**ncessão de asilo político","**S**olução pacífica dos conflitos"]}
+      ]
+    },
+    {
+      "b": 40100,
+      "j": "Doutrina (asilo ou refúgio?)",
+      "d": "Asilo é decisão política. Refúgio segue a lei.",
+      "t": "Asilo e refúgio",
+      "s": "Os dois protegem quem foge",
+      "r": "A diferença está em **quem persegue** e em **quem decide**.",
+      "c": [
+        {"t":"Asilo político","i":["Perseguição a **uma pessoa** por motivo político","O país dá **se quiser**"]},
+        {"t":"Refúgio","e":"Lei 9.474/1997","i":["Raça, religião, nacionalidade, grupo social ou opinião política, ou **violação grave** de direitos humanos","Cumpriu a lei, **tem direito**"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (quem pode pedir)",
+      "d": "Qualquer pessoa pede habeas corpus, sem advogado.",
+      "t": "O remédio da liberdade",
+      "s": "Simples de propósito",
+      "r": "Vale para quem **já perdeu** a liberdade de ir e vir ou está **ameaçado** de perder.",
+      "a": "Empresa pode pedir **por alguém**, mas ninguém pede habeas corpus para soltar uma empresa.",
+      "c": [
+        {"t":"Quem pede","i":["Qualquer pessoa, para si ou para outro","Não precisa de **advogado**","O juiz pode dar **por conta própria**"]},
+        {"t":"Preventivo","i":["Ainda é só **ameaça** de prisão"]},
+        {"t":"Liberatório","i":["A pessoa **já está presa**"]}
+      ]
+    },
+    {
+      "b": 10000,
+      "j": "STF Súmulas 693 e 695",
+      "d": "Sem risco à liberdade, não cabe habeas corpus.",
+      "t": "Súmulas 693 e 695 do STF",
+      "s": "Quando ele não serve",
+      "r": "Se não existe mais prisão possível, o habeas corpus **não tem o que proteger**.",
+      "a": "Contra punição **disciplinar militar** também não cabe (art. 142, § 2º), salvo para ver se ela foi **legal**.",
+      "c": [
+        {"t":"Não cabe","i":["Crime punido **só com multa**","Pena de prisão **já cumprida**"]}
+      ],
+      "l": [
+        {"n":"Súmula 693 do STF","itens":[["txt","","Não cabe habeas corpus contra decisão condenatória a pena de multa, ou relativo a processo em curso por infração penal a que a pena pecuniária seja a única cominada."]]},
+        {"n":"Súmula 695 do STF","itens":[["txt","","Não cabe habeas corpus quando já extinta a pena privativa de liberdade."]]}
+      ]
+    },
+    {
+      "b": 10000,
+      "j": "STF HC 143.641",
+      "d": "Habeas corpus pode ser coletivo.",
+      "t": "HC 143.641 do STF",
+      "s": "Mães presas preventivamente",
+      "r": "Um pedido só protegeu **todas** as presas grávidas ou mães de criança até 12 anos: a regra é a **prisão domiciliar**.",
+      "c": [
+        {"t":"Fica de fora","i":["Crime com **violência ou grave ameaça**","Crime contra o **próprio filho**"]}
+      ],
+      "l": [
+        {"n":"STF, HC 143.641, 2ª Turma, 2018 (resumo)","itens":[["txt","","Cabe habeas corpus coletivo. Foi determinada a substituição da prisão preventiva pela domiciliar de mulheres presas gestantes, puérperas ou mães de crianças e pessoas com deficiência, com exceções."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF Súmula 625",
+      "d": "Lei difícil não impede o mandado de segurança.",
+      "t": "Súmula 625 do STF",
+      "s": "O que é direito líquido e certo",
+      "r": "Certo tem de ser o **fato**, provado com documento logo no começo. A **discussão sobre a lei** pode ser complicada.",
+      "x": "O candidato junta o edital e a lista de aprovados: o fato está provado, e o juiz decide a tese.",
+      "a": "Se precisa ouvir **testemunha**, não cabe mandado de segurança.",
+      "l": [
+        {"n":"Súmula 625 do STF","itens":[["txt","","Controvérsia sobre matéria de direito não impede concessão de mandado de segurança."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF Súmula 632",
+      "d": "O prazo de 120 dias para pedir é válido.",
+      "t": "Súmula 632 do STF",
+      "s": "Perdeu o prazo, perdeu o remédio",
+      "r": "São **120 dias** a partir de quando a pessoa soube do ato. Depois disso, resta a **ação comum**.",
+      "l": [
+        {"n":"Súmula 632 do STF","itens":[["txt","","É constitucional lei que fixa o prazo de decadência para a impetração de mandado de segurança."]]}
+      ]
+    },
+    {
+      "b": 10010,
+      "j": "STF Súmula 266",
+      "d": "Contra lei em tese não cabe mandado de segurança.",
+      "t": "Súmula 266 do STF",
+      "s": "Precisa de um ato concreto",
+      "r": "A lei que ainda não atingiu ninguém não se ataca por aqui. Espera-se o **ato** que aplica a lei, ou a ameaça dele.",
+      "l": [
+        {"n":"Súmula 266 do STF","itens":[["txt","","Não cabe mandado de segurança contra lei em tese."]]}
+      ]
+    },
+    {
+      "b": 10040,
+      "j": "STF Súmula 629",
+      "d": "O sindicato não precisa da autorização dos filiados.",
+      "t": "Súmula 629 do STF",
+      "s": "Mandado de segurança coletivo",
+      "r": "No mandado de segurança coletivo, a entidade age em **nome próprio** e não pede licença.",
+      "a": "O prazo de **um ano** de funcionamento é só da **associação**. Sindicato e partido não precisam.",
+      "c": [
+        {"t":"Mandado de segurança coletivo","e":"LXX","i":["**Sem** autorização"]},
+        {"t":"Ação comum","e":"XXI","i":["**Com** autorização"]}
+      ],
+      "l": [
+        {"n":"Súmula 629 do STF","itens":[["txt","","A impetração de mandado de segurança coletivo por entidade de classe em favor dos associados independe da autorização destes."]]},
+        {"n":"Súmula 630 do STF","itens":[["txt","","A entidade de classe tem legitimação para o mandado de segurança ainda quando a pretensão veiculada interesse apenas a uma parte da respectiva categoria."]]}
+      ]
+    },
+    {
+      "b": 10050,
+      "j": "STF MIs 670, 708 e 712",
+      "d": "Servidor faz greve pela lei dos trabalhadores comuns.",
+      "t": "Mandados de injunção 670, 708 e 712",
+      "s": "Faltava lei, o STF resolveu",
+      "r": "O Congresso nunca fez a lei de greve do servidor. O STF mandou usar a **Lei 7.783/1989**.",
+      "a": "Isso **não vale para policial**: greve de policial é proibida.",
+      "l": [
+        {"n":"STF, MIs 670, 708 e 712, Plenário, 2007 (resumo)","itens":[["txt","","Diante da omissão do legislador, aplica-se ao servidor público, no que couber, a lei de greve dos trabalhadores em geral."]]}
+      ]
+    },
+    {
+      "b": 10050,
+      "j": "Doutrina (injunção ou omissão?)",
+      "d": "Injunção resolve o caso da pessoa.",
+      "t": "Dois remédios para a falta de lei",
+      "s": "Mandado de injunção e ação de omissão",
+      "r": "Os dois atacam a **falta de norma**. Mudam quem pede e para quem vale.",
+      "c": [
+        {"t":"Mandado de injunção","i":["**Qualquer pessoa** prejudicada","Vale, em regra, só para **quem pediu**"]},
+        {"t":"Ação direta por omissão","e":"art. 103","i":["Só os **legitimados** da lista","Vale para **todos**"]}
+      ],
+      "l": [
+        {"n":"Constituição Federal, art. 103","bloco":"cf-101-103-b","art":"103","itens":["§ 2º"]}
+      ]
+    },
+    {
+      "b": 10060,
+      "j": "STJ Súmula 2",
+      "d": "Primeiro peça ao órgão. Sem recusa, não cabe.",
+      "t": "Súmula 2 do STJ",
+      "s": "Habeas data",
+      "r": "O juiz só entra se o órgão **negou ou enrolou** para mostrar ou corrigir os dados.",
+      "l": [
+        {"n":"Súmula 2 do STJ","itens":[["txt","","Não cabe o habeas data (CF, art. 5º, LXXII, letra \"a\") se não houve recusa de informações por parte da autoridade administrativa."]]}
+      ]
+    },
+    {
+      "b": 10070,
+      "j": "Doutrina (dado de quem?)",
+      "d": "Só dado meu. Dado de outro, mandado de segurança.",
+      "t": "Habeas data é pessoal",
+      "s": "A palavra que decide: impetrante",
+      "r": "O habeas data mostra dados **da própria pessoa** que pede.",
+      "c": [
+        {"t":"Meus dados no banco da polícia","i":["**Habeas data**"]},
+        {"t":"Dados de um contrato da prefeitura","i":["**Mandado de segurança**"]},
+        {"t":"Certidão negada","i":["**Mandado de segurança**"]}
+      ]
+    },
+    {
+      "b": 10090,
+      "j": "STF Súmula 365",
+      "d": "Só cidadão propõe ação popular. Empresa, não.",
+      "t": "Súmula 365 do STF",
+      "s": "Quem é cidadão aqui",
+      "r": "É quem tem **título de eleitor** e pode votar.",
+      "c": [
+        {"t":"Pode","i":["Eleitor de **16 anos**"]},
+        {"t":"Não pode","i":["**Empresa**","**Estrangeiro**","**Ministério Público**, que só acompanha e assume se o autor desistir"]}
+      ],
+      "l": [
+        {"n":"Súmula 365 do STF","itens":[["txt","","Pessoa jurídica não tem legitimidade para propor ação popular."]]}
+      ]
+    },
+    {
+      "b": 10090,
+      "j": "STF Tema 836",
+      "d": "Cabe ação popular mesmo sem prejuízo em dinheiro.",
+      "t": "Tema 836 do STF",
+      "s": "Moralidade também é bem de todos",
+      "r": "O ato **imoral** já pode ser anulado, ainda que não falte um real no cofre.",
+      "l": [
+        {"n":"STF, Tema 836, Plenário, 2015 (resumo)","itens":[["txt","","Não é condição para o cabimento da ação popular a demonstração de prejuízo material aos cofres públicos: a Constituição também protege a moralidade administrativa, o meio ambiente e o patrimônio histórico e cultural."]]}
+      ]
+    },
+    {
+      "b": 10110,
+      "j": "Doutrina (preso e depois absolvido)",
+      "d": "Ser absolvido não garante indenização.",
+      "t": "Erro judiciário",
+      "s": "O que a Constituição garante",
+      "r": "A indenização é certa em **dois casos**. Prisão provisória **legal**, seguida de absolvição, em regra não gera nada.",
+      "c": [
+        {"t":"O Estado indeniza","i":["**Condenação errada**","Preso **além do tempo** da sentença"]},
+        {"t":"Em regra, não","i":["Prisão preventiva **legal** e absolvição depois"]}
+      ]
+    },
+    {
+      "b": 10120,
+      "j": "STF ADI 1.800",
+      "d": "Nascimento e óbito são grátis para todos.",
+      "t": "ADI 1.800 do STF",
+      "s": "A lei deu mais que a Constituição",
+      "r": "A Constituição garante só aos **pobres**. A lei estendeu a **todo mundo**, e o STF disse que pode.",
+      "a": "Se a questão disser \"**segundo a Constituição**\", a resposta é: para os reconhecidamente **pobres**.",
+      "l": [
+        {"n":"STF, ADI 1.800, Plenário, 2007 (resumo)","itens":[["txt","","É constitucional a Lei 9.534/1997, que tornou gratuitos para todos o registro civil de nascimento, o assento de óbito e a primeira certidão de cada um."]]}
+      ]
+    },
+    {
+      "b": 10150,
+      "j": "Doutrina (qual é de graça?)",
+      "d": "Habeas corpus e habeas data são grátis.",
+      "t": "Custo de cada remédio",
+      "s": "Só os dois habeas",
+      "r": "Os dois **habeas** são sempre grátis.",
+      "c": [
+        {"t":"De graça","i":["**Habeas corpus**","**Habeas data**"]},
+        {"t":"De graça, salvo má-fé","i":["**Ação popular**"]},
+        {"t":"Pagam custas","i":["**Mandado de segurança**","**Mandado de injunção**"]}
+      ]
+    },
+    {
+      "b": 10170,
+      "f": "nos termos da lei",
+      "t": "LGPD, Lei 13.709/2018, art. 4º",
+      "s": "E a polícia, segue a LGPD?",
+      "r": "A lei de proteção de dados **não se aplica** à investigação de crimes nem à segurança pública.",
+      "a": "Isso não libera tudo: o direito está na **Constituição**, e o sigilo continua valendo.",
+      "l": [
+        {"n":"Lei 13.709/2018, art. 4º","itens":[["art","","Esta Lei não se aplica ao tratamento de dados pessoais:"],["inc","III","realizado para fins exclusivos de:"],["ali","a)","segurança pública;"],["ali","b)","defesa nacional;"],["ali","c)","segurança do Estado; ou"],["ali","d)","atividades de investigação e repressão de infrações penais;"]]}
+      ]
+    },
+    {
+      "b": 10180,
+      "j": "Doutrina (imediata não é plena)",
+      "d": "Vale desde já, mas pode precisar de lei.",
+      "t": "Aplicação imediata",
+      "s": "Não confunda com eficácia plena",
+      "r": "**Aplicação imediata** quer dizer que o direito já existe e o juiz deve garantir. Alguns ainda precisam de **lei** para funcionar por inteiro.",
+      "x": "A greve do servidor é um direito de aplicação imediata, mas dependia de lei."
+    },
+    {
+      "b": 10200,
+      "j": "STF RE 466.343",
+      "d": "Tratado comum de direitos humanos fica acima da lei.",
+      "t": "RE 466.343 do STF",
+      "s": "Os três andares dos tratados",
+      "r": "Tudo depende do **assunto** e da **votação**.",
+      "c": [
+        {"t":"Direitos humanos, com 3/5 em 2 turnos","i":["Vale como **emenda constitucional**","Ex.: Convenção das Pessoas com Deficiência"]},
+        {"t":"Direitos humanos, votação comum","i":["**Supralegal**: abaixo da Constituição e acima das leis","Ex.: Pacto de São José da Costa Rica"]},
+        {"t":"Outros assuntos","i":["Vale como **lei ordinária**"]}
+      ],
+      "l": [
+        {"n":"STF, RE 466.343, Plenário, 2008 (resumo)","itens":[["txt","","Os tratados internacionais de direitos humanos não aprovados pelo rito das emendas têm caráter supralegal: estão abaixo da Constituição e acima da legislação interna."]]}
+      ]
+    },
+    {
+      "b": 10210,
+      "j": "Doutrina (entregar não é extraditar)",
+      "d": "Brasileiro nato pode ser entregue ao TPI.",
+      "t": "Tribunal Penal Internacional",
+      "s": "Dois caminhos diferentes",
+      "r": "O Brasil **não extradita** o nato para outro país, mas pode **entregá-lo** ao tribunal internacional.",
+      "c": [
+        {"t":"Extradição","i":["Vai para **outro país**","Nato: **nunca**"]},
+        {"t":"Entrega","i":["Vai para o **tribunal** (genocídio, crimes de guerra e contra a humanidade)","Nato: **pode**"]}
+      ]
+    }
+  ]
+}

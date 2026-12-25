@@ -1,0 +1,139 @@
+{
+  "remissoes": [
+    {
+      "b": 10000,
+      "j": "Doutrina (Somos Todos de Jesus)",
+      "d": "STJ: 33 ministros, a idade de Cristo.",
+      "t": "Composição do STJ",
+      "s": "No mínimo 33",
+      "r": "Um terço de cada origem: **TRF**, **TJ** e advocacia com Ministério Público.",
+      "a": "Pode ser **naturalizado**. No STF, não."
+    },
+    {
+      "b": 20020,
+      "j": "Doutrina (governador ou prefeito?)",
+      "d": "Governador, STJ. Prefeito, TJ.",
+      "t": "Foro dos chefes do Executivo",
+      "s": "Crime comum",
+      "r": "Cada degrau tem o seu tribunal.",
+      "c": [
+        {"t":"Presidente","i":["**STF**"]},
+        {"t":"Governador","i":["**STJ**"]},
+        {"t":"Prefeito","i":["**TJ**, TRF ou TRE, conforme o crime"]},
+        {"t":"Vice-governador","i":["**Não** está nesta lista"]}
+      ]
+    },
+    {
+      "b": 60040,
+      "j": "STJ Súmula 147",
+      "d": "Crime contra policial federal em serviço é federal.",
+      "t": "Súmula 147 do STJ",
+      "s": "Vítima servidor federal",
+      "r": "O crime precisa ter **ligação com a função**.",
+      "x": "Matar um policial federal por causa de uma operação: Justiça **Federal**. Matar em briga de bar: Justiça **Estadual**.",
+      "l": [
+        {"n":"Súmula 147 do STJ","itens":[["txt","","Compete à Justiça Federal processar e julgar os crimes praticados contra funcionário público federal, quando relacionados com o exercício da função."]]}
+      ]
+    },
+    {
+      "b": 60040,
+      "j": "STJ Súmula 42",
+      "d": "Crime contra o Banco do Brasil é da polícia civil.",
+      "t": "Súmula 42 do STJ",
+      "s": "Caixa ou Banco do Brasil?",
+      "r": "**Sociedade de economia mista** não está na lista do inciso.",
+      "c": [
+        {"t":"Justiça Federal","e":"Polícia Federal","i":["**Caixa**","**Correios**","**INSS**"]},
+        {"t":"Justiça Estadual","e":"Polícia Civil","i":["**Banco do Brasil**","**Petrobras**"]}
+      ],
+      "l": [
+        {"n":"Súmula 42 do STJ","itens":[["txt","","Compete à Justiça Comum Estadual processar e julgar as causas cíveis em que é parte sociedade de economia mista e os crimes praticados em seu detrimento."]]}
+      ]
+    },
+    {
+      "b": 60040,
+      "j": "STJ Súmula 38",
+      "d": "Contravenção nunca vai para a Justiça Federal.",
+      "t": "Súmula 38 do STJ",
+      "s": "Mesmo contra a União",
+      "r": "O próprio inciso **exclui** as contravenções. Ficam com a Justiça **Estadual**.",
+      "l": [
+        {"n":"Súmula 38 do STJ","itens":[["txt","","Compete à Justiça Estadual Comum, na vigência da Constituição de 1988, o processo por contravenção penal, ainda que praticada em detrimento de bens, serviços ou interesse da União ou de suas entidades."]]}
+      ]
+    },
+    {
+      "b": 60040,
+      "j": "STJ Súmula 546",
+      "d": "Documento falso: importa a quem foi mostrado.",
+      "t": "Súmula 546 do STJ",
+      "s": "Uso de documento falso",
+      "r": "Não importa **quem emitiu** o documento. Importa **onde foi usado**.",
+      "x": "Carteira de motorista falsa mostrada a um policial rodoviário **federal**: Justiça Federal. Mostrada à PM: Justiça Estadual.",
+      "l": [
+        {"n":"Súmula 546 do STJ","itens":[["txt","","A competência para processar e julgar o crime de uso de documento falso é firmada em razão da entidade ou órgão ao qual foi apresentado o documento público, não importando a qualificação do órgão expedidor."]]}
+      ]
+    },
+    {
+      "b": 60050,
+      "j": "STF Súmula 522",
+      "d": "Tráfico para outro país é federal. O resto, estadual.",
+      "t": "Súmula 522 do STF",
+      "s": "Drogas",
+      "r": "Se a droga ia **para fora ou vinha de fora**, é da Justiça **Federal**. Dentro do Brasil, mesmo entre estados, é **Estadual**.",
+      "l": [
+        {"n":"Súmula 522 do STF","itens":[["txt","","Salvo ocorrência de tráfico para o Exterior, quando, então, a competência será da Justiça Federal, compete à Justiça dos Estados o processo e julgamento dos crimes relativos a entorpecentes."]]}
+      ]
+    },
+    {
+      "b": 60050,
+      "j": "STF Tema 393",
+      "d": "Pornografia infantil aberta na internet é federal.",
+      "t": "Tema 393 do STF",
+      "s": "Rede aberta ou conversa privada?",
+      "r": "Se qualquer pessoa no mundo pode acessar, o crime é **internacional**.",
+      "c": [
+        {"t":"Justiça Federal","i":["Site ou rede social **aberta**"]},
+        {"t":"Justiça Estadual","i":["Troca **privada** entre duas pessoas no Brasil"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 393, Plenário, 2015 (resumo)","itens":[["txt","","Compete à Justiça Federal processar e julgar os crimes de disponibilizar ou adquirir material pornográfico envolvendo criança ou adolescente quando praticados por meio da rede mundial de computadores."]]}
+      ]
+    },
+    {
+      "b": 60070,
+      "j": "STF RE 459.510",
+      "d": "Trabalho escravo é julgado pela Justiça Federal.",
+      "t": "RE 459.510 do STF",
+      "s": "Crime contra o trabalho de todos",
+      "r": "Reduzir alguém à condição de escravo atinge a **organização do trabalho**, e não só a vítima.",
+      "l": [
+        {"n":"STF, RE 459.510, Plenário, 2015 (resumo)","itens":[["txt","","Compete à Justiça Federal processar e julgar o crime de redução à condição análoga à de escravo."]]}
+      ]
+    },
+    {
+      "b": 60100,
+      "j": "Doutrina (avião sim, barquinho não)",
+      "d": "Navio é o grande. Avião vale até no chão.",
+      "t": "Crime a bordo",
+      "s": "O tamanho importa no mar",
+      "r": "**Navio** é a embarcação que faz viagem longa. Lancha, jangada e balsa ficam com a Justiça **Estadual**.",
+      "x": "Furto dentro do avião parado no aeroporto do Recife: Justiça Federal.",
+      "a": "No **saguão** do aeroporto, é Justiça Estadual."
+    },
+    {
+      "b": 60170,
+      "j": "STJ IDC 2",
+      "d": "O caso só muda de Justiça se o estado falhar.",
+      "t": "IDC 2 do STJ",
+      "s": "Federalização",
+      "r": "Quem pede é o **PGR**, ao **STJ**, em qualquer fase.",
+      "x": "Foi aceito no caso do advogado Manoel Mattos, morto em 2009 depois de denunciar grupos de extermínio na divisa entre Pernambuco e Paraíba.",
+      "c": [
+        {"t":"Três requisitos","i":["**Grave violação** de direitos humanos","Risco de o Brasil **descumprir tratado**","**Incapacidade** do estado para resolver"]}
+      ],
+      "l": [
+        {"n":"STJ, IDC 2, 3ª Seção, 2010 (resumo)","itens":[["txt","","O deslocamento de competência exige grave violação de direitos humanos, risco de responsabilização internacional do Brasil e incapacidade das autoridades locais de dar resposta efetiva."]]}
+      ]
+    }
+  ]
+}
