@@ -1,7 +1,7 @@
 import "./grifos.css";
-import { useCallback, useEffect, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { PencilLine, Trash2, X } from "lucide-react";
+import { PencilLine, Play, Repeat, Trash2, X } from "lucide-react";
 import type { NovoGrifo } from "@/api/cadernoLeitor";
 import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
@@ -34,6 +34,8 @@ export function useGrifar({
   grifos,
   gravar,
   cheia,
+  ouvir,
+  acima = 0,
 }: {
   raizRef: RefObject<HTMLDivElement | null>;
   /** o texto já está na tela */
@@ -42,9 +44,24 @@ export function useGrifar({
   gravar: GravarGrifo;
   /** leitura em tela cheia: a barra desce para o rodapé */
   cheia: boolean;
-}): { barra: ReactNode; fechar: () => void; fecharGrifo: () => void; abrirGrifo: (id: string) => void } {
+  /** texto com áudio: tocar a partir do trecho marcado, ou repetir só ele */
+  ouvir?: (ini: number, fim: number, repetir: boolean) => void;
+  /** altura (px) do que já ocupa o rodapé, para a barra não cobrir */
+  acima?: number;
+}): {
+  barra: ReactNode;
+  fechar: () => void;
+  fecharGrifo: () => void;
+  abrirGrifo: (id: string) => void;
+  /** há um grifo aberto na barra? */
+  grifoAberto: () => boolean;
+} {
   const [barra, setBarra] = useState<Barra | null>(null);
   const [nota, setNota] = useState<{ id: string; texto: string } | null>(null);
+
+  const barraRef = useRef(barra);
+  barraRef.current = barra;
+  const grifoAberto = useCallback(() => barraRef.current?.tipo === "grifo", []);
 
   const fechar = useCallback(() => setBarra(null), []);
   const fecharGrifo = useCallback(() => setBarra((b) => (b?.tipo === "grifo" ? null : b)), []);
@@ -112,6 +129,14 @@ export function useGrifar({
 
   const grifoAtivo = barra?.tipo === "grifo" ? grifos?.find((g) => g.id === barra.id) : undefined;
 
+  function tocar(repetir: boolean) {
+    const [ini, fim] = barra?.tipo === "nova" ? [barra.ini.b, barra.fim.b] : [grifoAtivo?.ini_b, grifoAtivo?.fim_b];
+    if (ini === undefined || fim === undefined) return;
+    window.getSelection()?.removeAllRanges();
+    setBarra(null);
+    ouvir?.(ini, fim, repetir);
+  }
+
   const ui = (
     <>
       {barra &&
@@ -122,6 +147,7 @@ export function useGrifar({
                 ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]"
                 : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:left-60"
             }`}
+            style={{ marginBottom: acima }}
           >
             <div className="w-full max-w-md rounded-2xl border border-line/60 bg-navy-800/95 p-2.5 shadow-pop backdrop-blur-xl">
               {barra.tipo === "grifo" && grifoAtivo?.nota && (
@@ -193,6 +219,25 @@ export function useGrifar({
                   <X className="size-4" />
                 </button>
               </div>
+              {ouvir && (
+                <div className="mt-2 flex gap-2 border-t border-line/40 pt-2">
+                  {[
+                    { repetir: false, nome: "Ouvir daqui", Icone: Play },
+                    { repetir: true, nome: "Repetir este trecho", Icone: Repeat },
+                  ].map(({ repetir, nome, Icone }) => (
+                    <button
+                      key={nome}
+                      type="button"
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={() => tocar(repetir)}
+                      className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-navy-700/50 px-2 text-xs font-semibold text-txt transition-colors hover:bg-navy-700"
+                    >
+                      <Icone className="size-4 shrink-0 text-gold" />
+                      {nome}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           </div>,
           document.body
@@ -231,5 +276,5 @@ export function useGrifar({
     </>
   );
 
-  return { barra: ui, fechar, fecharGrifo, abrirGrifo };
+  return { barra: ui, fechar, fecharGrifo, abrirGrifo, grifoAberto };
 }

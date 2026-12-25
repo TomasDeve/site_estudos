@@ -2,9 +2,10 @@ import "./lei.css";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Check, Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Headphones, Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
 import {
   salvarLeiLeitura,
+  useLeiAudios,
   useLeiBlocos,
   useLeiGrifoMutations,
   useLeiGrifos,
@@ -18,7 +19,9 @@ import { EmptyState } from "@/components/EmptyState";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { useGrifar } from "@/features/cadernos/useGrifar";
 import type { LeiLeitura } from "@/types/db";
-import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, siglaDaLei, type ArtigoLei } from "./textoLei";
+import { audioAgora, definirProximo, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
+import { ALTURA_TOCADOR, TocadorLei } from "./TocadorLei";
+import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, rotulosDosTrechos, siglaDaLei, type ArtigoLei } from "./textoLei";
 import { useTelaCheia } from "./useTelaCheia";
 
 /**
@@ -32,6 +35,8 @@ const FONTE_PADRAO = 16;
 const CHAVE_FONTE = "lei.fonte";
 /** Ritmo máximo de quem está lendo de verdade: mais rápido que isso é só rolagem. */
 const PALAVRAS_POR_SEGUNDO = 8;
+/** Artigo ouvido até aqui conta como lido. */
+const PARTE_OUVIDA = 0.8;
 /** Sem tocar na tela por esse tempo, a leitura para de contar. */
 const PARADO_MS = 120_000;
 
@@ -83,17 +88,60 @@ export function LeiLeitorPage() {
   const { data: blocos, isLoading: l1 } = useLeiBlocos();
   const { data: texto, isLoading: l2 } = useLeiTexto(blocoId);
   const bloco = blocos?.find((b) => b.id === blocoId);
+  const { data: audios } = useLeiAudios();
+  const navegar = useNavigate();
+  const lista = `/concurso/${concursoId}/lei-seca`;
+  const noAudio = useAudioLei((e) => e.blocoId);
+  const rotaRef = useRef(blocoId);
+  rotaRef.current = blocoId;
+
+  // o áudio emenda no bloco seguinte da matéria, e a página vai junto
+  useEffect(() => {
+    definirProximo((id) => {
+      const b = blocos?.find((x) => x.id === id);
+      const daMateria = blocos?.filter((x) => x.materia_id === b?.materia_id) ?? [];
+      const prox = daMateria[daMateria.findIndex((x) => x.id === id) + 1];
+      return prox && audios?.has(prox.id) ? prox.id : null;
+    });
+  }, [blocos, audios]);
+  useEffect(() => {
+    if (noAudio && noAudio !== rotaRef.current) navegar(`${lista}/${noAudio}`, { replace: true });
+  }, [noAudio, navegar, lista]);
+  // abriu outro bloco por conta própria, ou saiu da leitura: o áudio para
+  useEffect(() => {
+    if (audioAgora().blocoId && audioAgora().blocoId !== blocoId) fecharAudio();
+  }, [blocoId]);
+  useEffect(() => fecharAudio, []);
 
   if (l1 || l2) return <FullScreenSpinner />;
   if (!bloco || !texto) {
     return <EmptyState icon="⚖️" title="Texto não encontrado" message="Volte para a Lei seca e escolha outro bloco." />;
   }
   return (
-    <Leitor key={bloco.id} bloco={bloco} blocos={blocos ?? []} artigos={texto.artigos} lista={`/concurso/${concursoId}/lei-seca`} />
+    <Leitor
+      key={bloco.id}
+      bloco={bloco}
+      blocos={blocos ?? []}
+      artigos={texto.artigos}
+      lista={lista}
+      temAudio={!!audios?.has(bloco.id)}
+    />
   );
 }
 
-function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: BlocoLei[]; artigos: ArtigoLei[]; lista: string }) {
+function Leitor({
+  bloco,
+  blocos,
+  artigos,
+  lista,
+  temAudio,
+}: {
+  bloco: BlocoLei;
+  blocos: BlocoLei[];
+  artigos: ArtigoLei[];
+  lista: string;
+  temAudio: boolean;
+}) {
   const qc = useQueryClient();
   const navegar = useNavigate();
   const [params] = useSearchParams();
@@ -111,7 +159,24 @@ function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: Bl
   const [pronto, setPronto] = useState(false);
   const [fonte, setFonte] = useState(lerFonte);
   const [cheia, alternarCheia] = useTelaCheia(raizRef, linha);
-  const { barra, fecharGrifo, abrirGrifo } = useGrifar({ raizRef, pronto, grifos, gravar, cheia });
+  const ouvindo = useAudioLei((e) => e.blocoId === bloco.id);
+  const trecho = useAudioLei((e) => (e.blocoId === bloco.id ? e.trecho : null));
+  const tocando = useAudioLei((e) => e.blocoId === bloco.id && e.tocando);
+  const [seguindo, setSeguindo] = useState(true);
+  const { barra, fecharGrifo, abrirGrifo, grifoAberto } = useGrifar({
+    raizRef,
+    pronto,
+    grifos,
+    gravar,
+    cheia,
+    ouvir: temAudio
+      ? (ini, fim, repetir) => {
+          setSeguindo(true);
+          void tocarBloco(bloco.id, ini, repetir ? fim : undefined);
+        }
+      : undefined,
+    acima: ouvindo ? ALTURA_TOCADOR : 0,
+  });
 
   useLayoutEffect(() => setPronto(true), []);
 
@@ -257,7 +322,9 @@ function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: Bl
     }
     const pedido = params.get("art");
     requestAnimationFrame(() => {
-      if (pedido) irAoArtigo(pedido, "instant");
+      const voz = audioAgora();
+      if (voz.blocoId === bloco.id) irAoTrecho(voz.trecho ?? 0); // chegou aqui pelo áudio
+      else if (pedido) irAoArtigo(pedido, "instant");
       else if (vale && vale.posicao > 0 && lidosDoBloco(bloco.indice, vale.lidos) < bloco.indice.length) irAoTrecho(vale.posicao);
       else window.scrollTo({ top: 0, behavior: "instant" });
     });
@@ -287,6 +354,7 @@ function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: Bl
     let t = 0;
     const anotar = () => {
       if (!abriuRef.current || !raizRef.current?.isConnected) return;
+      if (audioAgora().blocoId === bloco.id && audioAgora().tocando) return; // vale o trecho da voz
       const y = linha() + 6;
       for (const el of raizRef.current.querySelectorAll<HTMLElement>("[data-b]")) {
         if (el.getBoundingClientRect().bottom <= y) continue;
@@ -304,7 +372,94 @@ function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: Bl
       clearTimeout(t);
       window.removeEventListener("scroll", rolou);
     };
-  }, [guardar, linha]);
+  }, [bloco.id, guardar, linha]);
+
+  // ---- áudio: o trecho que está sendo lido fica marcado, e a tela vai com ele
+  useEffect(() => {
+    if (temAudio) prepararAudio(bloco.id).catch(() => {});
+  }, [temAudio, bloco.id]);
+
+  const rotulos = useMemo(() => rotulosDosTrechos(artigos), [artigos]);
+
+  const levarAoTrecho = useCallback(
+    (b: number, sempre: boolean) => {
+      const el = raizRef.current?.querySelector<HTMLElement>(`[data-b="${b}"]`);
+      if (!el) return;
+      const secao = el.closest<HTMLElement>(".artigo");
+      const alto = (secao?.querySelector("[data-b]") === el ? secao : el).getBoundingClientRect().top;
+      const rodape = document.querySelector(".tocador-lei > div")?.getBoundingClientRect().top ?? window.innerHeight;
+      const cabe = alto >= linha() && el.getBoundingClientRect().bottom <= rodape - 24;
+      if (cabe && !sempre) return;
+      window.scrollTo({ top: alto + window.scrollY - linha() - (rodape - linha()) * 0.18, behavior: document.hidden ? "instant" : "smooth" });
+    },
+    [linha]
+  );
+  const seguindoRef = useRef(seguindo);
+  seguindoRef.current = seguindo;
+
+  useEffect(() => {
+    const el = trecho === null ? null : raizRef.current?.querySelector<HTMLElement>(`[data-b="${trecho}"]`);
+    if (!el) return;
+    el.classList.add("falando");
+    // rolou para outro lugar, mas a voz já chegou no que está na tela: volta a acompanhar
+    const r = el.getBoundingClientRect();
+    const naTela = r.top >= linha() && r.bottom <= window.innerHeight - ALTURA_TOCADOR;
+    if (seguindoRef.current) levarAoTrecho(trecho!, false);
+    else if (naTela) setSeguindo(true);
+    return () => el.classList.remove("falando");
+  }, [trecho, levarAoTrecho, linha]);
+
+  // rolar com o dedo (ou roda, teclado, barra de rolagem) solta a tela da voz
+  useEffect(() => {
+    if (!ouvindo) return;
+    const soltar = (e: Event) => {
+      if ((e.target as HTMLElement).closest?.(".tocador-lei")) return;
+      if (e.type === "keydown" && !["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes((e as KeyboardEvent).key)) return;
+      if (e.type === "mousedown" && (e as MouseEvent).clientX < document.documentElement.clientWidth) return;
+      setSeguindo(false);
+    };
+    const eventos = ["wheel", "touchmove", "keydown", "mousedown"] as const;
+    eventos.forEach((e) => window.addEventListener(e, soltar, { passive: true }));
+    return () => eventos.forEach((e) => window.removeEventListener(e, soltar));
+  }, [ouvindo]);
+
+  // voltou para a tela depois de ouvir com ela apagada: mostra onde a voz está
+  useEffect(() => {
+    if (!ouvindo) return;
+    const aoVoltar = () => {
+      const b = audioAgora().trecho;
+      if (document.visibilityState === "visible" && b !== null && seguindoRef.current) levarAoTrecho(b, false);
+    };
+    document.addEventListener("visibilitychange", aoVoltar);
+    return () => document.removeEventListener("visibilitychange", aoVoltar);
+  }, [ouvindo, levarAoTrecho]);
+
+  // ouvir também é ler: guarda onde está e dá como lido o artigo ouvido
+  useEffect(() => {
+    if (trecho === null || !abriuRef.current) return;
+    if (tocando && trecho !== estadoRef.current.posicao) guardar({ posicao: trecho });
+    const ouvidos = trechosOuvidos(bloco.id);
+    const novos: string[] = [];
+    artigos.forEach((a, i) => {
+      const seus = [...rotulos.keys()].filter((b) => Math.floor(b / 10_000) === i + 1);
+      if (seus.filter((b) => ouvidos.has(b)).length < seus.length * PARTE_OUVIDA) return;
+      seus.forEach((b) => ouvidos.delete(b)); // para contar de novo, precisa ouvir de novo
+      if (!estadoRef.current.lidos.includes(chaveArtigo(a))) novos.push(chaveArtigo(a));
+    });
+    if (novos.length) mudarLidos([...estadoRef.current.lidos, ...novos]);
+  }, [trecho, tocando, artigos, rotulos, bloco.id, guardar, mudarLidos]);
+
+  /** Começa do trecho que está no alto da tela. */
+  function ouvir() {
+    if (ouvindo) return fecharAudio();
+    const y = linha() + 6;
+    const el =
+      window.scrollY > 40
+        ? [...(raizRef.current?.querySelectorAll<HTMLElement>("[data-b]") ?? [])].find((x) => x.getBoundingClientRect().bottom > y)
+        : undefined;
+    setSeguindo(true);
+    void tocarBloco(bloco.id, el ? Number(el.dataset.b) : undefined);
+  }
 
   // dá o artigo como lido pelo tempo de tela: o tempo vai para o primeiro artigo não lido que está à
   // vista, e o fim dele precisa ter aparecido. Rolar depressa não marca nada.
@@ -363,12 +518,18 @@ function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: Bl
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed && raiz!.contains(sel.anchorNode)) return; // está selecionando para grifar
       const mark = alvo.closest<HTMLElement>("mark.gr[data-h]");
-      if (mark) abrirGrifo(mark.dataset.h!);
-      else fecharGrifo();
+      if (mark) return abrirGrifo(mark.dataset.h!);
+      if (grifoAberto()) return fecharGrifo();
+      // com o áudio aberto, tocar num trecho leva a voz para ele
+      if (audioAgora().blocoId !== bloco.id) return;
+      const el = alvo.closest<HTMLElement>("[data-b]") ?? alvo.closest(".artigo")?.querySelector<HTMLElement>("[data-b]");
+      if (!el) return;
+      setSeguindo(true);
+      void tocarBloco(bloco.id, Number(el.dataset.b));
     }
     raiz.addEventListener("click", aoClicar);
     return () => raiz.removeEventListener("click", aoClicar);
-  }, [mudarLidos, abrirGrifo, fecharGrifo]);
+  }, [bloco.id, mudarLidos, abrirGrifo, fecharGrifo, grifoAberto]);
 
   function mudarFonte(d: number) {
     const n = Math.max(FONTE_MIN, Math.min(FONTE_MAX, fonte + d));
@@ -411,16 +572,29 @@ function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: Bl
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-txt">{bloco.titulo}</p>
             <p className="truncate text-[11px] text-mut">
+              <span
+                className={`mr-1.5 font-bold tabular-nums ${completo ? "text-green" : "text-dim"}`}
+                title={`${lidos} de ${total} artigos lidos`}
+              >
+                {lidos}/{total}
+              </span>
               {siglaDaLei(bloco.lei, bloco.lei_nome)} · {bloco.faixa}
             </p>
           </div>
-          <span
-            className={`shrink-0 text-xs font-bold tabular-nums ${completo ? "text-green" : "text-dim"}`}
-            title={`${lidos} de ${total} artigos lidos`}
-          >
-            {lidos}/{total}
-          </span>
           <div className="flex shrink-0 items-center gap-1">
+            {temAudio && (
+              <button
+                type="button"
+                onClick={ouvir}
+                className={`flex size-9 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
+                  ouvindo ? "border-gold/60 bg-gold/15 text-gold" : "border-line/50 text-gold hover:bg-navy-700/50"
+                }`}
+                aria-label={ouvindo ? "Fechar o áudio" : "Ouvir a partir daqui"}
+                title={ouvindo ? "Fechar o áudio" : "Ouvir a partir daqui"}
+              >
+                <Headphones className="size-4" />
+              </button>
+            )}
             <div className="flex rounded-xl border border-line/50">
               <button
                 type="button"
@@ -519,6 +693,20 @@ function Leitor({ bloco, blocos, artigos, lista }: { bloco: BlocoLei; blocos: Bl
         )}
       </div>
 
+      {ouvindo && <div style={{ height: ALTURA_TOCADOR }} aria-hidden />}
+      {ouvindo && (
+        <TocadorLei
+          titulo={bloco.titulo}
+          lei={`${siglaDaLei(bloco.lei, bloco.lei_nome)} · ${bloco.faixa}`}
+          rotulos={rotulos}
+          seguindo={seguindo}
+          aoLocalizar={() => {
+            setSeguindo(true);
+            if (trecho !== null) levarAoTrecho(trecho, true);
+          }}
+          cheia={cheia}
+        />
+      )}
       {barra}
     </div>
   );

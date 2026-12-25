@@ -49,3 +49,7 @@
 /* decisão do STF que muda a leitura do trecho */
 .lei .obs { margin: -0.1em 0 0.95em !important; padding: 0.5em 0.8em; border-radius: 9px; font-size: 0.89em; line-height: 1.55; color: #d6cdfb; background: rgb(140 110 230 / 0.14); }
 .lei .obs b { color: #b9a2ff; }
+
+/* trecho que a voz está lendo: só cor e sombra, para o texto não se mexer */
+.lei [data-b] { transition: background-color 0.2s, box-shadow 0.2s; }
+.lei .falando { border-radius: 4px; background: rgb(240 200 116 / 0.13); box-shadow: 0 0 0 0.3em rgb(240 200 116 / 0.13); }

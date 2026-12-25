@@ -932,6 +932,47 @@ export type Database = {
           },
         ]
       }
+      lei_audios: {
+        Row: {
+          arquivo: string
+          assinatura: string
+          atualizado_em: string
+          bloco_id: string
+          duracao: number
+          marcas: Json
+          user_id: string
+          voz: string
+        }
+        Insert: {
+          arquivo: string
+          assinatura?: string
+          atualizado_em?: string
+          bloco_id: string
+          duracao?: number
+          marcas?: Json
+          user_id?: string
+          voz?: string
+        }
+        Update: {
+          arquivo?: string
+          assinatura?: string
+          atualizado_em?: string
+          bloco_id?: string
+          duracao?: number
+          marcas?: Json
+          user_id?: string
+          voz?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lei_audios_bloco_id_fkey"
+            columns: ["bloco_id"]
+            isOneToOne: true
+            referencedRelation: "lei_blocos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lei_grifos: {
         Row: {
           bloco_id: string

@@ -188,6 +188,28 @@ function observacao(texto: string, b: number): string {
   return `<p class="obs" data-b="${b}"><b>${esc(titulo)}:</b> ${esc(resto)}</p>`;
 }
 
+/** Nome curto de cada trecho, para o tocador: "Art. 129, § 2º, IV", "Art. 129, § 9º, pena". */
+export function rotulosDosTrechos(artigos: ArtigoLei[]): Map<number, string> {
+  const m = new Map<number, string>();
+  artigos.forEach((a, i) => {
+    const art = `${a.f ? `${siglaDaLei(a.f, a.f)}, art.` : "Art."} ${rotuloArtigo(a.n)}`;
+    let par = "", inc = "", ali = "";
+    a.it.forEach(([tipo, rot, texto, x], k) => {
+      const b = (i + 1) * 10_000 + k * 10;
+      if (tipo === "par") [par, inc, ali] = [rot.startsWith("§") ? rot : "par. único", "", ""];
+      else if (tipo === "inc") [inc, ali] = [rot, ""];
+      else if (tipo === "ali") ali = rot.replace(/\)$/, "");
+      else if (tipo === "rub") par = inc = ali = "";
+      else if (tipo === "pena") inc = ali = ""; // a pena é do parágrafo (ou do caput), não do último inciso
+      const fim = tipo === "pena" ? "pena" : tipo === "rub" ? texto.toLowerCase() : tipo === "ite" ? rot : "";
+      const nome = [art, par, inc, ali, fim].filter(Boolean).join(", ");
+      m.set(b, nome);
+      if (x?.o) m.set(b + 5, `${nome} (observação)`);
+    });
+  });
+  return m;
+}
+
 /** Um bloco inteiro em HTML. A sigla da lei só aparece no artigo quando o bloco junta mais de uma. */
 export function htmlDoBloco(artigos: ArtigoLei[]): string {
   return artigos

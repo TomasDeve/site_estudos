@@ -52,6 +52,50 @@ export function useLeiTexto(blocoId: string | undefined) {
   });
 }
 
+const BALDE_AUDIO = "lei-audios";
+
+/** Áudio de um bloco pronto para tocar: marcas = [data-b do trecho, segundo em que começa]. */
+export interface FaixaLei {
+  blocoId: string;
+  arquivo: string;
+  url: string;
+  duracao: number;
+  marcas: [number, number][];
+}
+
+/** Quais blocos têm áudio gravado (sem as marcas, que só vêm com a faixa). */
+export function useLeiAudios() {
+  return useQuery({
+    queryKey: ["lei_audios"],
+    staleTime: 10 * 60_000,
+    queryFn: async (): Promise<Set<string>> => {
+      const { data, error } = await supabase.from("lei_audios").select("bloco_id");
+      if (error) throw error;
+      return new Set(data.map((a) => a.bloco_id));
+    },
+  });
+}
+
+/** Endereço temporário do arquivo: o balde é privado. */
+export async function enderecoDoAudio(arquivo: string): Promise<string> {
+  const { data, error } = await supabase.storage.from(BALDE_AUDIO).createSignedUrl(arquivo, 24 * 3600);
+  if (error) throw error;
+  return data.signedUrl;
+}
+
+export async function buscarFaixa(blocoId: string): Promise<FaixaLei | null> {
+  const { data, error } = await supabase.from("lei_audios").select("arquivo, duracao, marcas").eq("bloco_id", blocoId).maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    blocoId,
+    arquivo: data.arquivo,
+    url: await enderecoDoAudio(data.arquivo),
+    duracao: Number(data.duracao),
+    marcas: data.marcas as unknown as [number, number][],
+  };
+}
+
 /** O progresso de todos os blocos (só tem linha quem já foi aberto). */
 export function useLeiLeituras() {
   return useQuery({

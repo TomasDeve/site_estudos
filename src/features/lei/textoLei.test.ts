@@ -5,6 +5,7 @@ import {
   htmlDoBloco,
   lidosDoBloco,
   procurarArtigos,
+  rotulosDosTrechos,
   rotuloArtigo,
   siglaDaLei,
   type ArtigoLei,
@@ -100,5 +101,29 @@ describe("progresso e busca", () => {
     expect(achar("cadeia de custodia")).toEqual(["cpp 158-A"]);
     expect(achar("  ")).toEqual([]);
     expect(achar("usucapião")).toEqual([]);
+  });
+});
+
+describe("áudio", () => {
+  const artigos: ArtigoLei[] = [
+    { n: "9", r: "Teste", it: [["art", "", "Se resulta:"], ["inc", "II", "x"], ["ali", "a)", "y"], ["pena", "", "Pena - multa."]] },
+    { n: "121-A", r: "Outro", it: [["art", "", "Caput."], ["par", "§ 1º", "z", { o: "STF: vale." }], ["inc", "I", "w"], ["rub", "", "Aumento de pena"], ["par", "Parágrafo único", "k"]] },
+  ];
+  it("dá nome a cada trecho, na mesma numeração da tela", () => {
+    const r = rotulosDosTrechos(artigos);
+    expect([...r]).toEqual([
+      [10_000, "Art. 9º"],
+      [10_010, "Art. 9º, II"],
+      [10_020, "Art. 9º, II, a"],
+      [10_030, "Art. 9º, pena"],
+      [20_000, "Art. 121-A"],
+      [20_010, "Art. 121-A, § 1º"],
+      [20_015, "Art. 121-A, § 1º (observação)"],
+      [20_020, "Art. 121-A, § 1º, I"],
+      [20_030, "Art. 121-A, aumento de pena"],
+      [20_040, "Art. 121-A, par. único"],
+    ]);
+    const naTela = [...htmlDoBloco(artigos).matchAll(/data-b="(\d+)"/g)].map((m) => Number(m[1]));
+    expect([...r.keys()]).toEqual(naTela);
   });
 });
