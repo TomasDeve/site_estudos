@@ -60,13 +60,19 @@ export function useLeiTexto(blocoId: string | undefined) {
 
 const BALDE_AUDIO = "lei-audios";
 
-/** Áudio de um bloco pronto para tocar: marcas = [data-b do trecho, segundo em que começa]. */
-export interface FaixaLei {
-  blocoId: string;
+/** Um arquivo pronto para tocar: marcas = [data-b do trecho, segundo em que começa]. */
+export interface VersaoAudio {
   arquivo: string;
   url: string;
   duracao: number;
   marcas: [number, number][];
+}
+
+/** O áudio de um bloco: só a lei e, quando há caixas roxas, a lei com as ideias delas. */
+export interface FaixaLei {
+  blocoId: string;
+  lei: VersaoAudio;
+  ideias: VersaoAudio | null;
 }
 
 /** Quais blocos têm áudio gravado (sem as marcas, que só vêm com a faixa). */
@@ -90,16 +96,20 @@ export async function enderecoDoAudio(arquivo: string): Promise<string> {
 }
 
 export async function buscarFaixa(blocoId: string): Promise<FaixaLei | null> {
-  const { data, error } = await supabase.from("lei_audios").select("arquivo, duracao, marcas").eq("bloco_id", blocoId).maybeSingle();
+  const { data, error } = await supabase.from("lei_audios").select("arquivo, duracao, marcas, ideias").eq("bloco_id", blocoId).maybeSingle();
   if (error) throw error;
   if (!data) return null;
-  return {
-    blocoId,
-    arquivo: data.arquivo,
-    url: await enderecoDoAudio(data.arquivo),
-    duracao: Number(data.duracao),
-    marcas: data.marcas as unknown as [number, number][],
-  };
+  const versao = async (v: Pick<VersaoAudio, "arquivo" | "duracao" | "marcas">): Promise<VersaoAudio> => ({
+    arquivo: v.arquivo,
+    url: await enderecoDoAudio(v.arquivo),
+    duracao: Number(v.duracao),
+    marcas: v.marcas,
+  });
+  const [lei, ideias] = await Promise.all([
+    versao({ ...data, marcas: data.marcas as unknown as VersaoAudio["marcas"] }),
+    data.ideias ? versao(data.ideias as unknown as VersaoAudio) : null,
+  ]);
+  return { blocoId, lei, ideias };
 }
 
 /** O progresso de todos os blocos (só tem linha quem já foi aberto). */

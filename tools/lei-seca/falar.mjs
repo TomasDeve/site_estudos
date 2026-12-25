@@ -151,8 +151,36 @@ function obsFalada(o) {
   return m ? `Observação do Supremo: ${falado(m[2])}` : `Observação: ${falado(o)}`;
 }
 
-/** Trechos de um bloco na ordem do leitor: { b (o mesmo data-b da tela), t (texto falado), artigo }. */
-export function trechos(bloco) {
+const PROCESSOS = [[/\bMIs\b/, "mandados de injunção"], [/\bInq\b/, "inquérito"], [/\bAPn?\b/, "ação penal"], [/\bAO\b/, "ação originária"], [/\bADCs\b/, "ações declaratórias"]];
+
+/** Macetes e medidas das ideias, que não aparecem no texto de lei. */
+const paraOuvir = (s) =>
+  s
+    .replace(/^"([^"]+)"/, "A expressão $1")
+    .replace(/\bMP3\.COM\b/, "MP três ponto com")
+    .replace(/\b(\d\d)(\d\d)-(\d\d)(\d\d)\b/g, "$1, $2, $3, $4")
+    .replace(/\b(\d),(\d\d) m\b/g, "$1 metro e $2")
+    // SO-CI-DI-VA-PLU, Su-Per-I-R: uma palavra só
+    .replace(/\b\p{Lu}\p{L}*(?:-\p{Lu}\p{L}*){2,}(?!\p{L})/gu, (m) => m[0] + m.slice(1).replaceAll("-", "").toLowerCase())
+    // palavra em maiúsculas não é sigla: a voz soletraria
+    .replace(/(?<!\p{L})(?!ADPF|INSS|CNMP)(?:\p{Lu}{4,}|NÃO)(?!\p{L})/gu, (m) => m[0] + m.slice(1).toLowerCase());
+
+/**
+ * A caixa roxa falada, começando pelo dono: "STF, Súmula setecentos e onze. No crime que…". Número
+ * longo de processo (HC 598.051, REsp 1.689.173) fica só na tela: de ouvido não ajuda.
+ */
+export function ideiaFalada({ j, d }) {
+  const m = j.match(/^(\S+)(?: \((.*)\)| (.*))?$/s); // "Doutrina (ultratividade)", "STF Súmula 711"
+  let dono = m[2] ? `${m[1]}: ${m[2]}` : m[3] && !/\d\.?\d{3}\.?\d|\d\d\.\d{3}/.test(m[3]) ? `${m[1]}, ${m[3]}` : m[1];
+  for (const [de, para] of PROCESSOS) dono = dono.replace(de, para);
+  return `${falado(paraOuvir(dono))} ${falado(paraOuvir(d))}`;
+}
+
+/** O número da n-ésima caixa roxa de um trecho; igual ao de src/features/lei/textoLei.ts. */
+export const marcaDaIdeia = (b, n) => Math.round((b + 5) * 100 + n + 1) / 100;
+
+/** Trechos de um bloco na ordem do leitor: { b (o mesmo data-b da tela), t (texto falado), novo }. */
+export function trechos(bloco, comIdeias = false) {
   const out = [];
   bloco.artigos.forEach((a, i) => {
     const base = (i + 1) * 10000;
@@ -164,6 +192,10 @@ export function trechos(bloco) {
       }
       out.push({ b: base + k * 10, t, novo: k === 0 });
       if (x?.o) out.push({ b: base + k * 10 + 5, t: obsFalada(x.o) });
+      if (comIdeias) {
+        const daqui = (bloco.remissoes ?? []).filter((r) => r.j && r.b === base + k * 10);
+        daqui.forEach((r, n) => out.push({ b: marcaDaIdeia(r.b, n), t: ideiaFalada(r), ideia: true }));
+      }
     });
   });
   return out;

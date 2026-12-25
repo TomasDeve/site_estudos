@@ -198,12 +198,17 @@ function comRemissoes(html: string, daqui: [Remissao, number][]): string {
   });
 }
 
+/** O número da n-ésima caixa roxa de um trecho nas marcas do áudio; igual ao de tools/lei-seca/falar.mjs. */
+export const marcaDaIdeia = (b: number, n: number) => Math.round((b + 5) * 100 + n + 1) / 100;
+/** O trecho de lei a que a marca pertence: a própria, ou a de cima da caixa roxa. */
+export const trechoDaLei = (b: number) => (Number.isInteger(b) ? b : Math.floor(b / 10) * 10);
+
 /** Entendimento do STF, do STJ ou da doutrina: a caixa inteira é o botão que abre o quadro. */
 const entendimentos = (daqui: [Remissao, number][]) =>
   daqui
     .map(
-      ([r, k]) =>
-        `<button type="button" class="juris" data-nt data-r="${k}"><i aria-hidden="true">!</i>` +
+      ([r, k], n) =>
+        `<button type="button" class="juris" data-nt data-r="${k}" data-i="${marcaDaIdeia(r.b, n)}"><i aria-hidden="true">!</i>` +
         `<span><b>${esc(r.j ?? "")}:</b> ${esc(r.d ?? "")}</span></button>`
     )
     .join("");
@@ -268,6 +273,18 @@ export function rotulosDosTrechos(artigos: ArtigoLei[]): Map<number, string> {
       if (x?.o) m.set(b + 5, `${nome} (observação)`);
     });
   });
+  return m;
+}
+
+/** O dono de cada caixa roxa, para o tocador: "STF Súmula 711". */
+export function rotulosDasIdeias(remissoes: Remissao[]): Map<number, string> {
+  const m = new Map<number, string>(), quantas = new Map<number, number>();
+  for (const r of remissoes) {
+    if (!r.j) continue;
+    const n = quantas.get(r.b) ?? 0;
+    quantas.set(r.b, n + 1);
+    m.set(marcaDaIdeia(r.b, n), r.j);
+  }
   return m;
 }
 

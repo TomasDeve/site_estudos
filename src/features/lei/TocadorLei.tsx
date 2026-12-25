@@ -1,18 +1,39 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Loader2, LocateFixed, Pause, Play, Repeat, SkipBack, SkipForward, X } from "lucide-react";
-import { alternar, alternarEmendar, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, useAudioLei, voltar } from "./audioLei";
+import { alternar, alternarEmendar, alternarIdeias, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, useAudioLei, voltar } from "./audioLei";
 
 /** Espaço que o tocador ocupa no rodapé (a barra de grifar sobe isto quando os dois aparecem). */
 export const ALTURA_TOCADOR = 92;
 
 const relogio = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+/** Chave de ligar e desligar com o nome embaixo. */
+function Chave({ nome, ligada, oque, title, aoTocar }: { nome: string; ligada: boolean; oque: string; title: string; aoTocar: () => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={ligada}
+      onClick={aoTocar}
+      className="flex h-10 w-[52px] min-w-[44px] cursor-pointer flex-col items-center justify-center gap-[3px] rounded-xl transition-colors hover:bg-navy-700/60"
+      aria-label={oque}
+      title={title}
+    >
+      <span className={`relative h-4 w-7 rounded-full transition-colors ${ligada ? "bg-gold" : "bg-navy-600"}`} aria-hidden>
+        <span className={`absolute left-0.5 top-0.5 size-3 rounded-full transition-transform ${ligada ? "translate-x-3 bg-navy-950" : "bg-dim"}`} />
+      </span>
+      <span className={`text-[10px] font-semibold leading-none ${ligada ? "text-txt" : "text-mut"}`}>{nome}</span>
+    </button>
+  );
+}
+
 /** Tocador da lei em áudio, preso no rodapé do leitor. Tocar no nome do trecho leva a tela até ele. */
 export function TocadorLei({
   titulo,
   lei,
   rotulos,
+  temIdeias,
   seguindo,
   aoLocalizar,
   cheia,
@@ -20,21 +41,25 @@ export function TocadorLei({
   titulo: string;
   lei: string;
   rotulos: Map<number, string>;
+  /** o bloco tem caixas roxas para a voz ler */
+  temIdeias: boolean;
   /** a tela está acompanhando a voz */
   seguindo: boolean;
   aoLocalizar: () => void;
   cheia: boolean;
 }) {
-  const { tocando, carregando, erro, trecho, tempo, duracao, velocidade, repetir, emendar } = useAudioLei((e) => e);
+  const { tocando, carregando, erro, trecho, tempo, duracao, velocidade, repetir, emendar, ideias } = useAudioLei((e) => e);
   const rotulo = (trecho !== null && rotulos.get(trecho)) || titulo;
 
-  // ao marcar ou desmarcar "Próximo", diz por um instante o que vai acontecer
-  const [aviso, setAviso] = useState(false);
+  // ao mexer numa das chaves, diz por um instante o que vai acontecer
+  const [aviso, setAviso] = useState<"proximo" | "ideias" | null>(null);
   useEffect(() => {
     if (!aviso) return;
-    const t = window.setTimeout(() => setAviso(false), 2600);
+    const t = window.setTimeout(() => setAviso(null), 2600);
     return () => window.clearTimeout(t);
-  }, [aviso, emendar]);
+  }, [aviso, emendar, ideias]);
+  const oProximo = emendar ? "No fim, passa para o próximo bloco" : "No fim, para neste bloco";
+  const asIdeias = ideias ? "Lê a lei e as ideias das caixas roxas" : "Lê só a lei";
 
   // tela bloqueada e fone: mostra o trecho que está sendo lido
   useEffect(() => {
@@ -42,7 +67,8 @@ export function TocadorLei({
     navigator.mediaSession.metadata = new MediaMetadata({ title: rotulo, artist: titulo, album: lei });
   }, [rotulo, titulo, lei]);
 
-  const botao = "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-dim transition-colors hover:bg-navy-700/60 hover:text-txt";
+  // na tela estreita os botões encolhem um pouco para as duas chaves caberem
+  const botao = "flex h-10 w-10 min-w-8 cursor-pointer items-center justify-center rounded-xl text-dim transition-colors hover:bg-navy-700/60 hover:text-txt";
   return createPortal(
     <div
       className={`tocador-lei fixed inset-x-0 z-40 flex justify-center px-3 md:bottom-6 ${
@@ -55,7 +81,7 @@ export function TocadorLei({
             <p className="min-w-0 flex-1 truncate text-xs font-semibold text-red">O áudio não carregou. Toque em ▶ para tentar de novo.</p>
           ) : aviso ? (
             <p className="min-w-0 flex-1 truncate text-xs font-semibold text-gold" role="status">
-              {emendar ? "No fim, passa para o próximo bloco" : "No fim, para neste bloco"}
+              {aviso === "ideias" ? asIdeias : oProximo}
             </p>
           ) : (
             <button
@@ -82,7 +108,7 @@ export function TocadorLei({
           <button
             type="button"
             onClick={mudarVelocidade}
-            className="h-10 w-12 shrink-0 cursor-pointer rounded-xl text-sm font-bold tabular-nums text-dim transition-colors hover:bg-navy-700/60 hover:text-txt"
+            className="h-10 w-12 min-w-10 cursor-pointer rounded-xl text-sm font-bold tabular-nums text-dim transition-colors hover:bg-navy-700/60 hover:text-txt"
             aria-label={`Velocidade ${String(velocidade).replace(".", ",")}`}
           >
             {String(velocidade).replace(".", ",")}×
@@ -117,23 +143,28 @@ export function TocadorLei({
           >
             <Repeat className="size-5" />
           </button>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={emendar}
-            onClick={() => {
+          {temIdeias && (
+            <Chave
+              nome="Ideias"
+              ligada={ideias}
+              oque="Ler também as ideias das caixas roxas"
+              title={asIdeias}
+              aoTocar={() => {
+                alternarIdeias();
+                setAviso("ideias");
+              }}
+            />
+          )}
+          <Chave
+            nome="Próximo"
+            ligada={emendar}
+            oque="Passar sozinho para o próximo bloco"
+            title={oProximo}
+            aoTocar={() => {
               alternarEmendar();
-              setAviso(true);
+              setAviso("proximo");
             }}
-            className="flex h-10 w-[52px] shrink-0 cursor-pointer flex-col items-center justify-center gap-[3px] rounded-xl transition-colors hover:bg-navy-700/60"
-            aria-label="Passar sozinho para o próximo bloco"
-            title={emendar ? "No fim, passa para o próximo bloco" : "No fim, para neste bloco"}
-          >
-            <span className={`relative h-4 w-7 rounded-full transition-colors ${emendar ? "bg-gold" : "bg-navy-600"}`} aria-hidden>
-              <span className={`absolute left-0.5 top-0.5 size-3 rounded-full transition-transform ${emendar ? "translate-x-3 bg-navy-950" : "bg-dim"}`} />
-            </span>
-            <span className={`text-[10px] font-semibold leading-none ${emendar ? "text-txt" : "text-mut"}`}>Próximo</span>
-          </button>
+          />
           <button type="button" onClick={fecharAudio} className={botao} aria-label="Fechar o áudio">
             <X className="size-5" />
           </button>

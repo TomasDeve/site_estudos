@@ -78,3 +78,4 @@ if (ver) {
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
 }
 console.log(`${saida.filter((r) => !r.j).length} referências e ${saida.filter((r) => r.j).length} entendimentos em ${id}, ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB${ver ? " (só conferência)" : " gravadas"}`);
+if (!ver && saida.some((r) => r.j)) console.log(`Mudou o dono, a ideia ou a ordem de uma caixa? A voz lê a ideia: node tools/lei-seca/audio.mjs .claude/continuar/audios ${id}`);

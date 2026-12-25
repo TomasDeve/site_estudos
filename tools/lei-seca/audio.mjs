@@ -3,6 +3,7 @@
 //   --voz <nome> (padrão: a voz da matéria, em VOZ_DA_MATERIA; sem ela, Charon)   --so-gerar (não sobe)   --max 1500000 (trava de caracteres cobrados)
 // Cada trecho é uma gravação; a pasta guarda todas, então repetir não paga de novo. Precisa de
 // GOOGLE_TTS_KEY no .env.local. O que muda no texto é regravado só no trecho que mudou.
+// Bloco com caixas roxas ganha duas versões: só a lei, e a lei com as ideias (coluna ideias, chave "Ideias").
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -89,39 +90,56 @@ async function emParalelo(lista, n, f) {
 }
 
 const filtro = todos ? "" : `&id=in.(${pedidos.join(",")})`;
-const resp = await fetch(`${URL_SB}/rest/v1/lei_blocos?select=id,user_id,materia_id,titulo,artigos&order=ordem${filtro}`, { headers: cab });
+const resp = await fetch(`${URL_SB}/rest/v1/lei_blocos?select=id,user_id,materia_id,titulo,artigos,remissoes&order=ordem${filtro}`, { headers: cab });
 if (!resp.ok) throw new Error(`banco ${resp.status}`);
 const blocos = await resp.json();
-const prontos = soGerar ? new Map() : new Map((await (await fetch(`${URL_SB}/rest/v1/lei_audios?select=bloco_id,assinatura`, { headers: cab })).json()).map((a) => [a.bloco_id, a.assinatura]));
+const prontos = new Map((await (await fetch(`${URL_SB}/rest/v1/lei_audios?select=bloco_id,assinatura,ideias:ideias->>assinatura`, { headers: cab })).json()).map((a) => [a.bloco_id, a]));
 
-let feitos = 0;
-for (const b of blocos) {
-  const T = trechos(b);
-  voz = vozPedida || VOZ_DA_MATERIA[b.materia_id] || "Charon";
-  const assinatura = createHash("sha1").update(`v1|${voz}|${JSON.stringify(T)}`).digest("hex").slice(0, 12);
-  if (prontos.get(b.id) === assinatura) { feitos++; continue; }
+const assinar = (versao, T) => createHash("sha1").update(`${versao}|${voz}|${JSON.stringify(T)}`).digest("hex").slice(0, 12);
+
+/** Grava os trechos, emenda num arquivo só e sobe: { arquivo, duracao, marcas, assinatura }. */
+async function versao(b, T, assinatura, nome) {
   const sons = await emParalelo(T, 12, (x) => gravar(x.t));
   const pac = [], marcas = [];
   let preskip = 312;
   sons.forEach((partes, i) => {
-    // respiro entre os trechos; um pouco maior quando começa outro artigo
-    const pausa = i === 0 ? 5 : T[i].novo ? 32 : 11;
+    // respiro entre os trechos; maior quando começa outro artigo, e um pouco maior em volta das ideias
+    const pausa = i === 0 ? 5 : T[i].novo ? 32 : T[i].ideia || T[i - 1].ideia ? 17 : 11;
     for (let k = 0; k < pausa; k++) pac.push(SILENCIO);
     marcas.push([T[i].b, Math.round((pac.length - 2) * SEGUNDOS_POR_PACOTE * 100) / 100]);
     for (const p of partes) { pac.push(...p.pac); preskip = p.preskip; }
   });
   for (let k = 0; k < 25; k++) pac.push(SILENCIO);
   const m4a = montarM4a(pac, preskip), duracao = Math.round(pac.length * SEGUNDOS_POR_PACOTE * 100) / 100;
-  fs.writeFileSync(path.join(pasta, `${b.id}.m4a`), m4a);
-  fs.writeFileSync(path.join(pasta, `${b.id}.json`), JSON.stringify({ duracao, marcas, trechos: T }));
+  fs.writeFileSync(path.join(pasta, `${nome}.m4a`), m4a);
+  fs.writeFileSync(path.join(pasta, `${nome}.json`), JSON.stringify({ duracao, marcas, trechos: T }));
+  const arquivo = `${b.user_id}/${nome}-${assinatura}.m4a`;
   if (!soGerar) {
-    const arquivo = `${b.user_id}/${b.id}-${assinatura}.m4a`;
     const up = await fetch(`${URL_SB}/storage/v1/object/${BALDE}/${arquivo}`, { method: "POST", headers: { ...cab, "content-type": "audio/mp4", "cache-control": "max-age=31536000", "x-upsert": "true" }, body: m4a });
-    if (!up.ok) throw new Error(`envio ${b.id}: ${up.status} ${await up.text()}`);
-    const gr = await fetch(`${URL_SB}/rest/v1/lei_audios?on_conflict=bloco_id`, { method: "POST", headers: { ...cab, "content-type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify([{ bloco_id: b.id, user_id: b.user_id, voz, arquivo, duracao, marcas, assinatura, atualizado_em: new Date().toISOString() }]) });
+    if (!up.ok) throw new Error(`envio ${nome}: ${up.status} ${await up.text()}`);
+  }
+  console.log(`  ${nome} · ${T.length} trechos · ${(duracao / 60).toFixed(1)} min · ${(m4a.length / 1e6).toFixed(2)} MB · ${cobrados} caracteres cobrados`);
+  return { arquivo, duracao, marcas, assinatura };
+}
+
+let feitos = 0;
+for (const b of blocos) {
+  voz = vozPedida || VOZ_DA_MATERIA[b.materia_id] || "Charon";
+  const T = trechos(b), TI = trechos(b, true), temIdeias = TI.length > T.length;
+  const assLei = assinar("v1", T), assIdeias = temIdeias ? assinar("v1i", TI) : null;
+  const tinha = soGerar ? undefined : prontos.get(b.id);
+  const linha = {};
+  if (tinha?.assinatura !== assLei) Object.assign(linha, await versao(b, T, assLei, b.id), { voz });
+  if ((tinha?.ideias ?? null) !== assIdeias) linha.ideias = temIdeias ? await versao(b, TI, assIdeias, `${b.id}.ideias`) : null;
+  if (!soGerar && Object.keys(linha).length) {
+    linha.atualizado_em = new Date().toISOString();
+    const url = `${URL_SB}/rest/v1/lei_audios`, h = { ...cab, "content-type": "application/json", Prefer: "return=minimal" };
+    const gr = tinha
+      ? await fetch(`${url}?bloco_id=eq.${b.id}`, { method: "PATCH", headers: h, body: JSON.stringify(linha) })
+      : await fetch(url, { method: "POST", headers: h, body: JSON.stringify([{ bloco_id: b.id, user_id: b.user_id, ...linha }]) });
     if (!gr.ok) throw new Error(`tabela ${b.id}: ${gr.status} ${await gr.text()}`);
   }
   feitos++;
-  console.log(`${feitos}/${blocos.length} ${b.id} · ${T.length} trechos · ${(duracao / 60).toFixed(1)} min · ${(m4a.length / 1e6).toFixed(2)} MB · ${cobrados} caracteres cobrados`);
+  console.log(`${feitos}/${blocos.length} ${b.id}${Object.keys(linha).length ? "" : " · já estava pronto"}`);
 }
 console.log(`fim: ${feitos} blocos, ${cobrados} caracteres cobrados nesta rodada`);

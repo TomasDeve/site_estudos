@@ -1,15 +1,17 @@
 import { useSyncExternalStore } from "react";
-import { buscarFaixa, enderecoDoAudio, type FaixaLei } from "@/api/leiSeca";
+import { buscarFaixa, enderecoDoAudio, type FaixaLei, type VersaoAudio } from "@/api/leiSeca";
 
 /**
  * Lei em áudio: um tocador só para o site todo, fora do React, para continuar tocando quando a página
  * passa de um bloco para o outro. O arquivo de cada bloco vem com as marcas (em que segundo começa
- * cada trecho), e é por elas que se pula, volta e repete.
+ * cada trecho), e é por elas que se pula, volta e repete. Bloco com caixas roxas tem dois arquivos, só a
+ * lei e a lei com as ideias: a opção dele escolhe qual toca, e dá para trocar no meio.
  */
 
 export const VELOCIDADES = [1, 1.25, 1.5, 1.75, 2, 0.85];
 const CHAVE_VELOCIDADE = "lei.audio.velocidade";
 const CHAVE_EMENDAR = "lei.audio.emendar";
+const CHAVE_IDEIAS = "lei.audio.ideias";
 /** Já passou disto do trecho: "voltar" recomeça o trecho; antes disso, vai para o anterior. */
 const VOLTA_NO_MESMO = 1.5;
 
@@ -29,6 +31,8 @@ export interface EstadoAudio {
   repetir: [number, number] | null;
   /** acabou o bloco: passa sozinho para o próximo (senão, para nele) */
   emendar: boolean;
+  /** lê também a ideia de cada entendimento (as caixas roxas) */
+  ideias: boolean;
 }
 
 function lerVelocidade(): number {
@@ -40,18 +44,29 @@ function lerVelocidade(): number {
   }
 }
 
-function lerEmendar(): boolean {
+function lerOpcao(chave: string, padrao: boolean): boolean {
   try {
-    return localStorage.getItem(CHAVE_EMENDAR) !== "nao";
+    const v = localStorage.getItem(chave);
+    return v === null ? padrao : v === "sim";
   } catch {
-    return true;
+    return padrao;
+  }
+}
+
+function guardarOpcao(chave: string, v: boolean) {
+  try {
+    localStorage.setItem(chave, v ? "sim" : "nao");
+  } catch {
+    /* sem localStorage */
   }
 }
 
 const FECHADO = { blocoId: null, tocando: false, carregando: false, erro: false, i: 0, trecho: null, tempo: 0, duracao: 0, repetir: null };
-let estado: EstadoAudio = { ...FECHADO, velocidade: 1, emendar: true };
+let estado: EstadoAudio = { ...FECHADO, velocidade: 1, emendar: true, ideias: false };
 let som: HTMLAudioElement | null = null;
-let faixa: FaixaLei | null = null;
+/** o bloco aberto, e qual dos arquivos dele está no som */
+let bloco: FaixaLei | null = null;
+let faixa: VersaoAudio | null = null;
 let renovou = false;
 let volta = 0;
 let proximoDe: (blocoId: string) => string | null = () => null;
@@ -87,10 +102,10 @@ export function posicaoNoTempo(marcas: [number, number][], t: number): number {
 }
 
 function ouviu(de: number, ate: number) {
-  if (!faixa) return;
-  const s = ouvidos.get(faixa.blocoId) ?? new Set<number>();
+  if (!faixa || !bloco) return;
+  const s = ouvidos.get(bloco.blocoId) ?? new Set<number>();
   for (let k = de; k < ate; k++) s.add(faixa.marcas[k][0]);
-  ouvidos.set(faixa.blocoId, s);
+  ouvidos.set(bloco.blocoId, s);
 }
 export const trechosOuvidos = (blocoId: string) => ouvidos.get(blocoId) ?? new Set<number>();
 
@@ -165,18 +180,19 @@ function criarSom(): HTMLAudioElement {
 
 /** Fim do arquivo: repete, emenda no bloco seguinte da matéria ou para, conforme a opção dele. */
 function acabou() {
-  if (!faixa) return;
+  if (!faixa || !bloco) return;
   if (estado.repetir) return recomecar();
   ouviu(estado.i, faixa.marcas.length);
-  const prox = estado.emendar ? proximoDe(faixa.blocoId) : null;
+  const prox = estado.emendar ? proximoDe(bloco.blocoId) : null;
   if (prox) void tocarBloco(prox);
   else mudar({ tocando: false, tempo: faixa.duracao });
 }
 
 /** O endereço do arquivo vence em um dia: na primeira falha pede outro e continua de onde estava. */
 async function falhou() {
-  if (!som || !faixa || !som.getAttribute("src")) return;
+  if (!som || !faixa || !bloco || !som.getAttribute("src")) return;
   const f = faixa;
+  const { blocoId } = bloco;
   if (renovou) return mudar({ erro: true, tocando: false, carregando: false });
   renovou = true;
   mudar({ carregando: true });
@@ -186,12 +202,12 @@ async function falhou() {
     carregarNoSom(f, estado.tempo);
     await tocar();
   } catch {
-    faixas.delete(f.blocoId);
+    faixas.delete(blocoId);
     if (faixa === f) mudar({ erro: true, tocando: false, carregando: false });
   }
 }
 
-function carregarNoSom(f: FaixaLei, t: number) {
+function carregarNoSom(f: VersaoAudio, t: number) {
   som ??= criarSom();
   som.src = f.url;
   som.defaultPlaybackRate = estado.velocidade;
@@ -221,18 +237,20 @@ export function prepararAudio(blocoId: string): Promise<FaixaLei | null> {
 
 /** Toca um bloco a partir do trecho b (ou do começo); com `ate`, repete de b até ele. */
 export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
-  if (faixa?.blocoId !== blocoId || estado.blocoId !== blocoId) {
+  if (bloco?.blocoId !== blocoId || estado.blocoId !== blocoId) {
     som?.pause();
-    faixa = null;
+    bloco = faixa = null;
     mudar({ ...FECHADO, blocoId, carregando: true, trecho: null });
-    let f: FaixaLei | null = null;
+    let achado: FaixaLei | null = null;
     try {
-      f = await prepararAudio(blocoId);
+      achado = await prepararAudio(blocoId);
     } catch {
       /* sem internet */
     }
     if (estado.blocoId !== blocoId) return; // fechou ou trocou enquanto buscava
-    if (!f || !f.marcas.length) return mudar({ erro: true, carregando: false });
+    if (!achado?.lei.marcas.length) return mudar({ erro: true, carregando: false });
+    const f = versaoCerta(achado);
+    bloco = achado;
     faixa = f;
     renovou = false;
     const k = b === undefined ? 0 : posicaoDoTrecho(f.marcas, b);
@@ -247,6 +265,8 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
   mudar({ repetir: ate === undefined ? null : [ini, fim] });
   irPara(ini);
 }
+
+const versaoCerta = (b: FaixaLei) => (estado.ideias && b.ideias) || b.lei;
 
 function irPara(k: number) {
   if (!som || !faixa) return;
@@ -268,12 +288,12 @@ export function alternar() {
   if (estado.erro && estado.blocoId) {
     const { blocoId, trecho } = estado;
     faixas.delete(blocoId);
-    faixa = null;
+    bloco = faixa = null;
     return void tocarBloco(blocoId, trecho ?? undefined);
   }
   if (!som || !faixa) return;
   if (som.paused) {
-    if (som.ended) irPara(0);
+    if (som.ended || som.currentTime >= faixa.duracao - 0.3) irPara(0);
     else void tocar();
   } else som.pause();
 }
@@ -311,16 +331,41 @@ export function alternarRepeticao() {
 export function alternarEmendar() {
   const emendar = !estado.emendar;
   mudar({ emendar });
-  try {
-    localStorage.setItem(CHAVE_EMENDAR, emendar ? "sim" : "nao");
-  } catch {
-    /* sem localStorage */
+  guardarOpcao(CHAVE_EMENDAR, emendar);
+}
+
+/** Liga ou desliga a leitura das ideias, sem perder o ponto: troca de arquivo na mesma palavra. */
+export function alternarIdeias() {
+  const ideias = !estado.ideias;
+  mudar({ ideias });
+  guardarOpcao(CHAVE_IDEIAS, ideias);
+  if (!som || !faixa || !bloco) return;
+  const antes = faixa;
+  const nova = versaoCerta(bloco);
+  if (nova === antes) return;
+  clearTimeout(volta);
+  const tocava = !som.paused;
+  const b = antes.marcas[estado.i][0];
+  let k = posicaoDoTrecho(nova.marcas, b);
+  let t = nova.marcas[k][1] + Math.max(0, som.currentTime - antes.marcas[estado.i][1]);
+  if (nova.marcas[k][0] !== b) {
+    // estava lendo uma ideia, que não existe na outra versão: vai para o trecho de lei seguinte
+    if (k + 1 < nova.marcas.length) t = nova.marcas[++k][1];
+    else t = nova.duracao - 0.1;
   }
+  const rep = estado.repetir?.map((x) => antes.marcas[x][0]);
+  const repetir: [number, number] | null =
+    rep && nova.marcas.some(([x]) => x === rep[0]) ? [posicaoDoTrecho(nova.marcas, rep[0]), posicaoDoTrecho(nova.marcas, rep[1])] : null;
+  faixa = nova;
+  renovou = false;
+  mudar({ duracao: nova.duracao, i: k, trecho: nova.marcas[k][0], tempo: t, repetir });
+  carregarNoSom(nova, t);
+  if (tocava) void tocar();
 }
 
 export function fecharAudio() {
   clearTimeout(volta);
-  faixa = null;
+  bloco = faixa = null;
   if (som) {
     som.pause();
     som.removeAttribute("src");
@@ -336,4 +381,5 @@ export function definirProximo(f: (blocoId: string) => string | null) {
 }
 
 estado.velocidade = lerVelocidade();
-estado.emendar = lerEmendar();
+estado.emendar = lerOpcao(CHAVE_EMENDAR, true);
+estado.ideias = lerOpcao(CHAVE_IDEIAS, false);

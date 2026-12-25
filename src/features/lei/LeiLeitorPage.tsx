@@ -24,7 +24,7 @@ import type { LeiLeitura } from "@/types/db";
 import { alternar, audioAgora, definirProximo, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
 import { RemissaoLei } from "./RemissaoLei";
 import { ALTURA_TOCADOR, TocadorLei } from "./TocadorLei";
-import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, rotulosDosTrechos, siglaDaLei, type ArtigoLei, type Remissao } from "./textoLei";
+import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, rotulosDasIdeias, rotulosDosTrechos, siglaDaLei, trechoDaLei, type ArtigoLei, type Remissao } from "./textoLei";
 import { useTelaCheia } from "./useTelaCheia";
 
 /**
@@ -38,6 +38,8 @@ const FONTE_PADRAO = 16;
 const CHAVE_FONTE = "lei.fonte";
 /** Ritmo máximo de quem está lendo de verdade: mais rápido que isso é só rolagem. */
 const PALAVRAS_POR_SEGUNDO = 8;
+/** Onde a marca do áudio está na tela: um trecho da lei ou uma caixa roxa. */
+const naTela = (raiz: HTMLElement | null, b: number) => raiz?.querySelector<HTMLElement>(`[data-b="${b}"], [data-i="${b}"]`);
 /** Artigo ouvido até aqui conta como lido. */
 const PARTE_OUVIDA = 0.8;
 /** Sem tocar na tela por esse tempo, a leitura para de contar. */
@@ -324,7 +326,7 @@ function Leitor({
 
   const irAoTrecho = useCallback(
     (b: number) => {
-      const el = raizRef.current?.querySelector<HTMLElement>(`[data-b="${b}"]`);
+      const el = naTela(raizRef.current, b);
       if (!el) return;
       // no primeiro trecho do artigo, mostra também o título dele
       const alvo = el.closest(".artigo")?.querySelector("[data-b]") === el ? (el.closest(".artigo") as HTMLElement) : el;
@@ -419,10 +421,12 @@ function Leitor({
   }, [temAudio, bloco.id]);
 
   const rotulos = useMemo(() => rotulosDosTrechos(artigos), [artigos]);
+  const donos = useMemo(() => rotulosDasIdeias(remissoes), [remissoes]);
+  const nomes = useMemo(() => new Map([...rotulos, ...donos]), [rotulos, donos]);
 
   const levarAoTrecho = useCallback(
     (b: number, sempre: boolean) => {
-      const el = raizRef.current?.querySelector<HTMLElement>(`[data-b="${b}"]`);
+      const el = naTela(raizRef.current, b);
       if (!el) return;
       const secao = el.closest<HTMLElement>(".artigo");
       const alto = (secao?.querySelector("[data-b]") === el ? secao : el).getBoundingClientRect().top;
@@ -437,14 +441,14 @@ function Leitor({
   seguindoRef.current = seguindo;
 
   useEffect(() => {
-    const el = trecho === null ? null : raizRef.current?.querySelector<HTMLElement>(`[data-b="${trecho}"]`);
+    const el = trecho === null ? null : naTela(raizRef.current, trecho);
     if (!el) return;
     el.classList.add("falando");
     // rolou para outro lugar, mas a voz já chegou no que está na tela: volta a acompanhar
     const r = el.getBoundingClientRect();
-    const naTela = r.top >= linha() && r.bottom <= window.innerHeight - ALTURA_TOCADOR;
+    const aVista = r.top >= linha() && r.bottom <= window.innerHeight - ALTURA_TOCADOR;
     if (seguindoRef.current) levarAoTrecho(trecho!, false);
-    else if (naTela) setSeguindo(true);
+    else if (aVista) setSeguindo(true);
     return () => el.classList.remove("falando");
   }, [trecho, levarAoTrecho, linha]);
 
@@ -476,7 +480,8 @@ function Leitor({
   // ouvir também é ler: guarda onde está e dá como lido o artigo ouvido
   useEffect(() => {
     if (trecho === null || !abriuRef.current) return;
-    if (tocando && trecho !== estadoRef.current.posicao) guardar({ posicao: trecho });
+    const daLei = trechoDaLei(trecho);
+    if (tocando && daLei !== estadoRef.current.posicao) guardar({ posicao: daLei });
     const ouvidos = trechosOuvidos(bloco.id);
     const novos: string[] = [];
     artigos.forEach((a, i) => {
@@ -745,7 +750,8 @@ function Leitor({
         <TocadorLei
           titulo={bloco.titulo}
           lei={`${siglaDaLei(bloco.lei, bloco.lei_nome)} · ${bloco.faixa}`}
-          rotulos={rotulos}
+          rotulos={nomes}
+          temIdeias={donos.size > 0}
           seguindo={seguindo}
           aoLocalizar={() => {
             setSeguindo(true);

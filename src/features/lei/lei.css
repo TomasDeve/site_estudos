@@ -62,6 +62,7 @@
 /* trecho que a voz está lendo: só cor e sombra, para o texto não se mexer */
 .lei [data-b] { transition: background-color 0.2s, box-shadow 0.2s; }
 .lei .falando { border-radius: 4px; background: rgb(240 200 116 / 0.13); box-shadow: 0 0 0 0.3em rgb(240 200 116 / 0.13); }
+.lei .juris.falando { border-radius: 9px; background: rgb(240 200 116 / 0.13); box-shadow: none; color: #dce5f0; }
 
 /* (!) depois de uma referência a outro artigo. A área de toque é maior que o desenho */
 .lei .cola { white-space: nowrap; }

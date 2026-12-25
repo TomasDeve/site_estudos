@@ -4,10 +4,13 @@ import {
   duracao,
   htmlDoBloco,
   lidosDoBloco,
+  marcaDaIdeia,
   procurarArtigos,
+  rotulosDasIdeias,
   rotulosDosTrechos,
   rotuloArtigo,
   siglaDaLei,
+  trechoDaLei,
   type ArtigoLei,
   type Remissao,
 } from "./textoLei";
@@ -144,9 +147,30 @@ describe("referência a outro artigo", () => {
     const s711: Remissao = { b: 10_000, j: "STF Súmula 711", d: "Vale a lei <mais> grave.", t: "", s: "", r: "", l: [] };
     const h = htmlDoBloco(com, [s711, { ...s711, j: "STF Súmula 611" }, r(10_010, "§ 3º")]);
     expect(h).toContain(
-      '</b> vale.</p><button type="button" class="juris" data-nt data-r="0"><i aria-hidden="true">!</i><span><b>STF Súmula 711:</b> Vale a lei &lt;mais&gt; grave.</span></button>'
+      '</b> vale.</p><button type="button" class="juris" data-nt data-r="0" data-i="10005.01"><i aria-hidden="true">!</i><span><b>STF Súmula 711:</b> Vale a lei &lt;mais&gt; grave.</span></button>'
     );
     expect([...h.matchAll(/class="(juris|nota)" data-nt data-r="(\d)"/g)].map((m) => m[1] + m[2])).toEqual(["juris0", "juris1", "nota2"]);
     expect(h.replace(/<button.*?<\/button>/g, "").replace(/<span class="cola">(.*?)<\/span>/g, "$1")).toBe(htmlDoBloco(com).replace(/<button.*?<\/button>/g, ""));
+  });
+});
+
+describe("ideias dos entendimentos na voz", () => {
+  const caixa = (b: number, j: string): Remissao => ({ b, j, d: "a ideia", t: j, s: "s", r: "r", l: [] });
+  const remissoes = [caixa(10020, "STF Súmula 1"), caixa(10020, "STJ Tema 2"), { b: 10010, f: "multa", t: "t", s: "s", r: "r", l: [] }, caixa(10030, "Doutrina (x)")];
+
+  it("cada caixa tem uma marca própria, entre o trecho dela e o seguinte", () => {
+    expect([marcaDaIdeia(10020, 0), marcaDaIdeia(10020, 1), marcaDaIdeia(290340, 4)]).toEqual([10025.01, 10025.02, 290345.05]);
+    for (let n = 0; n < 9; n++) expect(marcaDaIdeia(10020, n)).toBeGreaterThan(10025);
+    expect(marcaDaIdeia(10020, 8)).toBeLessThan(10030);
+  });
+  it("a leitura guarda o trecho de lei, e não a caixa nem a observação errada", () => {
+    expect([10020, 10025, 10025.01, 290345.05].map(trechoDaLei)).toEqual([10020, 10025, 10020, 290340]);
+  });
+  it("o tocador mostra o dono, e a caixa na tela tem a mesma marca", () => {
+    const donos = rotulosDasIdeias(remissoes);
+    expect([...donos]).toEqual([[10025.01, "STF Súmula 1"], [10025.02, "STJ Tema 2"], [10035.01, "Doutrina (x)"]]);
+    const html = htmlDoBloco([furto], remissoes);
+    for (const b of donos.keys()) expect(html.split(`data-i="${b}"`)).toHaveLength(2);
+    expect(html.match(/data-i=/g)).toHaveLength(3);
   });
 });

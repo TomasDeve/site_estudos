@@ -945,6 +945,7 @@ export type Database = {
           atualizado_em: string
           bloco_id: string
           duracao: number
+          ideias: Json | null
           marcas: Json
           user_id: string
           voz: string
@@ -955,6 +956,7 @@ export type Database = {
           atualizado_em?: string
           bloco_id: string
           duracao?: number
+          ideias?: Json | null
           marcas?: Json
           user_id?: string
           voz?: string
@@ -965,6 +967,7 @@ export type Database = {
           atualizado_em?: string
           bloco_id?: string
           duracao?: number
+          ideias?: Json | null
           marcas?: Json
           user_id?: string
           voz?: string
