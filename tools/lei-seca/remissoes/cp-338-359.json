@@ -17,8 +17,7 @@
       ]
     },
     {
-      "b": 30010, "j": "Doutrina (339, 340 ou 341?)",
-      "d": "Acusou um inocente, inventou um crime ou acusou a si mesmo?",
+      "b": 30010, "j": "Doutrina (339, 340 ou 341?)", "d": "Acusou inocente, inventou crime ou se acusou?",
       "t": "Três jeitos de mentir para a polícia",
       "s": "Veja quem foi acusado",
       "r": "Procure na questão se a mentira **aponta uma pessoa** e quem é ela.",
@@ -43,8 +42,7 @@
       "a": "Consuma ao **terminar o depoimento**, mesmo que a mentira não mude o resultado."
     },
     {
-      "b": 80010, "j": "Doutrina (crime formal)",
-      "d": "Consuma com a ameaça, mesmo que a testemunha não mude nada.",
+      "b": 80010, "j": "Doutrina (crime formal)", "d": "Consuma com a ameaça, mesmo que não funcione.",
       "t": "Coação no curso do processo",
       "s": "Já vale no inquérito",
       "r": "Basta **ameaçar** quem participa do caso para tentar se beneficiar. Não precisa ter conseguido.",
@@ -87,8 +85,7 @@
       ]
     },
     {
-      "b": 130010, "j": "Doutrina (esconder a pessoa ou a coisa)",
-      "d": "Esconder o criminoso é pessoal. Guardar o que ele roubou é real.",
+      "b": 130010, "j": "Doutrina (pessoa ou coisa?)", "d": "Esconder o criminoso é pessoal; a coisa, real.",
       "t": "Favorecimento pessoal e real",
       "s": "Pessoa ou coisa?",
       "r": "Nos dois, alguém ajuda o criminoso **depois** do crime e **sem ter combinado antes**.",
@@ -131,8 +128,7 @@
       "a": "Quebrar a **parede** não é violência contra a pessoa."
     },
     {
-      "b": 210010, "j": "Doutrina (só gente da Justiça)",
-      "d": "Se promete influir em outro funcionário, é tráfico de influência.",
+      "b": 210010, "j": "Doutrina (só a Justiça)", "d": "Influir em outro servidor é tráfico de influência.",
       "t": "Exploração de prestígio ou tráfico de influência",
       "s": "Sobre quem ele diz mandar",
       "r": "Aqui a lista é **fechada**: juiz, jurado, promotor, funcionário da Justiça, perito, tradutor, intérprete ou testemunha.",

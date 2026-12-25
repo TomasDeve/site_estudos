@@ -2,8 +2,7 @@
   "comuns": {},
   "remissoes": [
     {
-      "b": 10010, "j": "Doutrina (quem pode cometer)",
-      "d": "Só responde quem tem poder para ordenar ou autorizar a despesa.",
+      "b": 10010, "j": "Doutrina (quem comete)", "d": "Só quem pode ordenar ou autorizar a despesa.",
       "t": "Crimes contra as finanças públicas",
       "s": "Crimes de quem manda no dinheiro",
       "r": "Os verbos são **ordenar** e **autorizar**. Então o autor é quem tem **poder de decidir**: prefeito, governador, secretário, ordenador de despesas.",
@@ -13,8 +12,7 @@
       "x": "O prefeito faz um empréstimo sem a Câmara aprovar: art. 359-A, mesmo que o dinheiro vá para uma creche."
     },
     {
-      "b": 30010, "j": "Doutrina (de maio a dezembro)",
-      "d": "Dois últimos quadrimestres são os oito meses finais do mandato.",
+      "b": 30010, "j": "Doutrina (maio a dezembro)", "d": "São os oito meses finais do mandato.",
       "t": "Os prazos do fim de mandato",
       "s": "Oito meses ou 180 dias",
       "r": "Quadrimestre é um período de **quatro meses**. Os dois últimos vão de **1º de maio a 31 de dezembro**.",

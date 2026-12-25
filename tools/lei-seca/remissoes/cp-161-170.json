@@ -44,8 +44,7 @@
       ]
     },
     {
-      "b": 80010, "j": "Doutrina (qual é o crime?)",
-      "d": "Aqui ele recebe a coisa de boa-fé e só depois resolve ficar com ela.",
+      "b": 80010, "j": "Doutrina (qual é o crime?)", "d": "Recebe de boa-fé e só depois resolve ficar.",
       "t": "Apropriação indébita, furto ou estelionato",
       "s": "Quando nasceu a má intenção?",
       "r": "Na apropriação, a coisa já estava com ele **de forma legítima**. A má intenção vem **depois**.",
@@ -95,8 +94,7 @@
       "l": [{ "n": "Código Penal, art. 168-A", "bloco": "cp-161-170", "art": "168-A", "itens": ["§ 5º"] }]
     },
     {
-      "b": 100060, "j": "Doutrina (perdida ou esquecida?)",
-      "d": "Coisa perdida: este crime. Coisa só esquecida: é furto.",
+      "b": 100060, "j": "Doutrina (perdida ou esquecida?)", "d": "Perdida é este crime. Esquecida é furto.",
       "t": "Coisa perdida, esquecida ou abandonada",
       "s": "Achado não é roubado?",
       "r": "Quem acha coisa **perdida** tem **15 dias** para devolver ou entregar à autoridade. O crime só acontece **depois** desse prazo.",

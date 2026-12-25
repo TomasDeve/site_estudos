@@ -106,8 +106,7 @@
       ]
     },
     {
-      "b": 10120, "j": "Doutrina (a multa também não passa)",
-      "d": "Herdeiro paga o prejuízo, nunca a multa criminal.",
+      "b": 10120, "j": "Doutrina (a multa também não passa)", "d": "Herdeiro paga o dano, nunca a multa.",
       "t": "O que passa para os herdeiros",
       "s": "Pena não, dívida sim",
       "r": "A **pena** morre com o condenado, e a **multa é pena**. O que passa é só a obrigação de **reparar o dano**, até o valor da herança.",
@@ -154,8 +153,7 @@
       ]
     },
     {
-      "b": 10260, "j": "STF Súmula Vinculante 11",
-      "d": "Algema só com resistência, risco de fuga ou perigo, e por escrito.",
+      "b": 10260, "j": "STF Súmula Vinculante 11", "d": "Algema: resistência, fuga ou perigo, e por escrito.",
       "t": "Súmula Vinculante 11 do STF",
       "s": "Uso de algemas",
       "r": "Algemar é a **exceção**. Guarde **RFP**: resistência, fuga e perigo, sempre com **justificativa por escrito**.",
@@ -180,8 +178,7 @@
       ]
     },
     {
-      "b": 10320, "j": "STF Súmula Vinculante 5",
-      "d": "No processo disciplinar do servidor, advogado não é obrigatório.",
+      "b": 10320, "j": "STF Súmula Vinculante 5", "d": "No PAD do servidor, advogado não é obrigatório.",
       "t": "Súmula Vinculante 5 do STF",
       "s": "PAD sem advogado",
       "r": "O servidor pode **se defender sozinho** no processo administrativo disciplinar. O processo continua válido.",

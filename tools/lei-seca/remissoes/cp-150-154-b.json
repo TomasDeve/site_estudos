@@ -85,8 +85,7 @@
       ]
     },
     {
-      "b": 20060, "j": "Doutrina (grampo telefônico)",
-      "d": "Grampear telefone sem ordem do juiz é crime de outra lei, com pena maior.",
+      "b": 20060, "j": "Doutrina (grampo)", "d": "Sem ordem do juiz, é crime da Lei 9.296, com pena maior.",
       "t": "Interceptação telefônica ilegal",
       "s": "Vale a Lei 9.296/1996",
       "r": "Para o **grampo** feito hoje, usa-se a lei própria, que é mais nova e mais grave. Este inciso ficou para casos menores, como **divulgar** a conversa que ouviu.",
@@ -120,8 +119,7 @@
       "l": [{ "n": "Código Penal, art. 151", "bloco": "cp-150-154-b", "art": "151", "itens": ["§ 3º"] }]
     },
     {
-      "b": 50010, "j": "Doutrina (art. 154 ou 325?)",
-      "d": "Segredo do cliente é o 154. Segredo do cargo público é o 325.",
+      "b": 50010, "j": "Doutrina (154 ou 325?)", "d": "Segredo do cliente é o 154. Segredo do cargo é o 325.",
       "t": "Segredo profissional ou sigilo funcional",
       "s": "De onde veio o segredo",
       "r": "Nos dois, a pessoa conta o que devia guardar. Muda **como ela ficou sabendo**.",
@@ -148,8 +146,7 @@
       ]
     },
     {
-      "b": 60010, "j": "Doutrina (não precisa quebrar senha)",
-      "d": "Desde 2021, há crime mesmo se o aparelho estava sem senha.",
+      "b": 60010, "j": "Doutrina (aparelho sem senha)", "d": "Desde 2021, não precisa quebrar a senha.",
       "t": "Invasão de dispositivo informático",
       "s": "O que a lei não exige mais",
       "r": "Antes, só era crime se o invasor **quebrasse uma proteção**. A Lei 14.155/2021 tirou essa exigência.",
@@ -161,8 +158,7 @@
       "a": "Se invadiu a conta do banco e **tirou dinheiro**, é furto mediante fraude eletrônica (art. 155, § 4º-B)."
     },
     {
-      "b": 60010, "j": "STF Tema 977",
-      "d": "A polícia pode apreender o celular, mas só abre com ordem do juiz ou consentimento.",
+      "b": 60010, "j": "STF Tema 977", "d": "Pode apreender o celular, mas não abrir sem juiz ou consentimento.",
       "t": "Tema 977 do STF",
       "s": "Apreender não é acessar",
       "r": "Guardar o aparelho no flagrante **pode**. Ler as conversas depende do **sim livre** do dono ou de **decisão judicial**.",

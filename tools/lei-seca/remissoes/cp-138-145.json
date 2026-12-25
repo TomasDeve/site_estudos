@@ -2,8 +2,7 @@
   "comuns": {},
   "remissoes": [
     {
-      "b": 10010, "j": "Doutrina (qual é o crime?)",
-      "d": "Calúnia: crime falso. Difamação: fato feio. Injúria: xingamento.",
+      "b": 10010, "j": "Doutrina", "d": "Calúnia é crime falso. Difamação, fato feio. Injúria, xingamento.",
       "t": "Calúnia, difamação e injúria",
       "s": "Como separar as três",
       "r": "Pergunte: ele contou um **fato** ou só **xingou**? Se contou um fato, esse fato é **crime**?",
@@ -26,8 +25,7 @@
       "l": [{ "n": "Código Penal, art. 141", "bloco": "cp-138-145", "art": "141", "itens": ["I"] }]
     },
     {
-      "b": 20030, "j": "Doutrina (provar que é verdade)",
-      "d": "Na calúnia, a regra é poder. Na difamação, é exceção. Na injúria, nunca.",
+      "b": 20030, "j": "Doutrina (provar a verdade)", "d": "Calúnia: pode. Difamação: exceção. Injúria: nunca.",
       "t": "Exceção da verdade",
       "s": "Quando dá para provar que era verdade",
       "r": "É a chance de quem ofendeu mostrar que **falou a verdade**. Cada crime tem uma regra.",
@@ -52,8 +50,7 @@
       "x": "Espalha que o restaurante serve carne estragada: difamação contra a **empresa**."
     },
     {
-      "b": 30010, "j": "Doutrina (injúria ou desacato?)",
-      "d": "Xingar o policial na frente dele, por causa do serviço, é desacato.",
+      "b": 30010, "j": "Doutrina (ou desacato?)", "d": "Xingar policial presente, por causa da função, é desacato.",
       "t": "Injúria ou desacato",
       "s": "Ofensa contra funcionário público",
       "r": "Os dois podem usar as **mesmas palavras**. O que muda é se o funcionário **estava presente** e se a ofensa foi por causa da **função**.",
@@ -164,8 +161,7 @@
       "l": [{ "n": "Código Penal, art. 140", "bloco": "cp-138-145", "art": "140", "itens": ["§ 3º"] }]
     },
     {
-      "b": 80010, "j": "STF Súmula 714",
-      "d": "O servidor ofendido escolhe: dá queixa ou representa ao Ministério Público.",
+      "b": 80010, "j": "STF Súmula 714", "d": "O servidor ofendido escolhe entre queixa e representação.",
       "t": "Súmula 714 do STF",
       "s": "Dois caminhos para o servidor",
       "r": "Se a ofensa foi por causa da **função**, o servidor pode agir de **duas formas**. Ele escolhe uma.",

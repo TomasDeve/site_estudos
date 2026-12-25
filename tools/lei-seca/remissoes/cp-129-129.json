@@ -144,8 +144,7 @@
       "l": [{ "n": "Código Penal, art. 121-A", "bloco": "cp-121-128", "art": "121-A", "itens": ["§ 1º"] }]
     },
     {
-      "b": 10040, "j": "Doutrina (ocupações habituais)",
-      "d": "Não é só trabalho: vale para criança, estudante e aposentado.",
+      "b": 10040, "j": "Doutrina (ocupações habituais)", "d": "Vale para criança, estudante e aposentado.",
       "t": "Ocupações habituais",
       "s": "O que conta como ocupação",
       "r": "É **qualquer atividade normal do dia a dia**, como estudar, brincar ou tomar banho sozinho. Não precisa dar dinheiro.",
@@ -205,8 +204,7 @@
       ]
     },
     {
-      "b": 10180, "j": "Doutrina (crime preterdoloso)",
-      "d": "Quis ferir e a morte veio por culpa. Se quis matar, é homicídio.",
+      "b": 10180, "j": "Doutrina (crime preterdoloso)", "d": "Quis só ferir, e a morte veio por culpa.",
       "t": "Crime preterdoloso",
       "s": "Dolo na lesão, culpa na morte",
       "r": "A pessoa quis **ferir**, foi além do que queria e a vítima **morreu**. Para responder pela morte, ela tinha de ser pelo menos **previsível**.",
@@ -239,8 +237,7 @@
       ]
     },
     {
-      "b": 10480, "j": "STJ Súmula 542",
-      "d": "Na violência doméstica contra a mulher, a ação não depende da vontade dela.",
+      "b": 10480, "j": "STJ Súmula 542", "d": "Na lesão doméstica contra mulher, a ação é incondicionada.",
       "t": "Súmula 542 do STJ",
       "s": "Ação pública incondicionada",
       "r": "A polícia investiga e o Ministério Público denuncia **mesmo que a mulher não queira**. Vale até para lesão **leve**.",

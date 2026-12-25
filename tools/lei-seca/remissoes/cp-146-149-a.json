@@ -2,8 +2,7 @@
   "comuns": {},
   "remissoes": [
     {
-      "b": 10010, "j": "Doutrina (crime reserva)",
-      "d": "Só sobra este crime se a coação não servir a outro mais grave.",
+      "b": 10010, "j": "Doutrina (crime reserva)", "d": "Só vale se não houver outro crime mais grave.",
       "t": "Constrangimento ilegal",
       "s": "Olhe o que o agente queria",
       "r": "Obrigar alguém com violência ou ameaça é a **base de vários crimes**. O objetivo do agente mostra qual é o certo.",
@@ -16,8 +15,7 @@
       "a": "Se a pretensão é **legítima** (cobrar dívida de verdade à força), é exercício arbitrário das próprias razões (art. 345)."
     },
     {
-      "b": 30010, "j": "Doutrina (crime formal)",
-      "d": "Consuma quando a vítima fica sabendo, mesmo que não sinta medo.",
+      "b": 30010, "j": "Doutrina (crime formal)", "d": "Consuma ao chegar à vítima, mesmo que ela não tema.",
       "t": "Ameaça",
       "s": "O que precisa e o que não precisa",
       "r": "O mal prometido tem de ser **injusto e grave**, capaz de intimidar. Não importa se a vítima ficou com medo nem se ele ia mesmo cumprir.",
@@ -68,8 +66,7 @@
       "l": [{ "n": "Código Penal, art. 121-A", "bloco": "cp-121-128", "art": "121-A", "itens": ["§ 1º"] }]
     },
     {
-      "b": 50010, "j": "Doutrina (dano emocional ou lesão?)",
-      "d": "Se virar doença comprovada, passa a ser lesão corporal.",
+      "b": 50010, "j": "Doutrina (dano ou lesão?)", "d": "Se virar doença comprovada, é lesão corporal.",
       "t": "Violência psicológica ou lesão corporal",
       "s": "O tamanho do estrago decide",
       "r": "Aqui basta o **dano emocional**: tristeza, medo, perda da autoestima. Se a vítima desenvolve uma **doença**, comprovada por laudo, o crime é outro.",
@@ -85,8 +82,7 @@
       "x": "A facção manda recado ao comerciante: \"fecha a loja ou morre\". Pena de **1 a 3 anos**, bem maior que a da ameaça comum."
     },
     {
-      "b": 70010, "j": "Doutrina (crime permanente)",
-      "d": "Enquanto a vítima está presa, cabe flagrante a qualquer hora.",
+      "b": 70010, "j": "Doutrina (crime permanente)", "d": "Enquanto durar, cabe flagrante a qualquer hora.",
       "t": "Sequestro e cárcere privado",
       "s": "O crime não termina até a vítima ser solta",
       "r": "O crime **continua acontecendo** enquanto dura a prisão. Isso muda várias coisas para a polícia.",
@@ -127,8 +123,7 @@
       "l": [{ "n": "Código Penal, art. 149", "bloco": "cp-146-149-a", "art": "149", "itens": ["caput"] }]
     },
     {
-      "b": 90060, "j": "Doutrina (crime formal)",
-      "d": "Consuma ao recrutar ou transportar, mesmo sem a exploração acontecer.",
+      "b": 90060, "j": "Doutrina (crime formal)", "d": "Consuma ao recrutar, mesmo sem haver exploração.",
       "t": "Tráfico de pessoas",
       "s": "Três peças para montar o crime",
       "r": "Precisa de uma **ação**, de um **meio** e de uma **finalidade**. Não é preciso que a exploração chegue a acontecer.",

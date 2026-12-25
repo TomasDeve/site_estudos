@@ -29,8 +29,7 @@
       ]
     },
     {
-      "b": 10010, "j": "Doutrina (particular também responde)",
-      "d": "Quem ajuda, sabendo do cargo, responde por peculato.",
+      "b": 10010, "j": "Doutrina (particular)", "d": "Quem ajuda, sabendo do cargo, responde por peculato.",
       "t": "Particular no peculato",
       "s": "A condição de funcionário passa para o outro",
       "r": "Ser funcionário faz parte **do próprio crime** (elementar). Por isso, a condição **se comunica** a quem participa, se ele **souber**.",
@@ -44,8 +43,7 @@
       ]
     },
     {
-      "b": 10020, "j": "Doutrina (os tipos de peculato)",
-      "d": "Tinha a posse? Apropriação ou desvio. Não tinha? Peculato-furto.",
+      "b": 10020, "j": "Doutrina (os tipos)", "d": "Tinha a posse? Apropriação ou desvio. Não? Peculato-furto.",
       "t": "Quatro formas de peculato",
       "s": "A posse por causa do cargo decide",
       "r": "Veja primeiro se o bem **já estava com ele** por causa do cargo.",
@@ -71,8 +69,7 @@
       "l": [{ "n": "Código Penal, art. 312", "bloco": "cp-312-327", "art": "312", "itens": ["§ 2º"] }]
     },
     {
-      "b": 20010, "j": "Doutrina (o erro foi da vítima)",
-      "d": "A vítima errou sozinha. Se ele provocou o erro, é estelionato.",
+      "b": 20010, "j": "Doutrina (erro da vítima)", "d": "Se o servidor provocou o erro, é estelionato.",
       "t": "Peculato mediante erro de outrem",
       "s": "O \"peculato-estelionato\"",
       "r": "O funcionário recebe algo **por engano dos outros**, percebe e **fica calado** com o bem.",
@@ -83,8 +80,7 @@
       "a": "Se ele **exigiu** o valor por causa do cargo, é concussão."
     },
     {
-      "b": 30010, "j": "Doutrina (mexeu no dado ou no sistema?)",
-      "d": "O 313-A é sobre os dados. O 313-B é sobre o programa.",
+      "b": 30010, "j": "Doutrina (dado ou sistema?)", "d": "O 313-A é sobre dados. O 313-B, sobre o programa.",
       "t": "Arts. 313-A e 313-B",
       "s": "Dois crimes parecidos",
       "r": "Compare **quem** faz, **o que** foi mexido e **para quê**.",
@@ -111,8 +107,7 @@
       ]
     },
     {
-      "b": 80010, "j": "Doutrina (o verbo decide)",
-      "d": "Exigir é concussão. Pedir ou receber é corrupção passiva.",
+      "b": 80010, "j": "Doutrina (o verbo)", "d": "Exigir é concussão. Pedir ou receber é corrupção passiva.",
       "t": "Concussão, corrupção passiva e corrupção ativa",
       "s": "Olhe quem fala e como fala",
       "r": "Procure o **verbo** na questão e veja se quem age é o **funcionário** ou o **particular**. **Caiu na PC PE 2024.**",
@@ -151,8 +146,7 @@
       ]
     },
     {
-      "b": 100010, "j": "Doutrina (o motivo decide)",
-      "d": "Por sentimento próprio, é prevaricação. A pedido, é corrupção.",
+      "b": 100010, "j": "Doutrina (o motivo)", "d": "Interesse próprio: prevaricação. A pedido: corrupção.",
       "t": "Prevaricação, corrupção privilegiada e condescendência",
       "s": "O motivo separa os três",
       "r": "Em todos, o funcionário **não faz o que devia**, sem receber dinheiro. Descubra **por quê**.",
@@ -164,8 +158,7 @@
       "a": "**Preguiça ou esquecimento**, sem interesse pessoal, não é prevaricação: é falta administrativa."
     },
     {
-      "b": 110010, "j": "Doutrina (celular na cadeia)",
-      "d": "O agente que deixa entrar está aqui. Quem leva está no art. 349-A.",
+      "b": 110010, "j": "Doutrina (celular na cadeia)", "d": "Aqui, quem deixa entrar. Quem leva, no 349-A.",
       "t": "Arts. 319-A e 349-A",
       "s": "Dois lados do mesmo problema",
       "r": "Um pune a **omissão** de quem devia vigiar. O outro pune quem **leva** o aparelho.",
@@ -177,8 +170,7 @@
       "a": "Se o agente **recebeu dinheiro** para deixar entrar, é **corrupção passiva**."
     },
     {
-      "b": 130010, "j": "Doutrina (não é crime de advogado)",
-      "d": "Quem comete é o funcionário que defende interesse de particular.",
+      "b": 130010, "j": "Doutrina (não é de advogado)", "d": "É do servidor que defende interesse particular.",
       "t": "Advocacia administrativa",
       "s": "O nome engana",
       "r": "\"Advogar\" aqui é **usar o cargo** para defender o interesse de **outra pessoa** dentro da administração. Ele não precisa ser advogado.",
@@ -189,8 +181,7 @@
       "a": "Se ele **recebe** para isso, é corrupção passiva. Se for sobre **licitação ou contrato**, é o art. 337-G."
     },
     {
-      "b": 140010, "j": "Doutrina (violência do policial)",
-      "d": "Se couber tortura ou abuso de autoridade, vale a lei especial.",
+      "b": 140010, "j": "Doutrina (violência policial)", "d": "Se for tortura ou abuso, vale a lei especial.",
       "t": "Violência arbitrária",
       "s": "Qual lei usar",
       "r": "É a violência **sem motivo legal** durante o serviço. A pena da **lesão** é somada. Antes de marcar este artigo, veja se há lei própria.",

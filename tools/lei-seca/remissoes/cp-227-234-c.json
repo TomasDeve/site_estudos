@@ -2,8 +2,7 @@
   "comuns": {},
   "remissoes": [
     {
-      "b": 20010, "j": "Doutrina (quem se prostitui não comete crime)",
-      "d": "A lei pune quem explora, não quem se prostitui.",
+      "b": 20010, "j": "Doutrina (quem é punido)", "d": "Quem explora responde. Quem se prostitui, não.",
       "t": "Prostituição e exploração sexual",
       "s": "Quem é punido",
       "r": "Vender o próprio corpo **não é crime**, sendo adulto. Crime é **levar, facilitar, impedir de sair** ou **lucrar** com isso.",
@@ -42,14 +41,13 @@
       ]
     },
     {
-      "b": 60010, "j": "Doutrina (ato obsceno ou importunação?)",
-      "d": "Sem vítima certa é ato obsceno. Contra alguém, é importunação.",
+      "b": 60010, "j": "Doutrina (contra quem?)", "d": "Aqui, sem vítima certa. Contra alguém, é o 215-A.",
       "t": "Ato obsceno",
       "s": "Contra quem foi?",
       "r": "O ato obsceno ofende **quem estiver por perto**. A importunação é dirigida a **uma pessoa**, para satisfazer o desejo dele.",
       "c": [
         {"t":"Ato obsceno","e":"art. 233","i":["Ex.: casal faz sexo no carro, na rua movimentada","3 meses a 1 ano, ou multa"]},
-        {"t":"Importunação sexual","e":"art. 215-A","i":["Ex.: se masturba **olhando para** a passageira ao lado","1 a 5 anos"]}
+        {"t":"Importunação sexual","e":"art. 215-A","i":["Ex.: se masturba olhando para a passageira ao lado","1 a 5 anos"]}
       ],
       "a": "Precisa ser lugar **público** ou que o público possa ver. E não precisa que alguém tenha se sentido ofendido."
     },

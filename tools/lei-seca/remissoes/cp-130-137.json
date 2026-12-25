@@ -18,8 +18,7 @@
       ]
     },
     {
-      "b": 20010, "j": "Doutrina (crime formal)",
-      "d": "Basta o ato que pode contagiar, mesmo que ninguém pegue a doença.",
+      "b": 20010, "j": "Doutrina (crime formal)", "d": "Basta o ato que pode contagiar, sem ninguém adoecer.",
       "t": "Perigo de contágio de moléstia grave",
       "s": "Diferença entre os arts. 130 e 131",
       "r": "Os dois são crimes de **perigo**: não esperam a vítima adoecer. O que muda é o **meio** e a **intenção**.",
@@ -30,8 +29,7 @@
       "x": "Com tuberculose, tosse de propósito no rosto do vizinho para contaminá-lo: art. 131, mesmo que ele não adoeça."
     },
     {
-      "b": 30010, "j": "Doutrina (pessoa certa em perigo)",
-      "d": "O perigo tem de ser real e contra pessoas determinadas.",
+      "b": 30010, "j": "Doutrina (perigo concreto)", "d": "O perigo tem de ser real e contra pessoa certa.",
       "t": "Perigo para a vida ou saúde de outrem",
       "s": "Crime que só vale se não houver outro mais grave",
       "r": "O agente quer **expor ao perigo**, não ferir. E é um crime **reserva**: se o fato se encaixa em outro mais grave, vale o outro.",
@@ -55,8 +53,7 @@
       "a": "Se abandonou **para que morresse**, é homicídio, tentado ou consumado."
     },
     {
-      "b": 60010, "j": "Doutrina (dever de agir)",
-      "d": "O policial em serviço que se omite pode responder pelo resultado.",
+      "b": 60010, "j": "Doutrina (dever de agir)", "d": "O policial que se omite pode responder pelo resultado.",
       "t": "Omissão de socorro e dever de agir",
       "s": "Quem tem obrigação responde por mais",
       "r": "O art. 135 é para **qualquer pessoa** que podia ajudar e não ajudou. Quem tem o **dever** de impedir o resultado responde pelo próprio resultado.",

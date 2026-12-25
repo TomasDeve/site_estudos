@@ -2,8 +2,7 @@
   "comuns": {},
   "remissoes": [
     {
-      "b": 10010, "j": "Doutrina (receptar ou ajudar?)",
-      "d": "Quer lucrar: receptação. Só ajuda o ladrão: favorecimento real.",
+      "b": 10010, "j": "Doutrina (qual é o crime?)", "d": "Quer lucrar: receptação. Só ajudar: favorecimento.",
       "t": "Receptação ou favorecimento real",
       "s": "Quem ganha com isso?",
       "r": "Nos dois, a pessoa guarda a coisa **depois** do crime. Muda para **quem** é a vantagem.",

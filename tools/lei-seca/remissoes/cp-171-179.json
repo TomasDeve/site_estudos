@@ -31,8 +31,7 @@
       ]
     },
     {
-      "b": 10010, "j": "Doutrina (vítima também esperta)",
-      "d": "O golpe é crime mesmo que a vítima quisesse levar vantagem.",
+      "b": 10010, "j": "Doutrina (vítima esperta)", "d": "É crime mesmo que a vítima quisesse lucrar.",
       "t": "Torpeza bilateral",
       "s": "A má-fé da vítima não salva o golpista",
       "r": "A lei pune quem **engana**. Não importa se a vítima caiu por **ganância**.",
@@ -46,8 +45,7 @@
       "a": "Aqui a lei fala em pequeno **prejuízo**. No furto, fala em pequeno **valor da coisa**."
     },
     {
-      "b": 10150, "j": "STF Súmula 554",
-      "d": "Pagou o cheque antes do recebimento da denúncia: não há ação penal.",
+      "b": 10150, "j": "STF Súmula 554", "d": "Quem paga antes de a denúncia ser recebida não é processado.",
       "t": "Súmula 554 do STF",
       "s": "Até quando pagar resolve",
       "r": "A súmula diz que pagar **depois** do recebimento da denúncia não para o processo. Daí se conclui: pagar **antes** impede a ação.",
@@ -75,8 +73,7 @@
       ]
     },
     {
-      "b": 10190, "j": "Doutrina (golpe ou furto pela internet?)",
-      "d": "A vítima passou os dados ou o dinheiro: é este crime.",
+      "b": 10190, "j": "Doutrina (golpe ou furto?)", "d": "Se a vítima passou a senha ou o Pix, é este crime.",
       "t": "Fraude eletrônica ou furto eletrônico",
       "s": "A vítima participou?",
       "r": "Nos dois há celular ou computador. A diferença é se a vítima **colaborou enganada** ou se o dinheiro **sumiu** sem ela saber.",

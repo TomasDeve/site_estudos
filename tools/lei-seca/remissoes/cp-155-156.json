@@ -120,8 +120,7 @@
       ]
     },
     {
-      "b": 10080, "j": "Doutrina (furto ou estelionato?)",
-      "d": "No furto, a fraude distrai a vítima. No estelionato, a vítima entrega.",
+      "b": 10080, "j": "Doutrina (a fraude)", "d": "No furto, ele pega. No estelionato, a vítima entrega.",
       "t": "Furto mediante fraude ou estelionato",
       "s": "Quem tira a coisa?",
       "r": "Pergunte: a vítima **entregou** porque foi enganada, ou o ladrão **pegou** enquanto ela estava distraída?",
@@ -132,8 +131,7 @@
       "a": "No mesmo inciso: **escalada** é entrar por via anormal (pular muro, cavar túnel) e **destreza** é a habilidade do batedor de carteira que a vítima **não percebe**."
     },
     {
-      "b": 10090, "j": "Doutrina (o que é chave falsa)",
-      "d": "Grampo e mixa contam como chave falsa. Ligação direta, não.",
+      "b": 10090, "j": "Doutrina (chave falsa)", "d": "Grampo e mixa contam. Ligação direta, não.",
       "t": "Chave falsa",
       "s": "Qualquer coisa que abre sem ser a chave certa",
       "r": "É todo instrumento que faz a fechadura funcionar **sem estragar**, tenha ou não forma de chave.",

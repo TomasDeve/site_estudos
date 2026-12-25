@@ -14,8 +14,7 @@
       ]
     },
     {
-      "b": 10010, "j": "STJ (crime único)",
-      "d": "Vários atos na mesma ocasião, com a mesma vítima, são um só estupro.",
+      "b": 10010, "j": "STJ (crime único)", "d": "Vários atos, mesma vítima e ocasião: um só estupro.",
       "t": "Entendimento do STJ",
       "s": "Conjunção carnal e outros atos juntos",
       "r": "Desde 2009, tudo está no **mesmo artigo**. Se foi no **mesmo contexto** e com a **mesma vítima**, é um crime só. O juiz considera a gravidade ao fixar a pena.",
@@ -29,8 +28,7 @@
       ]
     },
     {
-      "b": 20010, "j": "Doutrina (a vítima é enganada)",
-      "d": "Aqui não há violência: a vítima aceita porque foi enganada.",
+      "b": 20010, "j": "Doutrina (sem violência)", "d": "A vítima aceita porque foi enganada.",
       "t": "Violação sexual mediante fraude",
       "s": "Como separar do estupro",
       "r": "Veja **como** o agente venceu a vontade da vítima.",
@@ -42,14 +40,13 @@
       "a": "Se a vítima tem **menos de 14 anos**, é sempre estupro de vulnerável."
     },
     {
-      "b": 30010, "j": "Doutrina (importunação ou estupro?)",
-      "d": "Sem violência nem ameaça é importunação. Com elas, é estupro.",
+      "b": 30010, "j": "Doutrina (importunação sexual)", "d": "Com violência ou ameaça, vira estupro.",
       "t": "Importunação sexual",
       "s": "Crime reserva",
       "r": "Este artigo só vale **se não houver crime mais grave**. A própria pena avisa isso.",
       "c": [
         {"t":"Importunação","e":"art. 215-A","i":["Ex.: passa a mão na passageira do ônibus","Ex.: beijo roubado no meio da festa"]},
-        {"t":"Estupro","e":"art. 213","i":["Ex.: **segura à força** para passar a mão"]},
+        {"t":"Estupro","e":"art. 213","i":["Ex.: segura à força para passar a mão"]},
         {"t":"Ato obsceno","e":"art. 233","i":["Não é contra **pessoa certa**","Ex.: fica nu na praça"]}
       ],
       "a": "Com **menor de 14 anos**, não existe importunação: é **estupro de vulnerável** (STJ, Tema 1.121)."
@@ -70,8 +67,7 @@
       ]
     },
     {
-      "b": 50010, "j": "Doutrina (gravar ou divulgar?)",
-      "d": "Gravar sem autorização é este crime. Divulgar é outro, bem mais grave.",
+      "b": 50010, "j": "Doutrina (gravar ou divulgar?)", "d": "Gravar é este crime. Divulgar é o 218-C.",
       "t": "Gravar, divulgar ou guardar",
       "s": "Quem aparece na imagem e o que foi feito",
       "r": "Este artigo pune só quem **registra** adultos sem autorização. Se a imagem é de **menor de 18**, vale o ECA.",

@@ -28,8 +28,7 @@
       "a": "Violência **depois** que o ato acabou não é resistência."
     },
     {
-      "b": 20010, "j": "STF Súmula Vinculante 11",
-      "d": "Algema só com resistência, risco de fuga ou perigo, e por escrito.",
+      "b": 20010, "j": "STF Súmula Vinculante 11", "d": "Algema: resistência, fuga ou perigo, e por escrito.",
       "t": "Súmula Vinculante 11 do STF",
       "s": "Uso de algemas",
       "r": "Algemar é a **exceção**. Se um dos três motivos existir, o policial pode algemar, mas tem de **justificar por escrito**.",
@@ -74,8 +73,7 @@
       ]
     },
     {
-      "b": 50010, "j": "Doutrina (influir em quem?)",
-      "d": "Em juiz, promotor ou testemunha, é o art. 357. Nos outros, é este.",
+      "b": 50010, "j": "Doutrina (influir em quem?)", "d": "Juiz, promotor ou testemunha: é o art. 357.",
       "t": "Tráfico de influência ou exploração de prestígio",
       "s": "A venda da falsa amizade",
       "r": "Nos dois, ele **vende influência** que diz ter. Muda sobre **quem** ele promete influir.",
@@ -86,8 +84,7 @@
       "a": "Não precisa a influência ser **verdadeira**. Se o funcionário **estiver mesmo** no esquema, vira corrupção."
     },
     {
-      "b": 60010, "j": "Doutrina (quem só cede não comete)",
-      "d": "Pune quem oferece ou promete, não quem paga o que foi pedido.",
+      "b": 60010, "j": "Doutrina (quem só cede)", "d": "Pagar o que o servidor pediu não é este crime.",
       "t": "Corrupção ativa",
       "s": "De quem partiu a ideia?",
       "r": "Os verbos são só **oferecer** e **prometer**. Se a iniciativa foi do **funcionário** e o particular só pagou, ele não comete este crime.",

@@ -178,8 +178,7 @@
       ]
     },
     {
-      "b": 20010, "j": "STF Súmula 611",
-      "d": "Após a condenação definitiva, quem aplica a lei melhor é o juízo das execuções.",
+      "b": 20010, "j": "STF Súmula 611", "d": "Após a condenação final, o juiz da execução aplica a lei melhor.",
       "t": "Súmula 611 do STF",
       "s": "Quem aplica a lei melhor depois da condenação",
       "r": "A lei melhor vale **mesmo depois** da condenação definitiva. O que muda é **quem** aplica.",
@@ -239,8 +238,7 @@
       ]
     },
     {
-      "b": 60000, "j": "Doutrina (teoria da ubiquidade)",
-      "d": "Vale onde agiu e também onde deu, ou daria, o resultado.",
+      "b": 60000, "j": "Doutrina (ubiquidade)", "d": "Vale onde agiu e também onde deu, ou daria, o resultado.",
       "t": "Teoria da ubiquidade",
       "s": "Onde o crime aconteceu",
       "r": "Serve para o crime que **passa por mais de um país**. Basta um pedaço dele tocar o Brasil para valer a lei brasileira.",

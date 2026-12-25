@@ -29,8 +29,7 @@
       ]
     },
     {
-      "b": 10020, "j": "Doutrina (roubo impróprio)",
-      "d": "Primeiro pega a coisa; a violência vem depois, para fugir ou ficar com ela.",
+      "b": 10020, "j": "Doutrina (roubo impróprio)", "d": "Primeiro pega; a violência vem logo depois.",
       "t": "Roubo próprio e roubo impróprio",
       "s": "A ordem dos fatos decide",
       "r": "Começa como **furto** e vira roubo, porque ele usa violência ou ameaça **logo depois**.",
@@ -156,8 +155,7 @@
       "l": [{ "n": "Código Penal, art. 159", "bloco": "cp-157-160", "art": "159", "itens": [["par", "§ 2º", "Se do fato resulta lesão corporal de natureza grave:"], ["pena", "", "Pena - reclusão, de dezesseis a vinte e quatro anos."], ["par", "§ 3º", "Se resulta a morte:"], ["pena", "", "Pena - reclusão, de vinte e quatro a trinta anos."]] }]
     },
     {
-      "b": 20040, "j": "Doutrina (qual é o crime?)",
-      "d": "Se a vítima precisa colaborar, é extorsão. Se não precisa, é roubo.",
+      "b": 20040, "j": "Doutrina (roubo ou extorsão?)", "d": "Se a vítima precisa colaborar, é extorsão.",
       "t": "Roubo, extorsão, sequestro-relâmpago ou resgate",
       "s": "Quem faz a entrega?",
       "r": "Pergunte: ele conseguiria **sem a ajuda** da vítima? E, se prendeu a vítima, foi para **quem** pagar?",
@@ -170,8 +168,7 @@
       "x": "Entra no carro da vítima, leva a bolsa e ainda a obriga a sacar dinheiro: roubo **e** extorsão, os dois."
     },
     {
-      "b": 30010, "j": "Doutrina (formal e permanente)",
-      "d": "Consuma ao sequestrar, mesmo que ninguém pague o resgate.",
+      "b": 30010, "j": "Doutrina (formal e permanente)", "d": "Consuma ao sequestrar, mesmo sem resgate.",
       "t": "Extorsão mediante sequestro",
       "s": "Não depende do pagamento",
       "r": "O crime está completo quando a vítima é **levada** com a intenção de pedir resgate. E continua acontecendo **até ela ser solta**.",

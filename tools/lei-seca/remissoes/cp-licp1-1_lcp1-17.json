@@ -2,8 +2,7 @@
   "comuns": {},
   "remissoes": [
     {
-      "b": 10000, "j": "Doutrina (crime ou contravenção?)",
-      "d": "A diferença está na pena: reclusão e detenção só existem no crime.",
+      "b": 10000, "j": "Doutrina (crime ou contravenção?)", "d": "Reclusão e detenção só existem no crime.",
       "t": "Crime e contravenção lado a lado",
       "s": "O Brasil divide em dois",
       "r": "Os dois são **infração penal**. A contravenção é a versão **mais leve**, o \"crime anão\".",
@@ -25,8 +24,7 @@
       "l": [{ "n": "Código Penal, art. 12", "bloco": "cp-1-12", "art": "12", "itens": ["caput"] }]
     },
     {
-      "b": 80000, "j": "Doutrina (a combinação que falta)",
-      "d": "Contravenção antes e crime depois: não há reincidência.",
+      "b": 80000, "j": "Doutrina (atenção)", "d": "Contravenção antes e crime depois não gera reincidência.",
       "t": "Reincidência entre crime e contravenção",
       "s": "Leia junto com o art. 63 do Código Penal",
       "r": "Veja o que veio **primeiro**, já com condenação definitiva, e o que ele fez **depois**.",

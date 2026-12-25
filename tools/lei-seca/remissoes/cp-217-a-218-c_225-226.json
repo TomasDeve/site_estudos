@@ -59,8 +59,7 @@
       "a": "Se ele **desconfiou** da idade e continuou mesmo assim, há dolo eventual."
     },
     {
-      "b": 20010, "j": "Doutrina (quem responde pelo quê)",
-      "d": "Quem convence a criança está aqui. Quem pratica o ato, no 217-A.",
+      "b": 20010, "j": "Doutrina (intermediário)", "d": "Quem convence está aqui. Quem faz o ato, no 217-A.",
       "t": "Corrupção de menores do art. 218",
       "s": "Dois papéis diferentes",
       "r": "Aqui o agente é o **intermediário**: leva a criança a satisfazer o desejo de **outra pessoa**, sem contato sexual, como ficar olhando.",
@@ -72,8 +71,7 @@
       "a": "Não confunda com a corrupção de menores do **ECA** (art. 244-B), que é praticar **crime** junto com menor de 18."
     },
     {
-      "b": 40030, "j": "STJ EREsp 1.530.637",
-      "d": "O cliente responde mesmo que tenha combinado direto com o adolescente.",
+      "b": 40030, "j": "STJ EREsp 1.530.637", "d": "O cliente responde mesmo sem haver intermediário.",
       "t": "EREsp 1.530.637 do STJ",
       "s": "Não precisa de cafetão",
       "r": "Quem paga por sexo com adolescente de **14 a 17 anos** comete o crime, mesmo **sem intermediário** e mesmo que seja a primeira vez.",
@@ -106,8 +104,7 @@
       ]
     },
     {
-      "b": 70050, "j": "Doutrina (estupro coletivo)",
-      "d": "No estupro em grupo, vale este aumento, não o de um quarto.",
+      "b": 70050, "j": "Doutrina (estupro coletivo)", "d": "Vale este aumento, não o de um quarto.",
       "t": "Dois aumentos para duas ou mais pessoas",
       "s": "Incisos I e IV",
       "r": "Os dois falam de **duas ou mais pessoas**. O inciso IV foi feito para o **estupro** e é mais específico. O I ficou para os **outros** crimes.",

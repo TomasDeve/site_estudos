@@ -2,8 +2,7 @@
   "comuns": {},
   "remissoes": [
     {
-      "b": 10030, "j": "STJ HC 153.728",
-      "d": "O homicídio privilegiado e qualificado ao mesmo tempo não é hediondo.",
+      "b": 10030, "j": "STJ HC 153.728", "d": "O homicídio privilegiado-qualificado não é hediondo.",
       "t": "HC 153.728 do STJ",
       "s": "Homicídio privilegiado-qualificado",
       "r": "O privilégio é sempre do **motivo**. Por isso, ele só combina com qualificadora do **meio ou do modo** de matar, e o crime deixa de ser hediondo.",
@@ -45,8 +44,7 @@
       ]
     },
     {
-      "b": 10070, "j": "Doutrina (fútil ou torpe?)",
-      "d": "Fútil é motivo pequeno demais. Torpe é motivo que dá nojo.",
+      "b": 10070, "j": "Doutrina (fútil ou torpe?)", "d": "Fútil é motivo pequeno. Torpe é motivo que dá nojo.",
       "t": "Motivo fútil e motivo torpe",
       "s": "Como separar os dois",
       "r": "No **fútil**, o motivo é tão pequeno que não explica a morte. No **torpe**, o motivo é repugnante, vil.",
@@ -297,8 +295,7 @@
       ]
     },
     {
-      "b": 80010, "j": "Doutrina (um crime para cada um)",
-      "d": "A gestante responde pelo art. 124; quem faz o aborto, pelo 126.",
+      "b": 80010, "j": "Doutrina (um crime para cada)", "d": "Gestante: art. 124. Quem faz o aborto: art. 126.",
       "t": "Exceção à regra do mesmo crime",
       "s": "Dois crimes para o mesmo fato",
       "r": "A regra é todos responderem pelo **mesmo crime**. No aborto consentido, a lei separou: a pena de quem **faz** é maior que a de quem **consente**.",
@@ -337,8 +334,7 @@
       ]
     },
     {
-      "b": 100020, "j": "Doutrina (salvar a vida)",
-      "d": "Não depende da vontade da gestante nem de autorização do juiz.",
+      "b": 100020, "j": "Doutrina (salvar a vida)", "d": "Não depende da gestante nem de ordem do juiz.",
       "t": "Aborto necessário",
       "s": "O médico decide na hora",
       "r": "Se **não há outro meio** de salvar a gestante, o médico pode agir na hora, mesmo que ela esteja desacordada ou não concorde.",
@@ -349,8 +345,7 @@
       "a": "Risco para a **saúde** não basta: tem de ser risco de **morte**. Se não houver médico e outra pessoa agir para salvá-la, aplica-se o **estado de necessidade**."
     },
     {
-      "b": 100040, "j": "Doutrina (gravidez de estupro)",
-      "d": "Não precisa de condenação do estuprador nem de ordem do juiz.",
+      "b": 100040, "j": "Doutrina (estupro)", "d": "Não precisa de condenação do autor nem de ordem do juiz.",
       "t": "Aborto na gravidez de estupro",
       "s": "O que a lei exige",
       "r": "A lei pede só **três coisas**. Processo, condenação e autorização judicial **não estão** entre elas.",
