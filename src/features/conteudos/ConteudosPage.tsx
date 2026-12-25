@@ -108,7 +108,7 @@ export function ConteudosPage() {
           Escolha uma matéria para estudar sem distrações.
         </p>
         <div className="flex shrink-0 items-center gap-2">
-          {/* No celular, "Cadernos" e "Lei seca" não cabem nas abas nem no topo: o atalho fica aqui */}
+          {/* No celular, "Cadernos" não cabe nas abas nem no topo: o atalho fica aqui, ao lado do da Lei seca */}
           {pctCadernos !== null && (
             <Link
               to={`/concurso/${concurso.id}/cadernos`}

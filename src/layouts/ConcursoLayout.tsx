@@ -49,59 +49,49 @@ export function useConcursoAtual(): Concurso {
   return useOutletContext<Ctx>().concurso;
 }
 
-// `curto`: rótulo da aba do celular quando o nome inteiro não cabe na coluna.
-// `soComputador`: fica fora das abas do celular (oito colunas não cabem); lá se chega pela Impressão.
-// `fimNoCelular`: no celular vai para a última aba (no computador fica onde está na lista).
+// O menu do computador, na ordem. As abas do celular são só as de ABAS_CELULAR, logo abaixo.
 const NAV: {
   to: string;
   label: string;
-  curto?: string;
   icon: LucideIcon;
   end: boolean;
   novaAba?: boolean;
-  soComputador?: boolean;
-  fimNoCelular?: boolean;
 }[] = [
   { to: ".", label: "Painel", icon: LayoutDashboard, end: true },
   { to: "conteudos", label: "Conteúdos", icon: BookOpen, end: false },
   // cadernos impressos com a porcentagem ao lado; no celular o link fica no topo de Conteúdos
   // (o topo do celular já não tem espaço para mais um ícone)
-  { to: "cadernos", label: "Cadernos", icon: NotebookText, end: false, soComputador: true },
-  // textos de lei do edital para ler e grifar; no celular o link fica no topo de Conteúdos
-  { to: "lei-seca", label: "Lei seca", icon: Scale, end: false, soComputador: true },
+  { to: "cadernos", label: "Cadernos", icon: NotebookText, end: false },
+  // textos de lei do edital para ler e grifar
+  { to: "lei-seca", label: "Lei seca", icon: Scale, end: false },
   // modo misturado: todas as questões do site, em aba própria como o caderno
   { to: "/questoes", label: "Questões", icon: Shuffle, end: false, novaAba: true },
   // questões marcadas (a caixinha 🖨 do card): folha para imprimir + correção, em aba própria
   { to: "/impressao", label: "Impressão", icon: Printer, end: false, novaAba: true },
-  // provas separadas para resolver de uma vez e corrigir pelo número, em aba própria
-  { to: "/baterias", label: "Baterias", icon: ListChecks, end: false, novaAba: true, soComputador: true },
-  // simulados (a prova inteira), separados das baterias de uma matéria, em aba própria;
-  // no celular é a última aba, no lugar da Info
-  { to: "/simulados", label: "Simulados", icon: Flag, end: false, novaAba: true, fimNoCelular: true },
+  // provas separadas para resolver de uma vez e corrigir pelo número, em aba própria;
+  // no celular se chega pelo topo dos Simulados
+  { to: "/baterias", label: "Baterias", icon: ListChecks, end: false, novaAba: true },
+  // simulados (a prova inteira), separados das baterias de uma matéria, em aba própria
+  { to: "/simulados", label: "Simulados", icon: Flag, end: false, novaAba: true },
   // revisão ativa da semana (premissas sobre os erros e dúvidas dos cadernos), em aba própria;
   // no celular fica como ícone no topo
-  {
-    to: "/revisao-semanal",
-    label: "Revisão semanal",
-    icon: Repeat2,
-    end: false,
-    novaAba: true,
-    soComputador: true,
-  },
+  { to: "/revisao-semanal", label: "Revisão semanal", icon: Repeat2, end: false, novaAba: true },
   // o "Adicionar ao resumo" em quadradinhos: o que já foi e o que falta ir pro Anki, em aba própria
   { to: "/resumo", label: "Resumo", icon: LayoutGrid, end: false, novaAba: true },
   // treino de redação no padrão Cebraspe, um parágrafo por vez, em aba própria
   { to: "/redacao", label: "Redação", icon: PenLine, end: false, novaAba: true },
   // aulas para assistir no tempo livre, em aba própria; no celular fica como ícone no topo
-  { to: "/aulas", label: "Aulas", icon: MonitorPlay, end: false, novaAba: true, soComputador: true },
+  { to: "/aulas", label: "Aulas", icon: MonitorPlay, end: false, novaAba: true },
   // laboratório de lançamentos contábeis, em aba própria; no celular o atalho fica na matéria Contabilidade
   // (o topo do celular não tem mais espaço para ícone)
-  { to: "/contabilidade", label: "Contabilidade", icon: Calculator, end: false, novaAba: true, soComputador: true },
+  { to: "/contabilidade", label: "Contabilidade", icon: Calculator, end: false, novaAba: true },
   // horários do cubo que aperta o botão (via celular + MacroDroid), em aba própria; no celular fica no topo
-  { to: "/fingerbot", label: "Fingerbot", icon: Pointer, end: false, novaAba: true, soComputador: true },
-  // no celular saiu para dar lugar aos Simulados
-  { to: "informacoes", label: "Informações", curto: "Info", icon: Info, end: false, soComputador: true },
+  { to: "/fingerbot", label: "Fingerbot", icon: Pointer, end: false, novaAba: true },
+  { to: "informacoes", label: "Informações", icon: Info, end: false },
 ];
+
+// As abas de baixo do celular, na ordem. Impressão e Resumo ficam só no computador (pedido de 25/12/2026).
+const ABAS_CELULAR = [".", "conteudos", "/questoes", "lei-seca", "/redacao", "/simulados"];
 
 export function ConcursoLayout() {
   const { concursoId } = useParams();
@@ -223,28 +213,15 @@ export function ConcursoLayout() {
   // Abas do celular: uma coluna por item, ícone em cima e rótulo curto embaixo.
   const itemMobile =
     "relative flex min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap pb-2 pt-2 text-[10px] font-semibold leading-none tracking-tight transition-colors";
-  const navMobile = [
-    ...NAV.filter((n) => !n.soComputador && !n.fimNoCelular),
-    ...NAV.filter((n) => !n.soComputador && n.fimNoCelular),
-  ];
-  const abasMobile = navMobile.map(({ to, label, curto, icon: Icon, end, novaAba }) => {
+  const navMobile = ABAS_CELULAR.flatMap((to) => NAV.filter((n) => n.to === to));
+  const abasMobile = navMobile.map(({ to, label, icon: Icon, end, novaAba }) => {
     if (novaAba) {
-      const contagem = contagemDaAba[to];
       return (
         <a key={to} href={to} target="_blank" rel="noreferrer" className={`${itemMobile} text-dim`}>
-          <span className="relative px-3 py-1">
+          <span className="px-3 py-1">
             <Icon className="size-5" />
-            {/* O numerozinho (Impressão, Resumo), como no menu do computador */}
-            {contagem && (
-              <span
-                className="absolute -top-0.5 right-0 min-w-4 rounded-full bg-gold px-1 text-center text-[9px] font-bold leading-4 tabular-nums text-navy-950"
-                title={contagem.titulo}
-              >
-                {contagem.n > 99 ? "99+" : contagem.n}
-              </span>
-            )}
           </span>
-          {curto ?? label}
+          {label}
         </a>
       );
     }
@@ -265,7 +242,7 @@ export function ConcursoLayout() {
             >
               <Icon className="size-5" />
             </span>
-            {curto ?? label}
+            {label}
           </>
         )}
       </NavLink>
