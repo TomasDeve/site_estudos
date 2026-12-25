@@ -1,0 +1,193 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "STJ Tema 934",
+      "d": "O furto se consuma com a posse, mesmo que seja por um minuto.",
+      "t": "Tema 934 do STJ",
+      "s": "Quando o furto está consumado",
+      "r": "Basta a coisa **passar para a mão do ladrão**. Não precisa de posse tranquila, nem de ele sair da vista da vítima.",
+      "c": [
+        {"t":"Consumado","i":["Pegou a bolsa, correu e foi preso na esquina","Recuperaram tudo **logo depois**"]},
+        {"t":"Tentado","i":["Foi segurado **antes** de pegar a coisa"]}
+      ],
+      "x": "Tira o celular da mesa, corre 50 metros e é alcançado: furto **consumado**.",
+      "a": "O roubo segue a mesma ideia (Súmula 582 do STJ).",
+      "l": [
+        {"n":"STJ, Tema 934 (REsp 1.524.450), 3ª Seção, 2015 (resumo)","itens":[["txt","","O furto se consuma com a posse de fato da coisa, ainda que por breve tempo e seguida de perseguição ao agente. A posse mansa e pacífica ou desvigiada é dispensável."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "STJ Súmula 567",
+      "d": "Câmera e segurança na loja não tornam o furto impossível.",
+      "t": "Súmula 567 do STJ",
+      "s": "Furto em loja vigiada",
+      "r": "A vigilância **dificulta**, mas não impede. Quem é flagrado pela câmera responde por furto, tentado ou consumado.",
+      "x": "O segurança acompanha tudo pela câmera e o aborda na saída do mercado: **há crime**.",
+      "l": [
+        {"n":"Súmula 567 do STJ","itens":[["txt","","Sistema de vigilância realizado por monitoramento eletrônico ou por existência de segurança no interior de estabelecimento comercial, por si só, não torna impossível a configuração do crime de furto."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "STF HC 84.412",
+      "d": "Furto insignificante não é crime, mas precisa de quatro requisitos.",
+      "t": "HC 84.412 do STF",
+      "s": "Princípio da insignificância",
+      "r": "Se a lesão é **mínima**, o fato deixa de ser crime. O STF exige quatro pontos. Memorize: **MARI**.",
+      "c": [
+        {"t":"MARI","i":["**M**ínima ofensividade da conduta","**A**usência de perigo social da ação","**R**eduzido grau de reprovação","**I**nexpressiva lesão"]},
+        {"t":"Em regra, não cabe","i":["Quem furta sempre (habitual)","Furto **qualificado**","Roubo: nunca"]}
+      ],
+      "x": "Primário, furta dois pacotes de biscoito de R$ 9,80: pode ser insignificante.",
+      "a": "**Devolver** o bem na hora não basta (STJ, Tema 1.205). E valor pequeno não é insignificante: aí é o furto privilegiado do § 2º.",
+      "l": [
+        {"n":"STF, HC 84.412/SP, 2ª Turma, 2004 (resumo)","itens":[["txt","","A insignificância afasta a própria tipicidade do fato e exige mínima ofensividade, nenhuma periculosidade social, reduzidíssimo grau de reprovabilidade e inexpressividade da lesão."]]}
+      ]
+    },
+    {
+      "b": 10020, "j": "STJ Tema 1.144",
+      "d": "Vale para loja fechada, rua e casa vazia. Ninguém precisa estar dormindo.",
+      "t": "Tema 1.144 do STJ",
+      "s": "Furto no repouso noturno",
+      "r": "O que importa é ser **à noite**, no horário em que a região **descansa**. O lugar e o sono da vítima não importam. **Caiu na PC PE 2024.**",
+      "c": [
+        {"t":"Aumenta a pena","i":["Loja **fechada**","Casa **sem moradores**","Carro parado na **rua**"]},
+        {"t":"Não aumenta","i":["À noite, mas num lugar **em plena atividade**, como uma feira cheia"]}
+      ],
+      "x": "Às 3h, entra na padaria fechada e leva o caixa: aumento de **metade**.",
+      "l": [
+        {"n":"STJ, Tema 1.144, 3ª Seção, 2022 (resumo)","itens":[["txt","","No repouso noturno, são irrelevantes o fato de as vítimas estarem ou não dormindo e o local do crime: estabelecimento comercial, via pública, residência desabitada ou veículo."]]}
+      ]
+    },
+    {
+      "b": 10020, "j": "STJ Tema 1.087",
+      "d": "O aumento da noite não vale para o furto qualificado.",
+      "t": "Tema 1.087 do STJ",
+      "s": "Noite só aumenta o furto simples",
+      "r": "Se o furto já é **qualificado** (§ 4º), o juiz **não soma** o aumento do repouso noturno.",
+      "c": [
+        {"t":"Furto simples à noite","i":["Pena do caput **+ metade**"]},
+        {"t":"Furto qualificado à noite","i":["Só a pena do **§ 4º**: 2 a 8 anos"]}
+      ],
+      "x": "De madrugada, arromba a porta da loja: rompimento de obstáculo (§ 4º), **sem** o aumento da noite.",
+      "l": [
+        {"n":"STJ, Tema 1.087, 3ª Seção, 2022 (resumo)","itens":[["txt","","A causa de aumento do furto cometido durante o repouso noturno não incide na forma qualificada do § 4º."]]}
+      ]
+    },
+    {
+      "b": 10030, "j": "STJ Súmula 511",
+      "d": "O furto pode ser privilegiado e qualificado ao mesmo tempo.",
+      "t": "Súmula 511 do STJ",
+      "s": "Furto privilegiado-qualificado",
+      "r": "Dá para juntar se a qualificadora for **objetiva**, ou seja, sobre o **jeito** de furtar.",
+      "c": [
+        {"t":"Combina","e":"objetivas","i":["Arrombamento","Escalada","Chave falsa","Duas ou mais pessoas"]},
+        {"t":"Não combina","e":"subjetiva","i":["**Abuso de confiança**"]}
+      ],
+      "x": "Primário, pula o muro e leva um botijão de R$ 100: qualificado pela escalada **e** privilegiado.",
+      "l": [
+        {"n":"Súmula 511 do STJ","itens":[["txt","","É possível o reconhecimento do privilégio previsto no § 2º do art. 155 do CP nos casos de crime de furto qualificado, se estiverem presentes a primariedade do agente, o pequeno valor da coisa e a qualificadora for de ordem objetiva."]]}
+      ]
+    },
+    {
+      "b": 10040, "j": "STJ AREsp 1.418.119",
+      "d": "Fazer gato de luz é furto. Adulterar o medidor é estelionato.",
+      "t": "AREsp 1.418.119 do STJ",
+      "s": "Dois jeitos de não pagar a luz",
+      "r": "No **gato**, a energia é tirada sem a empresa saber. Na **adulteração**, a empresa entrega a energia, mas é enganada sobre a quantidade.",
+      "c": [
+        {"t":"Furto","i":["Puxa o fio **direto do poste**"]},
+        {"t":"Estelionato","i":["Tem contrato, mas **mexe no medidor** para marcar menos"]}
+      ],
+      "a": "Pagar a conta depois **não** apaga o crime de furto de energia: no máximo, diminui a pena.",
+      "l": [
+        {"n":"STJ, AREsp 1.418.119/DF, 5ª Turma, 2019 (resumo)","itens":[["txt","","Alterar o sistema de medição para que ele marque menos do que o consumo real configura estelionato. A ligação clandestina, o gato, configura furto."]]}
+      ]
+    },
+    {
+      "b": 10070, "j": "STJ EREsp 1.079.847",
+      "d": "Quebrar o vidro do carro para pegar o que está dentro qualifica.",
+      "t": "EREsp 1.079.847 do STJ",
+      "s": "O obstáculo pode ser o próprio carro",
+      "r": "O vidro **protege** o que está dentro. Se o ladrão o quebra para pegar um objeto, houve **rompimento de obstáculo**.",
+      "c": [
+        {"t":"Qualifica","i":["Quebrou o vidro para levar a **mochila** ou o **som**","Arrombou a porta ou o cadeado"]},
+        {"t":"Não qualifica","i":["Só **desligou** o alarme, sem estragar nada","Tirou as telhas inteiras (pode ser **escalada**)"]}
+      ],
+      "a": "Para essa qualificadora, a regra é ter **perícia**, porque o crime deixou vestígio.",
+      "l": [
+        {"n":"STJ, EREsp 1.079.847/SP, 3ª Seção, 2013 (resumo)","itens":[["txt","","Há a qualificadora do rompimento de obstáculo quando o agente quebra o vidro do veículo para furtar objetos do seu interior."]]}
+      ]
+    },
+    {
+      "b": 10080, "j": "Doutrina (furto ou estelionato?)",
+      "d": "No furto, a fraude distrai a vítima. No estelionato, a vítima entrega.",
+      "t": "Furto mediante fraude ou estelionato",
+      "s": "Quem tira a coisa?",
+      "r": "Pergunte: a vítima **entregou** porque foi enganada, ou o ladrão **pegou** enquanto ela estava distraída?",
+      "c": [
+        {"t":"Furto mediante fraude","e":"art. 155, § 4º, II","i":["O agente **pega**","Ex.: finge ser técnico da internet, entra na casa e leva o relógio","Ex.: pede para testar a moto e foge com ela"]},
+        {"t":"Estelionato","e":"art. 171","i":["A vítima **entrega**","Ex.: compra com comprovante de Pix falso e leva o produto"]}
+      ],
+      "a": "No mesmo inciso: **escalada** é entrar por via anormal (pular muro, cavar túnel) e **destreza** é a habilidade do batedor de carteira que a vítima **não percebe**."
+    },
+    {
+      "b": 10090, "j": "Doutrina (o que é chave falsa)",
+      "d": "Grampo e mixa contam como chave falsa. Ligação direta, não.",
+      "t": "Chave falsa",
+      "s": "Qualquer coisa que abre sem ser a chave certa",
+      "r": "É todo instrumento que faz a fechadura funcionar **sem estragar**, tenha ou não forma de chave.",
+      "c": [
+        {"t":"É chave falsa","i":["**Mixa**, grampo, arame","Cópia feita sem autorização"]},
+        {"t":"Não é","i":["**Ligação direta** no carro","A **chave verdadeira** esquecida na porta"]}
+      ],
+      "a": "Se a fechadura foi **quebrada**, a qualificadora é outra: rompimento de obstáculo."
+    },
+    {
+      "b": 10100, "j": "STJ Súmula 442",
+      "d": "Em dupla, vale a pena do furto qualificado, não o aumento do roubo.",
+      "t": "Súmula 442 do STJ",
+      "s": "Furto cometido por duas pessoas",
+      "r": "No furto, a dupla **qualifica**: 2 a 8 anos. No roubo, ela só **aumenta** a pena. A defesa pedia para trocar uma pela outra, e o STJ não deixou.",
+      "x": "Dois homens furtam uma bicicleta: furto **qualificado**, mesmo que só um tenha encostado nela.",
+      "a": "O **menor de idade** conta para formar a dupla. E o adulto ainda responde por **corrupção de menores** (ECA, art. 244-B), que não exige provar que o menor foi corrompido (Súmula 500 do STJ).",
+      "l": [
+        {"n":"Súmula 442 do STJ","itens":[["txt","","É inadmissível aplicar, no furto qualificado, pelo concurso de agentes, a majorante do roubo."]]}
+      ]
+    },
+    {
+      "b": 10140, "f": "§ 4º-B deste artigo",
+      "t": "§ 4º-B deste artigo", "s": "Furto mediante fraude eletrônica",
+      "r": "É tirar o dinheiro **sem a vítima perceber**, usando um aparelho ou programa: **4 a 10 anos**. Os dois incisos abaixo aumentam essa pena.",
+      "x": "Instala um vírus no celular da vítima e transfere o saldo dela.",
+      "a": "Se a própria vítima **passou** a senha ou fez o Pix porque foi enganada, é **estelionato** por fraude eletrônica (art. 171, § 2º-A).",
+      "l": [{ "n": "Código Penal, art. 155", "bloco": "cp-155-156", "art": "155", "itens": ["§ 4º-B"] }]
+    },
+    {
+      "b": 10240, "f": "§ 2º deste artigo", "usa": "privilegio",
+      "t": "§ 2º deste artigo",
+      "x": "Primário, furta alguns metros de fio de telefone que valem R$ 80: cabe o benefício, porque **este parágrafo permite**."
+    },
+    {
+      "b": 10250, "f": "art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil", "usa": "marco",
+      "x": "A facção furta caminhões para bloquear a entrada da comunidade: **4 a 10 anos**."
+    },
+    {
+      "b": 10270, "f": "§ 10 deste artigo",
+      "t": "§ 10 deste artigo", "s": "Furto de petróleo e combustível",
+      "r": "É o furto de **petróleo, gás ou combustível** tirado de onde é produzido, guardado ou transportado, como o **duto**: 4 a 10 anos. Aqui estão os aumentos de **1/3**.",
+      "x": "Dois homens furam o duto e enchem um caminhão: há concurso de pessoas e dano, então a pena sobe.",
+      "l": [{ "n": "Código Penal, art. 155", "bloco": "cp-155-156", "art": "155", "itens": ["§ 10"] }]
+    },
+    {
+      "b": 10320, "f": "§ 10 deste artigo",
+      "t": "§ 10 deste artigo", "s": "Quando o furto de combustível dá em desastre",
+      "r": "É o mesmo furto de combustível, mas com **consequência grave**. O aumento pula para **2/3**.",
+      "c": [
+        { "t": "§ 11", "e": "aumento de 1/3", "i": ["Olha o **jeito** de furtar: em dupla, com dano, com abuso de confiança, por funcionário público"] },
+        { "t": "§ 12", "e": "aumento de 2/3", "i": ["Olha o **resultado**: incêndio, poluição, falta de combustível, lesão grave, morte"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 155", "bloco": "cp-155-156", "art": "155", "itens": ["§ 10"] }]
+    }
+  ]
+}

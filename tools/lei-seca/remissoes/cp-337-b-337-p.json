@@ -1,0 +1,75 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 40010, "j": "STJ HC 669.347",
+      "d": "Erro na dispensa não basta: precisa querer prejudicar e causar prejuízo.",
+      "t": "AgRg no HC 669.347 do STJ",
+      "s": "Contratação direta ilegal",
+      "r": "Contratar sem licitação por **erro** ou má gestão é problema administrativo. Para o STJ, o crime exige **má-fé** e **prejuízo** real.",
+      "c": [
+        {"t":"O que precisa provar","i":["Vontade de **causar dano** aos cofres públicos","**Prejuízo** de verdade"]}
+      ],
+      "x": "O secretário dispensa a licitação para contratar a empresa do primo pelo dobro do preço: **há crime**.",
+      "a": "Isso vale para a **contratação direta** (337-E). Na fraude à competição (337-F), é diferente: **não** precisa de prejuízo.",
+      "l": [
+        {"n":"STJ, AgRg no HC 669.347/SP, 5ª Turma, 2021 (resumo)","itens":[["txt","","O crime do art. 89 da Lei 8.666/1993, hoje no art. 337-E do Código Penal, exige o dolo específico de causar dano ao erário e o efetivo prejuízo aos cofres públicos."]]}
+      ]
+    },
+    {
+      "b": 50010, "j": "STJ Súmula 645",
+      "d": "Fraudar a disputa já é crime, mesmo sem prejuízo.",
+      "t": "Súmula 645 do STJ",
+      "s": "Fraude à licitação é crime formal",
+      "r": "O que se protege é a **disputa justa**. Basta combinar o resultado: não precisa provar prejuízo nem lucro.",
+      "x": "Três empresas combinam os preços para uma delas ganhar. Mesmo que o preço final seja bom, **há crime**.",
+      "l": [
+        {"n":"Súmula 645 do STJ","itens":[["txt","","O crime de fraude à licitação é formal, e sua consumação prescinde da comprovação do prejuízo ou da obtenção de vantagem."]]}
+      ]
+    },
+    {
+      "b": 60010, "j": "Doutrina (337-G ou 321?)",
+      "d": "É a advocacia administrativa das licitações.",
+      "t": "Patrocínio de contratação indevida",
+      "s": "Precisa que a Justiça anule",
+      "r": "Os dois punem quem **defende interesse particular** na administração. Este é só para licitação e contrato, e exige um resultado.",
+      "c": [
+        {"t":"Art. 337-G","i":["Interesse em **licitação ou contrato**","O Judiciário precisa **anular** o negócio","6 meses a 3 anos"]},
+        {"t":"Art. 321","i":["**Qualquer** outro interesse","Não precisa de anulação","1 a 3 meses, ou multa"]}
+      ]
+    },
+    {
+      "b": 90010, "j": "Doutrina (o art. 326 perdeu lugar)",
+      "d": "Espiar a proposta do concorrente agora é este crime.",
+      "t": "Violação de sigilo em licitação",
+      "s": "Lei nova no lugar da antiga",
+      "r": "O Código ainda traz o art. 326, sobre o mesmo assunto. Para a licitação, vale o **337-J**, que é mais novo.",
+      "c": [
+        {"t":"Não confunda","i":["**337-J**: sigilo da **proposta** em licitação, 2 a 3 anos","**325**: qualquer outro segredo do cargo","**337-F**: combinar o resultado da licitação"]}
+      ],
+      "x": "O servidor abre o envelope antes da hora e conta o preço ao amigo: art. 337-J."
+    },
+    {
+      "b": 120040, "f": "§ 1º deste artigo",
+      "t": "§ 1º deste artigo", "s": "Contratar com empresa punida",
+      "r": "**Inidôneo** é quem foi proibido de contratar com o poder público. A lei pune os **dois lados**: quem deixa e quem participa.",
+      "c": [
+        { "t": "Licitação", "e": "1 a 3 anos", "i": ["Servidor que **admite** a empresa", "Empresa proibida que **participa**"] },
+        { "t": "Contrato", "e": "3 a 6 anos", "i": ["Servidor que **assina** com ela", "Empresa proibida que **contrata**"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 337-M", "bloco": "cp-337-b-337-p", "art": "337-M", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 150000, "f": "metodologia de cálculo prevista neste Código",
+      "t": "Art. 49 do Código Penal", "s": "Como se calcula a multa",
+      "r": "A multa penal é contada em **dias-multa**. Nas licitações, há um piso a mais: **2% do valor do contrato**.",
+      "c": [
+        { "t": "Quantos dias", "i": ["De **10 a 360** dias-multa"] },
+        { "t": "Quanto vale cada dia", "i": ["De **1/30** do salário mínimo até **5 salários mínimos**"] },
+        { "t": "Piso nas licitações", "i": ["Nunca menos que **2%** do contrato"] }
+      ],
+      "x": "Contrato de R$ 1 milhão: a multa não pode ser menor que **R$ 20 mil**.",
+      "l": [{ "n": "Código Penal, art. 49", "itens": [["art", "", "A pena de multa consiste no pagamento ao fundo penitenciário da quantia fixada na sentença e calculada em dias-multa. Será, no mínimo, de 10 (dez) e, no máximo, de 360 (trezentos e sessenta) dias-multa."], ["par", "§ 1º", "O valor do dia-multa será fixado pelo juiz não podendo ser inferior a um trigésimo do maior salário mínimo mensal vigente ao tempo do fato, nem superior a 5 (cinco) vezes esse salário."]] }]
+    }
+  ]
+}

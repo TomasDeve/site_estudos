@@ -1,0 +1,103 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 20010, "j": "STF HC 98.712",
+      "d": "Passar HIV de propósito não é tentativa de homicídio.",
+      "t": "HC 98.712 do STF",
+      "s": "Transmissão consciente do HIV",
+      "r": "Quem passa o vírus de propósito **não** responde por crime contra a vida, porque a lei já tem crime próprio para a **transmissão de doença**.",
+      "c": [
+        {"t":"Fez algo capaz de contagiar","e":"art. 131","i":["Queria passar, mas a vítima **não pegou**"]},
+        {"t":"A vítima pegou o vírus","e":"STJ, HC 160.982","i":["Lesão **gravíssima**: enfermidade incurável (art. 129, § 2º, II)"]}
+      ],
+      "x": "Sabe que tem HIV, esconde da namorada e mantém relações sem proteção para contaminá-la.",
+      "a": "HIV **não** é moléstia venérea do art. 130: ele também passa por outros meios, como o sangue.",
+      "l": [
+        {"n":"STF, HC 98.712, 1ª Turma, 2010 (resumo)","itens":[["txt","","Como a lei prevê crime específico para a transmissão de doença grave, não cabe enquadrar o ato como crime doloso contra a vida."]]}
+      ]
+    },
+    {
+      "b": 20010, "j": "Doutrina (crime formal)",
+      "d": "Basta o ato que pode contagiar, mesmo que ninguém pegue a doença.",
+      "t": "Perigo de contágio de moléstia grave",
+      "s": "Diferença entre os arts. 130 e 131",
+      "r": "Os dois são crimes de **perigo**: não esperam a vítima adoecer. O que muda é o **meio** e a **intenção**.",
+      "c": [
+        {"t":"Art. 130","i":["Doença **venérea**","Só por **ato sexual**","Sabe ou **deve saber** que está doente"]},
+        {"t":"Art. 131","i":["Qualquer doença **grave**","**Qualquer meio** (tosse, seringa, objeto)","**Quer** transmitir"]}
+      ],
+      "x": "Com tuberculose, tosse de propósito no rosto do vizinho para contaminá-lo: art. 131, mesmo que ele não adoeça."
+    },
+    {
+      "b": 30010, "j": "Doutrina (pessoa certa em perigo)",
+      "d": "O perigo tem de ser real e contra pessoas determinadas.",
+      "t": "Perigo para a vida ou saúde de outrem",
+      "s": "Crime que só vale se não houver outro mais grave",
+      "r": "O agente quer **expor ao perigo**, não ferir. E é um crime **reserva**: se o fato se encaixa em outro mais grave, vale o outro.",
+      "c": [
+        {"t":"É o art. 132","i":["Perigo **concreto** para pessoa certa","Ex.: joga o carro perto do ciclista só para assustar"]},
+        {"t":"É outro crime","i":["Queria **matar**: tentativa de homicídio","**Disparou** arma em lugar habitado: Estatuto do Desarmamento, art. 15"]}
+      ],
+      "a": "Contra pessoas **indeterminadas**, o crime é de perigo comum, como incêndio ou explosão."
+    },
+    {
+      "b": 50010, "j": "Doutrina (art. 133 ou 134?)",
+      "d": "Só é o art. 134 se o abandono for para esconder a desonra.",
+      "t": "Abandono de incapaz ou de recém-nascido",
+      "s": "O motivo decide",
+      "r": "Os dois são abandono de quem não consegue se defender. O art. 134 é mais leve porque exige **recém-nascido** e um **motivo** próprio.",
+      "c": [
+        {"t":"Art. 133","i":["Qualquer **incapaz** sob o cuidado do agente","Criança, idoso, doente","2 a 5 anos"]},
+        {"t":"Art. 134","i":["Só **recém-nascido**","Para **esconder desonra** própria","6 meses a 2 anos"]}
+      ],
+      "x": "Deixa o bebê na porta de uma casa para que ninguém saiba da gravidez: art. 134. Deixa porque não quer mais cuidar: art. 133.",
+      "a": "Se abandonou **para que morresse**, é homicídio, tentado ou consumado."
+    },
+    {
+      "b": 60010, "j": "Doutrina (dever de agir)",
+      "d": "O policial em serviço que se omite pode responder pelo resultado.",
+      "t": "Omissão de socorro e dever de agir",
+      "s": "Quem tem obrigação responde por mais",
+      "r": "O art. 135 é para **qualquer pessoa** que podia ajudar e não ajudou. Quem tem o **dever** de impedir o resultado responde pelo próprio resultado.",
+      "c": [
+        {"t":"Qualquer pessoa","e":"art. 135","i":["Vê o ferido e segue em frente: **omissão de socorro**"]},
+        {"t":"Quem tem o dever","e":"art. 13, § 2º","i":["**Policial**, bombeiro, médico de plantão, pais","Deixou morrer: pode responder por **homicídio**"]}
+      ],
+      "x": "O policial de serviço assiste ao linchamento, podia impedir e não faz nada: responde pela **morte**, não por omissão de socorro.",
+      "a": "Omissão de socorro **não admite tentativa**: ou a pessoa ajuda, ou o crime já está consumado. No trânsito, o motorista envolvido responde pelo CTB.",
+      "l": [
+        {"n":"Código Penal, art. 13, § 2º","itens":[["par","§ 2º","A omissão é penalmente relevante quando o omitente devia e podia agir para evitar o resultado. O dever de agir incumbe a quem:"],["ali","a)","tenha por lei obrigação de cuidado, proteção ou vigilância;"],["ali","b)","de outra forma, assumiu a responsabilidade de impedir o resultado;"],["ali","c)","com seu comportamento anterior, criou o risco da ocorrência do resultado."]]}
+      ]
+    },
+    {
+      "b": 80010, "j": "Doutrina (maus-tratos ou tortura?)",
+      "d": "Se o castigo causa sofrimento intenso, é tortura.",
+      "t": "Maus-tratos ou tortura-castigo",
+      "s": "O tamanho do sofrimento e a intenção decidem",
+      "r": "Nos **maus-tratos**, a pessoa quer educar ou cuidar e **exagera**. Na **tortura-castigo**, ela quer fazer a vítima **sofrer intensamente**.",
+      "c": [
+        {"t":"Maus-tratos","e":"art. 136","i":["Abusa do meio de **correção**","Coloca a saúde em **perigo**"]},
+        {"t":"Tortura-castigo","e":"Lei 9.455, art. 1º, II","i":["**Violência ou grave ameaça**","**Intenso** sofrimento físico ou mental","Equiparada a crime **hediondo**"]}
+      ],
+      "x": "Deixa o filho sem jantar várias noites como castigo: maus-tratos. Queima a mão dele com ferro quente: tortura.",
+      "a": "Nos dois, a vítima está sob a **guarda, o poder ou a autoridade** do agente. Marido que bate na esposa não comete maus-tratos: é **lesão corporal**.",
+      "l": [
+        {"n":"Lei de Tortura, art. 1º, II","bloco":"l9455-1-2","art":"1","itens":[["inc","II","submeter alguém, sob sua guarda, poder ou autoridade, com emprego de violência ou grave ameaça, a intenso sofrimento físico ou mental, como forma de aplicar castigo pessoal ou medida de caráter preventivo."]]}
+      ]
+    },
+    {
+      "b": 90020, "j": "Doutrina (três ou mais)",
+      "d": "Rixa precisa de três ou mais pessoas, sem dois lados definidos.",
+      "t": "Rixa",
+      "s": "Briga em que todos batem em todos",
+      "r": "É a confusão **generalizada**, em que não dá para separar quem ataca quem. Todos os que participam respondem.",
+      "c": [
+        {"t":"É rixa","i":["**3 ou mais** pessoas","Todos contra todos","Conta até o menor de idade"]},
+        {"t":"Não é rixa","i":["Dois **grupos** brigando: cada um responde pelas lesões","Quem entrou só para **separar**"]}
+      ],
+      "x": "Num bar, cinco pessoas trocam socos sem lado certo, e uma morre. **Todas** as que participaram respondem pela rixa qualificada.",
+      "a": "Na rixa com morte ou lesão grave, responde pela forma mais grave até **quem se feriu**. Se descobrirem quem matou, esse responde também por homicídio."
+    }
+  ]
+}

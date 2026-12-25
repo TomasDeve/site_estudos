@@ -1,0 +1,121 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "STJ Súmula 593",
+      "d": "Consentimento, namoro ou experiência da vítima não afastam o crime.",
+      "t": "Súmula 593 do STJ",
+      "s": "Menor de 14 anos nunca consente",
+      "r": "Abaixo de 14 anos, o \"sim\" **não vale nada** para a lei. A Lei 15.353/2026 escreveu isso no próprio artigo (§§ 4º-A e 5º).",
+      "x": "O rapaz de 20 anos namora uma menina de 13, com a permissão dos pais dela: **estupro de vulnerável**.",
+      "a": "No dia em que ela **completa 14 anos**, deixa de valer esta regra.",
+      "l": [
+        {"n":"Súmula 593 do STJ","itens":[["txt","","O crime de estupro de vulnerável se configura com a conjunção carnal ou prática de ato libidinoso com menor de 14 anos, sendo irrelevante eventual consentimento da vítima para a prática do ato, sua experiência sexual anterior ou existência de relacionamento amoroso com o agente."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "STJ Tema 1.121",
+      "d": "Toque rápido em menor de 14 é estupro de vulnerável, não importunação.",
+      "t": "Tema 1.121 do STJ",
+      "s": "Não existe versão mais leve",
+      "r": "Se há **intenção sexual** e a vítima tem menos de 14 anos, qualquer ato já é o art. 217-A, mesmo que rápido ou superficial.",
+      "x": "Passa a mão no corpo da menina de 11 anos por cima da roupa: art. 217-A, **não** importunação sexual.",
+      "l": [
+        {"n":"STJ, Tema 1.121, 3ª Seção, 2022 (resumo)","itens":[["txt","","Presente a intenção de satisfazer a lascívia, o ato libidinoso com menor de 14 anos configura estupro de vulnerável, seja o ato superficial ou não. Não cabe desclassificar para importunação sexual."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "STJ HC 478.310",
+      "d": "Pode haver estupro de vulnerável sem encostar na vítima.",
+      "t": "HC 478.310 do STJ",
+      "s": "Até pela internet",
+      "r": "Fazer a criança **se despir ou se tocar** para ele olhar já é ato libidinoso. O contato físico **não é exigido**.",
+      "x": "Por chamada de vídeo, convence a menina de 10 anos a tirar a roupa para ele assistir: **estupro de vulnerável**.",
+      "l": [
+        {"n":"STJ, HC 478.310/PA, 6ª Turma, 2021 (resumo)","itens":[["txt","","A contemplação lasciva configura o ato libidinoso dos arts. 213 e 217-A do Código Penal. Para a consumação, é irrelevante que haja contato físico entre o agente e a vítima."]]}
+      ]
+    },
+    {
+      "b": 10080, "f": "§§ 1º, 3º e 4º deste artigo",
+      "t": "§§ 1º, 3º e 4º deste artigo", "s": "Todas as formas do crime",
+      "r": "A regra de que o consentimento **não importa** vale para o crime simples e para **todas** as formas mais graves.",
+      "c": [
+        { "t": "§ 1º", "i": ["Vítima com enfermidade ou deficiência mental, sem discernimento", "Ou que **não pode resistir**, como quem está desacordada"] },
+        { "t": "§ 3º", "i": ["**Lesão grave**: 12 a 24 anos"] },
+        { "t": "§ 4º", "i": ["**Morte**: 20 a 40 anos"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 217-A", "bloco": "cp-217-a-218-c_225-226", "art": "217-A", "itens": ["§ 1º", "§ 3º", "§ 4º"] }]
+    },
+    {
+      "b": 10080, "j": "Doutrina (erro sobre a idade)",
+      "d": "Quem não tinha como saber a idade não age com dolo.",
+      "t": "Erro sobre a idade da vítima",
+      "s": "Errar a idade é diferente de alegar consentimento",
+      "r": "O crime exige **saber** que a vítima tem menos de 14 anos, ou aceitar esse risco. Se o engano era **real**, falta o dolo, e não existe forma culposa.",
+      "c": [
+        {"t":"Não adianta dizer","i":["\"Ela quis\"","\"Ela já tinha experiência\"","\"A gente namorava\""]},
+        {"t":"Pode afastar o crime","i":["Engano **de verdade** sobre a idade, mostrado pelas circunstâncias"]}
+      ],
+      "a": "Se ele **desconfiou** da idade e continuou mesmo assim, há dolo eventual."
+    },
+    {
+      "b": 20010, "j": "Doutrina (quem responde pelo quê)",
+      "d": "Quem convence a criança está aqui. Quem pratica o ato, no 217-A.",
+      "t": "Corrupção de menores do art. 218",
+      "s": "Dois papéis diferentes",
+      "r": "Aqui o agente é o **intermediário**: leva a criança a satisfazer o desejo de **outra pessoa**, sem contato sexual, como ficar olhando.",
+      "c": [
+        {"t":"Induz a criança a se exibir para outro","e":"art. 218","i":["6 a 14 anos"]},
+        {"t":"Pratica ato libidinoso com ela","e":"art. 217-A","i":["10 a 18 anos","O intermediário que sabe do ato **também** responde por ele"]},
+        {"t":"Faz sexo na frente da criança","e":"art. 218-A","i":["5 a 12 anos"]}
+      ],
+      "a": "Não confunda com a corrupção de menores do **ECA** (art. 244-B), que é praticar **crime** junto com menor de 18."
+    },
+    {
+      "b": 40030, "j": "STJ EREsp 1.530.637",
+      "d": "O cliente responde mesmo que tenha combinado direto com o adolescente.",
+      "t": "EREsp 1.530.637 do STJ",
+      "s": "Não precisa de cafetão",
+      "r": "Quem paga por sexo com adolescente de **14 a 17 anos** comete o crime, mesmo **sem intermediário** e mesmo que seja a primeira vez.",
+      "x": "Oferece dinheiro e um celular a uma jovem de 16 anos em troca de sexo: **7 a 16 anos** de pena.",
+      "a": "Se ela tiver **menos de 14**, é estupro de vulnerável. Se não houver pagamento nem exploração, sexo com maior de 14 e com consentimento não é crime.",
+      "l": [
+        {"n":"STJ, EREsp 1.530.637/SP, 3ª Seção, 2021 (resumo)","itens":[["txt","","O crime do art. 218-B, § 2º, I, não exige a figura do intermediário. Basta que o agente, mediante pagamento, convença a vítima maior de 14 e menor de 18 anos a praticar ato sexual com ele."]]}
+      ]
+    },
+    {
+      "b": 40050, "f": "inciso II do § 2º",
+      "t": "Inciso II do § 2º", "s": "O dono do lugar",
+      "r": "Se quem responde é o **dono, gerente ou responsável** pelo local, a condenação **obriga** a cassar a licença: o estabelecimento fecha.",
+      "x": "O dono do motel sabe que levam adolescentes para lá e deixa: responde pelo crime e perde a **licença**.",
+      "l": [{ "n": "Código Penal, art. 218-B, § 2º", "bloco": "cp-217-a-218-c_225-226", "art": "218-B", "itens": [["inc", "II", "o proprietário, o gerente ou o responsável pelo local em que se verifiquem as práticas referidas no caput deste artigo."]] }]
+    },
+    {
+      "b": 60000, "f": "Capítulos I e II deste Título",
+      "t": "Capítulos I e II deste Título", "s": "Arts. 213 a 218-C",
+      "r": "Desde setembro de 2018, **nenhum** desses crimes depende da vontade da vítima. A polícia investiga mesmo que ela não queira.",
+      "c": [
+        { "t": "Capítulo I", "e": "liberdade sexual", "i": ["Estupro, violação mediante fraude, importunação, assédio, registro da intimidade"] },
+        { "t": "Capítulo II", "e": "vulnerável", "i": ["Estupro de vulnerável, corrupção de menores, exploração sexual, divulgação de cena"] }
+      ],
+      "x": "A passageira do ônibus não quer registrar a ocorrência, mas o policial viu a importunação: pode haver **prisão em flagrante**.",
+      "a": "Fato **anterior a 25/09/2018** segue a regra antiga, que em geral exigia representação.",
+      "l": [
+        { "n": "Código Penal, art. 213", "bloco": "cp-213-216-b", "art": "213", "itens": ["caput"] },
+        { "n": "Código Penal, art. 217-A", "bloco": "cp-217-a-218-c_225-226", "art": "217-A", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 70050, "j": "Doutrina (estupro coletivo)",
+      "d": "No estupro em grupo, vale este aumento, não o de um quarto.",
+      "t": "Dois aumentos para duas ou mais pessoas",
+      "s": "Incisos I e IV",
+      "r": "Os dois falam de **duas ou mais pessoas**. O inciso IV foi feito para o **estupro** e é mais específico. O I ficou para os **outros** crimes.",
+      "c": [
+        {"t":"Estupro coletivo","e":"inciso IV, a","i":["Aumento de **1/3 a 2/3**"]},
+        {"t":"Outros crimes sexuais em grupo","e":"inciso I","i":["Aumento de **1/4**","Ex.: dois homens fazem importunação sexual juntos"]}
+      ],
+      "a": "**Estupro corretivo** é o cometido para \"corrigir\" a vítima. Ex.: contra uma mulher por ela ser lésbica."
+    }
+  ]
+}

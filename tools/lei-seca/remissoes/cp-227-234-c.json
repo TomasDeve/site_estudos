@@ -1,0 +1,77 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 20010, "j": "Doutrina (quem se prostitui não comete crime)",
+      "d": "A lei pune quem explora, não quem se prostitui.",
+      "t": "Prostituição e exploração sexual",
+      "s": "Quem é punido",
+      "r": "Vender o próprio corpo **não é crime**, sendo adulto. Crime é **levar, facilitar, impedir de sair** ou **lucrar** com isso.",
+      "c": [
+        {"t":"Leva ou impede de sair","e":"art. 228","i":["Favorecimento da prostituição"]},
+        {"t":"Mantém o lugar","e":"art. 229","i":["Casa de prostituição"]},
+        {"t":"Vive do dinheiro","e":"art. 230","i":["Rufianismo: o **cafetão**"]},
+        {"t":"Leva alguém a satisfazer uma pessoa certa","e":"art. 227","i":["Sem habitualidade nem pagamento da vítima"]}
+      ],
+      "a": "Se a vítima tem **menos de 18 anos**, o crime é o art. 218-B: 7 a 16 anos."
+    },
+    {
+      "b": 30010, "j": "STJ REsp 1.683.375",
+      "d": "Só é crime se houver exploração sexual no lugar.",
+      "t": "REsp 1.683.375 do STJ",
+      "s": "Casa de prostituição",
+      "r": "Desde 2009, não basta manter um lugar para encontros. Tem de haver **exploração**: alguém obrigado, enganado ou sem liberdade.",
+      "c": [
+        {"t":"É crime","i":["As mulheres são **obrigadas** a ficar por causa de dívida","O dono **controla** e tira a liberdade delas"]},
+        {"t":"Não é","i":["Adultas trabalham **por vontade própria**, sem violência nem coação"]}
+      ],
+      "a": "**Motel** e casa de massagem, por si só, não são casa de prostituição.",
+      "l": [
+        {"n":"STJ, REsp 1.683.375/SP, 6ª Turma, 2018 (resumo)","itens":[["txt","","Depois da Lei 12.015/2009, manter casa para fins libidinosos não basta para o crime. É preciso que haja exploração sexual, com violação da liberdade de quem exerce a prostituição."]]}
+      ]
+    },
+    {
+      "b": 40010, "j": "Doutrina (precisa viver disso)",
+      "d": "O cafetão tira lucro de forma repetida, não uma vez só.",
+      "t": "Rufianismo",
+      "s": "Crime habitual",
+      "r": "Rufião é quem **se sustenta** ou **divide os lucros** da prostituição de outra pessoa, de forma **constante**.",
+      "c": [
+        {"t":"Responde","i":["Fica com **parte** de cada programa","Mora e come **às custas** dela por isso"]},
+        {"t":"Não responde","i":["O **filho** ou parente que ela sustenta por dever","Quem vende roupa ou comida para ela"]}
+      ]
+    },
+    {
+      "b": 60010, "j": "Doutrina (ato obsceno ou importunação?)",
+      "d": "Sem vítima certa é ato obsceno. Contra alguém, é importunação.",
+      "t": "Ato obsceno",
+      "s": "Contra quem foi?",
+      "r": "O ato obsceno ofende **quem estiver por perto**. A importunação é dirigida a **uma pessoa**, para satisfazer o desejo dele.",
+      "c": [
+        {"t":"Ato obsceno","e":"art. 233","i":["Ex.: casal faz sexo no carro, na rua movimentada","3 meses a 1 ano, ou multa"]},
+        {"t":"Importunação sexual","e":"art. 215-A","i":["Ex.: se masturba **olhando para** a passageira ao lado","1 a 5 anos"]}
+      ],
+      "a": "Precisa ser lugar **público** ou que o público possa ver. E não precisa que alguém tenha se sentido ofendido."
+    },
+    {
+      "b": 90010, "f": "arts. 213, 216-B, 217-A, 218-B, 227, 228, 229 e 230 deste Código",
+      "t": "Os crimes que tornam o réu público", "s": "Nome, CPF e crime na consulta",
+      "r": "O processo corre em **segredo**. Mas, com a **condenação em primeira instância** por um destes crimes, qualquer pessoa pode ver o nome do réu.",
+      "c": [
+        { "t": "Entram", "i": ["213: **estupro**", "216-B: registro da intimidade sexual", "217-A: **estupro de vulnerável**", "218-B: exploração sexual de menor", "227 a 230: lenocínio e **prostituição**"] },
+        { "t": "Ficam fora", "i": ["215-A: importunação sexual", "216-A: assédio sexual", "218-C: divulgação de cena"] }
+      ],
+      "a": "Os dados da **vítima** continuam em segredo.",
+      "l": [
+        { "n": "Código Penal, art. 213", "bloco": "cp-213-216-b", "art": "213", "itens": ["caput"] },
+        { "n": "Código Penal, art. 217-A", "bloco": "cp-217-a-218-c_225-226", "art": "217-A", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 90020, "f": "§ 1º deste artigo",
+      "t": "§ 1º deste artigo", "s": "Se o réu for absolvido depois",
+      "r": "São os dados que ficaram públicos: **nome, CPF e crime**. Se o tribunal absolver o réu no recurso, eles voltam a ser **secretos**.",
+      "l": [{ "n": "Código Penal, art. 234-B", "bloco": "cp-227-234-c", "art": "234-B", "itens": ["§ 1º"] }]
+    }
+  ]
+}

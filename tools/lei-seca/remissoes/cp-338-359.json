@@ -1,0 +1,146 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 20000, "f": "medidas protetivas de urgência",
+      "t": "Art. 22 da Lei Maria da Penha", "s": "As ordens que o agressor precisa cumprir",
+      "r": "São as ordens do **juiz** para proteger a vítima. Descumprir **qualquer uma** delas é crime e dá cadeia na hora.",
+      "c": [
+        { "t": "As que mais caem", "i": ["**Sair de casa**", "**Não chegar perto** nem fazer contato", "Ficar **sem arma**"] },
+        { "t": "Na delegacia", "i": ["O delegado **não pode** dar fiança: só o juiz", "Vale mesmo que a ordem seja de juiz **cível**"] }
+      ],
+      "x": "Proibido de se aproximar, ele aparece no portão da ex com flores: **preso em flagrante**.",
+      "a": "A Lei Maria da Penha tem crime igual, no **art. 24-A**, com a mesma pena: 2 a 5 anos.",
+      "l": [
+        { "n": "Lei Maria da Penha, art. 22", "bloco": "l11340-22-24-a", "art": "22", "itens": ["II", "III"] },
+        { "n": "Lei Maria da Penha, art. 24-A", "bloco": "l11340-22-24-a", "art": "24-A", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 30010, "j": "Doutrina (339, 340 ou 341?)",
+      "d": "Acusou um inocente, inventou um crime ou acusou a si mesmo?",
+      "t": "Três jeitos de mentir para a polícia",
+      "s": "Veja quem foi acusado",
+      "r": "Procure na questão se a mentira **aponta uma pessoa** e quem é ela.",
+      "c": [
+        {"t":"Denunciação caluniosa","e":"art. 339","i":["Acusa **pessoa certa**, que sabe ser **inocente**","E faz abrir investigação","2 a 8 anos"]},
+        {"t":"Comunicação falsa","e":"art. 340","i":["Inventa um crime **sem apontar ninguém**","Ex.: diz que foi roubado, para enganar o patrão","1 a 6 meses, ou multa"]},
+        {"t":"Autoacusação falsa","e":"art. 341","i":["Acusa **a si mesmo**","Ex.: o pai assume o crime do filho","3 meses a 2 anos, ou multa"]}
+      ],
+      "a": "Calúnia (art. 138) só **ofende** a honra. A denunciação faz a **máquina do Estado** andar contra o inocente. Se ele só tinha **dúvida**, não há crime."
+    },
+    {
+      "b": 60010, "j": "Doutrina (quem pode mentir?)",
+      "d": "Réu e vítima não cometem falso testemunho.",
+      "t": "Falso testemunho ou falsa perícia",
+      "s": "Só as cinco pessoas da lista",
+      "r": "A lei fala em **testemunha, perito, contador, tradutor e intérprete**. Quem está fora da lista não responde por este crime.",
+      "c": [
+        {"t":"Responde","i":["Testemunha que mente no **inquérito** ou na audiência","O **advogado** que a instrui, como partícipe, para o STF e o STJ"]},
+        {"t":"Não responde","i":["O **réu** ou investigado","A **vítima**: pode ser denunciação caluniosa"]}
+      ],
+      "x": "A testemunha diz na delegacia que não viu nada, mas viu tudo. Antes da sentença, conta a verdade: **não é punida**.",
+      "a": "Consuma ao **terminar o depoimento**, mesmo que a mentira não mude o resultado."
+    },
+    {
+      "b": 80010, "j": "Doutrina (crime formal)",
+      "d": "Consuma com a ameaça, mesmo que a testemunha não mude nada.",
+      "t": "Coação no curso do processo",
+      "s": "Já vale no inquérito",
+      "r": "Basta **ameaçar** quem participa do caso para tentar se beneficiar. Não precisa ter conseguido.",
+      "c": [
+        {"t":"Coação","e":"art. 344","i":["**Já existe** processo ou **inquérito**","Violência ou **grave ameaça**"]},
+        {"t":"Suborno","e":"art. 343","i":["Em vez de ameaça, oferece **dinheiro**"]},
+        {"t":"Ameaça","e":"art. 147","i":["**Não há** investigação nem processo ainda"]}
+      ],
+      "x": "O investigado manda recado: \"se contar ao delegado, você some\". Crime **consumado**."
+    },
+    {
+      "b": 90010, "j": "STJ REsp 1.860.791",
+      "d": "Consuma ao usar a força, mesmo que ele não consiga o que queria.",
+      "t": "REsp 1.860.791 do STJ",
+      "s": "Cobrar dívida à força",
+      "r": "Ele acredita ter um **direito** e, em vez de ir à Justiça, resolve sozinho. O crime se completa quando ele **age**, não quando recebe.",
+      "c": [
+        {"t":"Dívida que existe","i":["**Exercício arbitrário** (art. 345)","15 dias a 1 mês, ou multa"]},
+        {"t":"Vantagem que não é devida","i":["**Extorsão** (art. 158)","4 a 10 anos"]}
+      ],
+      "x": "Ameaça o devedor com um facão para receber R$ 300 que ele deve mesmo. Não recebe nada: crime **consumado**.",
+      "l": [
+        {"n":"STJ, REsp 1.860.791/DF, 6ª Turma, 2021 (resumo)","itens":[["txt","","O exercício arbitrário das próprias razões é crime formal e se consuma com o uso do meio arbitrário, ainda que o agente não satisfaça a sua pretensão."]]}
+      ]
+    },
+    {
+      "b": 110020, "j": "STJ HC 137.206",
+      "d": "O direito ao silêncio não deixa ninguém mexer na cena do crime.",
+      "t": "HC 137.206 do STJ",
+      "s": "Fraude processual",
+      "r": "O suspeito pode **calar**. Não pode **limpar o sangue**, trocar a arma ou mudar o corpo de lugar para enganar o perito.",
+      "c": [
+        {"t":"Processo civil ou administrativo","i":["Só se o processo **já existir**","3 meses a 2 anos"]},
+        {"t":"Processo penal","i":["Vale **antes** de começar","Pena em **dobro**"]}
+      ],
+      "x": "Depois de matar, lava o chão e põe a faca na mão da vítima para parecer suicídio: fraude processual, em **dobro**.",
+      "a": "O **agente público** que faz isso para se livrar de responsabilidade responde pela Lei de Abuso de Autoridade (art. 23).",
+      "l": [
+        {"n":"STJ, HC 137.206/SP, 5ª Turma, 2009 (resumo)","itens":[["txt","","O direito de não produzir prova contra si não abrange a possibilidade de alterar a cena do crime para induzir a erro peritos e juiz."]]}
+      ]
+    },
+    {
+      "b": 130010, "j": "Doutrina (esconder a pessoa ou a coisa)",
+      "d": "Esconder o criminoso é pessoal. Guardar o que ele roubou é real.",
+      "t": "Favorecimento pessoal e real",
+      "s": "Pessoa ou coisa?",
+      "r": "Nos dois, alguém ajuda o criminoso **depois** do crime e **sem ter combinado antes**.",
+      "c": [
+        {"t":"Pessoal","e":"art. 348","i":["Ajuda a **pessoa** a fugir da polícia","Pais, filhos, cônjuge e irmãos são **isentos** de pena"]},
+        {"t":"Real","e":"art. 349","i":["Guarda a **coisa** do crime, só para ajudar","Parente **não** é isento"]},
+        {"t":"Receptação","e":"art. 180","i":["Fica com a coisa para **ter vantagem**"]}
+      ],
+      "x": "A mãe esconde o filho procurado em casa: **isenta**. Se guarda a moto que ele roubou: **responde**.",
+      "a": "No pessoal, se o criminoso for **absolvido** porque não houve crime, também não há favorecimento."
+    },
+    {
+      "b": 140010, "j": "STJ HC 619.776",
+      "d": "Levar só o chip para o presídio não é este crime.",
+      "t": "HC 619.776 do STJ",
+      "s": "O artigo fala em aparelho",
+      "r": "O chip **sozinho** não é aparelho telefônico. Como lei penal não pode ser esticada, a conduta fica **fora** do artigo.",
+      "c": [
+        {"t":"Quem leva o chip","i":["**Não** é crime do art. 349-A"]},
+        {"t":"O preso que tem o chip","i":["**Falta grave** (Súmula 660)"]}
+      ],
+      "x": "A visita é pega na revista com três chips e nenhum celular: **não** há este crime.",
+      "l": [
+        {"n":"STJ, HC 619.776/DF, 5ª Turma, 2021 (resumo)","itens":[["txt","","A entrada de chip de celular em presídio, sem o aparelho, não configura o crime do art. 349-A do Código Penal."]]},
+        {"n":"Súmula 660 do STJ","itens":[["txt","","A posse, pelo apenado, de aparelho celular ou de seus componentes essenciais constitui falta grave."]]}
+      ]
+    },
+    {
+      "b": 160010, "j": "Doutrina (fugir não é crime)",
+      "d": "O preso que foge sem violência comete só falta grave.",
+      "t": "Fuga do preso",
+      "s": "Quem responde pelo quê",
+      "r": "A lei entende que querer a liberdade é natural. O preso só comete crime se usar **violência contra a pessoa**.",
+      "c": [
+        {"t":"O preso, sem violência","i":["**Falta grave**"]},
+        {"t":"O preso, com violência contra a pessoa","e":"art. 352","i":["Crime, mesmo que **não consiga** fugir: a tentativa tem a mesma pena"]},
+        {"t":"Quem ajuda o preso","e":"art. 351","i":["Crime, com ou sem violência","Pena maior para o **agente** que cuidava dele","Existe a forma **culposa** para o agente"]}
+      ],
+      "x": "O agente esquece a cela aberta, e o preso foge: o agente responde por **culpa** (art. 351, § 4º).",
+      "a": "Quebrar a **parede** não é violência contra a pessoa."
+    },
+    {
+      "b": 210010, "j": "Doutrina (só gente da Justiça)",
+      "d": "Se promete influir em outro funcionário, é tráfico de influência.",
+      "t": "Exploração de prestígio ou tráfico de influência",
+      "s": "Sobre quem ele diz mandar",
+      "r": "Aqui a lista é **fechada**: juiz, jurado, promotor, funcionário da Justiça, perito, tradutor, intérprete ou testemunha.",
+      "c": [
+        {"t":"Exploração de prestígio","e":"art. 357","i":["\"Me dá R$ 5 mil que eu falo com o **juiz**\"","Diz que o dinheiro é para o juiz: **+1/3**"]},
+        {"t":"Tráfico de influência","e":"art. 332","i":["\"Me dá R$ 5 mil que eu falo com o **delegado**\"","Diz que o dinheiro é para ele: **+ metade**"]}
+      ],
+      "a": "**Delegado** não está na lista do art. 357."
+    }
+  ]
+}

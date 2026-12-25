@@ -1,0 +1,183 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "Doutrina (qual é o crime?)",
+      "d": "Calúnia: crime falso. Difamação: fato feio. Injúria: xingamento.",
+      "t": "Calúnia, difamação e injúria",
+      "s": "Como separar as três",
+      "r": "Pergunte: ele contou um **fato** ou só **xingou**? Se contou um fato, esse fato é **crime**?",
+      "c": [
+        {"t":"Calúnia","e":"art. 138","i":["Fato **definido como crime**, e **falso**","Ex.: \"ele furtou o caixa da loja ontem\""]},
+        {"t":"Difamação","e":"art. 139","i":["Fato que **mancha a reputação**, mesmo **verdadeiro**","Ex.: \"ele foi trabalhar bêbado ontem\""]},
+        {"t":"Injúria","e":"art. 140","i":["**Qualidade ruim**, sem fato","Ex.: \"ele é ladrão\", \"você é burro\""]}
+      ],
+      "x": "\"João é ladrão\" é injúria. \"João furtou a moto de Pedro no sábado\", sabendo que é mentira, é calúnia.",
+      "a": "Acusar de **contravenção** (jogo do bicho) não é calúnia: é difamação. Calúnia e difamação se consumam quando **outra pessoa** ouve; injúria, quando a **vítima** fica sabendo."
+    },
+    {
+      "b": 10070, "f": "nº I do art. 141",
+      "t": "Art. 141, I", "s": "Presidente da República e chefe de governo estrangeiro",
+      "r": "Contra essas autoridades, quem acusou **não pode** tentar provar que era verdade.",
+      "c": [
+        { "t": "Não cabe a prova da verdade", "i": ["**Presidente da República**", "Chefe de **governo estrangeiro**"] },
+        { "t": "Cabe", "i": ["Governador, prefeito, juiz, policial", "Qualquer outra pessoa, fora dos três casos do § 3º"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 141", "bloco": "cp-138-145", "art": "141", "itens": ["I"] }]
+    },
+    {
+      "b": 20030, "j": "Doutrina (provar que é verdade)",
+      "d": "Na calúnia, a regra é poder. Na difamação, é exceção. Na injúria, nunca.",
+      "t": "Exceção da verdade",
+      "s": "Quando dá para provar que era verdade",
+      "r": "É a chance de quem ofendeu mostrar que **falou a verdade**. Cada crime tem uma regra.",
+      "c": [
+        {"t":"Calúnia","i":["**Cabe**, menos nos três casos do art. 138, § 3º","Provou: não há calúnia"]},
+        {"t":"Difamação","i":["Só se a vítima é **funcionário público** e a ofensa é sobre a **função**"]},
+        {"t":"Injúria","i":["**Nunca** cabe: não há fato para provar"]}
+      ],
+      "x": "\"O fiscal chega bêbado para trabalhar\": como é sobre a função dele, quem falou pode provar que é verdade."
+    },
+    {
+      "b": 20010, "j": "Doutrina (pessoa jurídica)",
+      "d": "Empresa pode sofrer difamação, mas não injúria.",
+      "t": "Pessoa jurídica como vítima",
+      "s": "Empresa tem reputação, não tem autoestima",
+      "r": "A difamação ataca a **reputação**, e isso a empresa tem. A injúria ataca o **sentimento** de dignidade, que só pessoa física tem.",
+      "c": [
+        {"t":"Difamação","i":["**Pode** ser vítima"]},
+        {"t":"Injúria","i":["**Não pode**"]},
+        {"t":"Calúnia","i":["Só se acusarem a empresa de **crime ambiental**, o único que ela pode cometer"]}
+      ],
+      "x": "Espalha que o restaurante serve carne estragada: difamação contra a **empresa**."
+    },
+    {
+      "b": 30010, "j": "Doutrina (injúria ou desacato?)",
+      "d": "Xingar o policial na frente dele, por causa do serviço, é desacato.",
+      "t": "Injúria ou desacato",
+      "s": "Ofensa contra funcionário público",
+      "r": "Os dois podem usar as **mesmas palavras**. O que muda é se o funcionário **estava presente** e se a ofensa foi por causa da **função**.",
+      "c": [
+        {"t":"Desacato","e":"art. 331","i":["Na **presença** dele","No serviço ou **por causa** do serviço"]},
+        {"t":"Injúria","e":"art. 140","i":["**Longe** dele: pela internet, por exemplo","Se for por causa da função, aumenta **1/3** (art. 141, II)"]}
+      ],
+      "x": "Na blitz, grita \"vagabundo!\" na cara do agente: desacato. Escreve isso depois numa rede social: injúria.",
+      "l": [
+        {"n":"Código Penal, art. 331","bloco":"cp-328-337-a","art":"331","itens":[["art","","Desacatar funcionário público no exercício da função ou em razão dela:"]]}
+      ]
+    },
+    {
+      "b": 30080, "j": "STF HC 154.248",
+      "d": "Injúria racial é racismo e não prescreve.",
+      "t": "HC 154.248 do STF",
+      "s": "Injúria racial saiu do Código Penal",
+      "r": "O STF disse que a injúria racial é uma forma de **racismo**: inafiançável e **imprescritível**. Depois, a Lei 14.532/2023 levou esse crime para a **Lei do Racismo**.",
+      "c": [
+        {"t":"Raça, cor, etnia ou procedência nacional","e":"Lei 7.716, art. 2º-A","i":["Reclusão de **2 a 5 anos**","Ação **incondicionada**","Não prescreve"]},
+        {"t":"Religião, idade ou deficiência","e":"CP, art. 140, § 3º","i":["Reclusão de **1 a 3 anos**","Depende de **representação**"]}
+      ],
+      "x": "Na discussão de trânsito, chama o motorista de \"macaco\": é a **Lei do Racismo**, não o art. 140.",
+      "a": "Ofensa contra **uma pessoa** é injúria racial (art. 2º-A). Contra um **grupo inteiro**, é o art. 20 da mesma lei. Para o STF, ofensa homofóbica também entra.",
+      "l": [
+        {"n":"STF, HC 154.248/DF, Plenário, 2021 (resumo)","itens":[["txt","","A injúria racial é uma espécie do gênero racismo. Por isso, é imprescritível."]]},
+        {"n":"Lei 7.716/1989, art. 2º-A","bloco":"l7716-1-20-d","art":"2-A","itens":["caput"]}
+      ]
+    },
+    {
+      "b": 40040, "f": "§ 3º do art. 140 deste Código",
+      "t": "§ 3º do art. 140", "s": "Injúria por religião, idade ou deficiência",
+      "r": "Nessa injúria, a idade e a deficiência **já deixam a pena maior**. Aumentar de novo pelo mesmo motivo seria punir duas vezes.",
+      "x": "Xinga o idoso de \"velho inútil\": já responde pelo § 3º, **sem** o aumento de 1/3. Se o calunia, o aumento **vale**.",
+      "l": [{ "n": "Código Penal, art. 140", "bloco": "cp-138-145", "art": "140", "itens": ["§ 3º"] }]
+    },
+    {
+      "b": 40070, "f": "§ 1º do art. 121-A deste Código", "usa": "feminino",
+      "x": "O ex-marido espalha na família que ela rouba o patrão, sabendo que é mentira: calúnia com a pena **em dobro**."
+    },
+    {
+      "b": 50040, "f": "ns. I e III",
+      "t": "Incisos I e III", "s": "O que era permitido e vira crime ao espalhar",
+      "r": "A ofensa dita **no processo** ou **no relatório de serviço** não é punida. Mas quem a **divulga** fora dali responde.",
+      "c": [
+        { "t": "Em juízo", "e": "inciso I", "i": ["A parte ou o advogado, discutindo a causa"] },
+        { "t": "No dever do ofício", "e": "inciso III", "i": ["O funcionário, em relatório ou parecer"] }
+      ],
+      "x": "O agente escreve no relatório que o investigado é \"desonesto\": não é crime. Quem tira foto do relatório e publica pode responder.",
+      "l": [{ "n": "Código Penal, art. 142", "bloco": "cp-138-145", "art": "142", "itens": ["I", "III"] }]
+    },
+    {
+      "b": 50040, "j": "Doutrina (calúnia fica de fora)",
+      "d": "Este artigo só protege quem faz injúria ou difamação.",
+      "t": "Calúnia não entra no art. 142",
+      "s": "Acusar de crime sempre pode ser punido",
+      "r": "O artigo fala só em **injúria e difamação**. Quem acusa falsamente de um **crime**, mesmo numa audiência, responde por calúnia.",
+      "x": "Na audiência, o advogado diz que o juiz recebeu dinheiro para decidir, sabendo que é mentira: **calúnia**."
+    },
+    {
+      "b": 60000, "j": "STJ APn 912",
+      "d": "Quem se retrata não precisa que a vítima aceite.",
+      "t": "APn 912 do STJ",
+      "s": "Voltar atrás antes da sentença",
+      "r": "A retratação depende **só do ofensor**. Se for completa e vier **antes da sentença**, a punição acaba, mesmo que a vítima não perdoe.",
+      "c": [
+        {"t":"Cabe retratação","i":["**Calúnia**","**Difamação**"]},
+        {"t":"Não cabe","i":["**Injúria**"]}
+      ],
+      "x": "Publica que a vizinha furtou, é processado e desmente tudo antes da sentença: fica **isento de pena**.",
+      "a": "Só vale em ação por **queixa** (querelado). Se a ofensa saiu na imprensa ou na internet, a vítima pode exigir a retratação **pelo mesmo meio**.",
+      "l": [
+        {"n":"STJ, APn 912/RJ, Corte Especial, 2021 (resumo)","itens":[["txt","","A retratação cabal da calúnia, feita antes da sentença de forma clara, completa e irrestrita, extingue a punibilidade e não depende de aceitação do ofendido."]]}
+      ]
+    },
+    {
+      "b": 80000, "f": "art. 140, § 2º",
+      "t": "Art. 140, § 2º", "s": "Injúria real",
+      "r": "É humilhar com **violência**: tapa na cara, cuspe, puxão de cabelo. Se essa violência **machuca**, a ação deixa de depender de queixa.",
+      "c": [
+        { "t": "Sem lesão", "i": ["Só com **queixa** da vítima"] },
+        { "t": "Com lesão corporal", "i": ["Ação **pública**, movida pelo Ministério Público"] }
+      ],
+      "x": "Dá um tapa no rosto do rival na frente de todos, para humilhá-lo, e corta o lábio dele: ação pública.",
+      "l": [{ "n": "Código Penal, art. 140", "bloco": "cp-138-145", "art": "140", "itens": ["§ 2º"] }]
+    },
+    {
+      "b": 80010, "f": "inciso I do caput do art. 141 deste Código",
+      "t": "Art. 141, I", "s": "Presidente e chefe de governo estrangeiro",
+      "r": "Quando a vítima é uma dessas autoridades, quem autoriza o processo é o **Ministro da Justiça**, por **requisição**.",
+      "l": [{ "n": "Código Penal, art. 141", "bloco": "cp-138-145", "art": "141", "itens": ["I"] }]
+    },
+    {
+      "b": 80010, "f": "inciso II do mesmo artigo",
+      "t": "Art. 141, II", "s": "Funcionário público, por causa da função",
+      "r": "Aqui a ação é pública, mas **depende da representação** do funcionário ofendido.",
+      "c": [
+        { "t": "Quem entra", "i": ["**Funcionário público**, por causa das funções", "Presidentes do Senado, da Câmara e do STF"] }
+      ],
+      "x": "Espalha que o agente cobra propina, sabendo que é mentira: o agente representa, e o Ministério Público denuncia.",
+      "l": [{ "n": "Código Penal, art. 141", "bloco": "cp-138-145", "art": "141", "itens": ["II"] }]
+    },
+    {
+      "b": 80010, "f": "§ 3º do art. 140 deste Código",
+      "t": "§ 3º do art. 140", "s": "Injúria por religião, idade ou deficiência",
+      "r": "Essa injúria também é de ação pública **condicionada à representação**.",
+      "a": "Injúria **racial** é diferente: está na Lei 7.716, e a ação é **incondicionada**.",
+      "l": [{ "n": "Código Penal, art. 140", "bloco": "cp-138-145", "art": "140", "itens": ["§ 3º"] }]
+    },
+    {
+      "b": 80010, "j": "STF Súmula 714",
+      "d": "O servidor ofendido escolhe: dá queixa ou representa ao Ministério Público.",
+      "t": "Súmula 714 do STF",
+      "s": "Dois caminhos para o servidor",
+      "r": "Se a ofensa foi por causa da **função**, o servidor pode agir de **duas formas**. Ele escolhe uma.",
+      "c": [
+        {"t":"Queixa","i":["**Ele mesmo** processa, com advogado"]},
+        {"t":"Representação","i":["Ele autoriza, e o **Ministério Público** denuncia"]}
+      ],
+      "x": "O investigador caluniado por causa de uma prisão pode contratar advogado ou procurar o Ministério Público.",
+      "a": "A lei só fala em representação. A **queixa** vem da súmula, e a banca cobra isso.",
+      "l": [
+        {"n":"Súmula 714 do STF","itens":[["txt","","É concorrente a legitimidade do ofendido, mediante queixa, e do Ministério Público, condicionada à representação do ofendido, para a ação penal por crime contra a honra de servidor público em razão do exercício de suas funções."]]}
+      ]
+    }
+  ]
+}

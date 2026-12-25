@@ -1,0 +1,133 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "STJ Súmula 17",
+      "d": "O documento falso usado só para o golpe não vira outro crime.",
+      "t": "Súmula 17 do STJ",
+      "s": "O estelionato absorve a falsidade",
+      "r": "Se a falsificação **só serviu** para aquele golpe e não dá para usar de novo, ele responde **só** por estelionato.",
+      "c": [
+        {"t":"Só estelionato","i":["Cheque falso **entregue** na compra: acabou ali"]},
+        {"t":"Os dois crimes","i":["**Identidade falsa** que ele guarda e pode usar em outros golpes"]}
+      ],
+      "l": [
+        {"n":"Súmula 17 do STJ","itens":[["txt","","Quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "STJ Súmula 73",
+      "d": "Nota falsa malfeita é estelionato, na Justiça Estadual.",
+      "t": "Súmula 73 do STJ",
+      "s": "Dinheiro falso grosseiro",
+      "r": "Moeda falsa precisa **parecer verdadeira**. Se qualquer um percebe que é falsa, mas a vítima caiu, o crime é estelionato.",
+      "c": [
+        {"t":"Falsificação grosseira","i":["**Estelionato**","Justiça **Estadual**: Polícia Civil"]},
+        {"t":"Falsificação boa","i":["**Moeda falsa** (art. 289)","Justiça **Federal**: Polícia Federal"]}
+      ],
+      "x": "À noite, paga o lanche com uma nota de R$ 100 feita em impressora comum: estelionato.",
+      "l": [
+        {"n":"Súmula 73 do STJ","itens":[["txt","","A utilização de papel moeda grosseiramente falsificado configura, em tese, o crime de estelionato, da competência da Justiça Estadual."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "Doutrina (vítima também esperta)",
+      "d": "O golpe é crime mesmo que a vítima quisesse levar vantagem.",
+      "t": "Torpeza bilateral",
+      "s": "A má-fé da vítima não salva o golpista",
+      "r": "A lei pune quem **engana**. Não importa se a vítima caiu por **ganância**.",
+      "x": "Vende um \"bilhete premiado\" falso para quem achou que estava passando o outro para trás: **estelionato**.",
+      "a": "Desde maio de 2026, a ação é pública **incondicionada**: a Lei 15.397 revogou o § 5º, que exigia representação. Questão antiga vai dizer o contrário."
+    },
+    {
+      "b": 10020, "f": "art. 155, § 2º", "usa": "privilegio",
+      "s": "O mesmo desconto do furto",
+      "x": "Primário, dá um golpe de R$ 90 na venda de um fone de ouvido: o juiz pode aplicar só a multa.",
+      "a": "Aqui a lei fala em pequeno **prejuízo**. No furto, fala em pequeno **valor da coisa**."
+    },
+    {
+      "b": 10150, "j": "STF Súmula 554",
+      "d": "Pagou o cheque antes do recebimento da denúncia: não há ação penal.",
+      "t": "Súmula 554 do STF",
+      "s": "Até quando pagar resolve",
+      "r": "A súmula diz que pagar **depois** do recebimento da denúncia não para o processo. Daí se conclui: pagar **antes** impede a ação.",
+      "c": [
+        {"t":"Antes do recebimento","i":["**Não** há ação penal"]},
+        {"t":"Depois do recebimento","i":["O processo **continua**"]}
+      ],
+      "a": "Vale só para o **cheque sem fundos**. No golpe comum do caput, pagar antes só **diminui** a pena (arrependimento posterior, art. 16).",
+      "l": [
+        {"n":"Súmula 554 do STF","itens":[["txt","","O pagamento de cheque emitido sem provisão de fundos, após o recebimento da denúncia, não obsta ao prosseguimento da ação penal."]]}
+      ]
+    },
+    {
+      "b": 10150, "j": "STF Súmula 246",
+      "d": "Cheque sem fundos sem fraude não é crime.",
+      "t": "Súmula 246 do STF",
+      "s": "Precisa haver má-fé",
+      "r": "Só é estelionato se ele **sabia** que não havia dinheiro e quis enganar. Descontrole na conta é só dívida.",
+      "c": [
+        {"t":"É crime","i":["Dá o cheque **sabendo** que a conta está vazia, para levar a mercadoria"]},
+        {"t":"Não é","i":["Achou que o salário já tinha caído","Cheque **pré-datado**: é garantia de dívida, não pagamento à vista"]}
+      ],
+      "l": [
+        {"n":"Súmula 246 do STF","itens":[["txt","","Comprovado não ter havido fraude, não se configura o crime de emissão de cheque sem fundos."]]}
+      ]
+    },
+    {
+      "b": 10190, "j": "Doutrina (golpe ou furto pela internet?)",
+      "d": "A vítima passou os dados ou o dinheiro: é este crime.",
+      "t": "Fraude eletrônica ou furto eletrônico",
+      "s": "A vítima participou?",
+      "r": "Nos dois há celular ou computador. A diferença é se a vítima **colaborou enganada** ou se o dinheiro **sumiu** sem ela saber.",
+      "c": [
+        {"t":"Estelionato eletrônico","e":"art. 171, § 2º-A · 4 a 8 anos","i":["A vítima **entrega** a senha ou faz o Pix","Ex.: falso parente no WhatsApp, falsa central do banco"]},
+        {"t":"Furto eletrônico","e":"art. 155, § 4º-B · 4 a 10 anos","i":["O ladrão **tira** sem ela perceber","Ex.: vírus que faz a transferência sozinho"]}
+      ],
+      "x": "Recebe a ligação do \"gerente\", informa o código e perde o saldo: art. 171, § 2º-A.",
+      "l": [
+        {"n":"Código Penal, art. 155","bloco":"cp-155-156","art":"155","itens":["§ 4º-B"]}
+      ]
+    },
+    {
+      "b": 10200, "f": "§ 2º-A deste artigo",
+      "t": "§ 2º-A deste artigo", "s": "Fraude eletrônica",
+      "r": "É o golpe por rede social, telefone, e-mail ou aplicativo: **4 a 8 anos**. Se ele usa **servidor fora do Brasil**, a pena aumenta de 1/3 a 2/3.",
+      "a": "O aumento é pelo **servidor** no exterior, não pelo golpista morar fora.",
+      "l": [{ "n": "Código Penal, art. 171", "bloco": "cp-171-179", "art": "171", "itens": ["§ 2º-A"] }]
+    },
+    {
+      "b": 10210, "j": "STJ Súmula 24",
+      "d": "Golpe contra o INSS também tem esse aumento de 1/3.",
+      "t": "Súmula 24 do STJ",
+      "s": "Estelionato previdenciário",
+      "r": "O INSS é uma **autarquia**, ou seja, entidade de direito público. Quem o engana recebe a pena com o aumento do § 3º.",
+      "x": "A filha continua sacando a aposentadoria do pai que já morreu: estelionato contra o INSS.",
+      "a": "Como a vítima é federal, quem investiga é a **Polícia Federal**. A súmula fala em \"qualificadora\", mas é **causa de aumento**.",
+      "l": [
+        {"n":"Súmula 24 do STJ","itens":[["txt","","Aplica-se ao crime de estelionato, em que figure como vítima entidade autárquica da Previdência Social, a qualificadora do § 3º do art. 171 do Código Penal."]]}
+      ]
+    },
+    {
+      "b": 60060, "f": "art. 155, § 2º", "usa": "privilegio",
+      "s": "O mesmo desconto do furto",
+      "x": "Primário, vende uma bijuteria de R$ 60 como se fosse prata: o juiz pode aplicar só a multa."
+    },
+    {
+      "b": 80100, "f": "ns. I, II, III, IV, V e VII",
+      "t": "Incisos I a V e VII", "s": "O liquidante também responde",
+      "r": "**Liquidante** é quem fecha a empresa: paga as dívidas e divide o que sobra. Ele responde pelos mesmos abusos do diretor, **menos o inciso VI**.",
+      "c": [
+        { "t": "Entram", "i": ["I: mentir sobre as contas", "II: falsa cotação das ações", "III: usar bens da empresa sem autorização", "IV: comprar ou vender ações da própria empresa", "V: aceitar ações dela como garantia", "VII: aprovar contas com laranja"] },
+        { "t": "Fica fora", "i": ["VI: distribuir **lucro fictício**"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 177, § 1º", "bloco": "cp-171-179", "art": "177", "itens": ["I", "III"] }]
+    },
+    {
+      "b": 80110, "f": "ns. I e II",
+      "t": "Incisos I e II", "s": "Representante de empresa estrangeira",
+      "r": "Quem representa no Brasil uma sociedade anônima **estrangeira** responde se **mentir sobre as contas** ou **manipular o preço** das ações.",
+      "l": [{ "n": "Código Penal, art. 177, § 1º", "bloco": "cp-171-179", "art": "177", "itens": ["I", "II"] }]
+    }
+  ]
+}

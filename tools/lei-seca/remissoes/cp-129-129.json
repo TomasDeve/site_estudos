@@ -1,32 +1,5 @@
 {
   "comuns": {
-    "marco": {
-      "t": "Art. 2º da Lei 15.358/2026",
-      "s": "Domínio social estruturado",
-      "r": "É o crime de **facção, grupo paramilitar ou milícia** que usa a força para **mandar num território** ou atacar o Estado e os serviços. São 10 condutas:",
-      "c": [
-        { "t": "Mandar na população", "e": "incisos I e IV", "i": ["Intimidar moradores ou agentes públicos para **controlar uma área**", "Impor regras ao **comércio e aos serviços** à força"] },
-        { "t": "Enfrentar o Estado", "e": "incisos III e VI", "i": ["**Barricadas**, bloqueios e incêndios contra a polícia", "Atacar **presídios**"] },
-        { "t": "Armas e grandes ataques", "e": "incisos II e V", "i": ["Usar ou ameaçar com armas de fogo, explosivos ou gases, com **perigo para todos**", "Atacar **bancos e carros-fortes** ou fechar vias para travar a polícia"] },
-        { "t": "Parar serviços", "e": "incisos VII a X", "i": ["Tomar, queimar ou destruir **ônibus** e outros transportes, ou tomar aeronaves", "Paralisar **hospitais, escolas, portos ou energia**", "Derrubar **sistemas e bancos de dados** públicos"] }
-      ],
-      "a": "Para esta lei, facção são **3 ou mais** pessoas (§ 2º). Na Lei 12.850/2013, organização criminosa são **4 ou mais**.",
-      "l": [{ "n": "Lei 15.358/2026, art. 2º", "itens": [
-        ["art", "", "Constitui crime, independentemente de suas razões ou motivações, a prática, por integrante de organização criminosa ultraviolenta, grupo paramilitar ou milícia privada, nos termos do § 2º deste artigo, de qualquer das seguintes condutas:"],
-        ["inc", "I", "utilizar violência ou grave ameaça para intimidar, coagir ou constranger a população ou agentes públicos, com o propósito de impor ou exercer o controle, o domínio ou a influência, total ou parcial, sobre áreas geográficas, comunidades ou territórios;"],
-        ["inc", "II", "empregar ou ameaçar por meio da utilização de armas de fogo, explosivos, gases tóxicos, venenos, agentes biológicos, químicos ou nucleares, expondo a perigo a paz e a incolumidade pública;"],
-        ["inc", "III", "impedir, dificultar, obstruir ou criar embaraços à atuação das forças de segurança pública, à perseguição policial ou às operações de manutenção da ordem, mediante a colocação de barricadas, bloqueios, obstáculos físicos, incêndios, destruição de vias, uso de artefatos ou qualquer outro meio destinado a restringir o deslocamento, a visibilidade ou a ação policial;"],
-        ["inc", "IV", "impor, mediante violência ou grave ameaça, qualquer tipo de controle social para o exercício de atividade econômica, comercial, de serviços públicos ou comunitários;"],
-        ["inc", "V", "usar explosivos, armas de fogo ou equipamentos para prática de crimes contra instituições financeiras de qualquer natureza, base de valores ou carros-fortes ou para interromper, total ou parcialmente, fluxo terrestre, aéreo ou aquaviário, com o objetivo de obstruir, dificultar ou postergar a atuação preventiva ou repressiva do Estado;"],
-        ["inc", "VI", "promover ataques, com violência ou grave ameaça, contra instituições prisionais;"],
-        ["inc", "VII", "apoderar-se ilicitamente de meios de transporte ou danificá-los, depredá-los, incendiá-los, destruí-los, saqueá-los, explodi-los ou inutilizá-los, total ou parcialmente;"],
-        ["inc", "VIII", "apoderar-se ilicitamente de aeronaves ou sabotá-las, expondo a perigo a vida ou a integridade física de uma ou mais pessoas ou comprometendo a segurança da aviação civil;"],
-        ["inc", "IX", "apoderar-se do funcionamento, sabotá-lo ou inutilizá-lo, total ou parcialmente, ainda que de modo temporário, de portos, aeroportos, estações e linhas férreas ou rodoviárias, hospitais, casas de saúde, escolas, estádios esportivos, instalações públicas ou locais onde funcionem serviços públicos essenciais, instalações de geração, transmissão ou distribuição de energia, unidades militares ou instalações de exploração, refino e processamento de petróleo e gás;"],
-        ["inc", "X", "interromper, danificar, perturbar ou dificultar o restabelecimento dos bancos de dados públicos, bem como dos serviços informático, telegráfico, radiotelegráfico, telefônico ou telemático governamentais ou de interesse coletivo, com o fim de desorientar o funcionamento, subtrair informações sigilosas ou obter vantagem de qualquer natureza."],
-        ["pena", "", "Pena - reclusão, de 20 (vinte) a 40 (quarenta) anos, sem prejuízo das sanções correspondentes à ameaça, à violência ou a de outros crimes previstos na legislação penal."],
-        ["par", "§ 2º", "Para os fins desta Lei, considera-se organização criminosa ultraviolenta, denominada facção criminosa, o agrupamento de 3 (três) ou mais pessoas que emprega violência, grave ameaça ou coação para impor controle territorial ou social, intimidar populações ou autoridades ou atacar serviços, infraestrutura ou equipamentos essenciais ou que pratica atos destinados à execução dos crimes tipificados nesta Lei."]
-      ] }]
-    },
     "domestica": {
       "t": "§ 9º deste artigo",
       "s": "Violência doméstica",

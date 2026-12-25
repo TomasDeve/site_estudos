@@ -1,0 +1,235 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "STF HC 108.433",
+      "d": "Usar o bem e devolver inteiro não é peculato, mas usar dinheiro é.",
+      "t": "HC 108.433 do STF",
+      "s": "Peculato de uso",
+      "r": "Peculato exige querer **ficar** com a coisa. Quem só usou e devolveu comete infração **administrativa**, e pode ser improbidade.",
+      "c": [
+        {"t":"Não é crime","i":["Usou o **notebook** ou o **carro** da repartição e devolveu do mesmo jeito"]},
+        {"t":"É peculato","i":["Pegou **dinheiro** \"emprestado\" e devolveu depois","Gastou o **combustível** ou o papel: coisa que acaba com o uso"]}
+      ],
+      "x": "O escrivão pega R$ 500 da fiança na sexta e devolve na segunda: **peculato**.",
+      "l": [
+        {"n":"STF, HC 108.433, 1ª Turma, 2013 (resumo)","itens":[["txt","","O peculato exige a vontade de se apropriar definitivamente do bem. O simples uso de bem que não se consome, seguido de devolução, não configura o crime."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "STJ Súmula 599",
+      "d": "Não existe peculato insignificante.",
+      "t": "Súmula 599 do STJ",
+      "s": "Valor pequeno não salva",
+      "r": "Nos crimes contra a **administração pública**, o que se protege é também a **moralidade**. Por isso, não importa se o valor é baixo.",
+      "x": "O servidor leva para casa duas resmas de papel da repartição: **peculato**.",
+      "a": "A exceção famosa é o **descaminho** (art. 334): até R$ 20 mil de imposto pode ser insignificante.",
+      "l": [
+        {"n":"Súmula 599 do STJ","itens":[["txt","","O princípio da insignificância é inaplicável aos crimes contra a administração pública."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "Doutrina (particular também responde)",
+      "d": "Quem ajuda, sabendo do cargo, responde por peculato.",
+      "t": "Particular no peculato",
+      "s": "A condição de funcionário passa para o outro",
+      "r": "Ser funcionário faz parte **do próprio crime** (elementar). Por isso, a condição **se comunica** a quem participa, se ele **souber**.",
+      "c": [
+        {"t":"O particular sabia do cargo","i":["Os dois: **peculato**"]},
+        {"t":"O particular não sabia","i":["Funcionário: **peculato**","Particular: **furto** ou apropriação"]}
+      ],
+      "x": "O servidor abre o depósito, e o cunhado leva os computadores, sabendo de tudo: os dois por peculato.",
+      "l": [
+        {"n":"Código Penal, art. 30","itens":[["art","","Não se comunicam as circunstâncias e as condições de caráter pessoal, salvo quando elementares do crime."]]}
+      ]
+    },
+    {
+      "b": 10020, "j": "Doutrina (os tipos de peculato)",
+      "d": "Tinha a posse? Apropriação ou desvio. Não tinha? Peculato-furto.",
+      "t": "Quatro formas de peculato",
+      "s": "A posse por causa do cargo decide",
+      "r": "Veja primeiro se o bem **já estava com ele** por causa do cargo.",
+      "c": [
+        {"t":"Apropriação","e":"caput","i":["**Tinha a posse** e ficou com o bem"]},
+        {"t":"Desvio","e":"caput","i":["**Tinha a posse** e deu outro destino, para si ou para outra pessoa"]},
+        {"t":"Furto","e":"§ 1º","i":["**Não tinha a posse**, mas o cargo facilitou"]},
+        {"t":"Culposo","e":"§ 2º","i":["Foi **descuidado**, e outra pessoa cometeu o crime"]}
+      ],
+      "x": "O agente usa o crachá para entrar de noite no depósito e leva uma arma apreendida: peculato-**furto**.",
+      "a": "Se o cargo **não ajudou em nada**, é furto comum."
+    },
+    {
+      "b": 10060, "f": "parágrafo anterior",
+      "t": "Parágrafo anterior = § 2º", "s": "Peculato culposo",
+      "r": "É o único peculato em que **pagar o prejuízo** resolve. O que importa é **quando** ele paga.",
+      "c": [
+        { "t": "Antes da sentença definitiva", "i": ["**Acaba** a punição"] },
+        { "t": "Depois dela", "i": ["A pena cai pela **metade**"] }
+      ],
+      "x": "O servidor esquece a sala aberta, e levam o projetor. Ele paga antes de o processo acabar: **não é punido**.",
+      "a": "No peculato **doloso**, isso não vale. Pagar antes do recebimento da denúncia só **diminui** a pena de 1/3 a 2/3 (art. 16).",
+      "l": [{ "n": "Código Penal, art. 312", "bloco": "cp-312-327", "art": "312", "itens": ["§ 2º"] }]
+    },
+    {
+      "b": 20010, "j": "Doutrina (o erro foi da vítima)",
+      "d": "A vítima errou sozinha. Se ele provocou o erro, é estelionato.",
+      "t": "Peculato mediante erro de outrem",
+      "s": "O \"peculato-estelionato\"",
+      "r": "O funcionário recebe algo **por engano dos outros**, percebe e **fica calado** com o bem.",
+      "c": [
+        {"t":"Erro espontâneo","e":"art. 313","i":["O cidadão paga a taxa **duas vezes**, e o servidor embolsa a sobra","1 a 4 anos"]},
+        {"t":"Erro provocado","e":"art. 171","i":["O servidor **mentiu** que faltava uma taxa: **estelionato**"]}
+      ],
+      "a": "Se ele **exigiu** o valor por causa do cargo, é concussão."
+    },
+    {
+      "b": 30010, "j": "Doutrina (mexeu no dado ou no sistema?)",
+      "d": "O 313-A é sobre os dados. O 313-B é sobre o programa.",
+      "t": "Arts. 313-A e 313-B",
+      "s": "Dois crimes parecidos",
+      "r": "Compare **quem** faz, **o que** foi mexido e **para quê**.",
+      "c": [
+        {"t":"Art. 313-A","i":["Funcionário **autorizado**","Mexe nos **dados**","**Quer vantagem** ou causar dano","2 a 12 anos"]},
+        {"t":"Art. 313-B","i":["**Qualquer** funcionário, sem autorização","Mexe no **sistema** ou programa","Não exige finalidade","3 meses a 2 anos"]}
+      ],
+      "x": "O servidor do Detran apaga multas do amigo em troca de dinheiro: art. **313-A**."
+    },
+    {
+      "b": 70010, "j": "STJ HC 266.460",
+      "d": "Consuma ao exigir. A entrega do dinheiro já é depois do crime.",
+      "t": "HC 266.460 do STJ",
+      "s": "Concussão é crime formal",
+      "r": "O crime acontece na **exigência**. Se ele exigiu ontem, prender só na hora em que recebe o dinheiro **não é flagrante** da concussão.",
+      "c": [
+        {"t":"Exigiu","i":["Crime **consumado**"]},
+        {"t":"Recebeu dias depois","i":["Só **exaurimento**: flagrante ilegal","Cabe pedir a **prisão preventiva**"]}
+      ],
+      "x": "O fiscal exige R$ 5 mil na segunda e é preso ao pegar o envelope na sexta: a prisão em flagrante deve ser **relaxada**.",
+      "a": "Se o policial usa **violência ou grave ameaça** (\"paga ou eu te mato\"), é **extorsão** (art. 158).",
+      "l": [
+        {"n":"STJ, HC 266.460/ES, 5ª Turma, 2015 (resumo)","itens":[["txt","","A concussão é crime formal e se consuma com a exigência da vantagem indevida. É ilegal a prisão em flagrante feita só no momento da entrega, que é mero exaurimento."]]}
+      ]
+    },
+    {
+      "b": 80010, "j": "Doutrina (o verbo decide)",
+      "d": "Exigir é concussão. Pedir ou receber é corrupção passiva.",
+      "t": "Concussão, corrupção passiva e corrupção ativa",
+      "s": "Olhe quem fala e como fala",
+      "r": "Procure o **verbo** na questão e veja se quem age é o **funcionário** ou o **particular**. **Caiu na PC PE 2024.**",
+      "c": [
+        {"t":"Concussão","e":"art. 316","i":["O funcionário **exige**, manda pagar","O particular é **vítima**"]},
+        {"t":"Corrupção passiva","e":"art. 317","i":["O funcionário **solicita, recebe** ou **aceita promessa**"]},
+        {"t":"Corrupção ativa","e":"art. 333","i":["O particular **oferece** ou **promete**"]}
+      ],
+      "x": "\"Tem como dar um agrado para liberar o carro?\": corrupção **passiva**. \"Ou paga, ou o carro fica preso\": **concussão**.",
+      "a": "As três têm a mesma pena: **2 a 12 anos**. E a passiva pode existir **sem** a ativa."
+    },
+    {
+      "b": 80010, "j": "STJ REsp 1.745.410",
+      "d": "O ato vendido não precisa ser da atribuição dele.",
+      "t": "REsp 1.745.410 do STJ",
+      "s": "Basta o cargo facilitar",
+      "r": "O artigo fala em vantagem **em razão da função**. Não exige que o funcionário seja o responsável pelo ato que promete.",
+      "x": "O funcionário do aeroporto recebe dinheiro para ajudar um estrangeiro a passar sem controle, tarefa da polícia: **corrupção passiva**.",
+      "l": [
+        {"n":"STJ, REsp 1.745.410/SP, 6ª Turma, 2018 (resumo)","itens":[["txt","","Na corrupção passiva, a expressão \"em razão dela\" não se limita aos atos da competência formal do funcionário. Basta que a função torne possível ou facilite a prática."]]}
+      ]
+    },
+    {
+      "b": 90000, "f": "art. 334",
+      "t": "Art. 334, e hoje também o 334-A", "s": "Contrabando e descaminho",
+      "r": "Em 2014, a lei **separou** os dois crimes. O funcionário que **facilita** qualquer um deles responde aqui, com pena maior.",
+      "c": [
+        { "t": "Descaminho", "e": "art. 334", "i": ["Mercadoria **permitida**, mas **sem pagar** o imposto", "Ex.: celulares do Paraguai"] },
+        { "t": "Contrabando", "e": "art. 334-A", "i": ["Mercadoria **proibida**", "Ex.: cigarro estrangeiro sem registro"] }
+      ],
+      "x": "O policial de fronteira deixa o caminhão passar sem revista: art. 318, 3 a 8 anos.",
+      "a": "Só responde aqui quem tinha o **dever** de impedir. Os outros respondem como participantes do 334 ou 334-A.",
+      "l": [
+        { "n": "Código Penal, art. 334", "bloco": "cp-328-337-a", "art": "334", "itens": ["caput"] },
+        { "n": "Código Penal, art. 334-A", "bloco": "cp-328-337-a", "art": "334-A", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 100010, "j": "Doutrina (o motivo decide)",
+      "d": "Por sentimento próprio, é prevaricação. A pedido, é corrupção.",
+      "t": "Prevaricação, corrupção privilegiada e condescendência",
+      "s": "O motivo separa os três",
+      "r": "Em todos, o funcionário **não faz o que devia**, sem receber dinheiro. Descubra **por quê**.",
+      "c": [
+        {"t":"Prevaricação","e":"art. 319","i":["**Interesse ou sentimento** dele","Ex.: não registra a queixa porque não gosta da vítima"]},
+        {"t":"Corrupção passiva privilegiada","e":"art. 317, § 2º","i":["**Pedido ou influência** de outra pessoa","Ex.: não multa porque um amigo pediu"]},
+        {"t":"Condescendência criminosa","e":"art. 320","i":["**Pena do subordinado** (indulgência)","Ex.: o chefe não pune o colega que errou"]}
+      ],
+      "a": "**Preguiça ou esquecimento**, sem interesse pessoal, não é prevaricação: é falta administrativa."
+    },
+    {
+      "b": 110010, "j": "Doutrina (celular na cadeia)",
+      "d": "O agente que deixa entrar está aqui. Quem leva está no art. 349-A.",
+      "t": "Arts. 319-A e 349-A",
+      "s": "Dois lados do mesmo problema",
+      "r": "Um pune a **omissão** de quem devia vigiar. O outro pune quem **leva** o aparelho.",
+      "c": [
+        {"t":"Agente público que não impede","e":"art. 319-A","i":["3 meses a 1 ano","Também chamada de prevaricação **imprópria**"]},
+        {"t":"Quem leva ou facilita a entrada","e":"art. 349-A","i":["3 meses a 1 ano","Ex.: a visita que esconde o celular no bolo"]},
+        {"t":"O preso que usa","i":["Não é crime: é **falta grave**"]}
+      ],
+      "a": "Se o agente **recebeu dinheiro** para deixar entrar, é **corrupção passiva**."
+    },
+    {
+      "b": 130010, "j": "Doutrina (não é crime de advogado)",
+      "d": "Quem comete é o funcionário que defende interesse de particular.",
+      "t": "Advocacia administrativa",
+      "s": "O nome engana",
+      "r": "\"Advogar\" aqui é **usar o cargo** para defender o interesse de **outra pessoa** dentro da administração. Ele não precisa ser advogado.",
+      "c": [
+        {"t":"É este crime","i":["O servidor pede ao colega que **passe na frente** o processo de um amigo","O interesse pode ser **legítimo**: a pena só é menor"]},
+        {"t":"Não é","i":["Defender interesse **próprio**","Só dar uma **informação** pública"]}
+      ],
+      "a": "Se ele **recebe** para isso, é corrupção passiva. Se for sobre **licitação ou contrato**, é o art. 337-G."
+    },
+    {
+      "b": 140010, "j": "Doutrina (violência do policial)",
+      "d": "Se couber tortura ou abuso de autoridade, vale a lei especial.",
+      "t": "Violência arbitrária",
+      "s": "Qual lei usar",
+      "r": "É a violência **sem motivo legal** durante o serviço. A pena da **lesão** é somada. Antes de marcar este artigo, veja se há lei própria.",
+      "c": [
+        {"t":"Para obter confissão ou castigar o preso","i":["**Tortura** (Lei 9.455)"]},
+        {"t":"Para obrigar o preso a se exibir ou a produzir prova contra si","i":["**Abuso de autoridade** (Lei 13.869, art. 13)"]},
+        {"t":"Agressão gratuita na abordagem","i":["**Violência arbitrária** + lesão corporal"]}
+      ]
+    },
+    {
+      "b": 190000, "j": "STJ REsp 1.303.748",
+      "d": "Estagiário de órgão público é funcionário para o Direito Penal.",
+      "t": "REsp 1.303.748 do STJ",
+      "s": "Funcionário público no sentido penal",
+      "r": "O conceito é bem **largo**. Vale quem trabalha por pouco tempo ou **sem receber nada**.",
+      "c": [
+        {"t":"É funcionário","i":["**Estagiário**","**Jurado** e **mesário**","Médico particular que atende pelo **SUS**"]},
+        {"t":"Não é","i":["Tutor, curador e inventariante","Quem só presta serviço comum, como o eletricista chamado para um conserto"]}
+      ],
+      "x": "O estagiário da delegacia furta uma arma guardada, usando o acesso que tem: **peculato**.",
+      "l": [
+        {"n":"STJ, REsp 1.303.748/AC, 6ª Turma, 2012 (resumo)","itens":[["txt","","O estagiário de órgão público que se vale do estágio para desviar valores equipara-se a funcionário público para fins penais."]]}
+      ]
+    },
+    {
+      "b": 190020, "j": "STF AO 2.093",
+      "d": "Chefe de autarquia não recebe este aumento: ela não está na lista.",
+      "t": "AO 2.093 do STF",
+      "s": "A lei esqueceu a autarquia",
+      "r": "O aumento de **1/3** só vale para os órgãos escritos no parágrafo. Em lei penal, não se pode **acrescentar** um por conta própria.",
+      "c": [
+        {"t":"Tem o aumento","i":["Administração **direta**","Sociedade de economia mista","Empresa pública","Fundação"]},
+        {"t":"Não tem","i":["**Autarquia**, como o Detran e o INSS"]}
+      ],
+      "x": "O diretor do Detran desvia dinheiro: **peculato**, mas sem o aumento de 1/3.",
+      "a": "Delegado que é **secretário** ou diretor de órgão da Secretaria (administração direta) recebe o aumento.",
+      "l": [
+        {"n":"STF, AO 2.093/RN, 2ª Turma, 2019 (resumo)","itens":[["txt","","A causa de aumento do art. 327, § 2º, não se aplica aos dirigentes de autarquias, porque a lei não as menciona."]]}
+      ]
+    }
+  ]
+}

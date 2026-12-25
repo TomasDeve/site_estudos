@@ -1,0 +1,345 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10040, "j": "STF Tema 1.068",
+      "d": "Condenado pelo júri já pode ir preso, seja qual for a pena.",
+      "t": "Tema 1.068 do STF",
+      "s": "Prisão logo depois do júri",
+      "r": "Como a decisão dos jurados é **soberana**, a pena pode começar **na hora**, mesmo com recurso pendente.",
+      "c": [
+        {"t":"Condenado pelo júri","i":["Cumpre **imediatamente**","Qualquer pena, até menor de 15 anos"]},
+        {"t":"Condenado por juiz comum","i":["Só depois do **trânsito em julgado**"]}
+      ],
+      "x": "O júri condena a 8 anos por homicídio: o réu pode sair preso do plenário.",
+      "l": [
+        {"n":"STF, Tema 1.068, 2024","itens":[["txt","","A soberania dos veredictos do Tribunal do Júri autoriza a imediata execução de condenação imposta pelo corpo de jurados, independentemente do total da pena aplicada."]]}
+      ]
+    },
+    {
+      "b": 10050, "j": "STF Súmula Vinculante 45",
+      "d": "O júri vence o foro que só está na Constituição do Estado.",
+      "t": "Súmula Vinculante 45 do STF",
+      "s": "Júri ou foro especial?",
+      "r": "Veja **onde** está escrito o foro da autoridade que matou alguém.",
+      "c": [
+        {"t":"Na Constituição Federal","i":["Vale o **foro**","Ex.: prefeito é julgado pelo Tribunal de Justiça"]},
+        {"t":"Só na Constituição do Estado","i":["Vale o **júri**"]}
+      ],
+      "a": "**Latrocínio** não vai a júri: é crime contra o patrimônio.",
+      "l": [
+        {"n":"Súmula Vinculante 45 do STF","itens":[["txt","","A competência constitucional do Tribunal do Júri prevalece sobre o foro por prerrogativa de função estabelecido exclusivamente pela constituição estadual."]]}
+      ]
+    },
+    {
+      "b": 10070, "j": "STF Súmula 711",
+      "d": "No crime que ainda está acontecendo, vale a lei mais grave.",
+      "t": "Súmula 711 do STF",
+      "s": "Parece exceção, mas não é",
+      "r": "Se a lei nova e mais dura chega **no meio** do crime, ela vale. Não é voltar no tempo: o crime **continuou** depois dela.",
+      "c": [
+        {"t":"Crime permanente","i":["Dura no tempo. Ex.: **sequestro**"]},
+        {"t":"Crime continuado","i":["Vários crimes em **sequência**. Ex.: um furto por semana no mesmo mercado"]}
+      ],
+      "l": [
+        {"n":"Súmula 711 do STF","itens":[["txt","","A lei penal mais grave aplica-se ao crime continuado ou ao crime permanente, se a sua vigência é anterior à cessação da continuidade ou da permanência."]]}
+      ]
+    },
+    {
+      "b": 10090, "j": "STF HC 154.248",
+      "d": "Injúria racial também é racismo: não prescreve nem tem fiança.",
+      "t": "HC 154.248 do STF",
+      "s": "Racismo e injúria racial",
+      "r": "O STF tratou a injúria racial como **espécie de racismo**. Desde 2023, ela está na própria **Lei do Racismo**.",
+      "c": [
+        {"t":"Injúria racial","e":"Lei 7.716, art. 2º-A","i":["Ofende **uma pessoa**"]},
+        {"t":"Racismo","e":"Lei 7.716, art. 20","i":["Atinge um **grupo** inteiro"]}
+      ],
+      "l": [
+        {"n":"STF, HC 154.248/DF, Plenário, 2021 (resumo)","itens":[["txt","","A injúria racial é uma espécie do gênero racismo. Por isso, é imprescritível."]]}
+      ]
+    },
+    {
+      "b": 10090, "j": "STF ADO 26",
+      "d": "Homofobia e transfobia são punidas pela Lei do Racismo.",
+      "t": "ADO 26 do STF",
+      "s": "Enquanto não houver lei própria",
+      "r": "O Congresso nunca fez a lei. Até que faça, a discriminação por **orientação sexual ou identidade de gênero** segue a Lei 7.716.",
+      "x": "O dono do bar expulsa um casal de homens por serem gays: crime da **Lei do Racismo**.",
+      "a": "O religioso pode pregar a sua crença, desde que não vire **discurso de ódio**.",
+      "l": [
+        {"n":"STF, ADO 26, Plenário, 2019 (resumo)","itens":[["txt","","Até que o Congresso edite lei específica, as condutas homofóbicas e transfóbicas se enquadram, por identidade de razão, nos crimes da Lei 7.716/1989."]]}
+      ]
+    },
+    {
+      "b": 10100, "f": "crimes hediondos",
+      "t": "Lei 8.072/1990, art. 1º", "s": "Quem diz o que é hediondo é a lei",
+      "r": "Hediondo é só o que está na **lista** da Lei 8.072. O juiz não pode acrescentar um crime por achar que é cruel.",
+      "c": [
+        { "t": "Os que mais caem", "i": ["Homicídio **qualificado** e **feminicídio**", "**Latrocínio** e roubo com **arma de fogo**", "**Estupro** e estupro de vulnerável", "Extorsão mediante sequestro"] },
+        { "t": "Equiparados: 3 T", "i": ["**T**ortura", "**T**ráfico", "**T**errorismo"] }
+      ],
+      "a": "Os 3 T são **equiparados**: não estão na lista, mas recebem o mesmo tratamento.",
+      "l": [{ "n": "Lei 8.072/1990, art. 1º", "bloco": "l8072-1-3_8-9", "art": "1", "itens": ["caput"] }]
+    },
+    {
+      "b": 10100, "j": "Doutrina (o que cada crime não tem)",
+      "d": "Só racismo e grupos armados não prescrevem.",
+      "t": "Inafiançável, imprescritível ou sem graça",
+      "s": "A pegadinha dos três incisos",
+      "r": "**Todos** são inafiançáveis. O que muda é a segunda parte.",
+      "c": [
+        {"t":"Imprescritíveis","e":"XLII e XLIV · RAÇÃO","i":["**Ra**cismo","**Ação** de grupos armados contra a ordem constitucional"]},
+        {"t":"Sem graça nem anistia","e":"XLIII · 3TH","i":["**T**ortura, **T**ráfico, **T**errorismo","**H**ediondos"]}
+      ],
+      "a": "Dizer que tortura ou crime hediondo é imprescritível pela Constituição está **errado**."
+    },
+    {
+      "b": 10100, "j": "STF HC 118.533",
+      "d": "Tráfico privilegiado não é equiparado a hediondo.",
+      "t": "HC 118.533 do STF",
+      "s": "O pequeno traficante",
+      "r": "Quem é **primário**, de bons antecedentes e não vive do crime recebe pena menor. Para o STF, esse tráfico **não** tem o rigor dos hediondos.",
+      "x": "Preso pela primeira vez com pouca droga, sem ligação com facção: tráfico **privilegiado**.",
+      "l": [
+        {"n":"STF, HC 118.533, Plenário, 2016 (resumo)","itens":[["txt","","O tráfico privilegiado, do art. 33, § 4º, da Lei de Drogas, não se harmoniza com a hediondez."]]}
+      ]
+    },
+    {
+      "b": 10120, "j": "Doutrina (a multa também não passa)",
+      "d": "Herdeiro paga o prejuízo, nunca a multa criminal.",
+      "t": "O que passa para os herdeiros",
+      "s": "Pena não, dívida sim",
+      "r": "A **pena** morre com o condenado, e a **multa é pena**. O que passa é só a obrigação de **reparar o dano**, até o valor da herança.",
+      "c": [
+        {"t":"Não passa","i":["Prisão","**Multa** criminal"]},
+        {"t":"Passa, até o limite da herança","i":["**Reparação do dano**","**Perda dos bens** ganhos com o crime"]}
+      ],
+      "x": "Ele causou R$ 100 mil de prejuízo e deixou R$ 30 mil: os filhos respondem só por **R$ 30 mil**."
+    },
+    {
+      "b": 10200, "f": "art. 84, XIX",
+      "t": "Art. 84, XIX, da Constituição", "s": "Quem declara a guerra",
+      "r": "Pena de morte só existe em **guerra declarada** contra outro país. Quem declara é o **Presidente**, com autorização do **Congresso**.",
+      "x": "\"Guerra ao tráfico\" ou conflito interno **não** autorizam pena de morte.",
+      "a": "Mesmo na guerra, vale só para os crimes previstos no Código Penal **Militar**.",
+      "l": [{ "n": "Constituição Federal, art. 84", "bloco": "cf-76-91", "art": "84", "itens": ["XIX"] }]
+    },
+    {
+      "b": 10210, "j": "STJ Súmula 527",
+      "d": "Nem a medida de segurança pode durar para sempre.",
+      "t": "Súmula 527 do STJ",
+      "s": "Limite para a internação",
+      "r": "A pessoa com transtorno mental que cometeu crime é **internada**, não presa. Mas a internação também tem **prazo máximo**.",
+      "c": [
+        {"t":"Medida de segurança","i":["Até a **pena máxima** do crime que ele cometeu"]},
+        {"t":"Pena de prisão","i":["Até **40 anos** de cumprimento (CP, art. 75)"]}
+      ],
+      "l": [
+        {"n":"Súmula 527 do STJ","itens":[["txt","","O tempo de duração da medida de segurança não deve ultrapassar o limite máximo da pena abstratamente cominada ao delito praticado."]]}
+      ]
+    },
+    {
+      "b": 10260, "j": "STF Tema 592",
+      "d": "O Estado responde pela morte do preso que devia proteger.",
+      "t": "Tema 592 do STF",
+      "s": "Morte dentro da cela",
+      "r": "Quem prende tem o **dever de cuidar**. Se falhou nisso, o Estado indeniza a família, mesmo que o preso tenha sido morto por **outro preso**.",
+      "c": [
+        {"t":"Responde","i":["Assassinado na cela","**Suicídio** que dava para evitar"]},
+        {"t":"Não responde","i":["Provou que **não tinha como** impedir, como num infarto repentino"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 592 (RE 841.526)","itens":[["txt","","Em caso de inobservância do seu dever específico de proteção previsto no art. 5º, inciso XLIX, da Constituição Federal, o Estado é responsável pela morte de detento."]]}
+      ]
+    },
+    {
+      "b": 10260, "j": "STF Súmula Vinculante 11",
+      "d": "Algema só com resistência, risco de fuga ou perigo, e por escrito.",
+      "t": "Súmula Vinculante 11 do STF",
+      "s": "Uso de algemas",
+      "r": "Algemar é a **exceção**. Guarde **RFP**: resistência, fuga e perigo, sempre com **justificativa por escrito**.",
+      "x": "O preso se entrega calmo e é algemado só \"para a foto\": **ilegal**.",
+      "l": [
+        {"n":"Súmula Vinculante 11 do STF","itens":[["txt","","Só é lícito o uso de algemas em casos de resistência e de fundado receio de fuga ou de perigo à integridade física própria ou alheia, por parte do preso ou de terceiros, justificada a excepcionalidade por escrito, sob pena de responsabilidade disciplinar, civil e penal do agente ou da autoridade e de nulidade da prisão ou do ato processual a que se refere, sem prejuízo da responsabilidade civil do Estado."]]}
+      ]
+    },
+    {
+      "b": 10320, "j": "STF Súmula Vinculante 14",
+      "d": "O advogado pode ver tudo o que já foi juntado ao inquérito.",
+      "t": "Súmula Vinculante 14 do STF",
+      "s": "Acesso do advogado ao inquérito",
+      "r": "O que já está **documentado** não pode ser escondido da defesa. O que ainda está **em andamento** pode.",
+      "c": [
+        {"t":"Pode ver","i":["Depoimento **já juntado**","Laudo pronto"]},
+        {"t":"Não pode","i":["**Grampo** que ainda está rodando","Busca que ainda vai acontecer"]}
+      ],
+      "x": "O escrivão nega ao advogado a cópia do depoimento já assinado: **errado**, cabe reclamação ao STF.",
+      "l": [
+        {"n":"Súmula Vinculante 14 do STF","itens":[["txt","","É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova que, já documentados em procedimento investigatório realizado por órgão com competência de polícia judiciária, digam respeito ao exercício do direito de defesa."]]}
+      ]
+    },
+    {
+      "b": 10320, "j": "STF Súmula Vinculante 5",
+      "d": "No processo disciplinar do servidor, advogado não é obrigatório.",
+      "t": "Súmula Vinculante 5 do STF",
+      "s": "PAD sem advogado",
+      "r": "O servidor pode **se defender sozinho** no processo administrativo disciplinar. O processo continua válido.",
+      "c": [
+        {"t":"PAD do servidor","i":["Advogado é **opcional**"]},
+        {"t":"Processo penal","i":["Advogado é **obrigatório**"]}
+      ],
+      "l": [
+        {"n":"Súmula Vinculante 5 do STF","itens":[["txt","","A falta de defesa técnica por advogado no processo administrativo disciplinar não ofende a Constituição."]]}
+      ]
+    },
+    {
+      "b": 10330, "j": "STF Tema 237",
+      "d": "Gravar a própria conversa escondido é prova lícita.",
+      "t": "Tema 237 do STF",
+      "s": "Quem grava está na conversa?",
+      "r": "Quem **participa** da conversa pode gravar sem avisar. Quem está **de fora** precisa de ordem judicial.",
+      "c": [
+        {"t":"Lícita","i":["A vítima grava a **própria** conversa com quem a ameaça"]},
+        {"t":"Ilícita","i":["Terceiro **grampeia** sem ordem do juiz","A **polícia** entrega o gravador e dirige a conversa, sem ordem (STJ)"]}
+      ],
+      "l": [
+        {"n":"STF, Tema 237 (RE 583.937)","itens":[["txt","","É lícita a prova consistente em gravação ambiental realizada por um dos interlocutores sem conhecimento do outro."]]}
+      ]
+    },
+    {
+      "b": 10330, "j": "STF Tema 998",
+      "d": "Revista íntima humilhante na visita do presídio torna a prova ilícita.",
+      "t": "Tema 998 do STF",
+      "s": "Visita não pode ser despida",
+      "r": "Fazer o visitante **tirar a roupa**, agachar ou passar por exame invasivo para humilhar é proibido. A droga achada assim **não vale** como prova.",
+      "c": [
+        {"t":"O que usar","i":["**Scanner** corporal, raio X, detector de metal"]},
+        {"t":"Se houver suspeita forte","i":["A direção pode **negar a visita**, por escrito"]}
+      ],
+      "a": "Vale para os casos **depois** do julgamento, em abril de 2025.",
+      "l": [
+        {"n":"STF, Tema 998 (ARE 959.620), 2025 (resumo)","itens":[["txt","","É inadmissível a revista íntima vexatória, com desnudamento de visitantes ou exames invasivos com finalidade de causar humilhação. A prova obtida por esse tipo de revista é ilícita, salvo decisão judicial em cada caso."]]}
+      ]
+    },
+    {
+      "b": 10340, "j": "STF ADCs 43, 44 e 54",
+      "d": "Condenado em 2ª instância ainda não começa a cumprir a pena.",
+      "t": "ADCs 43, 44 e 54 do STF",
+      "s": "Só depois do último recurso",
+      "r": "A pena só começa quando **não cabe mais recurso**. Antes disso, só há prisão **cautelar**, com motivo próprio.",
+      "c": [
+        {"t":"Pode prender antes","i":["**Flagrante**, **temporária**, **preventiva**","Condenação pelo **júri** (Tema 1.068)"]},
+        {"t":"Não pode","i":["Prender só porque o tribunal **confirmou** a condenação"]}
+      ],
+      "l": [
+        {"n":"STF, ADCs 43, 44 e 54, Plenário, 2019 (resumo)","itens":[["txt","","É constitucional a regra do Código de Processo Penal que condiciona o início do cumprimento da pena ao trânsito em julgado da condenação."]]}
+      ]
+    },
+    {
+      "b": 10340, "j": "STF Tema 22",
+      "d": "Responder a inquérito não elimina o candidato, se não houver lei.",
+      "t": "Tema 22 do STF",
+      "s": "Investigação social no concurso",
+      "r": "O edital, sozinho, não pode excluir quem **só responde** a inquérito ou processo. Precisa haver **lei**, e ela pode ser mais dura nas carreiras de **segurança**.",
+      "a": "Na mesma linha, o juiz não pode **aumentar a pena** por causa de inquéritos em andamento (Súmula 444 do STJ).",
+      "l": [
+        {"n":"STF, Tema 22 (RE 560.900)","itens":[["txt","","Sem previsão constitucionalmente adequada e instituída por lei, não é legítima a cláusula de edital de concurso público que restrinja a participação de candidato pelo simples fato de responder a inquérito ou ação penal."]]},
+        {"n":"Súmula 444 do STJ","itens":[["txt","","É vedada a utilização de inquéritos policiais e ações penais em curso para agravar a pena-base."]]}
+      ]
+    },
+    {
+      "b": 10350, "f": "hipóteses previstas em lei",
+      "t": "Lei 12.037/2009, art. 3º", "s": "Quando pode colher digital mesmo com documento",
+      "r": "Quem mostra documento **não** precisa \"tocar piano\" (digitais e foto). A lei abre exceções quando o documento **não resolve**.",
+      "c": [
+        { "t": "Problema no documento", "i": ["**Rasurado** ou com sinal de falso", "**Não identifica** bem a pessoa", "Velho demais ou mal conservado"] },
+        { "t": "Problema na pessoa", "i": ["Tem **dois documentos** que não batem", "Já usou **outros nomes**"] },
+        { "t": "Para a investigação", "i": ["For essencial, com ordem do **juiz**"] }
+      ],
+      "x": "O preso apresenta um RG com a foto descolada: **pode** ser identificado criminalmente.",
+      "l": [{ "n": "Lei 12.037/2009, art. 3º (resumo)", "itens": [["txt", "", "Mesmo com documento, poderá haver identificação criminal quando ele tiver rasura ou indício de falsificação, for insuficiente, houver documentos com informações conflitantes, for essencial às investigações segundo despacho do juiz, constar o uso de outros nomes, ou o estado, a data ou o lugar de expedição impedirem a identificação."]] }]
+    },
+    {
+      "b": 10360, "f": "prazo legal",
+      "t": "CPP, arts. 29 e 46", "s": "O prazo do Ministério Público",
+      "r": "Se o promotor **fica parado** e perde o prazo, a vítima pode processar no lugar dele. É a **ação privada subsidiária da pública**.",
+      "c": [
+        { "t": "Prazo do promotor", "i": ["Investigado **preso**: 5 dias", "Investigado **solto**: 15 dias"] },
+        { "t": "Prazo da vítima", "i": ["**6 meses**, contados do fim do prazo dele"] }
+      ],
+      "a": "Se ele pediu o **arquivamento** ou novas diligências, não ficou parado: **não cabe** essa ação.",
+      "l": [
+        { "n": "Código de Processo Penal, art. 46", "itens": [["art", "", "O prazo para oferecimento da denúncia, estando o réu preso, será de 5 dias, contado da data em que o órgão do Ministério Público receber os autos do inquérito policial, e de 15 dias, se o réu estiver solto ou afiançado. [...]"]] }
+      ]
+    },
+    {
+      "b": 10380, "j": "STF Súmula 145",
+      "d": "Se a polícia armou o crime, não há crime.",
+      "t": "Súmula 145 do STF",
+      "s": "Flagrante preparado, esperado e forjado",
+      "r": "Pergunte: a polícia **provocou** o crime ou só **esperou** ele acontecer?",
+      "c": [
+        {"t":"Preparado: ilegal","i":["A polícia **induz** e impede ao mesmo tempo","Ex.: convence alguém a furtar e já o espera na porta"]},
+        {"t":"Esperado: legal","i":["Soube do crime e **ficou de campana**"]},
+        {"t":"Forjado: ilegal","i":["**Plantou** a prova: quem comete crime é o policial"]}
+      ],
+      "x": "O policial finge comprar droga de quem **já a guardava** para vender: a prisão vale, porque guardar já era crime.",
+      "l": [
+        {"n":"Súmula 145 do STF","itens":[["txt","","Não há crime, quando a preparação do flagrante pela polícia torna impossível a sua consumação."]]}
+      ]
+    },
+    {
+      "b": 10400, "j": "STF ADPF 395",
+      "d": "Ninguém é levado à força para ser interrogado.",
+      "t": "ADPFs 395 e 444 do STF",
+      "s": "Condução coercitiva",
+      "r": "Se o investigado pode **ficar calado**, também pode **não ir** ao interrogatório. A polícia não pode buscá-lo à força para isso.",
+      "c": [
+        {"t":"Não pode conduzir","i":["**Investigado ou réu**, para **interrogatório**"]},
+        {"t":"Pode conduzir","i":["**Testemunha** e vítima que faltaram sem motivo"]}
+      ],
+      "l": [
+        {"n":"STF, ADPFs 395 e 444, Plenário, 2018 (resumo)","itens":[["txt","","A condução coercitiva de investigados ou réus para interrogatório não foi recepcionada pela Constituição, por restringir a liberdade de locomoção e violar a presunção de não culpabilidade."]]}
+      ]
+    },
+    {
+      "b": 10400, "j": "STJ Súmula 522",
+      "d": "Pode calar, mas dar nome falso é crime.",
+      "t": "Súmula 522 do STJ",
+      "s": "Limite do direito ao silêncio",
+      "r": "O silêncio é sobre os **fatos**. Sobre **quem ele é**, não pode mentir.",
+      "c": [
+        {"t":"Pode","i":["Ficar **calado**","Não soprar o bafômetro","Não participar da reconstituição"]},
+        {"t":"É crime","i":["Dar o **nome do irmão** para esconder um mandado: falsa identidade (CP, art. 307)"]}
+      ],
+      "l": [
+        {"n":"Súmula 522 do STJ","itens":[["txt","","A conduta de atribuir-se falsa identidade perante autoridade policial é típica, ainda que em situação de alegada autodefesa."]]}
+      ]
+    },
+    {
+      "b": 10420, "j": "Doutrina (relaxar, revogar ou soltar)",
+      "d": "Prisão ilegal se relaxa. Prisão legal se revoga.",
+      "t": "Três jeitos de sair da prisão",
+      "s": "Primeiro veja se a prisão foi legal",
+      "r": "A palavra certa depende do **tipo** de prisão e do **problema** dela.",
+      "c": [
+        {"t":"Relaxamento","i":["Prisão **ilegal**","Ex.: flagrante forjado"]},
+        {"t":"Revogação","i":["Preventiva ou temporária legal, mas o **motivo acabou**"]},
+        {"t":"Liberdade provisória","i":["Flagrante **legal**, mas não precisa ficar preso","Com ou sem **fiança**"]}
+      ],
+      "a": "Quem relaxa é o **juiz**. A banca troca por \"delegado\" ou por \"revogada\"."
+    },
+    {
+      "b": 10430, "j": "STF Tema 959",
+      "d": "A lei não pode proibir liberdade provisória só pelo tipo de crime.",
+      "t": "Tema 959 do STF",
+      "s": "Até no tráfico",
+      "r": "Crime **inafiançável** só quer dizer **sem fiança**. O juiz ainda pode soltar, **sem fiança**, se não houver motivo para a preventiva.",
+      "x": "Preso por tráfico, primário e com endereço fixo: o juiz **pode** dar liberdade provisória sem fiança.",
+      "l": [
+        {"n":"STF, Tema 959 (RE 1.038.925)","itens":[["txt","","É inconstitucional a expressão \"e liberdade provisória\", constante do caput do artigo 44 da Lei 11.343/2006."]]}
+      ]
+    }
+  ]
+}

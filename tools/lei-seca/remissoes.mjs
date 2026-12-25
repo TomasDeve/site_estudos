@@ -5,7 +5,7 @@
 // "§ 4º", "II", "a)"… do artigo citado, ou o próprio texto quando a lei não está no site. Em bloco que
 // junta duas leis, art leva a sigla: "lcp:2".
 // Entendimento (caixa roxa embaixo do trecho): em vez de f, tem j = dono ("STF Súmula 711") e d = a ideia
-// em uma linha; l pode faltar. O texto citado à mão, quando tem bloco, é conferido com o do banco.
+// em uma linha; l pode faltar. "usa" copia um quadro de comuns (do arquivo ou de _comuns.json). O texto citado à mão, quando tem bloco, é conferido com o do banco.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,9 @@ const env = Object.fromEntries(
 const base = `${env.VITE_SUPABASE_URL}/rest/v1/lei_blocos`;
 const cab = { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, "content-type": "application/json" };
 const [id, ver] = process.argv.slice(2);
-const spec = JSON.parse(fs.readFileSync(path.join(aqui, "remissoes", `${id}.json`), "utf8"));
+const ler = (nome) => JSON.parse(fs.readFileSync(path.join(aqui, "remissoes", `${nome}.json`), "utf8"));
+const spec = ler(id);
+const comuns = { ...ler("_comuns"), ...spec.comuns }; // _comuns: quadros que servem a vários blocos
 
 const cache = new Map();
 async function bloco(k) {
@@ -55,7 +57,7 @@ const meu = await bloco(id);
 const saida = [];
 for (const r0 of spec.remissoes) {
   const { usa, ...resto } = r0;
-  const r = { ...(usa ? spec.comuns[usa] : {}), ...resto };
+  const r = { ...(usa ? comuns[usa] : {}), ...resto };
   const item = meu[Math.floor(r.b / 10_000) - 1]?.it[(r.b % 10_000) / 10];
   if (!item) throw new Error(`${r.b}: não existe esse trecho`);
   if (r.j ? !r.d || r.f : item[2].split(r.f).length !== 2) throw new Error(`${r.b}: "${r.f}" precisa aparecer uma vez em "${item[2]}" (ou j sem d)`);

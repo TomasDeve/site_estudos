@@ -1,0 +1,122 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10000, "j": "Doutrina (crime ou contravenção?)",
+      "d": "A diferença está na pena: reclusão e detenção só existem no crime.",
+      "t": "Crime e contravenção lado a lado",
+      "s": "O Brasil divide em dois",
+      "r": "Os dois são **infração penal**. A contravenção é a versão **mais leve**, o \"crime anão\".",
+      "c": [
+        {"t":"Crime","i":["Reclusão ou detenção, até **40 anos**","Tentativa **é punida**","Pode valer para fato **fora do Brasil**","Ação pública ou privada"]},
+        {"t":"Contravenção","i":["Prisão simples até **5 anos** ou só multa","Tentativa **não é punida**","Só fato **no Brasil**","Ação sempre pública **incondicionada**"]}
+      ],
+      "x": "Vias de fato (empurrão sem lesão) e jogo do bicho são **contravenções**.",
+      "a": "O art. 28 da Lei de Drogas não tem reclusão nem detenção. Para o STF, usar **maconha** é infração administrativa (Tema 506); com as **outras drogas**, continua sendo crime."
+    },
+    {
+      "b": 20000, "f": "regras gerais do Código Penal",
+      "t": "Parte geral do Código Penal", "s": "O Código completa esta lei",
+      "r": "O que a Lei das Contravenções **não disser**, busca-se nos arts. 1º a 120 do Código Penal. Se ela disser **diferente**, vale o que ela diz.",
+      "c": [
+        { "t": "Usa o Código Penal", "i": ["**Legítima defesa**", "Menor de 18 não responde", "Prescrição"] },
+        { "t": "Usa esta lei", "i": ["**Tentativa** não punível (art. 4º)", "Só no **território nacional** (art. 2º)"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 12", "bloco": "cp-1-12", "art": "12", "itens": ["caput"] }]
+    },
+    {
+      "b": 80000, "j": "Doutrina (a combinação que falta)",
+      "d": "Contravenção antes e crime depois: não há reincidência.",
+      "t": "Reincidência entre crime e contravenção",
+      "s": "Leia junto com o art. 63 do Código Penal",
+      "r": "Veja o que veio **primeiro**, já com condenação definitiva, e o que ele fez **depois**.",
+      "c": [
+        {"t":"É reincidente","i":["Crime → crime","Crime → contravenção","Contravenção **no Brasil** → contravenção"]},
+        {"t":"Não é","i":["**Contravenção → crime**","Contravenção **no estrangeiro** → contravenção"]}
+      ],
+      "x": "Condenado em definitivo por jogo do bicho, depois comete um furto: é **primário** no furto.",
+      "l": [
+        {"n":"Código Penal, art. 63","itens":[["art","","Verifica-se a reincidência quando o agente comete novo crime, depois de transitar em julgado a sentença que, no País ou no estrangeiro, o tenha condenado por crime anterior."]]}
+      ]
+    },
+    {
+      "b": 100000, "f": "Código Penal sobre a conversão de multa em detenção",
+      "t": "Art. 51 do Código Penal", "s": "Isso não existe mais",
+      "r": "Desde **1996**, multa não paga **não vira prisão**. Ela é cobrada como **dívida**.",
+      "c": [
+        { "t": "Antes", "i": ["Não pagou: ia **preso**"] },
+        { "t": "Hoje", "i": ["Não pagou: é **cobrado** na vara de execução penal"] }
+      ],
+      "a": "O texto continua escrito na lei. Se a questão perguntar pelo que **vale hoje**, a conversão em prisão está **errada**.",
+      "l": [{ "n": "Código Penal, art. 51", "itens": [["art", "", "Transitada em julgado a sentença condenatória, a multa será executada perante o juiz da execução penal e será considerada dívida de valor, aplicáveis as normas relativas à dívida ativa da Fazenda Pública, inclusive no que concerne às causas interruptivas e suspensivas da prescrição."]] }]
+    },
+    {
+      "b": 120000, "f": "condições legais",
+      "t": "Arts. 77 e 83 do Código Penal", "s": "Sursis e livramento condicional",
+      "r": "As condições estão no Código Penal. Aqui só muda o **tempo de prova** do sursis, que é menor.",
+      "c": [
+        { "t": "Sursis no crime", "i": ["Prova de **2 a 4 anos**"] },
+        { "t": "Sursis na contravenção", "i": ["Prova de **1 a 3 anos**"] },
+        { "t": "Condições principais", "i": ["Pena de até 2 anos", "Não ser reincidente em crime **doloso**", "Bons antecedentes e motivos que ajudem"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 77", "itens": [["art", "", "A execução da pena privativa de liberdade, não superior a 2 (dois) anos, poderá ser suspensa, por 2 (dois) a 4 (quatro) anos, desde que:"], ["inc", "I", "o condenado não seja reincidente em crime doloso;"], ["inc", "II", "a culpabilidade, os antecedentes, a conduta social e personalidade do agente, bem como os motivos e as circunstâncias autorizem a concessão do benefício;"], ["inc", "III", "Não seja indicada ou cabível a substituição prevista no art. 44 deste Código."]] }]
+    },
+    {
+      "b": 130040, "f": "nº I",
+      "t": "Inciso I deste artigo", "s": "Proibição de exercer a profissão",
+      "r": "É ficar **proibido de trabalhar** na atividade que precisa de licença, por **1 mês a 2 anos**, porque usou a profissão para cometer a contravenção.",
+      "l": [{ "n": "Lei das Contravenções, art. 12", "bloco": "cp-licp1-1_lcp1-17", "art": "lcp:12", "itens": ["I"] }]
+    },
+    {
+      "b": 130050, "f": "nº II",
+      "t": "Inciso II deste artigo", "s": "Suspensão dos direitos políticos",
+      "r": "Enquanto cumpre a pena, ele **não vota** nem pode ser votado. A Constituição diz o mesmo para qualquer condenação criminal definitiva (art. 15, III).",
+      "l": [{ "n": "Lei das Contravenções, art. 12", "bloco": "cp-licp1-1_lcp1-17", "art": "lcp:12", "itens": ["II"] }]
+    },
+    {
+      "b": 140000, "f": "medidas de segurança estabelecidas no Código Penal",
+      "t": "Art. 96 do Código Penal", "s": "Só existem duas",
+      "r": "Medida de segurança é o **tratamento** de quem não entende o que faz por causa de doença mental. O \"exílio local\" era da lei antiga e **acabou**.",
+      "c": [
+        { "t": "As duas que existem hoje", "i": ["**Internação** em hospital de custódia", "**Tratamento** ambulatorial, sem internar"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 96", "itens": [["art", "", "As medidas de segurança são:"], ["inc", "I", "Internação em hospital de custódia e tratamento psiquiátrico ou, à falta, em outro estabelecimento adequado;"], ["inc", "II", "sujeição a tratamento ambulatorial."]] }]
+    },
+    {
+      "b": 150000, "f": "ns. I e II do art. 78 do Código Penal",
+      "t": "Art. 78 antigo do Código Penal", "s": "Regra que acabou em 1984",
+      "r": "O número aponta para o Código **de antes de 1984**. Hoje ninguém é considerado perigoso **por presunção**: precisa de **perícia**.",
+      "c": [
+        { "t": "Quem eram", "i": ["O **inimputável** por doença mental", "O **semi-imputável**"] }
+      ],
+      "a": "O art. 78 de hoje fala de outra coisa: as condições do **sursis**.",
+      "l": [{ "n": "Código Penal, art. 78, na redação anterior a 1984 (resumo)", "itens": [["txt", "", "Presumiam-se perigosos o isento de pena por doença mental ou desenvolvimento mental incompleto e aquele que, pela mesma razão, não tinha a plena capacidade de entender ou de se controlar."]] }]
+    },
+    {
+      "b": 160010, "f": "art. 59",
+      "t": "Art. 59 da Lei das Contravenções", "s": "Vadiagem",
+      "r": "É viver **sem trabalhar**, podendo trabalhar, sem ter de onde tirar o sustento. Ainda está na lei, mas quase não é aplicada. A **internação** em colônia não existe mais.",
+      "l": [{ "n": "Lei das Contravenções, art. 59", "itens": [["art", "", "Entregar-se alguém habitualmente à ociosidade, sendo válido para o trabalho, sem ter renda que lhe assegure meios bastantes de subsistência, ou prover à própria subsistência mediante ocupação ilícita:"]] }]
+    },
+    {
+      "b": 160020, "f": "art. 60 e seu parágrafo",
+      "t": "Art. 60 da Lei das Contravenções", "s": "Mendicância: foi revogada",
+      "r": "Pedir esmola **não é mais contravenção** desde **2009**. Este inciso ficou no texto, mas não tem mais uso.",
+      "a": "Obrigar **outra pessoa** a pedir esmola pode ser crime, como tráfico de pessoas ou maus-tratos.",
+      "l": [{ "n": "Lei 11.983/2009 (resumo)", "itens": [["txt", "", "Revoga o art. 60 da Lei das Contravenções Penais, que tratava da mendicância."]] }]
+    },
+    {
+      "b": 180000, "j": "STJ Súmula 38",
+      "d": "Contravenção é da Justiça Estadual, mesmo contra a União.",
+      "t": "Súmula 38 do STJ",
+      "s": "A Justiça Federal não julga contravenção",
+      "r": "A Constituição **tirou** as contravenções da Justiça Federal. Por isso, quem investiga é a **Polícia Civil**, e o caso vai ao Juizado Especial Criminal.",
+      "x": "Vias de fato contra um carteiro em serviço: Justiça **Estadual**.",
+      "a": "O crime ligado à contravenção vai para a Justiça Federal, e a contravenção fica na **Estadual**: os processos se separam.",
+      "l": [
+        {"n":"Súmula 38 do STJ","itens":[["txt","","Compete à Justiça Estadual Comum, na vigência da CF/88, o processo por contravenção penal, ainda que praticada em detrimento de bens, serviços ou interesse da União ou de suas entidades."]]},
+        {"n":"Constituição Federal, art. 109","bloco":"cf-104-110","art":"109","itens":["IV"]}
+      ]
+    }
+  ]
+}

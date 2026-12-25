@@ -1,0 +1,364 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10030, "j": "STJ HC 153.728",
+      "d": "O homicídio privilegiado e qualificado ao mesmo tempo não é hediondo.",
+      "t": "HC 153.728 do STJ",
+      "s": "Homicídio privilegiado-qualificado",
+      "r": "O privilégio é sempre do **motivo**. Por isso, ele só combina com qualificadora do **meio ou do modo** de matar, e o crime deixa de ser hediondo.",
+      "c": [
+        {"t":"Combina com o privilégio","e":"qualificadora objetiva","i":["**Meio**: veneno, fogo, asfixia, tortura","**Modo**: traição, emboscada, surpresa"]},
+        {"t":"Não combina","e":"qualificadora subjetiva","i":["Motivo **torpe** ou **fútil**","Paga ou promessa de recompensa","Matar para garantir outro crime"]}
+      ],
+      "x": "O pai mata de emboscada quem abusou da filha: relevante valor moral **e** emboscada. Privilegiado-qualificado, sem ser hediondo.",
+      "a": "A emoção tem de **dominar** o agente, e a reação vem **logo em seguida**. Se só influenciou, é atenuante (art. 65, III, c).",
+      "l": [
+        {"n":"STJ, HC 153.728/SP (resumo)","itens":[["txt","","O homicídio qualificado-privilegiado não está na lista da Lei dos Crimes Hediondos, e o privilégio não combina com a ideia de crime hediondo."]]}
+      ]
+    },
+    {
+      "b": 10060, "j": "STJ EAREsp 1.322.867",
+      "d": "A qualificadora da paga não passa sozinha para o mandante.",
+      "t": "EAREsp 1.322.867 do STJ",
+      "s": "Quem mata por dinheiro e quem manda matar",
+      "r": "Quem mata para **receber** responde sempre por homicídio qualificado. O mandante só responde assim se o **motivo dele** também for torpe.",
+      "c": [
+        {"t":"Executor","i":["Matou pela **recompensa**","Qualificado **sempre**"]},
+        {"t":"Mandante","i":["Depende do **motivo dele**","Ex.: mandou matar para ficar com a herança: motivo torpe"]}
+      ],
+      "x": "O pai paga alguém para matar o estuprador da filha. O executor responde pela paga. O pai, não: o motivo dele é outro.",
+      "l": [
+        {"n":"STJ, EAREsp 1.322.867/SP, 3ª Seção, 2025 (resumo)","itens":[["txt","","A qualificadora da paga ou promessa de recompensa é pessoal do executor. Ela não se estende automaticamente ao mandante do homicídio."]]}
+      ]
+    },
+    {
+      "b": 10060, "j": "STJ AREsp 569.047",
+      "d": "Ciúme, sozinho, não é motivo torpe.",
+      "t": "AgRg no AREsp 569.047 do STJ",
+      "s": "Ciúme e motivo torpe",
+      "r": "O ciúme **por si só** não qualifica o homicídio. Precisa haver algo a mais que torne o motivo repugnante, e quem decide isso são os **jurados**.",
+      "x": "Mata o rival por ciúme, sem mais nada: não é torpe. Mata porque não aceita que a ex refaça a vida: o júri pode reconhecer a torpeza.",
+      "a": "Matar a **mulher** por ciúme, em casa ou numa relação íntima, é **feminicídio** (art. 121-A).",
+      "l": [
+        {"n":"STJ, AgRg no AREsp 569.047/PR (resumo)","itens":[["txt","","O ciúme, sem outras circunstâncias, não caracteriza motivo torpe."]]}
+      ]
+    },
+    {
+      "b": 10070, "j": "Doutrina (fútil ou torpe?)",
+      "d": "Fútil é motivo pequeno demais. Torpe é motivo que dá nojo.",
+      "t": "Motivo fútil e motivo torpe",
+      "s": "Como separar os dois",
+      "r": "No **fútil**, o motivo é tão pequeno que não explica a morte. No **torpe**, o motivo é repugnante, vil.",
+      "c": [
+        {"t":"Fútil","e":"inciso II","i":["Desproporção enorme","Ex.: mata por causa de uma cerveja","Ex.: mata porque riram do time dele"]},
+        {"t":"Torpe","e":"inciso I","i":["Causa repulsa","Ex.: mata o irmão pela herança","Ex.: mata para tomar o ponto de droga"]}
+      ],
+      "a": "O mesmo motivo **não** pode ser fútil e torpe ao mesmo tempo. E **falta** de motivo não é a mesma coisa que motivo fútil."
+    },
+    {
+      "b": 10130, "f": "arts. 142 e 144 da Constituição Federal",
+      "t": "Arts. 142 e 144 da Constituição", "s": "Forças Armadas e segurança pública",
+      "r": "São os **militares das Forças Armadas** e os **órgãos da segurança pública**. Matar um deles **por causa da função** qualifica o homicídio: **12 a 30 anos**.",
+      "c": [
+        { "t": "Forças Armadas", "e": "art. 142", "i": ["Marinha", "Exército", "Aeronáutica"] },
+        { "t": "Segurança pública", "e": "art. 144", "i": ["Polícia Federal, Rodoviária Federal e Ferroviária Federal", "**Polícias Civis**", "Polícias Militares e Bombeiros Militares", "Polícias Penais"] },
+        { "t": "Também entram", "e": "alínea a", "i": ["Integrantes do sistema prisional e da **Força Nacional**", "Cônjuge, companheiro e parente **consanguíneo** até o 3º grau, por causa do cargo"] }
+      ],
+      "x": "O traficante mata o filho do policial civil para se vingar de uma prisão: **qualificado**.",
+      "a": "Se o policial morre numa briga de bar, sem ligação com o cargo, esta qualificadora **não** vale.",
+      "l": [
+        { "n": "Constituição Federal, art. 142", "bloco": "cf-142-143", "art": "142", "itens": ["caput"] },
+        { "n": "Constituição Federal, art. 144", "bloco": "cf-144-144", "art": "144", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 10140, "f": "arts. 131 e 132 da Constituição Federal",
+      "t": "Arts. 131 e 132 da Constituição", "s": "Advocacia Pública",
+      "r": "São os **advogados do poder público**: defendem a União, os Estados e o DF na Justiça.",
+      "c": [
+        { "t": "União", "e": "art. 131", "i": ["**Advocacia-Geral da União** (AGU)", "Procuradoria-Geral da Fazenda Nacional"] },
+        { "t": "Estados e DF", "e": "art. 132", "i": ["**Procuradores dos Estados**", "Procuradores do Distrito Federal"] }
+      ],
+      "x": "O réu mata a esposa do juiz por causa de uma condenação: homicídio **qualificado**.",
+      "a": "Aqui vale também o parente **por afinidade** (sogro, cunhado). Na alínea a (policiais), só o **consanguíneo**.",
+      "l": [
+        { "n": "Constituição Federal, art. 131", "bloco": "cf-127-135", "art": "131", "itens": ["caput", "§ 3º"] },
+        { "n": "Constituição Federal, art. 132", "bloco": "cf-127-135", "art": "132", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 10270, "f": "art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil", "usa": "marco",
+      "x": "Para mandar no bairro, a facção mata o morador que se recusou a sair de casa: **20 a 40 anos**."
+    },
+    {
+      "b": 10310, "j": "STJ REsp 1.689.173",
+      "d": "Beber e dirigir, sozinho, não prova dolo eventual.",
+      "t": "REsp 1.689.173 do STJ",
+      "s": "Motorista bêbado que mata no trânsito",
+      "r": "A embriaguez é **um sinal**, mas não basta. Para ser homicídio doloso, é preciso mostrar que o motorista **aceitou o risco** de matar.",
+      "c": [
+        {"t":"Só estava bêbado","i":["Homicídio **culposo**","Vale o **Código de Trânsito** (art. 302), não o Código Penal"]},
+        {"t":"Bêbado e algo a mais","i":["Pode ser **dolo eventual**: vai a júri","Ex.: racha, contramão, velocidade muito alta"]}
+      ],
+      "x": "Sai de uma festa bêbado, invade a pista contrária e mata outro motorista: o STJ manteve como **culposo**.",
+      "a": "Homicídio culposo **dirigindo** é sempre do Código de Trânsito. O § 3º fica para os outros casos, como o erro numa obra.",
+      "l": [
+        {"n":"STJ, REsp 1.689.173/SC, 6ª Turma, 2017 (resumo)","itens":[["txt","","A embriaguez do motorista, sem outra circunstância que vá além da falta de cuidado, não pode ser o único motivo para afirmar o dolo eventual."]]},
+        {"n":"Código de Trânsito, art. 302","bloco":"l9503-302-312-b","art":"302","itens":[["art","","Praticar homicídio culposo na direção de veículo automotor:"]]}
+      ]
+    },
+    {
+      "b": 10340, "j": "STJ Súmula 18",
+      "d": "O perdão judicial apaga a punição e não deixa efeito de condenação.",
+      "t": "Súmula 18 do STJ",
+      "s": "O que sobra depois do perdão",
+      "r": "O juiz só **declara** que a punição acabou. Não é condenação: a pessoa **não vira reincidente** nem tem obrigação criada por essa sentença.",
+      "x": "A mãe esquece o bebê no carro e ele morre. O juiz vê que ela já sofreu o bastante e deixa de aplicar a pena.",
+      "a": "Só cabe no homicídio **culposo**. No doloso, nunca.",
+      "l": [
+        {"n":"Súmula 18 do STJ","itens":[["txt","","A sentença concessiva do perdão judicial é declaratória da extinção da punibilidade, não subsistindo qualquer efeito condenatório."]]}
+      ]
+    },
+    {
+      "b": 20010, "j": "STF ADPF 779",
+      "d": "Ninguém pode usar a \"legítima defesa da honra\", nem no inquérito.",
+      "t": "ADPF 779 do STF",
+      "s": "A honra não justifica matar mulher",
+      "r": "Dizer que matou para **defender a honra** é inconstitucional. A tese está proibida em **qualquer fase**, e usá-la anula o ato.",
+      "c": [
+        {"t":"Quem não pode usar","i":["Defesa e acusação","**Autoridade policial**","Juiz"]},
+        {"t":"Onde não pode","i":["No **inquérito**","No processo","No **júri**"]}
+      ],
+      "x": "No interrogatório, o preso diz que matou a mulher porque foi traído. O relatório não pode tratar isso como defesa da honra.",
+      "l": [
+        {"n":"STF, ADPF 779, Plenário, 2023 (resumo)","itens":[["txt","","A tese da legítima defesa da honra é inconstitucional, por violar a dignidade da pessoa humana, a proteção à vida e a igualdade de gênero. Não pode ser usada, direta ou indiretamente, na fase pré-processual, no processo nem no júri, sob pena de nulidade."]]}
+      ]
+    },
+    {
+      "b": 20030, "f": "violência doméstica e familiar",
+      "t": "Art. 5º da Lei Maria da Penha", "s": "O que é violência doméstica e familiar",
+      "r": "Quem explica essa expressão é a **Lei Maria da Penha**. São três situações, e basta **uma**.",
+      "c": [
+        { "t": "Unidade doméstica", "e": "inciso I", "i": ["Convivem na **mesma casa**, com ou sem parentesco", "Ex.: a empregada que mora no emprego"] },
+        { "t": "Família", "e": "inciso II", "i": ["**Parentes** de sangue, por casamento ou por vontade", "Ex.: irmão, sogro, enteado"] },
+        { "t": "Relação íntima de afeto", "e": "inciso III", "i": ["Atual **ou passada**", "Ex.: ex-namorado que nunca morou com ela"] }
+      ],
+      "l": [{ "n": "Lei Maria da Penha, art. 5º", "bloco": "l11340-1-7", "art": "5", "itens": ["caput"] }]
+    },
+    {
+      "b": 20030, "j": "STJ Súmula 600",
+      "d": "O agressor não precisa morar com a vítima.",
+      "t": "Súmula 600 do STJ",
+      "s": "Não se exige morar junto",
+      "r": "O que importa é a **relação** entre os dois, não o endereço.",
+      "x": "O ex-namorado, que nunca dividiu a casa com ela, mata a vítima porque não aceita o fim: **feminicídio**.",
+      "l": [
+        {"n":"Súmula 600 do STJ","itens":[["txt","","Para a configuração da violência doméstica e familiar prevista no artigo 5º da Lei n. 11.340/2006 (Lei Maria da Penha) não se exige a coabitação entre autor e vítima."]]}
+      ]
+    },
+    {
+      "b": 20090, "f": "incisos I, II e III do caput do art. 22 da Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha)",
+      "t": "Art. 22, I, II e III, da Lei Maria da Penha", "s": "As três medidas que aumentam a pena",
+      "r": "Se ele matou **desrespeitando** uma destas medidas, a pena do feminicídio aumenta de **1/3 até a metade**.",
+      "c": [
+        { "t": "Armas", "e": "inciso I", "i": ["Suspender a posse ou restringir o **porte de armas**"] },
+        { "t": "Casa", "e": "inciso II", "i": ["**Afastar** o agressor do lar"] },
+        { "t": "Distância", "e": "inciso III", "i": ["Não **se aproximar**", "Não **fazer contato**", "Não frequentar certos lugares"] }
+      ],
+      "x": "Proibido de chegar perto da ex, ele vai ao trabalho dela e a mata.",
+      "a": "O art. 22 tem **outras** medidas, como pagar alimentos provisórios. Descumprir essas não entra aqui.",
+      "l": [{ "n": "Lei Maria da Penha, art. 22", "bloco": "l11340-22-24-a", "art": "22", "itens": ["I", "II", "III"] }]
+    },
+    {
+      "b": 20100, "f": "incisos III, IV e VIII do § 2º do art. 121 deste Código",
+      "t": "Incisos III, IV e VIII do § 2º do art. 121", "s": "Meio, modo e arma",
+      "r": "São três qualificadoras do homicídio que, no feminicídio, viram **aumento de pena** de 1/3 até a metade.",
+      "c": [
+        { "t": "Meio cruel", "e": "inciso III", "i": ["Veneno, fogo, explosivo, asfixia, tortura"] },
+        { "t": "Sem chance de defesa", "e": "inciso IV", "i": ["Traição, emboscada, dissimulação"] },
+        { "t": "Arma", "e": "inciso VIII", "i": ["De fogo, de uso **restrito ou proibido**"] }
+      ],
+      "x": "Mata a esposa enquanto ela dorme: recurso que impede a defesa, pena maior.",
+      "a": "Motivo **torpe** e motivo **fútil** não estão nesta lista.",
+      "l": [{ "n": "Código Penal, art. 121, § 2º", "bloco": "cp-121-128", "art": "121", "itens": ["III", "IV", "VIII"] }]
+    },
+    {
+      "b": 20120, "f": "§ 1º deste artigo",
+      "t": "§ 1º deste artigo", "s": "Razões da condição do sexo feminino",
+      "r": "Quem **ajuda** o assassino também responde por **feminicídio**, mesmo sem ter relação nenhuma com a vítima, se sabia da situação.",
+      "c": [
+        { "t": "O que passa para quem ajudou", "i": ["Violência **doméstica e familiar**", "**Menosprezo** ou discriminação à condição de mulher"] }
+      ],
+      "x": "O amigo empresta o carro sabendo que o marido vai matar a esposa: os dois respondem por **feminicídio**.",
+      "a": "Pegadinha comum: dizer que essas razões são pessoais e **não se comunicam**. Errado.",
+      "l": [{ "n": "Código Penal, art. 121-A", "bloco": "cp-121-128", "art": "121-A", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 40010, "j": "Doutrina (crime formal)",
+      "d": "Incentivar já é crime, mesmo que a vítima não se machuque.",
+      "t": "Crime formal desde 2019",
+      "s": "Não precisa haver resultado",
+      "r": "Antes, só havia crime se a vítima morresse ou se ferisse gravemente. Hoje, basta **induzir, instigar ou ajudar**. O resultado só aumenta a pena.",
+      "c": [
+        {"t":"Sem lesão grave","e":"caput","i":["6 meses a 2 anos"]},
+        {"t":"Lesão grave ou gravíssima","e":"§ 1º","i":["1 a 3 anos"]},
+        {"t":"Morte","e":"§ 2º","i":["2 a 6 anos"]}
+      ],
+      "x": "Num grupo de mensagens, ele convence uma jovem de 20 anos a se cortar. Ela desiste na última hora: **já houve crime**.",
+      "a": "**Induzir** é criar a ideia. **Instigar** é reforçar a que já existe. **Auxiliar** é dar o meio, como entregar o remédio."
+    },
+    {
+      "b": 40020, "f": "§§ 1º e 2º do art. 129 deste Código",
+      "t": "§§ 1º e 2º do art. 129", "s": "Lesão grave e lesão gravíssima",
+      "r": "É a lista da **lesão corporal**. Se a vítima sobrevive com um destes resultados, a pena sobe para **1 a 3 anos**.",
+      "c": [
+        { "t": "Grave", "e": "§ 1º", "i": ["Mais de **30 dias** sem as ocupações habituais", "**Perigo** de vida", "**Debilidade** permanente", "**Aceleração** de parto"] },
+        { "t": "Gravíssima", "e": "§ 2º", "i": ["Incapacidade **permanente** para o trabalho", "Enfermidade **incurável**", "**Perda ou inutilização** de membro, sentido ou função", "**Deformidade** permanente", "**Aborto**"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 129", "bloco": "cp-129-129", "art": "129", "itens": ["§ 1º", "§ 2º"] }]
+    },
+    {
+      "b": 40110, "f": "§ 1º deste artigo",
+      "t": "§ 1º deste artigo", "s": "Quando sobra lesão grave ou gravíssima",
+      "r": "É o caso em que a vítima **não morreu**, mas ficou com lesão séria. Se a lesão for **gravíssima** e a vítima não tinha condição de decidir, muda o crime.",
+      "c": [
+        { "t": "Vítima comum", "i": ["Art. 122, § 1º", "1 a 3 anos"] },
+        { "t": "Menor de 14 ou sem discernimento", "i": ["Lesão corporal **gravíssima** (art. 129, § 2º)", "2 a 8 anos"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 122", "bloco": "cp-121-128", "art": "122", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 40110, "f": "§ 2º do art. 129 deste Código",
+      "t": "§ 2º do art. 129", "s": "Lesão corporal gravíssima",
+      "r": "Quem não entende o que faz é tratado como **instrumento** na mão do agente. É como se **ele mesmo** tivesse causado a lesão: reclusão de **2 a 8 anos**.",
+      "x": "Convence uma criança de 10 anos a cumprir um desafio, e ela perde a visão de um olho e fica com deformidade no rosto.",
+      "a": "Vale só para lesão **gravíssima**. Se a lesão for apenas grave, continua o art. 122.",
+      "l": [{ "n": "Código Penal, art. 129", "bloco": "cp-129-129", "art": "129", "itens": ["§ 2º"] }]
+    },
+    {
+      "b": 40120, "f": "§ 2º deste artigo",
+      "t": "§ 2º deste artigo", "s": "Quando a vítima morre",
+      "r": "É o caso em que o suicídio **se consuma** ou a automutilação causa a **morte**. Com vítima comum, a pena é de **2 a 6 anos**.",
+      "l": [{ "n": "Código Penal, art. 122", "bloco": "cp-121-128", "art": "122", "itens": ["§ 2º"] }]
+    },
+    {
+      "b": 40120, "f": "art. 121 deste Código",
+      "t": "Art. 121", "s": "Vira homicídio",
+      "r": "Se a vítima era **menor de 14** anos ou não tinha como entender ou resistir, quem incentivou responde por **homicídio**.",
+      "c": [
+        { "t": "Vítima de 13 anos morreu", "i": ["**Homicídio** (art. 121)"] },
+        { "t": "Vítima de 16 anos morreu", "i": ["Art. 122, § 2º, com a pena **em dobro** (§ 3º, II)"] }
+      ],
+      "x": "Convence um menino de 11 anos a se enforcar num desafio da internet, e ele morre: **homicídio**.",
+      "l": [{ "n": "Código Penal, art. 121", "bloco": "cp-121-128", "art": "121", "itens": [["art", "", "Matar alguém:"], ["pena", "", "Pena - reclusão, de seis a vinte anos."]] }]
+    },
+    {
+      "b": 50010, "j": "Doutrina (quem ajuda a mãe)",
+      "d": "Quem ajuda a mãe também responde por infanticídio.",
+      "t": "Coautoria no infanticídio",
+      "s": "O estado puerperal passa para quem ajuda",
+      "r": "O estado puerperal faz parte do **próprio crime** (é elementar). Por isso, ele se comunica a quem participa, se souber da situação.",
+      "c": [
+        {"t":"A mãe mata, o pai ajuda","i":["Os dois: **infanticídio**"]},
+        {"t":"A mãe mata sem estado puerperal","i":["**Homicídio**"]}
+      ],
+      "x": "Logo após o parto, a mãe, transtornada, sufoca o bebê com a ajuda da irmã: as duas respondem pelo art. 123.",
+      "a": "Se ela mata por engano o bebê **de outra** achando que é o dela, continua sendo infanticídio. E não existe infanticídio **culposo**.",
+      "l": [
+        {"n":"Código Penal, art. 30","itens":[["art","","Não se comunicam as circunstâncias e as condições de caráter pessoal, salvo quando elementares do crime."]]}
+      ]
+    },
+    {
+      "b": 50010, "j": "STJ HC 228.998",
+      "d": "Começou o parto, não é mais aborto.",
+      "t": "HC 228.998 do STJ",
+      "s": "Onde acaba o aborto",
+      "r": "O que divide os crimes é o **início do trabalho de parto**. Não precisa provar que o bebê **chegou a respirar**.",
+      "c": [
+        {"t":"Antes do parto","i":["**Aborto** (arts. 124 a 126)"]},
+        {"t":"Durante o parto ou logo depois","i":["**Infanticídio**, se for a mãe em estado puerperal","**Homicídio**, nos outros casos"]}
+      ],
+      "x": "A gestante está há oito horas em trabalho de parto, e o bebê morre por descuido do médico: homicídio **culposo**, não aborto.",
+      "l": [
+        {"n":"STJ, HC 228.998/MG, 5ª Turma, 2012 (resumo)","itens":[["txt","","Iniciado o trabalho de parto, não se fala mais em aborto, mas em homicídio ou infanticídio, conforme o caso. Não é indispensável provar que o bebê respirou."]]}
+      ]
+    },
+    {
+      "b": 70010, "j": "STJ REsp 1.860.829",
+      "d": "Quem mata a mulher grávida responde também pelo aborto.",
+      "t": "REsp 1.860.829 do STJ",
+      "s": "Feminicídio e aborto juntos",
+      "r": "São **duas vidas** protegidas. Por isso, o aumento por ela estar grávida pode ser somado ao crime de aborto, sem punir duas vezes pela mesma coisa.",
+      "x": "O marido sabe da gravidez e mata a esposa. O feto também morre: **feminicídio** com pena aumentada **e** aborto sem consentimento.",
+      "a": "Ele precisa **saber** da gravidez. Se não sabia, não responde pelo aborto.",
+      "l": [
+        {"n":"STJ, REsp 1.860.829/RJ, 6ª Turma (resumo)","itens":[["txt","","O art. 125 protege o feto. O aumento pelo crime durante a gestação protege a mulher. Como os bens são diferentes, não há dupla punição."]]}
+      ]
+    },
+    {
+      "b": 80010, "j": "Doutrina (um crime para cada um)",
+      "d": "A gestante responde pelo art. 124; quem faz o aborto, pelo 126.",
+      "t": "Exceção à regra do mesmo crime",
+      "s": "Dois crimes para o mesmo fato",
+      "r": "A regra é todos responderem pelo **mesmo crime**. No aborto consentido, a lei separou: a pena de quem **faz** é maior que a de quem **consente**.",
+      "c": [
+        {"t":"Gestante que consente","e":"art. 124","i":["Detenção, 1 a 3 anos"]},
+        {"t":"Quem faz o aborto","e":"art. 126","i":["Reclusão, 1 a 4 anos"]},
+        {"t":"Sem o consentimento","e":"art. 125","i":["Reclusão, 3 a 10 anos"]}
+      ],
+      "x": "A gestante paga uma pessoa para fazer o aborto. Ela: art. 124. A pessoa: art. 126.",
+      "a": "Quem só a **acompanha** ou empresta o dinheiro para ela participa do crime **dela** (art. 124)."
+    },
+    {
+      "b": 80020, "f": "artigo anterior",
+      "t": "Artigo anterior = art. 125", "s": "Aborto sem consentimento",
+      "r": "Nestes casos, o \"sim\" da gestante **não vale**. Quem faz o aborto responde como se ela **não tivesse consentido**: reclusão de **3 a 10 anos**.",
+      "c": [
+        { "t": "Ela não podia consentir", "i": ["Tem **14 anos ou menos**", "Tem doença ou deficiência mental"] },
+        { "t": "O \"sim\" foi arrancado", "i": ["**Fraude**", "**Grave ameaça** ou **violência**"] }
+      ],
+      "x": "O namorado ameaça a gestante, e ela \"aceita\" o aborto: quem faz responde pelo **art. 125**.",
+      "l": [{ "n": "Código Penal, art. 125", "bloco": "cp-121-128", "art": "125", "itens": ["caput"] }]
+    },
+    {
+      "b": 90000, "f": "dois artigos anteriores",
+      "t": "Dois artigos anteriores = 125 e 126", "s": "Só para quem faz o aborto na gestante",
+      "r": "O aumento vale para o **terceiro**, com ou sem o consentimento dela. A gestante (art. 124) fica **fora**: a lei não pune ninguém por ferir a si mesmo.",
+      "c": [
+        { "t": "Lesão grave na gestante", "i": ["Pena aumentada em **1/3**"] },
+        { "t": "Morte da gestante", "i": ["Pena **em dobro**"] }
+      ],
+      "x": "Faz o aborto com o consentimento da gestante, e ela morre de infecção: pena do art. 126 **em dobro**.",
+      "a": "A lesão ou a morte vem por **culpa**. Se ele queria matar a gestante, é homicídio ou feminicídio, mais o aborto.",
+      "l": [
+        { "n": "Código Penal, art. 125", "bloco": "cp-121-128", "art": "125", "itens": ["caput"] },
+        { "n": "Código Penal, art. 126", "bloco": "cp-121-128", "art": "126", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 100020, "j": "Doutrina (salvar a vida)",
+      "d": "Não depende da vontade da gestante nem de autorização do juiz.",
+      "t": "Aborto necessário",
+      "s": "O médico decide na hora",
+      "r": "Se **não há outro meio** de salvar a gestante, o médico pode agir na hora, mesmo que ela esteja desacordada ou não concorde.",
+      "c": [
+        {"t":"Salvar a vida","e":"inciso I","i":["**Não** precisa de consentimento"]},
+        {"t":"Gravidez de estupro","e":"inciso II","i":["**Precisa** de consentimento"]}
+      ],
+      "a": "Risco para a **saúde** não basta: tem de ser risco de **morte**. Se não houver médico e outra pessoa agir para salvá-la, aplica-se o **estado de necessidade**."
+    },
+    {
+      "b": 100040, "j": "Doutrina (gravidez de estupro)",
+      "d": "Não precisa de condenação do estuprador nem de ordem do juiz.",
+      "t": "Aborto na gravidez de estupro",
+      "s": "O que a lei exige",
+      "r": "A lei pede só **três coisas**. Processo, condenação e autorização judicial **não estão** entre elas.",
+      "c": [
+        {"t":"O que precisa","i":["Ser feito por **médico**","Gravidez resultar de **estupro**","**Consentimento** da gestante ou do representante legal"]},
+        {"t":"O que não precisa","i":["Condenação do autor","**Autorização do juiz**"]}
+      ],
+      "a": "Vale também para o **estupro de vulnerável**. A menina de 13 anos grávida está nesta regra, com o consentimento do representante."
+    }
+  ]
+}

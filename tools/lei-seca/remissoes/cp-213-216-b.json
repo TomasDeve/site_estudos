@@ -1,0 +1,87 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "STJ REsp 1.916.611",
+      "d": "Fingir que está armado também é grave ameaça no estupro.",
+      "t": "REsp 1.916.611 do STJ",
+      "s": "Arma falsa ou só fingida",
+      "r": "O que importa é a vítima ficar **com medo de verdade**. Ela não sabe que não há arma de verdade, então a ameaça é **grave**. **Caiu na PC PE 2024.**",
+      "x": "Encosta uma pistola de plástico nas costas da vítima e a obriga ao ato: **estupro**.",
+      "a": "Não troque por violação sexual mediante **fraude** (art. 215): ali a vítima é enganada, não ameaçada.",
+      "l": [
+        {"n":"STJ, REsp 1.916.611/RJ, 6ª Turma, 2021 (resumo)","itens":[["txt","","A simulação de arma de fogo pode configurar a grave ameaça do crime de estupro."]]}
+      ]
+    },
+    {
+      "b": 10010, "j": "STJ (crime único)",
+      "d": "Vários atos na mesma ocasião, com a mesma vítima, são um só estupro.",
+      "t": "Entendimento do STJ",
+      "s": "Conjunção carnal e outros atos juntos",
+      "r": "Desde 2009, tudo está no **mesmo artigo**. Se foi no **mesmo contexto** e com a **mesma vítima**, é um crime só. O juiz considera a gravidade ao fixar a pena.",
+      "c": [
+        {"t":"Um crime só","i":["Dois atos diferentes, **mesma vítima, mesma ocasião**"]},
+        {"t":"Mais de um crime","i":["**Vítimas** diferentes","**Dias** diferentes"]}
+      ],
+      "a": "Homem ou mulher pode ser **autor** e pode ser **vítima**. E o **marido** também pode cometer estupro contra a esposa.",
+      "l": [
+        {"n":"STJ, entendimento das duas Turmas criminais (resumo)","itens":[["txt","","Depois da Lei 12.015/2009, conjunção carnal e outros atos libidinosos contra a mesma vítima, no mesmo contexto, formam crime único de estupro."]]}
+      ]
+    },
+    {
+      "b": 20010, "j": "Doutrina (a vítima é enganada)",
+      "d": "Aqui não há violência: a vítima aceita porque foi enganada.",
+      "t": "Violação sexual mediante fraude",
+      "s": "Como separar do estupro",
+      "r": "Veja **como** o agente venceu a vontade da vítima.",
+      "c": [
+        {"t":"Enganou","e":"art. 215","i":["Ex.: o falso médico diz que o toque faz parte do exame"]},
+        {"t":"Ameaçou ou usou violência","e":"art. 213","i":["**Estupro**"]},
+        {"t":"Vítima sem condição de reagir","e":"art. 217-A, § 1º","i":["**Estupro de vulnerável**","Ex.: estava desacordada ou foi dopada"]}
+      ],
+      "a": "Se a vítima tem **menos de 14 anos**, é sempre estupro de vulnerável."
+    },
+    {
+      "b": 30010, "j": "Doutrina (importunação ou estupro?)",
+      "d": "Sem violência nem ameaça é importunação. Com elas, é estupro.",
+      "t": "Importunação sexual",
+      "s": "Crime reserva",
+      "r": "Este artigo só vale **se não houver crime mais grave**. A própria pena avisa isso.",
+      "c": [
+        {"t":"Importunação","e":"art. 215-A","i":["Ex.: passa a mão na passageira do ônibus","Ex.: beijo roubado no meio da festa"]},
+        {"t":"Estupro","e":"art. 213","i":["Ex.: **segura à força** para passar a mão"]},
+        {"t":"Ato obsceno","e":"art. 233","i":["Não é contra **pessoa certa**","Ex.: fica nu na praça"]}
+      ],
+      "a": "Com **menor de 14 anos**, não existe importunação: é **estupro de vulnerável** (STJ, Tema 1.121)."
+    },
+    {
+      "b": 40010, "j": "STJ REsp 1.759.135",
+      "d": "Professor pode cometer assédio sexual contra aluna.",
+      "t": "REsp 1.759.135 do STJ",
+      "s": "Ascendência não é só no trabalho",
+      "r": "O professor tem **poder** sobre a aluna: dá nota e aprova. Para o STJ, isso é a **ascendência** de que a lei fala.",
+      "c": [
+        {"t":"É assédio","i":["**Chefe** que cobra favor sexual para dar a promoção","**Professor** que oferece nota em troca"]},
+        {"t":"Não é","i":["Colega do **mesmo nível**, sem poder sobre a vítima"]}
+      ],
+      "a": "É crime **formal**: basta constranger, mesmo que ela não ceda.",
+      "l": [
+        {"n":"STJ, REsp 1.759.135/SP, 6ª Turma, 2019 (resumo)","itens":[["txt","","O assédio sexual pode ocorrer entre professor e aluno, pela ascendência que o professor exerce em razão da função."]]}
+      ]
+    },
+    {
+      "b": 50010, "j": "Doutrina (gravar ou divulgar?)",
+      "d": "Gravar sem autorização é este crime. Divulgar é outro, bem mais grave.",
+      "t": "Gravar, divulgar ou guardar",
+      "s": "Quem aparece na imagem e o que foi feito",
+      "r": "Este artigo pune só quem **registra** adultos sem autorização. Se a imagem é de **menor de 18**, vale o ECA.",
+      "c": [
+        {"t":"Gravou adulto escondido","e":"art. 216-B","i":["6 meses a 1 ano"]},
+        {"t":"Divulgou sem consentimento","e":"art. 218-C","i":["4 a 10 anos"]},
+        {"t":"Menor de 18 anos","e":"ECA","i":["Gravar: art. 240","Divulgar: art. 241-A","Guardar: art. 241-B"]}
+      ],
+      "x": "Esconde uma câmera no banheiro do apartamento que aluga: art. 216-B. Depois põe o vídeo num grupo: art. 218-C.",
+      "a": "**Montagem** com o rosto da pessoa num corpo nu também é o art. 216-B."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10050, "f": "formalidades legais",
+      "t": "Formalidades legais da busca", "s": "Entrar de dia com mandado",
+      "r": "Sem flagrante, a polícia só entra com **ordem do juiz** e **durante o dia**. Fora disso, é abuso de autoridade.",
+      "c": [
+        { "t": "Antes de entrar", "e": "CPP, art. 245", "i": ["**Mostrar e ler** o mandado ao morador", "Intimar a abrir a porta"] },
+        { "t": "Horário", "e": "Lei 13.869, art. 22", "i": ["Cumprir mandado **depois das 21h ou antes das 5h** é crime"] }
+      ],
+      "x": "Com mandado, a equipe bate às 6h, lê a ordem e entra. Regular.",
+      "l": [
+        { "n": "Constituição Federal, art. 5º, XI", "bloco": "cf-5-caput-xxxvi", "art": "5", "itens": ["XI"] },
+        { "n": "Código de Processo Penal, art. 245", "bloco": "cpp-240-250", "art": "245", "itens": ["caput"] },
+        { "n": "Lei de Abuso de Autoridade, art. 22, § 1º", "bloco": "l13869-9-39", "art": "22", "itens": ["III"] }
+      ]
+    },
+    {
+      "b": 10060, "j": "STF Tema 280",
+      "d": "Sem mandado, só com motivo concreto de que há crime lá dentro.",
+      "t": "Tema 280 do STF",
+      "s": "Entrada na casa em flagrante",
+      "r": "Pode entrar **de dia ou de noite**, mas é preciso ter **fundadas razões antes** de cruzar a porta. Depois, a polícia **justifica por escrito**.",
+      "c": [
+        {"t":"Dá para entrar","i":["Viu a venda de droga pela janela","Ouviu gritos de socorro"]},
+        {"t":"Não basta","i":["Só **denúncia anônima**","Só \"atitude suspeita\" ou nervosismo"]}
+      ],
+      "x": "Depois da denúncia, a equipe faz campana, vê a venda na porta e entra: **regular**.",
+      "a": "Achar droga **não conserta** a entrada ilegal. A prova cai do mesmo jeito.",
+      "l": [
+        {"n":"Tema 280 do STF (RE 603.616)","itens":[["txt","","A entrada forçada em domicílio sem mandado judicial só é lícita, mesmo em período noturno, quando amparada em fundadas razões, devidamente justificadas a posteriori, que indiquem que dentro da casa ocorre situação de flagrante delito, sob pena de responsabilidade disciplinar, civil e penal do agente ou da autoridade, e de nulidade dos atos praticados."]]}
+      ]
+    },
+    {
+      "b": 10060, "j": "STJ HC 598.051",
+      "d": "Se o morador deixou entrar, é a polícia que tem de provar.",
+      "t": "HC 598.051 do STJ",
+      "s": "Consentimento do morador",
+      "r": "O \"pode entrar\" tem de ser **livre**. Na dúvida, quem prova é o **Estado**, não o morador.",
+      "x": "Dez policiais armados na porta de madrugada, e o relatório diz só que o morador \"autorizou\". Sem outra prova, a entrada é ilegal.",
+      "a": "Gravar ou colher assinatura é o jeito mais seguro. Mas o STF não deixou isso virar **obrigação** para todas as polícias (RE 1.342.077).",
+      "l": [
+        {"n":"STJ, HC 598.051/SP, 6ª Turma, 2021 (resumo)","itens":[["txt","","A prova de que o consentimento do morador foi livre e voluntário cabe ao Estado, em caso de dúvida."]]}
+      ]
+    },
+    {
+      "b": 10100, "j": "STF RHC 90.376",
+      "d": "Quarto de hotel ocupado é casa. Carro, em regra, não é.",
+      "t": "RHC 90.376 do STF",
+      "s": "O que conta como casa",
+      "r": "Casa é todo lugar **fechado** em que alguém **vive ou trabalha**. Nele, a polícia segue as mesmas regras de entrada.",
+      "c": [
+        {"t":"É casa","i":["**Quarto de hotel** ou pensão ocupado","Consultório e escritório, na parte **fechada ao público**","Barraco, trailer ou barco em que se **mora**","Quintal e garagem"]},
+        {"t":"Não é casa","i":["**Carro** e boleia de caminhão, em regra","Bar, loja e recepção **abertos ao público**"]}
+      ],
+      "x": "A polícia entra sem mandado e sem flagrante no quarto em que o suspeito está hospedado: a prova é **ilícita**.",
+      "l": [
+        {"n":"STF, RHC 90.376/RJ, 2ª Turma, 2007 (resumo)","itens":[["txt","","O conceito de casa é amplo e abrange qualquer aposento ocupado de habitação coletiva, como o quarto de hotel. Sem mandado ou flagrante, a prova obtida ali é ilícita."]]}
+      ]
+    },
+    {
+      "b": 10120, "f": "n.º II do parágrafo anterior",
+      "t": "Inciso II do § 4º", "s": "O quarto continua protegido",
+      "r": "O hotel **aberto** não é casa: qualquer um entra na recepção. Mas o **quarto ocupado** por um hóspede é.",
+      "c": [
+        { "t": "Não é casa", "i": ["Recepção, corredor e restaurante do hotel aberto"] },
+        { "t": "É casa", "i": ["O **quarto ocupado**"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 150, § 4º", "bloco": "cp-150-154-b", "art": "150", "itens": [["inc", "II", "aposento ocupado de habitação coletiva;"]] }]
+    },
+    {
+      "b": 20010, "j": "STF Tema 1.041",
+      "d": "Abrir carta ou pacote sem ordem do juiz torna a prova ilícita.",
+      "t": "Tema 1.041 do STF",
+      "s": "Carta, pacote e encomenda",
+      "r": "A regra é precisar de **ordem judicial**. O STF abriu **duas** exceções.",
+      "c": [
+        {"t":"Dentro do presídio","i":["Pode abrir com **fundados indícios** de crime"]},
+        {"t":"Encomenda nos Correios","i":["Pode abrir com **fundados indícios** de crime","Tem de **registrar** tudo, para controle depois"]}
+      ],
+      "x": "O raio X dos Correios mostra uma arma dentro da caixa. O pacote é aberto, e o ato é registrado: prova **lícita**.",
+      "l": [
+        {"n":"STF, Tema 1.041 (RE 1.116.949) (resumo)","itens":[["txt","","Sem autorização judicial ou fora das hipóteses legais, é ilícita a prova obtida com a abertura de carta, telegrama ou pacote, salvo em estabelecimento penitenciário, com fundados indícios de atividade ilícita. A abertura de encomenda postada nos Correios é lícita se houver fundados indícios de atividade ilícita, com registro das providências."]]}
+      ]
+    },
+    {
+      "b": 20060, "j": "Doutrina (grampo telefônico)",
+      "d": "Grampear telefone sem ordem do juiz é crime de outra lei, com pena maior.",
+      "t": "Interceptação telefônica ilegal",
+      "s": "Vale a Lei 9.296/1996",
+      "r": "Para o **grampo** feito hoje, usa-se a lei própria, que é mais nova e mais grave. Este inciso ficou para casos menores, como **divulgar** a conversa que ouviu.",
+      "c": [
+        {"t":"Grampeou sem ordem","e":"Lei 9.296, art. 10","i":["Reclusão de **2 a 4 anos**"]},
+        {"t":"Gravou a própria conversa","i":["**Não é crime**: é um dos que conversam"]}
+      ],
+      "l": [
+        {"n":"Lei 9.296/1996, art. 10","itens":[["art","","Constitui crime realizar interceptação de comunicações telefônicas, de informática ou telemática, promover escuta ambiental ou quebrar segredo da Justiça, sem autorização judicial ou com objetivos não autorizados em lei:"],["pena","","Pena - reclusão, de 2 (dois) a 4 (quatro) anos, e multa."]]}
+      ]
+    },
+    {
+      "b": 20070, "f": "número anterior",
+      "t": "Número anterior = inciso II", "s": "Impedir a comunicação dos outros",
+      "r": "O inciso II pune quem **divulga ou usa** a comunicação alheia. Este pune quem **não deixa** ela acontecer.",
+      "x": "Corta o fio do telefone do vizinho para que ele não consiga ligar.",
+      "l": [{ "n": "Código Penal, art. 151", "bloco": "cp-150-154-b", "art": "151", "itens": ["II"] }]
+    },
+    {
+      "b": 20120, "f": "§ 1º, IV",
+      "t": "Inciso IV do § 1º", "s": "Rádio clandestino",
+      "r": "É instalar ou usar **estação de rádio** sem seguir a lei. Aqui não há uma vítima certa, então a ação **não depende** de representação.",
+      "a": "Hoje, a atividade clandestina de telecomunicação cai na **Lei 9.472/1997, art. 183**.",
+      "l": [{ "n": "Código Penal, art. 151", "bloco": "cp-150-154-b", "art": "151", "itens": ["IV"] }]
+    },
+    {
+      "b": 20120, "f": "§ 3º",
+      "t": "§ 3º deste artigo", "s": "Quem abusa da função no serviço",
+      "r": "É o crime praticado pelo **funcionário** dos Correios ou da telefonia. Também **não depende** de representação.",
+      "x": "O carteiro abre as cartas para procurar dinheiro ou por curiosidade.",
+      "l": [{ "n": "Código Penal, art. 151", "bloco": "cp-150-154-b", "art": "151", "itens": ["§ 3º"] }]
+    },
+    {
+      "b": 50010, "j": "Doutrina (art. 154 ou 325?)",
+      "d": "Segredo do cliente é o 154. Segredo do cargo público é o 325.",
+      "t": "Segredo profissional ou sigilo funcional",
+      "s": "De onde veio o segredo",
+      "r": "Nos dois, a pessoa conta o que devia guardar. Muda **como ela ficou sabendo**.",
+      "c": [
+        {"t":"Segredo profissional","e":"art. 154","i":["Médico, advogado, psicólogo, padre","Depende de **representação**"]},
+        {"t":"Sigilo funcional","e":"art. 325","i":["**Funcionário público**, por causa do cargo","Ação **incondicionada**"]}
+      ],
+      "x": "A psicóloga conta o segredo do paciente: art. 154. O policial avisa o investigado sobre a operação: art. 325.",
+      "a": "Precisa poder **causar dano** a alguém. Com **justa causa** (a lei manda contar ou o dono autorizou), não há crime.",
+      "l": [
+        {"n":"Código Penal, art. 325","bloco":"cp-312-327","art":"325","itens":["caput"]}
+      ]
+    },
+    {
+      "b": 50010, "j": "STJ HC 783.927",
+      "d": "Médico não pode denunciar a paciente por aborto: a prova é ilícita.",
+      "t": "HC 783.927 do STJ",
+      "s": "Sigilo entre médico e paciente",
+      "r": "O médico soube por causa da **profissão**. Se ele chama a polícia contra a própria paciente, quebra o sigilo, e o processo **cai**.",
+      "x": "A mulher chega ao hospital passando mal e conta que tomou remédio para abortar. O médico chama a polícia: ação penal **trancada**.",
+      "a": "É diferente quando a paciente é a **vítima**, como na violência doméstica: aí a lei manda o médico notificar.",
+      "l": [
+        {"n":"STJ, HC 783.927/MG, 6ª Turma, 2023 (resumo)","itens":[["txt","","O médico não pode comunicar à polícia o aborto que a paciente provocou em si mesma, porque está preso ao sigilo profissional. A prova obtida assim é ilícita."]]}
+      ]
+    },
+    {
+      "b": 60010, "j": "Doutrina (não precisa quebrar senha)",
+      "d": "Desde 2021, há crime mesmo se o aparelho estava sem senha.",
+      "t": "Invasão de dispositivo informático",
+      "s": "O que a lei não exige mais",
+      "r": "Antes, só era crime se o invasor **quebrasse uma proteção**. A Lei 14.155/2021 tirou essa exigência.",
+      "c": [
+        {"t":"Precisa","i":["Aparelho de **uso alheio**","Sem **autorização**","Querer **obter, mudar ou destruir dados**, ou instalar vulnerabilidade"]},
+        {"t":"Não precisa","i":["Quebrar senha","Estar ligado à internet","Conseguir os dados"]}
+      ],
+      "x": "Pega o celular destravado da colega e copia as fotos escondido: **há crime**.",
+      "a": "Se invadiu a conta do banco e **tirou dinheiro**, é furto mediante fraude eletrônica (art. 155, § 4º-B)."
+    },
+    {
+      "b": 60010, "j": "STF Tema 977",
+      "d": "A polícia pode apreender o celular, mas só abre com ordem do juiz ou consentimento.",
+      "t": "Tema 977 do STF",
+      "s": "Apreender não é acessar",
+      "r": "Guardar o aparelho no flagrante **pode**. Ler as conversas depende do **sim livre** do dono ou de **decisão judicial**.",
+      "c": [
+        {"t":"Celular do preso","i":["Apreende sem ordem","Para ver os dados: **consentimento** ou **juiz**"]},
+        {"t":"Celular perdido na cena do crime","i":["Pode olhar **só** para descobrir o autor ou o dono","**Justifica** depois"]},
+        {"t":"Enquanto espera a ordem","i":["Pode **preservar** os dados, como pôr em modo avião"]}
+      ],
+      "x": "O ladrão foge e deixa cair o celular. O agente olha a tela para saber de quem é e registra o motivo: **pode**.",
+      "l": [
+        {"n":"STF, Tema 977 (ARE 1.042.075), 2025 (resumo)","itens":[["txt","","A apreensão do celular não depende de decisão judicial, mas o acesso aos dados do aparelho apreendido com o suspeito exige consentimento expresso e livre do titular ou decisão judicial prévia. No encontro fortuito, o acesso só para esclarecer a autoria ou o dono é permitido, com justificativa posterior."]]}
+      ]
+    },
+    {
+      "b": 60060, "f": "§ 3º",
+      "t": "§ 3º deste artigo", "s": "Invasão que rende dados sigilosos",
+      "r": "É a forma **qualificada**: a invasão deu acesso a algo mais grave. Se ele ainda **divulga, vende ou repassa** isso, a pena aumenta de **1/3 a 2/3**.",
+      "c": [
+        { "t": "O que ele obteve", "e": "§ 3º · 2 a 5 anos", "i": ["Conversas **privadas**", "**Segredos** comerciais ou industriais", "Informações **sigilosas**", "**Controle remoto** do aparelho"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 154-A", "bloco": "cp-150-154-b", "art": "154-A", "itens": ["§ 3º"] }]
+    },
+    {
+      "b": 70000, "f": "art. 154-A",
+      "t": "Art. 154-A", "s": "Invasão de dispositivo informático",
+      "r": "É o crime do artigo de cima. A regra é **depender de representação**. A exceção protege o **poder público**.",
+      "c": [
+        { "t": "Depende de representação", "i": ["Invadiu o celular de uma **pessoa** ou o sistema de uma **empresa** comum"] },
+        { "t": "Não depende", "i": ["Invadiu sistema da **Administração Pública**", "Ou de **concessionária** de serviço público, como a de energia"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 154-A", "bloco": "cp-150-154-b", "art": "154-A", "itens": [["art", "", "Invadir dispositivo informático de uso alheio, conectado ou não à rede de computadores, com o fim de obter, adulterar ou destruir dados ou informações sem autorização expressa ou tácita do usuário do dispositivo ou de instalar vulnerabilidades para obter vantagem ilícita:"]] }]
+    }
+  ]
+}

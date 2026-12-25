@@ -1,0 +1,144 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "Doutrina (crime reserva)",
+      "d": "Só sobra este crime se a coação não servir a outro mais grave.",
+      "t": "Constrangimento ilegal",
+      "s": "Olhe o que o agente queria",
+      "r": "Obrigar alguém com violência ou ameaça é a **base de vários crimes**. O objetivo do agente mostra qual é o certo.",
+      "c": [
+        {"t":"Queria vantagem econômica","i":["**Extorsão** (art. 158)"]},
+        {"t":"Queria ato sexual","i":["**Estupro** (art. 213)"]},
+        {"t":"Queria confissão ou informação","i":["**Tortura** (Lei 9.455)"]},
+        {"t":"Nenhum desses","i":["**Constrangimento ilegal**","Ex.: obriga o vizinho, com ameaça, a tirar a camisa do time"]}
+      ],
+      "a": "Se a pretensão é **legítima** (cobrar dívida de verdade à força), é exercício arbitrário das próprias razões (art. 345)."
+    },
+    {
+      "b": 30010, "j": "Doutrina (crime formal)",
+      "d": "Consuma quando a vítima fica sabendo, mesmo que não sinta medo.",
+      "t": "Ameaça",
+      "s": "O que precisa e o que não precisa",
+      "r": "O mal prometido tem de ser **injusto e grave**, capaz de intimidar. Não importa se a vítima ficou com medo nem se ele ia mesmo cumprir.",
+      "c": [
+        {"t":"É ameaça","i":["\"Vou te matar\"","Mandar a foto de um caixão","Prometer ferir o **filho** da vítima"]},
+        {"t":"Não é","i":["\"Vou te processar\": não é injusto","Praga: \"tomara que você morra\""]}
+      ],
+      "x": "Manda um áudio jurando a vizinha de morte. Ela ri e não acredita: **há crime** do mesmo jeito.",
+      "a": "Dizer na hora da **raiva** não afasta o crime."
+    },
+    {
+      "b": 30020, "f": "§ 1º do art. 121-A deste Código", "usa": "feminino",
+      "x": "O ex-namorado manda mensagem dizendo que vai acabar com ela: pena **em dobro** e ação **incondicionada**."
+    },
+    {
+      "b": 30030, "f": "§ 1º deste artigo",
+      "t": "§ 1º deste artigo", "s": "Ameaça contra a mulher por ser mulher",
+      "r": "Nesse caso, a polícia e o Ministério Público agem **mesmo que ela não queira**. Nos outros, a vítima precisa representar.",
+      "c": [
+        { "t": "Ameaça em geral", "i": ["Depende de **representação**"] },
+        { "t": "Contra a mulher, por ser mulher", "i": ["Ação **incondicionada**", "Pena **em dobro**"] }
+      ],
+      "x": "Ela registra a ameaça do marido e no dia seguinte pede para retirar: **não adianta**, o caso segue.",
+      "l": [{ "n": "Código Penal, art. 147", "bloco": "cp-146-149-a", "art": "147", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 40010, "j": "Doutrina (precisa de repetição)",
+      "d": "Um episódio só não é perseguição.",
+      "t": "Perseguição (stalking)",
+      "s": "Crime habitual",
+      "r": "A lei diz **reiteradamente**. É a **repetição** que faz o crime, por qualquer meio: na rua, por telefone ou pela internet.",
+      "c": [
+        {"t":"Várias vezes","i":["**Perseguição** (art. 147-A)","Depende de **representação**, mesmo contra a mulher"]},
+        {"t":"Uma vez só","i":["Pode ser **ameaça** ou outro crime"]}
+      ],
+      "x": "Durante um mês, liga de madrugada, aparece na academia e espera a ex na porta do trabalho: perseguição.",
+      "a": "Cuidado: a **ameaça** contra a mulher é incondicionada; a **perseguição** continua dependendo de representação."
+    },
+    {
+      "b": 40040, "f": "§ 2º-A do art. 121 deste Código",
+      "t": "§ 2º-A do art. 121 = hoje, § 1º do art. 121-A", "s": "A referência ficou velha",
+      "r": "Esse § 2º-A foi **revogado** quando o feminicídio virou crime próprio (Lei 14.994/2024). A explicação foi para o **art. 121-A, § 1º**, e diz a mesma coisa.",
+      "c": [
+        { "t": "Violência doméstica e familiar", "i": ["Em casa, na família ou numa relação íntima, atual ou passada"] },
+        { "t": "Menosprezo ou discriminação", "i": ["Desprezo por ela ser mulher"] }
+      ],
+      "x": "O ex persegue a mulher porque não aceita o fim: pena aumentada de **metade**.",
+      "l": [{ "n": "Código Penal, art. 121-A", "bloco": "cp-121-128", "art": "121-A", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 50010, "j": "Doutrina (dano emocional ou lesão?)",
+      "d": "Se virar doença comprovada, passa a ser lesão corporal.",
+      "t": "Violência psicológica ou lesão corporal",
+      "s": "O tamanho do estrago decide",
+      "r": "Aqui basta o **dano emocional**: tristeza, medo, perda da autoestima. Se a vítima desenvolve uma **doença**, comprovada por laudo, o crime é outro.",
+      "c": [
+        {"t":"Dano emocional","e":"art. 147-B","i":["6 meses a 2 anos","Vítima só **mulher**"]},
+        {"t":"Doença, como depressão","e":"art. 129, § 13","i":["**Lesão corporal**: ofensa à saúde","2 a 5 anos"]}
+      ],
+      "x": "O marido humilha a esposa todo dia, escolhe a roupa dela e proíbe as amigas: violência psicológica.",
+      "a": "O próprio artigo avisa: só vale se o fato **não for crime mais grave**. A ação é **incondicionada**."
+    },
+    {
+      "b": 60000, "f": "art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil", "usa": "marco",
+      "x": "A facção manda recado ao comerciante: \"fecha a loja ou morre\". Pena de **1 a 3 anos**, bem maior que a da ameaça comum."
+    },
+    {
+      "b": 70010, "j": "Doutrina (crime permanente)",
+      "d": "Enquanto a vítima está presa, cabe flagrante a qualquer hora.",
+      "t": "Sequestro e cárcere privado",
+      "s": "O crime não termina até a vítima ser solta",
+      "r": "O crime **continua acontecendo** enquanto dura a prisão. Isso muda várias coisas para a polícia.",
+      "c": [
+        {"t":"Consequências","i":["**Flagrante** a qualquer momento","Pode entrar na casa **sem mandado**, com fundadas razões","Vale a **lei mais grave** que surgir no meio (Súmula 711 do STF)"]},
+        {"t":"Qual a diferença?","i":["**Sequestro**: tem algum espaço, como um sítio","**Cárcere privado**: fica trancada, como num quarto"]}
+      ],
+      "x": "Vinte dias depois de trancar a ex em casa, ele é achado pela polícia: prisão em **flagrante** e pena maior, por passar de 15 dias.",
+      "a": "Se prendeu para pedir **resgate**, é extorsão mediante sequestro (art. 159).",
+      "l": [
+        {"n":"Código de Processo Penal, art. 303","bloco":"cpp-301-310-a","art":"303","itens":["caput"]}
+      ]
+    },
+    {
+      "b": 70100, "f": "art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil", "usa": "marco",
+      "x": "A milícia mantém um morador preso para mostrar quem manda no bairro: **12 a 20 anos**."
+    },
+    {
+      "b": 80010, "j": "STF Inq 3.412",
+      "d": "Não precisa prender o trabalhador: basta a condição degradante.",
+      "t": "Inq 3.412 do STF",
+      "s": "Trabalho escravo sem corrente",
+      "r": "O crime protege também a **dignidade** de quem trabalha. Mesmo podendo ir embora, a pessoa pode estar em condição análoga à de escravo.",
+      "c": [
+        {"t":"Basta uma destas","i":["Trabalho **forçado**","Jornada **exaustiva**","Condição **degradante**","Impedir de sair por causa de **dívida**"]}
+      ],
+      "x": "Os trabalhadores dormem no curral, bebem água suja e podem sair quando quiserem: **há crime**.",
+      "a": "Quem julga, em regra, é a **Justiça Federal** (STF, RE 459.510).",
+      "l": [
+        {"n":"STF, Inq 3.412/AL, Plenário, 2012 (resumo)","itens":[["txt","","Para o crime do art. 149, não é preciso provar a restrição da liberdade de ir e vir. Basta submeter a vítima a trabalhos forçados, a jornada exaustiva ou a condições degradantes."]]}
+      ]
+    },
+    {
+      "b": 90020, "f": "condições análogas à de escravo",
+      "t": "Art. 149", "s": "Condição análoga à de escravo",
+      "r": "É o crime do **artigo de cima**. No tráfico de pessoas, ele aparece como **finalidade**: a vítima é levada **para** ser explorada assim.",
+      "x": "Engana trabalhadores com promessa de bom salário e os leva para uma fazenda onde vão trabalhar por dívida.",
+      "l": [{ "n": "Código Penal, art. 149", "bloco": "cp-146-149-a", "art": "149", "itens": ["caput"] }]
+    },
+    {
+      "b": 90060, "j": "Doutrina (crime formal)",
+      "d": "Consuma ao recrutar ou transportar, mesmo sem a exploração acontecer.",
+      "t": "Tráfico de pessoas",
+      "s": "Três peças para montar o crime",
+      "r": "Precisa de uma **ação**, de um **meio** e de uma **finalidade**. Não é preciso que a exploração chegue a acontecer.",
+      "c": [
+        {"t":"Ação","i":["Aliciar, recrutar, transportar, alojar, comprar"]},
+        {"t":"Meio","i":["**Ameaça, violência, coação, fraude ou abuso**"]},
+        {"t":"Finalidade","i":["Tirar **órgãos**","Trabalho **escravo** ou servidão","**Adoção** ilegal","Exploração **sexual**"]}
+      ],
+      "x": "Com falsa promessa de emprego de modelo, embarca a jovem para ser explorada. A polícia a salva no aeroporto: crime **consumado**.",
+      "a": "A vítima pode ser levada **dentro do Brasil**. Sair do país só aumenta a pena."
+    }
+  ]
+}

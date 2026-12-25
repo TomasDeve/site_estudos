@@ -1,0 +1,197 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "Doutrina (só dizer que é policial)",
+      "d": "Sem praticar ato da função, é só contravenção.",
+      "t": "Usurpação de função pública",
+      "s": "Fazer é diferente de dizer",
+      "r": "O crime é **exercer** a função sem poder. Se a pessoa só **se apresenta** como funcionário, é contravenção.",
+      "c": [
+        {"t":"Usurpação","e":"art. 328","i":["O falso policial faz **blitz** e revista pessoas"]},
+        {"t":"Fingir-se funcionário","e":"LCP, art. 45","i":["Só diz na festa que é delegado, para impressionar"]},
+        {"t":"Estelionato","e":"art. 171","i":["Finge ser fiscal só para **enganar** e pegar dinheiro"]}
+      ],
+      "a": "Outro **funcionário** também pode usurpar, se fizer o trabalho de um cargo que não é o dele."
+    },
+    {
+      "b": 20010, "j": "Doutrina (resistência passiva)",
+      "d": "Correr, deitar no chão ou agarrar o poste não é resistência.",
+      "t": "Resistência",
+      "s": "Precisa de violência ou ameaça",
+      "r": "Só há o crime se ele usar **violência ou ameaça contra a pessoa** que cumpre a ordem. A ordem tem de ser **legal**.",
+      "c": [
+        {"t":"É resistência","i":["**Chuta** o policial que o algema","**Ameaça** com uma faca"]},
+        {"t":"Não é","i":["**Sai correndo**","Senta no chão e não anda","Chuta a **viatura**: pode ser dano"]}
+      ],
+      "x": "Empurra e soca o agente para não ser preso, e machuca o rosto dele: resistência **mais** lesão corporal.",
+      "a": "Violência **depois** que o ato acabou não é resistência."
+    },
+    {
+      "b": 20010, "j": "STF Súmula Vinculante 11",
+      "d": "Algema só com resistência, risco de fuga ou perigo, e por escrito.",
+      "t": "Súmula Vinculante 11 do STF",
+      "s": "Uso de algemas",
+      "r": "Algemar é a **exceção**. Se um dos três motivos existir, o policial pode algemar, mas tem de **justificar por escrito**.",
+      "c": [
+        {"t":"Pode","e":"RFP","i":["**R**esistência","**F**uga: receio fundado","**P**erigo para ele ou para os outros"]},
+        {"t":"Se faltar a justificativa","i":["O policial **responde**","A **prisão** ou o ato pode ser anulado"]}
+      ],
+      "x": "O preso tentou correr na saída da viatura. O agente algema e escreve isso no relatório: **certo**.",
+      "l": [
+        {"n":"Súmula Vinculante 11 do STF","itens":[["txt","","Só é lícito o uso de algemas em casos de resistência e de fundado receio de fuga ou de perigo à integridade física própria ou alheia, por parte do preso ou de terceiros, justificada a excepcionalidade por escrito, sob pena de responsabilidade disciplinar, civil e penal do agente ou da autoridade e de nulidade da prisão ou do ato processual a que se refere, sem prejuízo da responsabilidade civil do Estado."]]}
+      ]
+    },
+    {
+      "b": 30010, "j": "STJ Tema 1.060",
+      "d": "Fugir da ordem de parada da polícia é desobediência.",
+      "t": "Tema 1.060 do STJ",
+      "s": "Furar a blitz",
+      "r": "Se a polícia manda parar para **prevenir ou reprimir crime** e o motorista foge, há crime. Dizer que fugiu para não ser preso **não** salva.",
+      "c": [
+        {"t":"É crime","i":["Ordem da polícia no **policiamento ostensivo**"]},
+        {"t":"Em regra, não é","i":["Ordem que já tem **só** multa ou outra punição na lei, sem ressalvar o crime","Ex.: parada pedida apenas por fiscalização de trânsito"]}
+      ],
+      "x": "A viatura liga a sirene e manda encostar. O motorista acelera e foge: art. 330.",
+      "a": "Descumprir **medida protetiva** é outro crime, com pena bem maior.",
+      "l": [
+        {"n":"STJ, Tema 1.060, 3ª Seção, 2022 (resumo)","itens":[["txt","","A desobediência à ordem legal de parada, dada por agentes públicos no policiamento ostensivo para prevenir e reprimir crimes, configura o crime do art. 330 do Código Penal."]]}
+      ]
+    },
+    {
+      "b": 40010, "j": "STF ADPF 496",
+      "d": "O crime de desacato vale e não fere a liberdade de expressão.",
+      "t": "ADPF 496 do STF",
+      "s": "Desacato continua valendo",
+      "r": "Diziam que punir o desacato calava o cidadão. O STF respondeu: **criticar** pode, **humilhar** o funcionário por causa da função é crime.",
+      "c": [
+        {"t":"É desacato","i":["Cospe no policial","Xinga o atendente **na cara dele**, por causa do serviço"]},
+        {"t":"Não é","i":["**Reclamar** do atendimento, mesmo irritado","Ofender por telefone ou internet: é **injúria**"]}
+      ],
+      "a": "O funcionário precisa estar **presente**. Não precisa haver outras pessoas vendo.",
+      "l": [
+        {"n":"STF, ADPF 496, Plenário, 2020 (resumo)","itens":[["txt","","A Constituição de 1988 recepcionou a norma do art. 331 do Código Penal, que prevê o crime de desacato."]]}
+      ]
+    },
+    {
+      "b": 50010, "j": "Doutrina (influir em quem?)",
+      "d": "Em juiz, promotor ou testemunha, é o art. 357. Nos outros, é este.",
+      "t": "Tráfico de influência ou exploração de prestígio",
+      "s": "A venda da falsa amizade",
+      "r": "Nos dois, ele **vende influência** que diz ter. Muda sobre **quem** ele promete influir.",
+      "c": [
+        {"t":"Tráfico de influência","e":"art. 332","i":["Funcionário **em geral**","Ex.: \"conheço o pessoal do Detran\"","2 a 5 anos"]},
+        {"t":"Exploração de prestígio","e":"art. 357","i":["Gente da **Justiça**: juiz, jurado, promotor, perito, testemunha","Ex.: \"o juiz é meu amigo\"","1 a 5 anos"]}
+      ],
+      "a": "Não precisa a influência ser **verdadeira**. Se o funcionário **estiver mesmo** no esquema, vira corrupção."
+    },
+    {
+      "b": 60010, "j": "Doutrina (quem só cede não comete)",
+      "d": "Pune quem oferece ou promete, não quem paga o que foi pedido.",
+      "t": "Corrupção ativa",
+      "s": "De quem partiu a ideia?",
+      "r": "Os verbos são só **oferecer** e **prometer**. Se a iniciativa foi do **funcionário** e o particular só pagou, ele não comete este crime.",
+      "c": [
+        {"t":"Comete","i":["\"Te dou R$ 200 para esquecer a multa\": já **consumou**, mesmo que o policial recuse"]},
+        {"t":"Não comete","i":["O fiscal **pediu** ou **exigiu**, e ele pagou"]}
+      ],
+      "x": "Na blitz, coloca uma nota de R$ 100 dentro do documento e entrega ao agente: corrupção **ativa**, voz de prisão.",
+      "a": "Oferecer **depois** que o ato já foi feito, sem ter combinado antes, não é este crime: ele exige querer influenciar o ato."
+    },
+    {
+      "b": 70010, "j": "STJ Tema 157",
+      "d": "Imposto de até 20 mil reais pode ser insignificante no descaminho.",
+      "t": "Temas 157 e 1.218 do STJ",
+      "s": "Insignificância no descaminho",
+      "r": "A União não cobra na Justiça dívida de até **R$ 20 mil**. Se nem ela cobra, o Direito Penal também não age.",
+      "c": [
+        {"t":"Pode ser insignificante","i":["Imposto não pago de até **R$ 20 mil**","Conta o **imposto**, não o preço da mercadoria"]},
+        {"t":"Não cabe","e":"Tema 1.218","i":["Quem **repete** o descaminho, em regra"]}
+      ],
+      "x": "Traz celulares sem pagar R$ 8 mil de imposto, e é a primeira vez: pode ser absolvido.",
+      "a": "É a grande exceção à Súmula 599 do STJ.",
+      "l": [
+        {"n":"STJ, Tema 157, 3ª Seção (resumo)","itens":[["txt","","Aplica-se a insignificância ao descaminho quando o tributo não pago não passa de R$ 20.000,00, conforme o art. 20 da Lei 10.522/2002 e as Portarias 75 e 130/2012 do Ministério da Fazenda."]]},
+        {"n":"STJ, Tema 1.218, 3ª Seção, 2024 (resumo)","itens":[["txt","","A reiteração da conduta impede a insignificância no descaminho, salvo se o juiz concluir, no caso, que a medida é socialmente recomendável."]]}
+      ]
+    },
+    {
+      "b": 70040, "f": "lei especial",
+      "t": "Outra lei que cria caso parecido", "s": "Fato assimilado a descaminho",
+      "r": "\"Assimilado\" quer dizer **tratado como igual**. Se outra lei disser que um fato vale como descaminho, a pena é a **mesma** daqui.",
+      "a": "A banca cobra só essa ideia: a lista de descaminhos **não está toda** neste artigo.",
+      "l": [{ "n": "Código Penal, art. 334", "bloco": "cp-328-337-a", "art": "334", "itens": ["caput"] }]
+    },
+    {
+      "b": 80010, "j": "STJ Tema 1.143",
+      "d": "Até mil maços de cigarro pode ser insignificante, se não for costume.",
+      "t": "Tema 1.143 do STJ",
+      "s": "Contrabando de cigarro",
+      "r": "No contrabando, a regra é **não** caber insignificância, porque a mercadoria é proibida. O STJ abriu uma exceção para pouco **cigarro**.",
+      "c": [
+        {"t":"Pode ser insignificante","i":["Até **1.000 maços**","Sem repetir a conduta"]},
+        {"t":"Não cabe","i":["Mais de 1.000 maços","Quem **vive disso**"]}
+      ],
+      "a": "**Arma e droga** trazidas de fora não são contrabando: são crimes do Estatuto do Desarmamento e da Lei de Drogas.",
+      "l": [
+        {"n":"STJ, Tema 1.143, 3ª Seção, 2023 (resumo)","itens":[["txt","","A insignificância é aplicável ao contrabando de cigarros quando a quantidade não passa de mil maços, salvo reiteração da conduta."]]}
+      ]
+    },
+    {
+      "b": 80030, "f": "lei especial",
+      "t": "Outra lei que cria caso parecido", "s": "Fato assimilado a contrabando",
+      "r": "Outra lei pode dizer que um fato **vale como contrabando**. O exemplo clássico é a **Zona Franca de Manaus**.",
+      "x": "Tira mercadoria da Zona Franca de Manaus sem a autorização exigida: a lei trata como contrabando.",
+      "l": [{ "n": "Decreto-Lei 288/1967, art. 39", "itens": [["art", "", "Será considerado contrabando a saída de mercadorias da Zona Franca sem a autorização legal expedida pelas autoridades competentes."]] }]
+    },
+    {
+      "b": 90010, "j": "Doutrina (licitação tem crime novo)",
+      "d": "Para licitação, hoje valem os arts. 337-E a 337-P.",
+      "t": "O que sobrou do art. 335",
+      "s": "Artigo quase sem uso",
+      "r": "A Lei 14.133/2021 criou crimes próprios para a **licitação**. Este artigo ficou velho nessa parte.",
+      "c": [
+        {"t":"Perturbar a licitação","e":"art. 337-I","i":["6 meses a 3 anos"]},
+        {"t":"Afastar licitante","e":"art. 337-K","i":["3 a 5 anos"]},
+        {"t":"Leilão feito pela Justiça","e":"art. 358","i":["2 meses a 1 ano, ou multa"]}
+      ]
+    },
+    {
+      "b": 120040, "j": "STF Súmula Vinculante 24",
+      "d": "Só há crime depois que o valor devido fica definitivo.",
+      "t": "Súmula Vinculante 24 do STF",
+      "s": "Sonegação é crime material",
+      "r": "Enquanto o Fisco ainda não **fechou a conta** do tributo, não há crime consumado. A súmula cita a lei dos crimes tributários, e o STJ usa a mesma ideia aqui.",
+      "c": [
+        {"t":"Sonegação","e":"art. 337-A","i":["**Escondeu** o empregado ou o valor","Fraude na folha de pagamento"]},
+        {"t":"Apropriação","e":"art. 168-A","i":["**Descontou** do salário e **não repassou**","Sem precisar de fraude"]}
+      ],
+      "l": [
+        {"n":"Súmula Vinculante 24 do STF","itens":[["txt","","Não se tipifica crime material contra a ordem tributária, previsto no art. 1º, incisos I a IV, da Lei nº 8.137/90, antes do lançamento definitivo do tributo."]]}
+      ]
+    },
+    {
+      "b": 120090, "f": "parágrafo anterior",
+      "t": "Parágrafo anterior = § 3º", "s": "O pequeno empregador",
+      "r": "O valor de **R$ 1.510,00** é antigo. Ele **sobe** junto com os benefícios do INSS, então o limite de hoje é maior.",
+      "x": "O dono de uma barraca, pessoa física, com folha de pagamento baixa: o juiz pode **reduzir** a pena de 1/3 até a metade ou aplicar **só multa**.",
+      "l": [{ "n": "Código Penal, art. 337-A", "bloco": "cp-328-337-a", "art": "337-A", "itens": ["§ 3º"] }]
+    },
+    {
+      "b": 120100, "f": "§ 1º deste artigo",
+      "t": "§ 1º deste artigo", "s": "Confessar antes da fiscalização",
+      "r": "Quem **confessa** o que escondeu antes de a fiscalização começar se livra da punição. O **devedor contumaz** não tem esse direito.",
+      "c": [
+        { "t": "Sonegação", "e": "art. 337-A, § 1º", "i": ["Basta **declarar e confessar**", "A lei **não exige pagar**"] },
+        { "t": "Apropriação", "e": "art. 168-A, § 2º", "i": ["Declarar, confessar e **pagar**"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 337-A", "bloco": "cp-328-337-a", "art": "337-A", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 120110, "f": "§ 5º deste artigo",
+      "t": "§ 5º deste artigo", "s": "Sair da lista não limpa o passado",
+      "r": "O devedor contumaz **não** se livra confessando. Se ele sair da lista depois, a regra continua valendo para o que fez **enquanto estava nela**.",
+      "l": [{ "n": "Código Penal, art. 337-A", "bloco": "cp-328-337-a", "art": "337-A", "itens": ["§ 5º"] }]
+    }
+  ]
+}

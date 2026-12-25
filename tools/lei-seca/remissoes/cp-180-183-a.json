@@ -1,0 +1,87 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "Doutrina (receptar ou ajudar?)",
+      "d": "Quer lucrar: receptação. Só ajuda o ladrão: favorecimento real.",
+      "t": "Receptação ou favorecimento real",
+      "s": "Quem ganha com isso?",
+      "r": "Nos dois, a pessoa guarda a coisa **depois** do crime. Muda para **quem** é a vantagem.",
+      "c": [
+        {"t":"Receptação","e":"art. 180","i":["Proveito **próprio ou de terceiro**","Ex.: compra o celular roubado por R$ 200"]},
+        {"t":"Favorecimento real","e":"art. 349","i":["Só para **ajudar o criminoso**","Ex.: guarda a moto roubada do amigo, sem ganhar nada"]},
+        {"t":"Participou do roubo","i":["Combinou **antes** que ia guardar: responde pelo **roubo**"]}
+      ],
+      "a": "Aqui ele precisa **saber** que veio de crime. A coisa tem de vir de **crime**: contravenção não serve.",
+      "l": [
+        {"n":"Código Penal, art. 349","bloco":"cp-338-359","art":"349","itens":[["art","","Prestar a criminoso, fora dos casos de co-autoria ou de receptação, auxílio destinado a tornar seguro o proveito do crime:"]]}
+      ]
+    },
+    {
+      "b": 10040, "j": "STF RE 443.388",
+      "d": "\"Deve saber\" também pega o comerciante que tinha certeza.",
+      "t": "RE 443.388 do STF",
+      "s": "A pena maior do comerciante é válida",
+      "r": "Parecia estranho punir mais quem \"deve saber\" do que quem \"sabe\". O STF disse que o § 1º vale para **os dois** e é **constitucional**.",
+      "c": [
+        {"t":"Sabe","e":"caput · 2 a 6 anos","i":["Qualquer pessoa, com **certeza**"]},
+        {"t":"Deve saber","e":"§ 1º · 3 a 8 anos","i":["**Comerciante**, mesmo clandestino","Certeza ou **dúvida que ele ignorou**"]},
+        {"t":"Deve presumir","e":"§ 3º · 1 mês a 1 ano","i":["Receptação **culposa**: foi descuidado","Ex.: celular novo por R$ 100 na feira"]}
+      ],
+      "x": "O dono do desmanche compra peças sem nota e sem perguntar nada: § 1º.",
+      "l": [
+        {"n":"STF, RE 443.388/SP, 2ª Turma, 2009 (resumo)","itens":[["txt","","O § 1º do art. 180 é constitucional. A expressão \"deve saber\" abrange também quem sabe que a coisa é produto de crime."]]}
+      ]
+    },
+    {
+      "b": 10050, "f": "parágrafo anterior",
+      "t": "Parágrafo anterior = § 1º", "s": "Receptação qualificada",
+      "r": "Para receber a pena maior do § 1º, não precisa ter loja nem CNPJ. **Vender em casa** ou pela internet, com frequência, já é comércio.",
+      "x": "Conserta e revende celulares roubados na garagem de casa: receptação **qualificada**, 3 a 8 anos.",
+      "a": "Quem vendeu **uma vez só**, sem fazer disso um negócio, responde pelo **caput**.",
+      "l": [{ "n": "Código Penal, art. 180", "bloco": "cp-180-183-a", "art": "180", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 10100, "f": "§ 1º deste artigo",
+      "t": "§ 1º deste artigo", "s": "Fios, cabos e cargas de trem",
+      "r": "Se a coisa receptada for **fio, cabo** ou **carga de trem ou metrô**, dobra a pena do **caput** ou do **§ 1º**, conforme quem comprou.",
+      "c": [
+        { "t": "Pessoa comum", "i": ["2 a 6 anos, **em dobro**"] },
+        { "t": "Comerciante, como o do ferro-velho", "i": ["3 a 8 anos, **em dobro**"] }
+      ],
+      "x": "O ferro-velho compra cobre de fios furtados do poste: pena do § 1º **em dobro**.",
+      "l": [{ "n": "Código Penal, art. 180", "bloco": "cp-180-183-a", "art": "180", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 10110, "f": "art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil", "usa": "marco",
+      "x": "A milícia esconde carros roubados para usar em ataques: pena aumentada de **2/3**."
+    },
+    {
+      "b": 50000, "f": "dois artigos anteriores",
+      "t": "Dois artigos anteriores = 181 e 182", "s": "Os benefícios entre parentes",
+      "r": "São os artigos que **livravam da pena** (181) ou **exigiam representação** (182) nos crimes contra parentes. Aqui estão os casos em que **nem isso** valia.",
+      "c": [
+        { "t": "Art. 181", "e": "isento de pena", "i": ["Cônjuge", "Pais, filhos, avós e netos"] },
+        { "t": "Art. 182", "e": "precisa de representação", "i": ["Separado judicialmente", "Irmão", "Tio ou sobrinho que mora junto"] },
+        { "t": "Art. 183", "e": "não vale nada disso", "i": ["**Violência** ou grave ameaça", "O **estranho** que ajudou", "Vítima com **60 anos ou mais**"] }
+      ],
+      "x": "O filho furta o pai de 65 anos: responde normalmente. O amigo que ajudou a furtar o pai de 50 também.",
+      "a": "Veja a **observação** nos arts. 181 e 182: o STF decidiu sobre eles depois do edital.",
+      "l": [
+        { "n": "Código Penal, art. 181", "bloco": "cp-180-183-a", "art": "181", "itens": ["caput"] },
+        { "n": "Código Penal, art. 182", "bloco": "cp-180-183-a", "art": "182", "itens": ["caput"] }
+      ]
+    },
+    {
+      "b": 60000, "f": "Estatuto da Segurança Privada e da Segurança das Instituições Financeiras",
+      "t": "Lei 14.967/2024", "s": "Estatuto da Segurança Privada",
+      "r": "É a lei que cuida das **empresas de vigilância**, dos vigilantes e da segurança dos **bancos**. Foi ela que criou este art. 183-A.",
+      "c": [
+        { "t": "Vítima que faz a pena subir", "i": ["**Banco** e outras instituições financeiras", "Empresa de **segurança privada**, como a do carro-forte"] }
+      ],
+      "x": "Furto num caixa eletrônico ou roubo a um carro-forte: aumento de **1/3 até o dobro**.",
+      "a": "Vale para os crimes **contra o patrimônio** (arts. 155 a 180-A), não para todo o Código.",
+      "l": [{ "n": "Lei 14.967/2024 (resumo)", "itens": [["txt", "", "Institui o Estatuto da Segurança Privada e da Segurança das Instituições Financeiras: regula os serviços de segurança privada e a segurança das dependências das instituições financeiras."]] }]
+    }
+  ]
+}

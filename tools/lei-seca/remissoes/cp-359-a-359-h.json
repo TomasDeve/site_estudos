@@ -1,0 +1,29 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 10010, "j": "Doutrina (quem pode cometer)",
+      "d": "Só responde quem tem poder para ordenar ou autorizar a despesa.",
+      "t": "Crimes contra as finanças públicas",
+      "s": "Crimes de quem manda no dinheiro",
+      "r": "Os verbos são **ordenar** e **autorizar**. Então o autor é quem tem **poder de decidir**: prefeito, governador, secretário, ordenador de despesas.",
+      "c": [
+        {"t":"Em todos eles","i":["Não precisa de **prejuízo**","Não existe forma **culposa**","O servidor que só **cumpriu** a ordem, sem saber, não responde"]}
+      ],
+      "x": "O prefeito faz um empréstimo sem a Câmara aprovar: art. 359-A, mesmo que o dinheiro vá para uma creche."
+    },
+    {
+      "b": 30010, "j": "Doutrina (de maio a dezembro)",
+      "d": "Dois últimos quadrimestres são os oito meses finais do mandato.",
+      "t": "Os prazos do fim de mandato",
+      "s": "Oito meses ou 180 dias",
+      "r": "Quadrimestre é um período de **quatro meses**. Os dois últimos vão de **1º de maio a 31 de dezembro**.",
+      "c": [
+        {"t":"Dívida nova sem dinheiro em caixa","e":"art. 359-C","i":["Últimos **8 meses**"]},
+        {"t":"Aumento de gasto com pessoal","e":"art. 359-G","i":["Últimos **180 dias**"]}
+      ],
+      "x": "Em junho do último ano, o prefeito contrata uma obra que não vai conseguir pagar e deixa a conta para o próximo.",
+      "a": "A troca dos prazos é a pegadinha mais comum aqui."
+    }
+  ]
+}

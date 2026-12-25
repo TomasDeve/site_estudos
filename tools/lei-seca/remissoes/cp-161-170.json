@@ -1,0 +1,117 @@
+{
+  "comuns": {},
+  "remissoes": [
+    {
+      "b": 30010, "j": "Doutrina (só com intenção)",
+      "d": "Quebrar sem querer não é crime: só gera dever de pagar.",
+      "t": "Não existe dano culposo",
+      "s": "Dano só com dolo",
+      "r": "O Código Penal só pune quem **quis** estragar. Quem quebra por descuido resolve na Justiça **cível**, pagando o prejuízo.",
+      "c": [
+        {"t":"Crime de dano","i":["Risca o carro do vizinho **por raiva**"]},
+        {"t":"Não é crime","i":["Bate no carro dele **ao manobrar**"]}
+      ],
+      "a": "Se ele estraga para **furtar**, o dano faz parte do furto (rompimento de obstáculo)."
+    },
+    {
+      "b": 30080, "j": "STJ HC 260.350",
+      "d": "Preso que quebra a cela só para fugir não comete dano.",
+      "t": "HC 260.350 do STJ",
+      "s": "Faltou a vontade de causar prejuízo",
+      "r": "Para o STJ, o dano ao patrimônio público exige querer **prejudicar**. Quem serra a grade só para fugir quer a **liberdade**.",
+      "c": [
+        {"t":"Fugiu serrando a grade","i":["**Não** é crime de dano","É **falta grave**"]},
+        {"t":"Quebrou a cela por revolta","i":["**Dano qualificado**: 6 meses a 3 anos"]},
+        {"t":"Quebrou a viatura por raiva","i":["**Dano qualificado**"]}
+      ],
+      "a": "Fugir com **violência contra a pessoa** é outro crime: art. 352.",
+      "l": [
+        {"n":"STJ, HC 260.350/GO, 6ª Turma, 2014 (resumo)","itens":[["txt","","O dano exige a vontade específica de causar prejuízo. A destruição de patrimônio público pelo preso que busca fugir não configura o crime do art. 163, parágrafo único, III."]]}
+      ]
+    },
+    {
+      "b": 70000, "f": "art. 163, do inciso IV do seu parágrafo e do art. 164",
+      "t": "Arts. 163, 163, IV, e 164", "s": "Danos que só andam com queixa",
+      "r": "Nesses casos, quem processa é a **vítima**, com advogado, por **queixa**. Nos outros danos qualificados, é o Ministério Público.",
+      "c": [
+        { "t": "Só com queixa", "i": ["Dano **simples**", "Motivo **egoístico** ou prejuízo considerável", "**Animais** na propriedade alheia"] },
+        { "t": "Ação pública", "i": ["Com **violência** ou grave ameaça", "Com **fogo** ou explosivo", "Contra o **patrimônio público**"] }
+      ],
+      "x": "Chutou a porta da viatura: ação **pública**. Riscou o carro do vizinho: só com **queixa**.",
+      "l": [
+        { "n": "Código Penal, art. 163", "bloco": "cp-161-170", "art": "163", "itens": [["art", "", "Destruir, inutilizar ou deteriorar coisa alheia:"], ["inc", "IV", "por motivo egoístico ou com prejuízo considerável para a vítima:"]] },
+        { "n": "Código Penal, art. 164", "bloco": "cp-161-170", "art": "164", "itens": [["art", "", "Introduzir ou deixar animais em propriedade alheia, sem consentimento de quem de direito, desde que o fato resulte prejuízo:"]] }
+      ]
+    },
+    {
+      "b": 80010, "j": "Doutrina (qual é o crime?)",
+      "d": "Aqui ele recebe a coisa de boa-fé e só depois resolve ficar com ela.",
+      "t": "Apropriação indébita, furto ou estelionato",
+      "s": "Quando nasceu a má intenção?",
+      "r": "Na apropriação, a coisa já estava com ele **de forma legítima**. A má intenção vem **depois**.",
+      "c": [
+        {"t":"Apropriação indébita","e":"art. 168","i":["Recebeu certo, **depois** decidiu ficar","Ex.: aluga o carro e, dias depois, resolve vendê-lo"]},
+        {"t":"Estelionato","e":"art. 171","i":["Já recebeu **enganando**","Ex.: aluga com documento falso, para sumir com o carro"]},
+        {"t":"Furto","e":"art. 155","i":["Mexia na coisa **sob vigilância** do dono","Ex.: o caixa da loja que leva dinheiro da gaveta"]}
+      ],
+      "a": "Se quem fica com a coisa é **funcionário público**, por causa do cargo, é **peculato** (art. 312)."
+    },
+    {
+      "b": 90010, "j": "STJ Tema 1.166",
+      "d": "Só há crime depois que a dívida é confirmada na via administrativa.",
+      "t": "Tema 1.166 do STJ",
+      "s": "Crime material",
+      "r": "Enquanto a empresa ainda **discute** a cobrança com o Fisco, o crime não se consumou. É a mesma ideia da Súmula Vinculante 24.",
+      "x": "A empresa desconta o INSS do salário e não repassa. O recurso administrativo ainda não acabou: **não há** crime consumado.",
+      "a": "Não precisa provar que ele quis **ficar** com o dinheiro. Basta não repassar por vontade própria.",
+      "l": [
+        {"n":"STJ, Tema 1.166, 3ª Seção, 2023 (resumo)","itens":[["txt","","O crime do art. 168-A, § 1º, I, é material e só se consuma com a constituição definitiva do crédito tributário na via administrativa, conforme a Súmula Vinculante 24 do STF."]]}
+      ]
+    },
+    {
+      "b": 90100, "f": "§ 3º deste artigo",
+      "t": "§ 3º deste artigo", "s": "O perdão ou só a multa",
+      "r": "É a chance que o juiz tem de **não aplicar a pena** ou aplicar **só a multa**, se o réu for primário e de bons antecedentes.",
+      "c": [
+        { "t": "Quando pode", "i": ["**Pagou** depois da fiscalização e **antes da denúncia**", "Ou o valor é **pequeno**, abaixo do mínimo que o Fisco cobra na Justiça"] },
+        { "t": "Quando não pode", "e": "§ 4º", "i": ["**Parcelou** uma dívida acima desse mínimo"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 168-A", "bloco": "cp-161-170", "art": "168-A", "itens": ["§ 3º"] }]
+    },
+    {
+      "b": 90110, "f": "§ 2º deste artigo",
+      "t": "§ 2º deste artigo", "s": "Pagar antes da fiscalização",
+      "r": "Quem se **adianta** e paga tudo antes de a fiscalização começar se livra da punição. O **devedor contumaz** não tem mais esse direito.",
+      "c": [
+        { "t": "Antes da fiscalização", "i": ["Declara, confessa e paga: **acaba a punição**"] },
+        { "t": "Devedor contumaz", "i": ["Deve muito, de forma repetida e sem justificativa", "Foi declarado assim em decisão **definitiva** e está no Cadin"] }
+      ],
+      "l": [{ "n": "Código Penal, art. 168-A", "bloco": "cp-161-170", "art": "168-A", "itens": ["§ 2º"] }]
+    },
+    {
+      "b": 90120, "f": "§ 5º deste artigo",
+      "t": "§ 5º deste artigo", "s": "Sair da lista não limpa o passado",
+      "r": "O devedor contumaz **não** se livra da punição pagando. Se ele sair da lista depois, a regra continua valendo para o que fez **enquanto estava nela**.",
+      "l": [{ "n": "Código Penal, art. 168-A", "bloco": "cp-161-170", "art": "168-A", "itens": ["§ 5º"] }]
+    },
+    {
+      "b": 100060, "j": "Doutrina (perdida ou esquecida?)",
+      "d": "Coisa perdida: este crime. Coisa só esquecida: é furto.",
+      "t": "Coisa perdida, esquecida ou abandonada",
+      "s": "Achado não é roubado?",
+      "r": "Quem acha coisa **perdida** tem **15 dias** para devolver ou entregar à autoridade. O crime só acontece **depois** desse prazo.",
+      "c": [
+        {"t":"Perdida","i":["O dono **não sabe** onde está","Art. 169, II"]},
+        {"t":"Esquecida","i":["O dono **sabe** e pode voltar para buscar","**Furto**. Ex.: o celular deixado na mesa do restaurante"]},
+        {"t":"Abandonada","i":["Ninguém é dono: **não há crime**"]}
+      ],
+      "x": "Acha uma carteira na rua com documentos. No 5º dia, a polícia o encontra com ela: **ainda não há crime**."
+    },
+    {
+      "b": 110000, "f": "art. 155, § 2º", "usa": "privilegio",
+      "s": "O mesmo desconto do furto",
+      "x": "Primário, fica com a furadeira de R$ 150 que pegou emprestada: o juiz pode aplicar só a multa.",
+      "a": "Vale para **todas** as apropriações deste capítulo (arts. 168 a 169)."
+    }
+  ]
+}
