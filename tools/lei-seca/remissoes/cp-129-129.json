@@ -169,6 +169,143 @@
       ],
       "a": "Contra a mulher, por essas razões: **§ 13**. Violência doméstica contra homem: **§ 9º**. A pena é a mesma: reclusão de **2 a 5 anos**.",
       "l": [{ "n": "Código Penal, art. 121-A", "bloco": "cp-121-128", "art": "121-A", "itens": ["§ 1º"] }]
+    },
+    {
+      "b": 10040, "j": "DOUTRINA OCUPAÇÕES HABITUAIS",
+      "d": "Não é só trabalho: vale para criança, estudante e aposentado.",
+      "t": "Ocupações habituais",
+      "s": "O que conta como ocupação",
+      "r": "É **qualquer atividade normal do dia a dia**, como estudar, brincar ou tomar banho sozinho. Não precisa dar dinheiro.",
+      "c": [
+        {"t":"Primeiro exame","i":["Mostra a lesão","Ainda **não dá para saber** se vai passar de 30 dias"]},
+        {"t":"Exame complementar","e":"CPP, art. 168, § 2º","i":["Logo **depois dos 30 dias**, contados da **data do crime**","Se faltar, **testemunha** pode suprir"]}
+      ],
+      "x": "Uma criança quebra a perna numa agressão e passa 40 dias sem ir à escola nem brincar: lesão **grave**.",
+      "a": "Incapacidade para as **ocupações** por mais de 30 dias = grave. Incapacidade **permanente** para o **trabalho** = gravíssima (§ 2º, I).",
+      "l": [
+        {"n":"Código de Processo Penal, art. 168","bloco":"cpp-160-184","art":"168","itens":["§ 2º","§ 3º"]}
+      ]
+    },
+    {
+      "b": 10060, "j": "STJ REsp 1.620.158",
+      "d": "Perder dois dentes é lesão grave, não gravíssima.",
+      "t": "REsp 1.620.158 do STJ",
+      "s": "Perda de dentes",
+      "r": "Sem os dentes, a **mastigação enfraquece**. Isso é debilidade permanente de uma função: lesão **grave**. Para ser deformidade, o estrago na aparência teria de ser bem maior.",
+      "c": [
+        {"t":"Debilidade permanente","e":"§ 1º, III","i":["A função **ficou mais fraca**","Lesão **grave**"]},
+        {"t":"Deformidade permanente","e":"§ 2º, IV","i":["A **aparência** ficou marcada","Lesão **gravíssima**"]}
+      ],
+      "x": "Num soco, a vítima perde dois dentes e passa a mastigar mal: lesão **grave**.",
+      "a": "Não é automático: a **perícia** precisa mostrar que a mastigação piorou.",
+      "l": [
+        {"n":"STJ, REsp 1.620.158/RJ, 6ª Turma, 2016 (resumo)","itens":[["txt","","A perda de dois dentes pode reduzir a mastigação e se enquadra como debilidade permanente (art. 129, § 1º, III). O dano estético não é tão grande a ponto de tornar a vítima uma pessoa deformada."]]}
+      ]
+    },
+    {
+      "b": 10110, "j": "STJ HC 160.982",
+      "d": "Passar HIV de propósito é lesão gravíssima.",
+      "t": "HC 160.982 do STJ",
+      "s": "Transmissão de HIV de propósito",
+      "r": "Quem **sabe** que tem o vírus e passa de propósito responde por lesão **gravíssima**, porque a doença é **incurável**.",
+      "x": "Carlos sabe que tem HIV, esconde isso da namorada e a contamina de propósito: lesão **gravíssima**.",
+      "a": "Vale mesmo que a vítima **ainda não tenha sintomas**. E, num caso assim, o STF afastou a **tentativa de homicídio** (HC 98.712).",
+      "l": [
+        {"n":"STJ, HC 160.982/DF, 5ª Turma, 2012 (resumo)","itens":[["txt","","A transmissão consciente do HIV é a lesão corporal do art. 129, § 2º. A falta de sintomas na vítima não muda isso, porque a enfermidade é incurável."]]}
+      ]
+    },
+    {
+      "b": 10130, "j": "STJ HC 306.677",
+      "d": "Cirurgia plástica feita depois não apaga a deformidade.",
+      "t": "HC 306.677 do STJ",
+      "s": "A cirurgia que conserta depois",
+      "r": "O que conta é o **momento do crime**. Se a vítima ficou deformada, a lesão já é **gravíssima**, mesmo que uma cirurgia conserte depois.",
+      "c": [
+        {"t":"É deformidade","i":["Dano **físico** que marca a aparência","Que **não some sozinho**"]},
+        {"t":"Não é deformidade","e":"STJ, HC 689.921","i":["Abalo **psicológico**","Mudança de **personalidade**"]}
+      ],
+      "x": "Ana leva um corte fundo no rosto. Um ano depois, uma plástica apaga a cicatriz: a lesão continua **gravíssima**.",
+      "a": "de**B**ilidade permanente = grave. de**F**ormidade permanente = gravíssima.",
+      "l": [
+        {"n":"STJ, HC 306.677/RJ, 6ª Turma, 2015 (resumo)","itens":[["txt","","A cirurgia estética feita depois do crime não afasta a deformidade permanente, porque o crime é avaliado no momento em que se consumou."]]},
+        {"n":"STJ, HC 689.921/SP, 2022 (resumo)","itens":[["txt","","A deformidade permanente só abrange lesão que deixa dano físico."]]}
+      ]
+    },
+    {
+      "b": 10180, "j": "DOUTRINA CRIME PRETERDOLOSO",
+      "d": "Quis ferir e a morte veio por culpa. Se quis matar, é homicídio.",
+      "t": "Crime preterdoloso",
+      "s": "Dolo na lesão, culpa na morte",
+      "r": "A pessoa quis **ferir**, foi além do que queria e a vítima **morreu**. Para responder pela morte, ela tinha de ser pelo menos **previsível**.",
+      "c": [
+        {"t":"Quis só ferir","i":["Morte por **culpa**","**Lesão seguida de morte**"]},
+        {"t":"Quis matar ou aceitou o risco","i":["Morte com **dolo**","**Homicídio**"]},
+        {"t":"Morte imprevisível","e":"STJ, REsp 1.094.758","i":["Sem dolo **nem culpa**","Só a **lesão corporal**"]}
+      ],
+      "x": "Numa briga de Carnaval, a vítima leva chutes na barriga e morre porque tinha um aneurisma que ninguém conhecia: só **lesão corporal**.",
+      "a": "Lesão seguida de morte **não vai a júri** e **não admite tentativa**.",
+      "l": [
+        {"n":"Código Penal, art. 19","itens":[["art","","Pelo resultado que agrava especialmente a pena, só responde o agente que o houver causado ao menos culposamente."]]},
+        {"n":"STJ, AgRg no REsp 1.094.758/RS, 6ª Turma, 2012 (resumo)","itens":[["txt","","A morte veio da ruptura de um aneurisma que a vítima tinha desde o nascimento e que ninguém conhecia. Ficou só a lesão corporal simples."]]}
+      ]
+    },
+    {
+      "b": 10360, "j": "STJ RHC 27.622",
+      "d": "No § 9º, a vítima também pode ser homem.",
+      "t": "RHC 27.622 do STJ",
+      "s": "Violência doméstica contra homem",
+      "r": "O § 9º protege **quem é da família ou convive na casa**, homem ou mulher. Só o § 13 e a **Lei Maria da Penha** são exclusivos da mulher.",
+      "c": [
+        {"t":"§ 9º","i":["Vítima **homem ou mulher**","Família, convivência ou relação doméstica"]},
+        {"t":"§ 13","i":["Só vítima **mulher**","Por razões da condição do sexo feminino"]}
+      ],
+      "x": "O filho agride o pai dentro de casa: lesão do **§ 9º**. Foi o caso que o STJ julgou.",
+      "a": "O pai **não** recebe as medidas da Lei Maria da Penha. A agressão à **mulher** por ser mulher vai para o § 13.",
+      "l": [
+        {"n":"STJ, RHC 27.622/RJ, 5ª Turma, 2012 (resumo)","itens":[["txt","","O § 9º foi incluído pela Lei Maria da Penha, mas o texto não limita a vítima à mulher. Por isso, vale também para vítima homem."]]}
+      ]
+    },
+    {
+      "b": 10480, "j": "STJ SÚMULA 542",
+      "d": "Lesão na violência doméstica contra a mulher: a ação não depende da vontade dela.",
+      "t": "Súmula 542 do STJ",
+      "s": "Ação pública incondicionada",
+      "r": "A polícia investiga e o Ministério Público denuncia **mesmo que a mulher não queira**. Vale até para lesão **leve**.",
+      "c": [
+        {"t":"Lesão leve ou culposa, em geral","e":"Lei 9.099, art. 88","i":["Só com **representação** da vítima"]},
+        {"t":"Violência doméstica contra a mulher","e":"Súmula 542","i":["Ação **incondicionada**","A Lei 9.099 **não se aplica**"]}
+      ],
+      "x": "Maria leva um soco do marido e pede ao delegado para não fazer nada. O inquérito **segue** do mesmo jeito.",
+      "a": "A vítima **não pode voltar atrás** na lesão. A audiência de retratação da Maria da Penha (art. 16) só existe em crime que depende de representação.",
+      "l": [
+        {"n":"Súmula 542 do STJ","itens":[["txt","","A ação penal relativa ao crime de lesão corporal resultante de violência doméstica contra a mulher é pública incondicionada."]]},
+        {"n":"Lei 9.099/1995, art. 88","bloco":"l9099-77-92","art":"88","itens":["caput"]},
+        {"n":"Lei Maria da Penha, art. 41","bloco":"l11340-25-33_40-41","art":"41","itens":["caput"]}
+      ]
+    },
+    {
+      "b": 10480, "j": "STJ SÚMULA 589",
+      "d": "Não existe insignificância na violência doméstica contra a mulher.",
+      "t": "Súmula 589 do STJ",
+      "s": "Sem princípio da insignificância",
+      "r": "Por **menor** que seja a agressão, ela nunca é tratada como algo sem importância. O fato **continua sendo crime**.",
+      "x": "O marido aperta o braço da esposa e deixa só uma marca leve: **há crime**.",
+      "a": "Vale também para **contravenção**, como as vias de fato.",
+      "l": [
+        {"n":"Súmula 589 do STJ","itens":[["txt","","É inaplicável o princípio da insignificância nos crimes ou contravenções penais praticados contra a mulher no âmbito das relações domésticas."]]}
+      ]
+    },
+    {
+      "b": 10480, "j": "STJ SÚMULA 588",
+      "d": "A prisão não pode ser trocada por pena restritiva de direitos.",
+      "t": "Súmula 588 do STJ",
+      "s": "Sem troca por pena alternativa",
+      "r": "Se houve **violência ou grave ameaça** contra a mulher no ambiente doméstico, o juiz não pode trocar a prisão por **pena restritiva de direitos**.",
+      "x": "Condenado a 2 anos por agredir a esposa, o marido pede para prestar serviços à comunidade no lugar da prisão. **Não pode**.",
+      "a": "Também não cabem **transação penal** nem **suspensão do processo** (Súmula 536 do STJ).",
+      "l": [
+        {"n":"Súmula 588 do STJ","itens":[["txt","","A prática de crime ou contravenção penal contra a mulher com violência ou grave ameaça no ambiente doméstico impossibilita a substituição da pena privativa de liberdade por restritiva de direitos."]]}
+      ]
     }
   ]
 }

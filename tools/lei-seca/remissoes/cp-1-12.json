@@ -127,6 +127,147 @@
         { "n": "Lei das Contravenções Penais, art. 2º", "bloco": "cp-licp1-1_lcp1-17", "art": "lcp:2", "itens": ["caput"] },
         { "n": "Lei das Contravenções Penais, art. 4º", "bloco": "cp-licp1-1_lcp1-17", "art": "lcp:4", "itens": ["caput"] }
       ]
+    },
+    {
+      "b": 10000, "j": "DOUTRINA RESERVA LEGAL",
+      "d": "Só lei cria crime e pena. Medida provisória não pode.",
+      "t": "Princípio da legalidade",
+      "s": "Só a lei cria crime e pena",
+      "r": "Crime e pena só nascem de **lei** aprovada pelo Congresso. A Constituição proíbe medida provisória sobre **direito penal**.",
+      "c": [
+        {"t":"Reserva legal","i":["Só a **lei** cria crime e pena"]},
+        {"t":"Anterioridade","i":["A lei tem de existir **antes** do fato"]},
+        {"t":"Proibida a analogia","i":["Não se pune por **semelhança**","Só vale a analogia **a favor** do réu"]}
+      ],
+      "x": "Uma medida provisória cria o crime de furar fila. Quem furar a fila **não comete crime**.",
+      "a": "Decreto e portaria também não criam crime. Só podem **completar** a lei, como a lista de drogas da Anvisa.",
+      "l": [
+        {"n":"Constituição Federal, art. 62, § 1º, I, b","bloco":"cf-59-69","art":"62","itens":[["par","§ 1º","É vedada a edição de medidas provisórias sobre matéria:"],["inc","I","relativa a:"],["ali","b)","direito penal, processual penal e processual civil;"]]}
+      ]
+    },
+    {
+      "b": 20000, "j": "DOUTRINA ABOLITIO CRIMINIS",
+      "d": "Deixou de ser crime: some a pena, mas continua o dever de indenizar.",
+      "t": "Abolitio criminis",
+      "s": "A lei nova deixou de punir o fato",
+      "r": "A lei nova diz que aquilo **não é mais crime**. O processo ou a pena **acaba**, mesmo depois da condenação definitiva. Isso **extingue a punibilidade**.",
+      "c": [
+        {"t":"O que some","e":"efeitos penais","i":["A **pena**","A **reincidência**"]},
+        {"t":"O que fica","e":"efeitos civis","i":["O dever de **indenizar** a vítima"]}
+      ],
+      "x": "O adultério deixou de ser crime em **2005**. Quem respondia por isso não pôde mais ser punido.",
+      "a": "Se a conduta só **mudou de artigo**, continua sendo crime: é a **continuidade normativo-típica**. Foi o que aconteceu com o atentado violento ao pudor, que passou para dentro do estupro.",
+      "l": [
+        {"n":"Código Penal, art. 107, III","itens":[["art","","Extingue-se a punibilidade: [...]"],["inc","III","pela retroatividade de lei que não mais considera o fato como criminoso;"]]}
+      ]
+    },
+    {
+      "b": 20010, "j": "STF SÚMULA 711",
+      "d": "Crime permanente ou continuado: vale a lei mais grave que chegou antes de ele acabar.",
+      "t": "Súmula 711 do STF",
+      "s": "Lei mais grave no crime que ainda está acontecendo",
+      "r": "Se o crime **ainda estava acontecendo** quando a lei mais grave entrou em vigor, vale a lei **mais grave**, mesmo sendo pior para o réu.",
+      "c": [
+        {"t":"Crime permanente","i":["Um crime só, que **se prolonga** no tempo","Ex.: sequestro, enquanto a vítima está presa"]},
+        {"t":"Crime continuado","i":["Vários crimes parecidos, **em sequência**, punidos como um só","Ex.: o caixa que furta a loja toda semana"]}
+      ],
+      "x": "O sequestro começa em maio. Em junho, a pena aumenta. A vítima só é solta em julho: vale a **pena nova**.",
+      "a": "Isso **não é retroatividade**: a lei nova pegou o crime ainda em andamento.",
+      "l": [
+        {"n":"Súmula 711 do STF","itens":[["txt","","A lei penal mais grave aplica-se ao crime continuado ou ao crime permanente, se a sua vigência é anterior à cessação da continuidade ou da permanência."]]}
+      ]
+    },
+    {
+      "b": 20010, "j": "STF SÚMULA 611",
+      "d": "Depois da condenação definitiva, quem aplica a lei melhor é o juízo das execuções.",
+      "t": "Súmula 611 do STF",
+      "s": "Quem aplica a lei melhor depois da condenação",
+      "r": "A lei melhor vale **mesmo depois** da condenação definitiva. O que muda é **quem** aplica.",
+      "c": [
+        {"t":"Processo em andamento","i":["O **juiz ou tribunal** onde o processo está"]},
+        {"t":"Condenação definitiva","i":["O **juízo das execuções**","Não precisa de revisão criminal"]}
+      ],
+      "x": "Pedro já cumpre pena quando uma lei nova diminui a pena do crime dele. O pedido vai para o **juiz da execução**.",
+      "a": "A Súmula 611 do **STJ** é outra coisa: trata de processo disciplinar aberto com base em denúncia anônima.",
+      "l": [
+        {"n":"Súmula 611 do STF","itens":[["txt","","Transitada em julgado a sentença condenatória, compete ao juízo das execuções a aplicação de lei mais benigna."]]}
+      ]
+    },
+    {
+      "b": 20010, "j": "STJ SÚMULA 501",
+      "d": "Não pode juntar a parte boa da lei velha com a parte boa da nova.",
+      "t": "Súmula 501 do STJ",
+      "s": "Proibido combinar leis",
+      "r": "O juiz compara as duas leis **inteiras** e aplica só **uma**: a que der o melhor resultado para o réu. Misturar as duas criaria uma terceira lei (**lex tertia**).",
+      "c": [
+        {"t":"Lei velha de drogas","e":"Lei 6.368/1976","i":["Tráfico: de **3 a 15 anos**","Não tinha tráfico privilegiado"]},
+        {"t":"Lei nova de drogas","e":"Lei 11.343/2006","i":["Tráfico: de **5 a 15 anos**","Tráfico privilegiado **diminui** a pena de 1/6 a 2/3"]}
+      ],
+      "x": "O réu quer a pena de 3 anos da lei velha **e** a diminuição da lei nova. **Não pode**: fica com uma das duas.",
+      "a": "A banca diz que pode misturar “se for melhor para o réu”. **Errado**: nem a favor dele.",
+      "l": [
+        {"n":"Súmula 501 do STJ","itens":[["txt","","É cabível a aplicação retroativa da Lei n. 11.343/2006, desde que o resultado da incidência das suas disposições, na íntegra, seja mais favorável ao réu do que o advindo da aplicação da Lei n. 6.368/1976, sendo vedada a combinação de leis."]]}
+      ]
+    },
+    {
+      "b": 30000, "j": "DOUTRINA ULTRATIVIDADE",
+      "d": "A lei acaba, mas ainda pune quem praticou o fato enquanto ela valia.",
+      "t": "Ultratividade",
+      "s": "A lei que pune mesmo depois de acabar",
+      "r": "Essas duas leis são **ultra-ativas**: mesmo depois de acabarem, servem para julgar o que foi feito **durante** elas. Sem isso, bastaria enrolar o processo até a lei acabar.",
+      "c": [
+        {"t":"Lei temporária","i":["Já nasce com **data para acabar**","Ex.: os crimes da Lei da Copa, que valeram até o fim de 2014"]},
+        {"t":"Lei excepcional","i":["Vale enquanto durar a **situação anormal**","Ex.: guerra ou calamidade"]}
+      ],
+      "x": "Uma lei temporária vale até 31 de dezembro. João pratica o crime em novembro e só é julgado em março: **responde** por ele.",
+      "a": "O fim dessas leis **não é** abolitio criminis. Elas são **autorrevogáveis**: acabam sozinhas, sem precisar de outra lei."
+    },
+    {
+      "b": 40000, "j": "DOUTRINA TEORIA DA ATIVIDADE",
+      "d": "Tempo do crime é a hora da ação ou omissão, não a do resultado.",
+      "t": "Teoria da atividade",
+      "s": "Quando o crime aconteceu",
+      "r": "O que conta é **quando a pessoa agiu**. É nesse dia que se vê a **idade** dela e qual **lei** estava valendo. Para não trocar com o lugar do crime: **LUTA**.",
+      "c": [
+        {"t":"Lugar = Ubiquidade","e":"art. 6º","i":["Ação **ou** resultado"]},
+        {"t":"Tempo = Atividade","e":"art. 4º","i":["Só a **ação ou omissão**"]}
+      ],
+      "x": "Com 17 anos, Kauã atira em alguém. A vítima morre quando ele já tem 18. Ele responde pelo **ECA**, porque agiu com 17.",
+      "a": "No crime **permanente**, a ação dura até ele acabar. Se o sequestrador faz 18 anos com a vítima ainda presa, responde como **adulto**.",
+      "l": [
+        {"n":"ECA, art. 104","bloco":"l8069-103-128","art":"104","itens":["caput","Parágrafo único"]}
+      ]
+    },
+    {
+      "b": 60000, "j": "DOUTRINA TEORIA DA UBIQUIDADE",
+      "d": "Lugar do crime é onde agiu e também onde deu, ou daria, o resultado.",
+      "t": "Teoria da ubiquidade",
+      "s": "Onde o crime aconteceu",
+      "r": "Serve para o crime que **passa por mais de um país**. Basta um pedaço dele tocar o Brasil para valer a lei brasileira.",
+      "c": [
+        {"t":"Agiu aqui","i":["Resultado lá fora: **vale** a lei brasileira"]},
+        {"t":"Resultado aqui","i":["Agiu lá fora: **vale** a lei brasileira"]},
+        {"t":"Tentativa","i":["Vale também, se o resultado **deveria** acontecer aqui"]}
+      ],
+      "x": "De Lisboa, um golpista engana por telefone uma aposentada do Recife. O prejuízo foi aqui: **lei brasileira**.",
+      "a": "Isso diz qual **país** pune. Para saber qual **cidade** julga, a regra é outra: em geral, onde o crime **se consumou** (CPP, art. 70)."
+    },
+    {
+      "b": 100000, "j": "DOUTRINA PRAZO PENAL",
+      "d": "O primeiro dia conta. No prazo processual, não conta.",
+      "t": "Prazo penal e prazo processual",
+      "s": "O primeiro dia entra na conta?",
+      "r": "Prazo que mexe com a **liberdade** ou com o **direito de punir** é penal, e o primeiro dia já conta. Prazo para fazer algo **no processo** é processual, e a conta começa no dia seguinte.",
+      "c": [
+        {"t":"Prazo penal","e":"CP, art. 10","i":["**Conta** o dia do começo","Ex.: pena, prescrição, decadência e prisão temporária"]},
+        {"t":"Prazo processual","e":"CPP, art. 798, § 1º","i":["**Não conta** o dia do começo","Ex.: prazo para recorrer"]}
+      ],
+      "x": "Prisão temporária de 5 dias cumprida na segunda, às 23h50: a segunda já conta inteira, e o prazo termina na **sexta**.",
+      "a": "A banca troca um pelo outro. Para decorar: **p**razo **p**enal **p**ega o primeiro dia.",
+      "l": [
+        {"n":"Código de Processo Penal, art. 798, § 1º","itens":[["par","§ 1º","Não se computará no prazo o dia do começo, incluindo-se, porém, o do vencimento."]]},
+        {"n":"Lei 7.960/1989 (prisão temporária), art. 2º, § 8º","bloco":"l7960-1-3_5-5","art":"2","itens":["§ 8º"]}
+      ]
     }
   ]
 }

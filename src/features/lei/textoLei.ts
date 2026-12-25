@@ -48,11 +48,18 @@ export interface IndiceArtigo {
   f?: string;
 }
 
-/** Referência a outro dispositivo, com a explicação que abre no (!). **Negrito** dentro dos textos. */
+/**
+ * O que abre um quadro no meio do texto. **Negrito** dentro dos textos. São dois tipos:
+ * - referência a outro dispositivo (f): (!) dourado colado no pedaço do texto que cita;
+ * - entendimento (j e d): caixa roxa logo abaixo do trecho, "STF SÚMULA 711: a ideia".
+ */
 export interface Remissao {
   /** trecho (data-b) e o pedaço dele que faz a referência: o (!) entra logo depois */
   b: number;
-  f: string;
+  f?: string;
+  /** de quem é o entendimento ("STF SÚMULA 711", "DOUTRINA ULTRATIVIDADE") e a ideia em uma linha */
+  j?: string;
+  d?: string;
   /** o que é citado ("§§ 4º e 6º do art. 121") e o nome disso ("Aumentos de pena do homicídio") */
   t: string;
   s: string;
@@ -63,7 +70,7 @@ export interface Remissao {
   /** exemplo e cuidado para a prova */
   x?: string;
   a?: string;
-  /** o texto citado; com bloco e artigo quando dá para abrir em outra página da Lei seca */
+  /** o texto citado (vazio quando não há); com bloco e artigo quando dá para abrir em outra página da Lei seca */
   l: { n: string; it: ItemLei[]; bloco?: string; art?: string }[];
 }
 
@@ -181,7 +188,7 @@ function comRemissoes(html: string, daqui: [Remissao, number][]): string {
   if (!daqui.length) return html;
   // primeiro só marca o lugar de cada uma; os botões entram no fim, para um não cair dentro do outro
   const marcado = daqui.reduce((h, [r], i) => {
-    const f = esc(r.f);
+    const f = esc(r.f ?? "");
     const corte = f.lastIndexOf(" ") + 1;
     return h.replace(f, () => `${f.slice(0, corte)}\uE000${f.slice(corte)}\uE001${i}\uE002`);
   }, html);
@@ -190,6 +197,16 @@ function comRemissoes(html: string, daqui: [Remissao, number][]): string {
     return `<button type="button" class="nota" data-nt data-r="${k}" aria-label="O que é: ${esc(r.t)}"></button></span>`;
   });
 }
+
+/** Entendimento do STF, do STJ ou da doutrina: a caixa inteira é o botão que abre o quadro. */
+const entendimentos = (daqui: [Remissao, number][]) =>
+  daqui
+    .map(
+      ([r, k]) =>
+        `<button type="button" class="juris" data-nt data-r="${k}"><i aria-hidden="true">!</i>` +
+        `<span><b>${esc(r.j ?? "")}:</b> ${esc(r.d ?? "")}</span></button>`
+    )
+    .join("");
 
 /** Palavras que costumam virar a resposta da questão, com a cor de destaque; "Pena" em negrito. */
 function realcar(tipo: ItemLei[0], texto: string): string {
@@ -270,9 +287,10 @@ export function htmlDoBloco(artigos: ArtigoLei[], remissoes: Remissao[] = []): s
           const r = rotuloItem(tipo, rot);
           const daqui = remissoes.map((x, i): [Remissao, number] => [x, i]).filter(([x]) => x.b === b);
           return (
-            `<p class="${CLASSE[tipo]}" data-b="${b}">${r ? `<b class="rot">${esc(r)}</b> ` : ""}${comRemissoes(realcar(tipo, texto), daqui)}` +
+            `<p class="${CLASSE[tipo]}" data-b="${b}">${r ? `<b class="rot">${esc(r)}</b> ` : ""}${comRemissoes(realcar(tipo, texto), daqui.filter(([x]) => !x.j))}` +
             `${questoes(x?.q, "este trecho")}${x?.n ? selo([x.n, x.i]) : ""}</p>` +
-            (x?.o ? observacao(x.o, b + 5) : "")
+            (x?.o ? observacao(x.o, b + 5) : "") +
+            entendimentos(daqui.filter(([x]) => x.j))
           );
         })
         .join("");

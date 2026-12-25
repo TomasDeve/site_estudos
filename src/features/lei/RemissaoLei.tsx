@@ -20,7 +20,18 @@ function Rico({ children }: { children: string }) {
   );
 }
 
-/** O quadro do (!): o que a referência quer dizer, os casos, um exemplo e o texto da lei citada. */
+/** Dourado = referência a outro artigo; roxo = entendimento (súmula, julgado ou doutrina). */
+const COR = { lei: { texto: "text-gold", ponto: "bg-gold" }, juris: { texto: "text-violet", ponto: "bg-violet" } };
+const cor = (r: Remissao) => (r.j ? COR.juris : COR.lei);
+
+function tituloDoTexto(r: Remissao): string {
+  if (r.j?.includes("SÚMULA")) return "O que diz a súmula";
+  const tribunal = r.j?.match(/^(STF|STJ)/)?.[1];
+  if (tribunal) return `O que o ${tribunal} decidiu`;
+  return r.l.some((c) => /^ST[FJ],/.test(c.n)) ? "A lei e o julgado" : "O que diz a lei";
+}
+
+/** O quadro do (!): o que a referência ou o entendimento quer dizer, os casos, um exemplo e o texto citado. */
 export function RemissaoLei({ remissao, aoFechar, lista }: { remissao: Remissao | null; aoFechar: () => void; lista: string }) {
   return (
     <Modal
@@ -30,7 +41,7 @@ export function RemissaoLei({ remissao, aoFechar, lista }: { remissao: Remissao 
       title={
         remissao && (
           <>
-            <span className="block text-xs font-bold text-gold">{remissao.t}</span>
+            <span className={`block text-xs font-bold ${cor(remissao).texto}`}>{remissao.t}</span>
             <span className="mt-0.5 block text-base font-bold leading-snug text-white">{remissao.s}</span>
           </>
         )
@@ -65,7 +76,7 @@ function Conteudo({ r, lista }: { r: Remissao; lista: string }) {
                     </li>
                   ) : (
                     <li key={x} className="flex gap-2">
-                      <span className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+                      <span className={`mt-[0.45em] size-1.5 shrink-0 rounded-full ${cor(r).ponto}`} aria-hidden />
                       <span className="min-w-0">
                         <Rico>{x}</Rico>
                       </span>
@@ -97,28 +108,30 @@ function Conteudo({ r, lista }: { r: Remissao; lista: string }) {
         </div>
       )}
 
-      <details key={r.t + r.b} open={curta} className="group rounded-xl border border-line/60">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-3 text-sm font-bold text-txt [&::-webkit-details-marker]:hidden">
-          O que diz a lei
-          <ChevronDown className="size-4 text-mut transition-transform group-open:rotate-180" aria-hidden />
-        </summary>
-        <div className="space-y-4 border-t border-line/40 px-3.5 py-3">
-          {leis.map((c) => (
-            <div key={c.n}>
-              <p className="mb-1.5 text-xs font-bold text-gold">{c.n}</p>
-              <div className="lei citada" dangerouslySetInnerHTML={c.html} />
-              {c.bloco && (
-                <Link
-                  to={`${lista}/${c.bloco}?art=${c.art}`}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue transition-colors hover:text-txt"
-                >
-                  Abrir o artigo inteiro <ArrowRight className="size-3.5" aria-hidden />
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-      </details>
+      {r.l.length > 0 && (
+        <details key={r.t + r.b} open={curta} className="group rounded-xl border border-line/60">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-3 text-sm font-bold text-txt [&::-webkit-details-marker]:hidden">
+            {tituloDoTexto(r)}
+            <ChevronDown className="size-4 text-mut transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <div className="space-y-4 border-t border-line/40 px-3.5 py-3">
+            {leis.map((c) => (
+              <div key={c.n}>
+                <p className={`mb-1.5 text-xs font-bold ${cor(r).texto}`}>{c.n}</p>
+                <div className="lei citada" dangerouslySetInnerHTML={c.html} />
+                {c.bloco && (
+                  <Link
+                    to={`${lista}/${c.bloco}?art=${c.art}`}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue transition-colors hover:text-txt"
+                  >
+                    Abrir o artigo inteiro <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }

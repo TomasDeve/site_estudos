@@ -139,4 +139,14 @@ describe("referência a outro artigo", () => {
     const texto = (x: string) => x.replace(/<[^>]+>/g, "");
     expect(texto(h)).toBe(texto(htmlDoBloco(artigos)));
   });
+  it("põe a caixa do entendimento embaixo do trecho, depois da observação, sem contar como trecho nem como texto", () => {
+    const com: ArtigoLei[] = [{ n: "2", r: "Lei no tempo", it: [["art", "", "Um.", { o: "STF: vale." }], ["par", "§ 1º", "No § 3º."]] }];
+    const s711: Remissao = { b: 10_000, j: "STF SÚMULA 711", d: "Vale a lei <mais> grave.", t: "", s: "", r: "", l: [] };
+    const h = htmlDoBloco(com, [s711, { ...s711, j: "STF SÚMULA 611" }, r(10_010, "§ 3º")]);
+    expect(h).toContain(
+      '</b> vale.</p><button type="button" class="juris" data-nt data-r="0"><i aria-hidden="true">!</i><span><b>STF SÚMULA 711:</b> Vale a lei &lt;mais&gt; grave.</span></button>'
+    );
+    expect([...h.matchAll(/class="(juris|nota)" data-nt data-r="(\d)"/g)].map((m) => m[1] + m[2])).toEqual(["juris0", "juris1", "nota2"]);
+    expect(h.replace(/<button.*?<\/button>/g, "").replace(/<span class="cola">(.*?)<\/span>/g, "$1")).toBe(htmlDoBloco(com).replace(/<button.*?<\/button>/g, ""));
+  });
 });

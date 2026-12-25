@@ -520,7 +520,7 @@ function Leitor({
     if (!raiz) return;
     function aoClicar(e: MouseEvent) {
       const alvo = e.target as HTMLElement;
-      const nota = alvo.closest<HTMLElement>(".nota");
+      const nota = alvo.closest<HTMLElement>(".nota, .juris");
       if (nota) {
         fecharGrifo();
         calouRef.current = audioAgora().blocoId === bloco.id && audioAgora().tocando;

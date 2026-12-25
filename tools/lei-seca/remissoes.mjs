@@ -4,6 +4,8 @@
 // b = data-b do trecho; f = pedaço exato do trecho depois do qual entra o (!); l.itens = "caput",
 // "§ 4º", "II", "a)"… do artigo citado, ou o próprio texto quando a lei não está no site. Em bloco que
 // junta duas leis, art leva a sigla: "lcp:2".
+// Entendimento (caixa roxa embaixo do trecho): em vez de f, tem j = dono ("STF SÚMULA 711") e d = a ideia
+// em uma linha; l pode faltar. O texto citado à mão, quando tem bloco, é conferido com o do banco.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,27 +43,36 @@ async function buscar({ bloco: k, art, itens }) {
   });
 }
 
+/** Texto digitado de um artigo que está no site: confere palavra por palavra e guarda o link. */
+async function conferir(c) {
+  if (!c.bloco) return c.itens;
+  const tem = (await bloco(c.bloco)).filter((x) => x.n === c.art).flatMap((x) => x.it.map((i) => i[2]));
+  for (const [, , t] of c.itens) if (!tem.some((x) => x.startsWith(t.replace(/ ?\[\.\.\.\]$/, "")))) throw new Error(`${c.bloco} art. ${c.art}: o texto não bate: "${t}"`);
+  return c.itens;
+}
+
 const meu = await bloco(id);
 const saida = [];
 for (const r0 of spec.remissoes) {
   const { usa, ...resto } = r0;
   const r = { ...(usa ? spec.comuns[usa] : {}), ...resto };
   const item = meu[Math.floor(r.b / 10_000) - 1]?.it[(r.b % 10_000) / 10];
-  if (!item || item[2].split(r.f).length !== 2) throw new Error(`${r.b}: "${r.f}" precisa aparecer uma vez em "${item?.[2]}"`);
-  if (!r.t || !r.s || !r.r || !r.l?.length) throw new Error(`${r.b}: falta título, resumo ou lei`);
+  if (!item) throw new Error(`${r.b}: não existe esse trecho`);
+  if (r.j ? !r.d || r.f : item[2].split(r.f).length !== 2) throw new Error(`${r.b}: "${r.f}" precisa aparecer uma vez em "${item[2]}" (ou j sem d)`);
+  if (!r.t || !r.s || !r.r || (!r.j && !r.l?.length)) throw new Error(`${r.b}: falta título, resumo ou lei`);
   for (const s of JSON.stringify(r).match(/"(?:[^"\\]|\\.)*"/g)) if ((s.match(/\*\*/g) ?? []).length % 2) throw new Error(`Negrito aberto: ${s}`);
   const l = [];
-  for (const c of r.l) {
-    if (Array.isArray(c.itens[0])) l.push({ n: c.n, it: c.itens });
-    else l.push({ n: c.n, it: await buscar(c), ...(c.bloco === id ? {} : { bloco: c.bloco, art: c.art }) });
+  for (const c of r.l ?? []) {
+    const it = Array.isArray(c.itens[0]) ? await conferir(c) : await buscar(c);
+    l.push({ n: c.n, it, ...(!c.bloco || c.bloco === id ? {} : { bloco: c.bloco, art: c.art }) });
   }
   saida.push({ ...r, l });
 }
-saida.sort((a, b) => a.b - b.b);
+saida.sort((a, b) => a.b - b.b); // no mesmo trecho, fica a ordem do arquivo
 if (ver) {
   for (const r of saida) console.log(`${r.b} ${r.t} — ${r.s}\n   ${r.l.map((c) => `${c.n}: ${c.it.map(([t, rot, x]) => `[${rot || t}] ${x.slice(0, 60)}`).join(" | ")}`).join("\n   ")}`);
 } else {
   const r = await fetch(`${base}?id=eq.${id}`, { method: "PATCH", headers: { ...cab, Prefer: "return=minimal" }, body: JSON.stringify({ remissoes: saida }) });
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
 }
-console.log(`${saida.length} referências em ${id}, ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB${ver ? " (só conferência)" : " gravadas"}`);
+console.log(`${saida.filter((r) => !r.j).length} referências e ${saida.filter((r) => r.j).length} entendimentos em ${id}, ${(JSON.stringify(saida).length / 1024).toFixed(0)} KB${ver ? " (só conferência)" : " gravadas"}`);
