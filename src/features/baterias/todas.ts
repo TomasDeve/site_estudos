@@ -48,3 +48,14 @@ export function agruparPor<T>(lista: T[], chaveDe: (x: T) => string): Map<string
   }
   return out;
 }
+
+/**
+ * A matéria de uma bateria: a que tem mais da metade das questões (a prova de Português
+ * com duas de Redação Oficial é de Português). Sem maioria, null: "Várias matérias".
+ */
+export function materiaDaBateria<Q>(questoes: Q[], materiaDe: (q: Q) => string | undefined): string | null {
+  for (const [id, qs] of agruparPor(questoes, (q) => materiaDe(q) ?? "")) {
+    if (id && qs.length * 2 > questoes.length) return id;
+  }
+  return null;
+}

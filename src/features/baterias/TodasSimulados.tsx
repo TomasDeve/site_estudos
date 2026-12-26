@@ -14,6 +14,7 @@ import { ResumoRapido } from "@/features/conteudos/ResumoRapido";
 import { Cabecalho } from "./Cabecalho";
 import { GradeBateria, nomeCurto, rolarAteQuestao, type GrupoBateria } from "./GradeBateria";
 import { ListaQuestoes } from "./ListaQuestoes";
+import { PilulaMateria } from "./PilulaMateria";
 import { placarDe } from "./placar";
 import { agruparPor, nomeCurtoSimulado, questoesDosSimulados } from "./todas";
 
@@ -116,39 +117,6 @@ export function TodasSimulados() {
       </main>
       <ResumoRapido />
     </div>
-  );
-}
-
-/** "( Português 71% )": escolhe a matéria, já com o % de acerto na cor do desempenho. */
-function PilulaMateria({
-  rotulo,
-  titulo,
-  questoes,
-  ativa,
-  onClick,
-}: {
-  rotulo: string;
-  titulo: string;
-  questoes: QuestaoDeBateria[];
-  ativa: boolean;
-  onClick: () => void;
-}) {
-  const { pct } = placarDe(questoes);
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={ativa}
-      title={`${titulo} · ${questoes.length} ${questoes.length === 1 ? "questão" : "questões"}`}
-      className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
-        ativa
-          ? "border-gold/50 bg-gold/15 text-gold"
-          : "border-line/60 text-dim hover:border-line hover:bg-navy-700/60 hover:text-txt"
-      }`}
-    >
-      {rotulo}
-      {pct !== null && <span className={`tabular-nums ${corDesempenho(pct).texto}`}>{pct}%</span>}
-    </button>
   );
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agruparPor, nomeCurtoSimulado, questoesDosSimulados } from "./todas";
+import { agruparPor, materiaDaBateria, nomeCurtoSimulado, questoesDosSimulados } from "./todas";
 
 describe("nomeCurtoSimulado", () => {
   it("fica só o curso e o número", () => {
@@ -40,5 +40,19 @@ describe("agruparPor", () => {
       ["b", ["b1", "b2"]],
       ["a", ["a1"]],
     ]);
+  });
+});
+
+describe("materiaDaBateria", () => {
+  const de = (...m: (string | undefined)[]) => materiaDaBateria(m, (x) => x);
+
+  it("é a matéria com mais da metade das questões", () => {
+    expect(de("port", "port", "port", "mrpr")).toBe("port");
+    expect(de("mrpr", "port", "port")).toBe("port");
+  });
+  it("sem maioria (ou sem questão), nenhuma", () => {
+    expect(de("port", "port", "info", "rlm")).toBeNull();
+    expect(de(undefined, undefined)).toBeNull();
+    expect(de()).toBeNull();
   });
 });

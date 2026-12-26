@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { ChevronRight, Flag, ListChecks, Printer, RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import type { Bateria } from "@/types/db";
@@ -9,6 +9,7 @@ import {
   useQuestoesDaBateria,
   useSituacaoBaterias,
   useZerarBateria,
+  type QuestaoDeBateria,
 } from "@/api/baterias";
 import { useTopicos } from "@/api/topicos";
 import { useMaterias } from "@/api/materias";
@@ -25,9 +26,11 @@ import { useOpcoesFolha } from "@/features/impressao/opcoes";
 import type { MateriaImpressao } from "@/features/impressao/organizar";
 import { TemporizadorQuestao } from "@/features/conteudos/TemporizadorQuestao";
 import { Cabecalho } from "./Cabecalho";
-import { GradeBateria, rolarAteQuestao, type GrupoBateria } from "./GradeBateria";
+import { GradeBateria, nomeCurto, rolarAteQuestao, type GrupoBateria } from "./GradeBateria";
 import { ListaQuestoes } from "./ListaQuestoes";
+import { PilulaMateria } from "./PilulaMateria";
 import { placarDe } from "./placar";
+import { agruparPor, materiaDaBateria } from "./todas";
 
 /**
  * Seção "Baterias": cada bateria é uma prova (ou parte dela) separada para resolver de
@@ -37,7 +40,7 @@ import { placarDe } from "./placar";
  * a bateria só as junta. Quem cria é a importação do QConcursos. Abre em aba própria.
  *
  * Os simulados (prova inteira, `tipo = 'simulado'`) têm seção própria em /simulados,
- * com a mesma tela; em /baterias ficam as provas de uma matéria.
+ * com a mesma tela; em /baterias ficam as provas de uma matéria, divididas por matéria.
  */
 type TipoBateria = Bateria["tipo"];
 
@@ -73,7 +76,7 @@ function ListaBaterias({ tipo }: { tipo: TipoBateria }) {
   }, [tipo]);
 
   const porBateria = useMemo(() => {
-    const mapa = new Map<string, NonNullable<typeof situacao>>();
+    const mapa = new Map<string, QuestaoDeBateria[]>();
     for (const q of situacao ?? []) {
       if (!q.bateria_id) continue;
       const lista = mapa.get(q.bateria_id) ?? [];
@@ -118,11 +121,11 @@ function ListaBaterias({ tipo }: { tipo: TipoBateria }) {
                 : "Uma bateria junta as questões de uma prova na ordem dela, para resolver no papel e corrigir aqui pelo número. Para criar, cole as questões do QConcursos no chat e peça para separar como bateria."
             }
           />
+        ) : tipo === "bateria" ? (
+          <BateriasPorMateria baterias={baterias} porBateria={porBateria} />
         ) : (
           <ul className="space-y-2.5">
-            {tipo === "simulado" && (
-              <ItemTodas questoes={baterias.flatMap((b) => porBateria.get(b.id) ?? [])} />
-            )}
+            <ItemTodas questoes={baterias.flatMap((b) => porBateria.get(b.id) ?? [])} />
             {baterias.map((b) => (
               <ItemBateria
                 key={b.id}
@@ -134,6 +137,107 @@ function ListaBaterias({ tipo }: { tipo: TipoBateria }) {
           </ul>
         )}
       </main>
+    </div>
+  );
+}
+
+/** Chave do grupo das baterias sem uma matéria principal (ver `materiaDaBateria`). */
+const VARIAS = "varias";
+
+/**
+ * As baterias divididas por matéria: as pílulas no topo escolhem uma (fica no endereço,
+ * `?materia=`) e cada matéria abre com o nome e o placar somado das baterias dela.
+ */
+function BateriasPorMateria({
+  baterias,
+  porBateria,
+}: {
+  baterias: Bateria[];
+  porBateria: ReadonlyMap<string, QuestaoDeBateria[]>;
+}) {
+  const [params, setParams] = useSearchParams();
+  const { data: topicos, isLoading: carregandoTopicos } = useTopicos();
+  const { data: materias, isLoading: carregandoMaterias } = useMaterias();
+
+  // A matéria da bateria mais recente vem primeiro; as misturadas, por último.
+  const grupos = useMemo(() => {
+    const materiaDoTopico = new Map((topicos ?? []).map((t) => [t.id, t.materia_id]));
+    const materiaPorId = new Map((materias ?? []).map((m) => [m.id, m]));
+    const porMateria = agruparPor(
+      baterias,
+      (b) => materiaDaBateria(porBateria.get(b.id) ?? [], (q) => materiaDoTopico.get(q.topico_id)) ?? VARIAS
+    );
+    return [...porMateria]
+      .map(([id, lista]) => {
+        const m = materiaPorId.get(id);
+        return {
+          id,
+          nome: m?.nome ?? "Várias matérias",
+          curto: m ? nomeCurto(m.nome) : "Várias",
+          icone: m?.icone ?? "📋",
+          baterias: lista,
+          questoes: lista.flatMap((b) => porBateria.get(b.id) ?? []),
+        };
+      })
+      .sort((a, b) => Number(a.id === VARIAS) - Number(b.id === VARIAS));
+  }, [baterias, porBateria, topicos, materias]);
+
+  if (carregandoTopicos || carregandoMaterias) return <FullScreenSpinner />;
+
+  const escolhido = grupos.find((g) => g.id === params.get("materia"));
+  function escolher(id: string | null) {
+    setParams(id ? { materia: id } : {}, { replace: true });
+    window.scrollTo({ top: 0 });
+  }
+
+  return (
+    <div className="space-y-6">
+      {grupos.length > 1 && (
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Matéria">
+          <PilulaMateria
+            rotulo="Todas"
+            titulo="Todas as matérias"
+            questoes={grupos.flatMap((g) => g.questoes)}
+            ativa={!escolhido}
+            onClick={() => escolher(null)}
+          />
+          {grupos.map((g) => (
+            <PilulaMateria
+              key={g.id}
+              rotulo={g.curto}
+              titulo={g.nome}
+              questoes={g.questoes}
+              ativa={escolhido?.id === g.id}
+              onClick={() => escolher(g.id)}
+            />
+          ))}
+        </div>
+      )}
+      {(escolhido ? [escolhido] : grupos).map((g) => {
+        const { respondidas, acertos, pct } = placarDe(g.questoes);
+        return (
+          <section key={g.id} aria-label={g.nome}>
+            <div className="mb-2.5 flex items-baseline gap-3 px-1">
+              <h2 className="min-w-0 flex-1 text-sm font-bold text-txt">
+                {g.icone} {g.nome}
+              </h2>
+              <p className="shrink-0 text-xs tabular-nums text-dim">
+                {g.baterias.length} {g.baterias.length === 1 ? "bateria" : "baterias"}
+                {pct !== null && (
+                  <span className={`ml-3 font-semibold ${corDesempenho(pct).texto}`}>
+                    {acertos}/{respondidas} · {pct}%
+                  </span>
+                )}
+              </p>
+            </div>
+            <ul className="space-y-2.5">
+              {g.baterias.map((b) => (
+                <ItemBateria key={b.id} bateria={b} base={SECAO.bateria.base} questoes={porBateria.get(b.id) ?? []} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }
@@ -177,10 +281,12 @@ function ItemBateria({
 }) {
   const placar = placarDe(questoes);
   const cor = placar.pct !== null ? corDesempenho(placar.pct) : null;
+  const { search } = useLocation();
   return (
     <li>
       <Link
         to={`${base}/${b.id}`}
+        state={{ filtro: search }}
         className="flex items-center gap-3 rounded-xl border border-line/50 bg-navy-900/40 p-3.5 transition-colors hover:border-line hover:bg-navy-800/60"
       >
         <div className="min-w-0 flex-1">
@@ -214,7 +320,8 @@ function ItemBateria({
 function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBateria }) {
   const navigate = useNavigate();
   // aberta pelo fim de uma leitura da Lei seca: o voltar leva de novo para a lei
-  const veioDaLei = !!(useLocation().state as { daLei?: boolean } | null)?.daLei;
+  const origem = useLocation().state as { daLei?: boolean; filtro?: string } | null;
+  const veioDaLei = !!origem?.daLei;
   const { data: baterias, isLoading: carregandoBaterias } = useBaterias();
   const { data: questoes, isLoading: carregandoQuestoes } = useQuestoesDaBateria(bateriaId);
   const { data: topicos, isLoading: carregandoTopicos } = useTopicos();
@@ -307,7 +414,9 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
 
   // Volta para a seção da prova (um simulado aberto por um link antigo de /baterias vai para /simulados).
   const secao = SECAO[bateria?.tipo ?? tipo];
-  const irParaLista = () => (veioDaLei ? navigate(-1) : navigate(secao.base));
+  // Aberta pela lista filtrada por matéria, volta para ela com o mesmo filtro.
+  const enderecoLista = `${secao.base}${origem?.filtro ?? ""}`;
+  const irParaLista = () => (veioDaLei ? navigate(-1) : navigate(enderecoLista));
 
   if (!bateria) {
     return (
@@ -351,7 +460,7 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
     excluir.mutate(bateriaId, {
       onSuccess: () => {
         toast.success("Bateria apagada");
-        navigate(secao.base);
+        navigate(enderecoLista);
       },
       onError: erro,
     });
