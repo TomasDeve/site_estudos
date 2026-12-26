@@ -1,0 +1,20 @@
+{"comuns":{},
+"remissoes":[
+{"b":10010,"j":"Doutrina (muda sozinho)","d":"Projeto e quantidade: o governo decide.","t":"Alteração unilateral","s":"A empresa aceita","r":"**Qualitativa** é o projeto. **Quantitativa** é o tamanho.","c":[{"t":"Sozinho","i":["**Projeto**","**Quantidade**"]},{"t":"Com acordo","i":["**Garantia**","Regime de execução","Forma de **pagamento**","Equilíbrio do contrato"]}]},
+{"b":10080,"j":"Doutrina (teoria da imprevisão)","d":"Algo que ninguém esperava: refaz a conta.","t":"Equilíbrio do contrato","s":"Também o fato do príncipe","r":"**Fato do príncipe**: o governo cria um **imposto** e a obra encarece."},
+{"b":20000,"f":"inciso I do caput do art. 124 desta Lei","t":"Art. 124 desta lei","s":"O que o governo muda sozinho","r":"O **projeto** e a **quantidade**.","l":[{"n":"Lei 14.133/2021, art. 124","bloco":"l14133-124-136","art":"124","itens":["I"]}]},
+{"b":20000,"j":"Doutrina (25% e 50%)","d":"Regra: 25%. Aumento em reforma: 50%.","t":"Até onde é obrigada","s":"Do valor atualizado","r":"Diminuir na reforma continua em **25%**.","c":[{"t":"Obra, serviço, compra","i":["**25%** para mais ou para menos"]},{"t":"Reforma","i":["**50%** para **mais**","**25%** para **menos**"]}]},
+{"b":30000,"f":"inciso I do caput do art. 124 desta Lei","t":"Art. 124 desta lei","s":"O que o governo muda sozinho","r":"Pode ajustar, **não** trocar por outra coisa.","l":[{"n":"Lei 14.133/2021, art. 124","bloco":"l14133-124-136","art":"124","itens":["I"]}]},
+{"b":30000,"j":"Doutrina (não vira outra coisa)","d":"Contratou escola, não pode virar hospital.","t":"Limite","s":"Nem dentro dos 25%","r":"**Transfigurar** é mudar tanto que vira outro contrato."},
+{"b":40000,"f":"art. 125 desta Lei","t":"Art. 125 desta lei","s":"Os limites","r":"**25%** na regra e **50%** no aumento de reforma.","l":[{"n":"Lei 14.133/2021, art. 125","bloco":"l14133-124-136","art":"125","itens":["caput"]}]},
+{"b":60000,"j":"Doutrina (já comprou o material)","d":"O governo diminuiu a obra: paga o que está lá.","t":"Supressão","s":"Pelo preço de custo","r":"Só o que já foi **comprado** e está **no local**."},
+{"b":70000,"j":"Doutrina (equilíbrio)","d":"Mudou a obra, muda o preço junto.","t":"No mesmo papel","s":"Para mais ou para menos","r":"O acerto vai no **mesmo termo aditivo**."},
+{"b":80010,"j":"Doutrina (pedir no tempo certo)","d":"Tem de pedir antes de o contrato acabar.","t":"Reequilíbrio","s":"E antes de prorrogar","r":"Pediu a tempo e acabou? Recebe em **indenização**."},
+{"b":80010,"f":"art. 107 desta Lei","t":"Art. 107 desta lei","s":"Prorrogação","r":"Quem prorroga **sem pedir** aceita o preço que está.","l":[{"n":"Lei 14.133/2021, art. 107","bloco":"l14133-96-97_103-114","art":"107","itens":["caput"]}]},
+{"b":90000,"j":"Doutrina (termo aditivo)","d":"Primeiro assina, depois faz.","t":"Mudança por escrito","s":"Na pressa, até 1 mês depois","r":"Só com **necessidade justificada**."},
+{"b":100000,"j":"Doutrina (contratação integrada)","d":"O valor quase nunca muda.","t":"Risco da empresa","s":"Ela fez o projeto","r":"Errou a conta **no projeto dela**? O prejuízo é dela."},
+{"b":100020,"f":"art. 125 desta Lei","t":"Art. 125 desta lei","s":"Os limites","r":"**25%** e, no aumento de reforma, **50%**.","l":[{"n":"Lei 14.133/2021, art. 125","bloco":"l14133-124-136","art":"125","itens":["caput"]}]},
+{"b":110000,"j":"Doutrina (imposto novo)","d":"Subiu ou desceu, o preço acompanha.","t":"Mudou o tributo","s":"Depois da proposta","r":"Se o imposto **cai**, o governo paga **menos**."},
+{"b":120050,"j":"Doutrina (de ano em ano)","d":"Só refaz a conta depois de 1 ano.","t":"Repactuação","s":"Da proposta ou da última vez","r":"A empresa tem de **pedir** e mostrar a planilha."},
+{"b":130000,"j":"Doutrina (apostila)","d":"Anotação simples, sem termo aditivo.","t":"Quando não é mudança","s":"Só registra","r":"Ex.: aplicar o **reajuste** que já estava no contrato.","c":[{"t":"Apostila","i":["**Reajuste** previsto","Troca de **nome** da empresa","Empenho"]},{"t":"Termo aditivo","i":["**Muda** o contrato"]}]}
+]}

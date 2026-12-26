@@ -1,0 +1,18 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (forma livre)","d":"Não tem forma fixa, mas é por escrito.","t":"Informalismo","s":"As duas coisas valem","r":"Escrito, em **português**, com data, local e assinatura."},
+{"b":10020,"j":"Doutrina (firma no cartório)","d":"Só se houver dúvida se a assinatura é dele.","t":"Reconhecer firma","s":"Não é a regra","r":"O **próprio órgão** confere a cópia com o original."},
+{"b":30000,"j":"Doutrina (5 dias)","d":"Sem prazo na lei, são 5 dias, que podem dobrar.","t":"Prazo geral","s":"Dobra com justificativa","r":"Serve para o **órgão** e para o **cidadão**.","c":[{"t":"Prazos da lei","i":["Prazo geral: **5** dias","Avisar antes: **3** dias úteis","Parecer: **15** dias","Falar no fim: **10** dias","Decidir: **30** + 30","Recorrer: **10** dias"]}]},
+{"b":50080,"j":"Doutrina (3 dias úteis)","d":"Chama com pelo menos 3 dias úteis antes.","t":"Intimação","s":"Úteis, não corridos","r":"O mesmo prazo vale para avisar da **prova**."},
+{"b":50110,"j":"Doutrina (veio mesmo assim)","d":"Avisou errado, mas ele veio: está resolvido.","t":"Intimação com erro","s":"O comparecimento conserta","r":"Sem ele, a intimação errada é **nula**."},
+{"b":60000,"j":"Doutrina (não respondeu)","d":"Faltar não é confessar nem perder o direito.","t":"Sem revelia","s":"Diferente do processo civil","r":"Ele pode voltar **a qualquer momento** e se defender."},
+{"b":90000,"j":"STJ Súmula 591","d":"Pode usar prova do processo penal, com defesa.","t":"Súmula 591 do STJ","s":"Prova emprestada no PAD","r":"O **juiz** do crime precisa autorizar. Até **grampo** serve.","l":[{"n":"Súmula 591 do STJ","itens":[["txt","","É permitida a prova emprestada no processo administrativo disciplinar, desde que devidamente autorizada pelo juízo competente e respeitados o contraditório e a ampla defesa."]]}]},
+{"b":100020,"j":"Doutrina (ir à consulta)","d":"Falar na consulta não te faz parte do processo.","t":"Consulta pública","s":"Mas tem direito à resposta","r":"**Consulta**: por escrito. **Audiência**: debate ao vivo."},
+{"b":150000,"f":"art. 37 desta Lei","t":"Art. 37 desta lei","s":"Documento que já está no órgão","r":"O órgão **busca sozinho**. O cidadão não precisa trazer.","l":[{"n":"Lei 9.784/1999, art. 37","bloco":"l9784-22-47","art":"37","itens":["caput"]}]},
+{"b":150000,"j":"Doutrina (quem prova)","d":"Quem alega, prova. Menos o que já está no órgão.","t":"Prova","s":"O órgão também investiga","r":"A banca diz que a prova é **só** do interessado."},
+{"b":170020,"j":"Doutrina (recusar prova)","d":"Só recusa prova ilícita, inútil ou para enrolar.","t":"Recusar prova","s":"E tem de explicar","r":"**Ilícita**, **sem relação**, **desnecessária** ou para **atrasar**."},
+{"b":190000,"j":"Doutrina (não trouxe o papel)","d":"Se o pedido é dele e ele não trouxe, arquiva.","t":"Arquivamento","s":"Só no pedido do próprio","r":"Em processo **contra** ele, não arquiva: segue."},
+{"b":210010,"j":"Doutrina (faltou o parecer)","d":"O vinculante trava tudo. O outro, não.","t":"Parecer atrasado","s":"Olhe a palavra \"vinculante\"","r":"Nos dois casos, quem atrasou **responde**.","c":[{"t":"Vinculante","i":["Processo **para**"]},{"t":"Não vinculante","i":["Processo **segue** sem ele"]}]},
+{"b":240000,"j":"Doutrina (perigo agora)","d":"Com risco, age primeiro e ouve depois.","t":"Medida de urgência","s":"Precisa explicar","r":"Fecha o **restaurante** com comida estragada e depois ouve o dono."},
+{"b":260000,"j":"Doutrina (relatório)","d":"Quem investiga sugere. Outro decide.","t":"Relatório","s":"Só se não for ele quem decide","r":"O relatório **não obriga** a autoridade."}
+]}

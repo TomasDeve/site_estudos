@@ -1,0 +1,18 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (4 objetivos)","d":"Não é só achar o menor preço.","t":"Para que serve a licitação","s":"Caiu na lista nova","r":"Melhor **resultado**, **igualdade**, sem preço absurdo e **inovação**."},
+{"b":20030,"j":"Doutrina (erro bobo)","d":"Falha só de forma não tira a empresa.","t":"Formalismo moderado","s":"O conteúdo vale mais","r":"Esqueceu uma **rubrica**? Conserta e segue."},
+{"b":20040,"j":"Doutrina (cópia)","d":"O servidor confere, ou o advogado garante.","t":"Autenticar documento","s":"Sem ir ao cartório","r":"**Firma reconhecida** só se houver **dúvida**."},
+{"b":20070,"j":"Doutrina (plano anual)","d":"A lei diz \"poderão\": não é obrigatório.","t":"Plano de contratações anual","s":"Lista de compras do ano","r":"Se existir, tem de ser **publicado** e **seguido**."},
+{"b":30010,"j":"Doutrina (publicidade adiada)","d":"Fica secreto só até a hora certa.","t":"Publicidade diferida","s":"Dois casos","r":"A **proposta**, até abrir. O **orçamento**, se houver motivo."},
+{"b":30030,"f":"art. 24 desta Lei","t":"Art. 24 desta lei","s":"Orçamento secreto","r":"Pode esconder o valor, **com motivo**. Do órgão de controle, **nunca**.","l":[{"n":"Lei 14.133/2021, art. 24","bloco":"l14133-18-18_20-26","art":"24","itens":["caput"]}]},
+{"b":40010,"j":"Doutrina (autor do projeto)","d":"Quem fez o projeto não disputa a obra.","t":"Impedidos","s":"Já sabe demais","r":"Pode **ajudar o órgão**, vigiado por servidor. Na contratação **integrada**, a empresa faz os dois."},
+{"b":40040,"j":"Doutrina (parente)","d":"Até o 3º grau de quem manda ou cuida da licitação.","t":"Impedidos","s":"Cônjuge também","r":"Vale para **dirigente**, **fiscal** e **gestor** do contrato."},
+{"b":40060,"j":"Doutrina (trabalho escravo ou infantil)","d":"Condenado nos últimos 5 anos fica fora.","t":"Impedidos","s":"Condenação definitiva","r":"Precisa do **trânsito em julgado**."},
+{"b":50000,"j":"Doutrina (consórcio)","d":"Em regra pode. Proibir exige motivo.","t":"Empresas juntas","s":"A banca inverte","r":"Consórcio é a **união** de empresas para uma obra."},
+{"b":50050,"j":"Doutrina (todas pagam)","d":"Uma responde pelo erro da outra.","t":"Responsabilidade solidária","s":"Na licitação e no contrato","r":"A empresa **líder** só **representa** o grupo."},
+{"b":60030,"j":"Doutrina (cooperativa)","d":"Disputa, mas o órgão não escolhe o cooperado.","t":"Cooperativa","s":"Pode participar","r":"Escolher pelo **nome** viraria contratar pessoa sem concurso."},
+{"b":70000,"j":"Doutrina (7 fases)","d":"Primeiro julga o preço, depois olha os papéis.","t":"A ordem","s":"O contrário da lei antiga","r":"Macete da ordem: **julga, habilita, recorre, homologa**.","c":[{"t":"As fases","i":["**1.** Preparar","**2.** Divulgar o edital","**3.** Propostas e lances","**4.** Julgar","**5.** Habilitar","**6.** Recursos","**7.** Homologar"]}]},
+{"b":70080,"j":"Doutrina (trocar a ordem)","d":"Pode habilitar antes, com motivo e no edital.","t":"Inversão de fases","s":"É a exceção","r":"Precisa **explicar o ganho** e **avisar no edital**."},
+{"b":70090,"j":"Doutrina (pela internet)","d":"É a regra. Presencial precisa de motivo.","t":"Licitação eletrônica","s":"\"Preferencialmente\"","r":"A presencial é **gravada** em áudio e vídeo."}
+]}

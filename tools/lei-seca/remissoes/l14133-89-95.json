@@ -1,0 +1,17 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (contrato administrativo)","d":"Manda o direito público. O privado só ajuda.","t":"Que regra vale","s":"\"Supletivamente\"","r":"O governo tem **mais poder** que a empresa no contrato (art. 104)."},
+{"b":20020,"j":"Doutrina (vencedor sumiu)","d":"Chama o segundo, pelo preço do primeiro.","t":"Não assinou","s":"Depois pode negociar","r":"Se ninguém aceitar, chama pela **proposta de cada um**."},
+{"b":20070,"j":"Doutrina (não quis assinar)","d":"É como descumprir o contrato inteiro.","t":"Recusa sem motivo","s":"Leva sanção","r":"E **perde a garantia** da proposta. O segundo da fila **não** é punido."},
+{"b":30000,"j":"Doutrina (contrato escrito)","d":"Tudo no papel e publicado na internet.","t":"Forma","s":"Pode ser eletrônico","r":"**Imóvel** precisa de **escritura** no cartório."},
+{"b":40160,"j":"Doutrina (continuar em dia)","d":"A empresa mantém a habilitação até o fim.","t":"Condição do contrato","s":"Não só na licitação","r":"Ficou devendo o **FGTS** no meio? Descumpriu o contrato."},
+{"b":40200,"j":"Doutrina (foro)","d":"A briga corre onde fica o órgão.","t":"Onde processar","s":"Quase sempre","r":"Contrato da **PC PE**: foro do **Recife**."},
+{"b":40250,"j":"Doutrina (índice)","d":"Todo contrato tem, curto ou longo.","t":"Reajuste","s":"Conta da data do orçamento","r":"A banca diz que é **só** acima de 1 ano. Errado."},
+{"b":40300,"f":"§ 6º do art. 135 desta Lei","t":"Art. 135 desta lei","s":"Pedido de repactuação","r":"A empresa **pede** e entrega a **planilha** dos custos.","l":[{"n":"Lei 14.133/2021, art. 135","bloco":"l14133-124-136","art":"135","itens":["§ 6º"]}]},
+{"b":50000,"j":"Doutrina (direito do autor)","d":"O projeto passa a ser do órgão.","t":"Cessão de direitos","s":"Pode mudar e usar de novo","r":"Em **pesquisa e inovação**, o órgão pode **abrir mão** disso."},
+{"b":60000,"j":"Doutrina (portal nacional)","d":"Sem publicar lá, o contrato não produz efeito.","t":"Eficácia","s":"Vale, mas não funciona","r":"Licitação: **20** dias úteis. Direta: **10**.","c":[{"t":"Licitação","i":["**20** dias úteis"]},{"t":"Contratação direta","i":["**10** dias úteis"]}]},
+{"b":60030,"j":"Doutrina (urgência)","d":"Já funciona ao assinar, e publica depois.","t":"Exceção","s":"No mesmo prazo","r":"Se não publicar, é **nulo**."},
+{"b":70000,"j":"Doutrina (sem contrato formal)","d":"Valor baixo ou entrega na hora.","t":"Quando dispensa o papel","s":"Usa outro documento","r":"Ex.: **nota de empenho** ou carta-contrato."},
+{"b":70030,"f":"art. 92 desta Lei","t":"Art. 92 desta lei","s":"O que todo contrato diz","r":"Objeto, preço, prazo, garantia e quando **acaba**.","l":[{"n":"Lei 14.133/2021, art. 92","bloco":"l14133-89-95","art":"92","itens":["I","V","VII","XIX"]}]},
+{"b":70040,"j":"Decreto 12.807/2025","d":"Em 2026, o valor é R$ 13.098,41.","t":"Contrato de boca","s":"A lei seca mostra 10 mil","r":"A regra é **nulo**. Só vale para compra pequena, de **pronto pagamento**.","l":[{"n":"Decreto 12.807/2025, anexo (vale desde 01/01/2026)","itens":[["txt","","Art. 95, § 2º: R$ 13.098,41."]]}]}
+]}

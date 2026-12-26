@@ -1,0 +1,19 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"f":"inciso VII do caput do art. 12 desta Lei","t":"Art. 12 desta lei","s":"Plano de contratações anual","r":"É a lista de compras do ano. A lei diz \"**poderão**\".","l":[{"n":"Lei 14.133/2021, art. 12","bloco":"l14133-11-17","art":"12","itens":["VII"]}]},
+{"b":10110,"f":"art. 24 desta Lei","t":"Art. 24 desta lei","s":"Orçamento secreto","r":"Se for esconder o valor, tem de dizer **por quê**.","l":[{"n":"Lei 14.133/2021, art. 24","bloco":"l14133-18-18_20-26","art":"24","itens":["caput"]}]},
+{"b":10120,"j":"Doutrina (estudo técnico)","d":"Mostra o problema e a melhor saída.","t":"Estudo técnico preliminar","s":"Começa por aqui","r":"Se a compra não vale a pena, **para** aqui mesmo."},
+{"b":10200,"j":"TCU Súmula 247","d":"Dividir em itens deixa mais gente disputar.","t":"Parcelamento","s":"É a regra, quando dá","r":"Só não divide se for **pior** para o conjunto ou ficar **mais caro**.","l":[{"n":"Súmula 247 do TCU (resumo)","itens":[["txt","","É obrigatória a adjudicação por item, e não por preço global, quando o objeto é divisível, desde que não haja prejuízo para o conjunto ou perda de economia de escala."]]}]},
+{"b":10260,"j":"Doutrina (5 obrigatórias)","d":"Necessidade, quantidade, valor, divisão, conclusão.","t":"O mínimo do estudo","s":"O resto pode faltar","r":"Se faltar outra parte, tem de **justificar**."},
+{"b":20000,"j":"Doutrina (artigo de luxo)","d":"Não pode: compra o comum, que resolve.","t":"Sem luxo","s":"Cada Poder define o que é","r":"**Caneta** comum serve. Caneta de grife, não."},
+{"b":30000,"j":"Doutrina (audiência pública)","d":"Chama com 8 dias úteis antes.","t":"Audiência e consulta","s":"Pode, não é obrigada","r":"**Audiência** é debate. **Consulta** é sugestão por escrito."},
+{"b":40060,"j":"Doutrina (matriz obrigatória)","d":"Obra de grande vulto ou integrada tem de ter.","t":"Matriz de riscos","s":"Nas outras, é opção","r":"Vale também para a **semi-integrada**."},
+{"b":50050,"j":"Doutrina (pesquisa de preço)","d":"São 3 orçamentos, de até 6 meses.","t":"Pesquisa direta","s":"Um dos caminhos","r":"E tem de dizer **por que** escolheu esses três."},
+{"b":60000,"j":"Doutrina (orçamento secreto)","d":"Pode esconder, com motivo. Do controle, nunca.","t":"Orçamento sigiloso","s":"A quantidade aparece","r":"**Tribunal de Contas** e controle interno sempre veem."},
+{"b":60020,"j":"Doutrina (maior desconto)","d":"Aqui o preço tem de aparecer no edital.","t":"Quando não pode ser secreto","s":"Desconto sobre o quê?","r":"Sem o preço, ninguém sabe **de quanto** é o desconto."},
+{"b":70040,"j":"Doutrina (integridade)","d":"Quem vence obra gigante tem 6 meses para criar.","t":"Grande vulto","s":"Regras contra corrupção","r":"Não é para **disputar**. É para **depois** do contrato."},
+{"b":70090,"j":"Doutrina (índice)","d":"Todo contrato tem, mesmo o de poucos meses.","t":"Reajuste de preço","s":"Conta da data do orçamento","r":"\"**Independentemente do prazo**\": a banca troca por \"só acima de 1 ano\"."},
+{"b":70120,"j":"Doutrina (terceirizado fixo)","d":"Usa a repactuação, com a planilha dos custos.","t":"Reajuste ou repactuação","s":"Só depois de 1 ano","r":"Sem mão de obra fixa, basta o **índice**.","c":[{"t":"Reajuste","i":["**Índice** pronto"]},{"t":"Repactuação","i":["**Planilha** da mão de obra"]}]},
+{"b":70140,"j":"Doutrina (vagas sociais)","d":"Vítima de violência doméstica e quem saiu da prisão.","t":"Mão de obra","s":"O edital pode exigir","r":"É uma **porcentagem** dos trabalhadores do contrato."},
+{"b":80050,"j":"Doutrina (produto nacional)","d":"Pode custar até 10% mais e ainda vencer.","t":"Margem de preferência","s":"Com inovação daqui, 20%","r":"Vale também para produto **reciclado**.","c":[{"t":"Até 10%","i":["Nacional ou **reciclado**"]},{"t":"Até 20%","i":["Nacional com **tecnologia** feita aqui"]}]}
+]}

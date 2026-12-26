@@ -1,0 +1,18 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (acabar o contrato)","d":"Precisa de motivo e de defesa.","t":"Extinção","s":"Vale para todos os casos","r":"A empresa é **ouvida** antes."},
+{"b":10120,"f":"art. 125 desta Lei","t":"Art. 125 desta lei","s":"O limite para diminuir","r":"Cortou mais de **25%**? A empresa pode sair.","l":[{"n":"Lei 14.133/2021, art. 125","bloco":"l14133-124-136","art":"125","itens":["caput"]}]},
+{"b":10130,"j":"Doutrina (quando a empresa pode sair)","d":"3 meses parada ou 2 sem receber.","t":"Culpa do governo","s":"Também 90 dias úteis somados","r":"Ela **não para sozinha** antes disso.","c":[{"t":"Parou o contrato","i":["Mais de **3 meses**","Ou **90 dias úteis** somados"]},{"t":"Não pagou","i":["Mais de **2 meses** da nota fiscal"]}]},
+{"b":10190,"f":"alínea “d” do inciso II do caput do art. 124 desta Lei","t":"Art. 124 desta lei","s":"Refazer a conta","r":"Em vez de sair, a empresa pode **parar** e pedir o reequilíbrio.","l":[{"n":"Lei 14.133/2021, art. 124","bloco":"l14133-124-136","art":"124","itens":["II"]}]},
+{"b":20010,"j":"Doutrina (acabar sozinho)","d":"Só o governo pode, e por escrito.","t":"Extinção unilateral","s":"Se a culpa não for dele","r":"A empresa precisa de **acordo**, **árbitro** ou **juiz**.","c":[{"t":"Unilateral","i":["Só o **governo**"]},{"t":"Consensual","i":["**Acordo**"]},{"t":"Arbitral ou judicial","i":["Quando **não há acordo**"]}]},
+{"b":20050,"j":"Doutrina (culpa do governo)","d":"Devolve a garantia e paga os prejuízos.","t":"O que a empresa recebe","s":"Só o que ela provar","r":"Garantia, o que **já fez** e o custo de **desmontar**."},
+{"b":30000,"j":"Doutrina (culpa da empresa)","d":"O governo assume a obra na hora.","t":"Consequências","s":"E segura o pagamento","r":"Para **ocupar** o canteiro precisa do **secretário** ou do ministro."},
+{"b":40000,"j":"Doutrina (duas entregas)","d":"Provisória é do fiscal. Definitiva é de outro.","t":"Recebimento","s":"Primeiro confere, depois aceita","r":"Definitiva: servidor ou **comissão** designada."},
+{"b":40120,"j":"Doutrina (5 anos de garantia)","d":"Mesmo depois de receber, a obra tem de aguentar.","t":"Solidez da obra","s":"No mínimo","r":"Rachou em 3 anos: a empresa **conserta**, sem discutir culpa."},
+{"b":50000,"j":"Doutrina (anular é a última saída)","d":"Só se for melhor para o povo.","t":"Nulidade do contrato","s":"Primeiro tenta consertar","r":"Parar a obra do hospital pode ser **pior** que o erro."},
+{"b":60000,"f":"art. 147 desta Lei","t":"Art. 147 desta lei","s":"O que olhar antes","r":"Quanto custa **parar** e quem fica sem o serviço.","l":[{"n":"Lei 14.133/2021, art. 147","bloco":"l14133-137-140_147-150","art":"147","itens":["caput"]}]},
+{"b":60000,"j":"Doutrina (volta ao começo)","d":"Anulado, é como se não tivesse existido.","t":"Efeito da nulidade","s":"Regra: retroage","r":"Se não dá para voltar, vira **indenização**."},
+{"b":60020,"j":"Doutrina (anular mais tarde)","d":"Pode esperar até 6 meses, mais 6.","t":"Efeito no futuro","s":"Para contratar outra","r":"Assim o serviço **não para**."},
+{"b":70000,"j":"Doutrina (pagar o que foi feito)","d":"Contrato nulo não é trabalho de graça.","t":"Indenizar","s":"Se a culpa não for da empresa","r":"O governo **não pode ficar** com a obra sem pagar."},
+{"b":80000,"j":"Doutrina (dinheiro antes)","d":"Sem dizer de onde vem a verba, é nulo.","t":"Crédito orçamentário","s":"E o objeto bem descrito","r":"Quem fez **responde**."}
+]}

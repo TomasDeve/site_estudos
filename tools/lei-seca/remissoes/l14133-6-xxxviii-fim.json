@@ -1,0 +1,19 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (concorrência)","d":"Serve para obra e para o que é especial.","t":"Concorrência","s":"Não depende do valor","r":"Aceita quase todos os critérios, menos **maior lance**."},
+{"b":10060,"j":"Doutrina (concurso)","d":"Escolhe um trabalho, não um servidor.","t":"Concurso","s":"Paga prêmio","r":"Ex.: concurso para escolher o **projeto de uma praça**."},
+{"b":10070,"j":"Doutrina (leilão)","d":"É para vender, nunca para comprar.","t":"Leilão","s":"Maior lance","r":"Hoje **imóvel** também vai por leilão, de qualquer valor."},
+{"b":10080,"j":"Doutrina (pregão)","d":"Obrigatório para bem e serviço comum.","t":"Pregão","s":"De qualquer valor","r":"Só **menor preço** ou **maior desconto**. Nunca \"técnica e preço\"."},
+{"b":10090,"j":"Doutrina (diálogo competitivo)","d":"O órgão tem o problema, mas não sabe a solução.","t":"Diálogo competitivo","s":"A modalidade nova","r":"**Convite** e **tomada de preços** acabaram.","c":[{"t":"Pregão","i":["Bem e serviço **comum**"]},{"t":"Concorrência","i":["**Obra** e coisa **especial**"]},{"t":"Concurso","i":["Trabalho técnico ou **artístico**"]},{"t":"Leilão","i":["**Vender** bem"]},{"t":"Diálogo competitivo","i":["Solução que o órgão **não conhece**"]}]},
+{"b":10100,"j":"Doutrina (credenciamento)","d":"Chama todos os que servem, sem disputa.","t":"Credenciamento","s":"Não é modalidade","r":"Ex.: **clínicas** do exame de motorista. É caso de **inexigibilidade**."},
+{"b":10110,"j":"Doutrina (pré-qualificação)","d":"Confere os papéis antes de abrir a licitação.","t":"Pré-qualificação","s":"Da empresa ou do produto","r":"Depois a disputa pode ser **só entre os aprovados**."},
+{"b":10120,"j":"Doutrina (registro de preços)","d":"Guarda o preço para comprar quando precisar.","t":"Sistema de registro de preços","s":"Não é modalidade","r":"Feito por **pregão**, **concorrência** ou **contratação direta**."},
+{"b":10130,"j":"Doutrina (ata)","d":"Obriga a empresa, não o órgão.","t":"Ata de registro de preços","s":"O órgão pode não comprar","r":"A empresa **tem** de vender pelo preço que está lá."},
+{"b":10160,"j":"Doutrina (carona)","d":"Não participou da licitação, mas usa a ata depois.","t":"Órgão não participante","s":"O apelido é \"carona\"","r":"Tem limite: **50%** por órgão e o **dobro** no total (art. 86)."},
+{"b":10200,"j":"Doutrina (contrato de eficiência)","d":"A empresa ganha parte do que fez economizar.","t":"Contrato de eficiência","s":"Ex.: trocar as lâmpadas","r":"Não economizou? Ela **recebe menos**."},
+{"b":10230,"j":"Doutrina (sobrepreço)","d":"O preço já nasce alto, antes de pagar.","t":"Sobrepreço","s":"Está no orçamento ou no contrato","r":"Ainda **não houve dano**, só o risco.","c":[{"t":"Sobrepreço","i":["O **preço** está alto"]},{"t":"Superfaturamento","i":["O **dano** já aconteceu"]}]},
+{"b":10240,"j":"Doutrina (superfaturamento)","d":"Já pagou a mais: o dano aconteceu.","t":"Superfaturamento","s":"Na execução","r":"Ex.: pagou **10 km** de asfalto e fizeram **8**."},
+{"b":10290,"j":"Doutrina (reajuste)","d":"Só aplica o índice que já está no contrato.","t":"Reajustamento em sentido estrito","s":"Conta automática","r":"Ex.: sobe pelo **IPCA** do ano."},
+{"b":10300,"j":"Doutrina (repactuação)","d":"Refaz a conta quando sobe o salário.","t":"Repactuação","s":"Só com terceirizado fixo","r":"A empresa **mostra a planilha**. Não é automático."},
+{"b":10310,"j":"Doutrina (agente de contratação)","d":"Tem de ser do quadro fixo do órgão.","t":"Quem conduz","s":"Até a homologação","r":"**Cargo de confiança** sem vínculo fixo não pode."}
+]}
