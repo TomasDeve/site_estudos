@@ -351,9 +351,10 @@ PAGINAS = [
     },
 ]
 
-# exemplo resolvido que abre no (!) do cartão: (página, nome da fórmula) → dados, passos (texto ou (texto, tabela)),
+# exemplo resolvido que abre no (!) do cartão, numa caixinha por cima da página (toda fórmula tem o seu): (página, nome da fórmula) → dados, passos (texto ou (texto, tabela)),
 # resposta e, se ajudar, como ler o resultado
 FURTOS = "Uma delegacia registrou, em 5 dias, **3, 5, 6, 7 e 9** furtos."
+ESTRATOS = "São **1.000** servidores: **500** na Capital, **300** no Agreste e **200** no Sertão."
 EXEMPLOS = {
     (4, "Amplitude"): {
         "dados": FURTOS,
@@ -428,6 +429,320 @@ EXEMPLOS = {
         "resposta": "z = 1,5",
         "leia": "O dia ficou 1,5 desvio padrão **acima** da média. Com 3 furtos, z = −1,5: **abaixo**.",
     },
+    (2, "Frequência relativa"): {
+        "dados": "De **40** ocorrências do mês, **10** foram no Centro.",
+        "passos": ["Frequência do Centro: f = **10**. Total: n = **40**.", "Divida: ⟦fr = [[10 // 40]] = **0,25**⟧"],
+        "resposta": "fr = 0,25 = 25%",
+        "leia": "Um quarto das ocorrências foi no Centro.",
+    },
+    (2, "Frequência acumulada"): {
+        "dados": "Ocorrências por plantão, em **20** plantões. Em quantos houve **no máximo 1** ocorrência?",
+        "passos": [
+            ("Vá somando as frequências, de cima para baixo:", [
+                ("Ocorrências", "f", "F"),
+                ("0", "5", "5"), ("1", "8", "5 + 8 = **13**"), ("2", "4", "13 + 4 = 17"), ("3", "3", "17 + 3 = 20"),
+            ]),
+            "“No máximo 1” é a acumulada até o 1: **13**",
+        ],
+        "resposta": "13 plantões",
+        "leia": "A última acumulada deu 20, que é o total: a conta fechou.",
+    },
+    (2, "Ponto médio da classe"): {
+        "dados": "Idade dos presos em flagrante, na classe **18 ⊢ 25**.",
+        "passos": ["Some os limites: 18 + 25 = **43**", "Divida por 2: ⟦[[43 // 2]] = **21,5**⟧"],
+        "resposta": "Ponto médio = 21,5 anos",
+        "leia": "Nas contas, todos dessa classe valem 21,5.",
+    },
+    (2, "Amplitude da classe"): {
+        "dados": "Idade dos presos em flagrante, na classe **18 ⊢ 25**.",
+        "passos": ["Limite superior: **25**. Limite inferior: **18**.", "25 − 18 = **7**"],
+        "resposta": "Amplitude da classe = 7 anos",
+        "leia": "Quem tem 25 anos já vai para a classe seguinte.",
+    },
+    (3, "Média"): {
+        "dados": FURTOS,
+        "passos": ["Some os valores: ⟦3 + 5 + 6 + 7 + 9 = **30**⟧", "Divida pela quantidade: ⟦x̄ = [[30 // 5]] = **6**⟧"],
+        "resposta": "Média = 6 furtos por dia",
+        "leia": "Voltando: 5 dias × 6 = 30 furtos no total.",
+    },
+    (3, "Média ponderada (tabela)"): {
+        "dados": "Ocorrências por plantão, em **20** plantões.",
+        "passos": [
+            ("Multiplique cada valor pela frequência:", [
+                ("Valor", "f", "valor × f"),
+                ("0", "5", "0"), ("1", "8", "8"), ("2", "4", "8"), ("3", "3", "9"),
+                ("**Soma**", "**20**", "**25**"),
+            ]),
+            "Divida as somas: ⟦x̄ = [[25 // 20]] = **1,25**⟧",
+        ],
+        "resposta": "Média = 1,25 ocorrência por plantão",
+        "leia": "O erro comum é ignorar as frequências: (0 + 1 + 2 + 3) ÷ 4 = 1,5.",
+    },
+    (3, "Mediana, n ímpar"): {
+        "dados": "Furtos em 5 dias, fora de ordem: **9, 3, 7, 5 e 6**.",
+        "passos": ["Ordene: 3, 5, 6, 7, 9", "Posição do meio: ⟦[[5 + 1 // 2]] = **3ª**⟧", "O 3º valor é o **6**"],
+        "resposta": "Mediana = 6 furtos",
+        "leia": "Sem ordenar, o do meio seria o 7: errado.",
+    },
+    (3, "Mediana, n par"): {
+        "dados": "Tempo de 8 atendimentos, em minutos, já em ordem: **2, 3, 5, 6, 8, 10, 12 e 15**.",
+        "passos": [
+            "Posições do meio: ⟦[[8 // 2]] = **4ª**⟧ e 4 + 1 = **5ª**",
+            "O 4º valor é **6** e o 5º é **8**",
+            "Média dos dois: ⟦[[6 + 8 // 2]] = **7**⟧",
+        ],
+        "resposta": "Mediana = 7 minutos",
+        "leia": "A mediana pode ser um valor que não aparece nos dados.",
+    },
+    (3, "Variação percentual"): {
+        "dados": "Os roubos caíram de **80** para **60** por mês.",
+        "passos": ["Novo menos antigo: 60 − 80 = **−20**", "Divida pelo antigo: ⟦[[−20 // 80]] = **−0,25**⟧"],
+        "resposta": "Queda de 25%",
+        "leia": "Sinal negativo é queda. Dividir pelo novo (20 ÷ 60 ≈ 33%) é o erro comum.",
+    },
+    (5, "Cerca inferior"): {
+        "dados": "Tempo de atendimento: **Q1 = 40** e **Q3 = 60** minutos. Um atendimento de **8** minutos é outlier?",
+        "passos": ["IIQ = 60 − 40 = **20**", "1,5 × 20 = **30**", "Cerca: 40 − 30 = **10**", "8 é menor que 10: ficou abaixo da cerca."],
+        "resposta": "Cerca inferior = 10. O 8 é outlier",
+    },
+    (5, "Cerca superior"): {
+        "dados": "Tempo de atendimento: **Q1 = 40** e **Q3 = 60** minutos. Um atendimento de **85** minutos é outlier?",
+        "passos": ["IIQ = 60 − 40 = **20**", "1,5 × 20 = **30**", "Cerca: 60 + 30 = **90**", "85 é menor que 90: ficou dentro da cerca."],
+        "resposta": "Cerca superior = 90. O 85 não é outlier",
+        "leia": "O 85 está fora da caixa (acima de Q3), mas isso não basta para ser outlier.",
+    },
+    (5, "Assimetria de Pearson"): {
+        "dados": "Prisões por semana: média **8**, moda **5** e desvio padrão **2**.",
+        "passos": ["Média menos moda: 8 − 5 = **3**", "Divida pelo desvio padrão: ⟦[[3 // 2]] = **1,5**⟧"],
+        "resposta": "1,5: assimetria positiva",
+        "leia": "A média ficou acima da moda: a cauda está à direita.",
+    },
+    (5, "Assimetria de Bowley"): {
+        "dados": "Tempo de atendimento: **Q1 = 40**, mediana **45** e **Q3 = 60** minutos.",
+        "passos": [
+            "Em cima: 60 + 40 − 2 × 45 = 100 − 90 = **10**",
+            "Embaixo: 60 − 40 = **20**",
+            "Divida: ⟦[[10 // 20]] = **0,5**⟧",
+        ],
+        "resposta": "0,5: assimetria positiva",
+        "leia": "A mediana está mais perto de Q1 (5 minutos) do que de Q3 (15 minutos).",
+    },
+    (6, "Probabilidade"): {
+        "dados": "Uma delegacia tem **50** agentes, e **20** são mulheres. Um agente é sorteado. Qual a chance de ser mulher?",
+        "passos": ["Casos favoráveis: **20**. Casos possíveis: **50**.", "Divida: ⟦[[20 // 50]] = **0,4**⟧"],
+        "resposta": "P = 0,4 = 40%",
+    },
+    (6, "Complementar"): {
+        "dados": "A chance de um inquérito terminar no prazo é **0,85**. Qual a chance de **não** terminar no prazo?",
+        "passos": ["1 − 0,85 = **0,15**"],
+        "resposta": "P = 0,15 = 15%",
+        "leia": "As duas chances somam 1: 0,85 + 0,15.",
+    },
+    (6, "Pelo menos um"): {
+        "dados": "Uma moeda é lançada **3** vezes. Qual a chance de sair **pelo menos uma** cara?",
+        "passos": [
+            "Nenhuma cara = coroa nas três: ⟦[[1 // 2]] × [[1 // 2]] × [[1 // 2]] = [[1 // 8]]⟧",
+            "Tire de 1: ⟦1 − [[1 // 8]] = [[7 // 8]]⟧",
+        ],
+        "resposta": "P = 7/8 = 87,5%",
+        "leia": "É mais rápido que somar os casos de 1, 2 e 3 caras.",
+    },
+    (6, "União (“ou”)"): {
+        "dados": "De **100** ocorrências, **40** foram à noite, **30** foram com arma e **10** foram à noite **e** com arma. Qual a chance de ser à noite **ou** com arma?",
+        "passos": ["Some as duas: 0,40 + 0,30 = **0,70**", "Tire as que são as duas coisas: 0,70 − 0,10 = **0,60**"],
+        "resposta": "P = 0,60 = 60%",
+        "leia": "As 10 entraram nas 40 e nas 30: sem tirar, seriam contadas duas vezes.",
+    },
+    (6, "União de excludentes"): {
+        "dados": "Um dado é lançado uma vez. Qual a chance de sair **2 ou 5**?",
+        "passos": ["O dado não mostra 2 e 5 ao mesmo tempo: são excludentes.", "Some: ⟦[[1 // 6]] + [[1 // 6]] = [[2 // 6]] = [[1 // 3]]⟧"],
+        "resposta": "P = 1/3 ≈ 33%",
+    },
+    (7, "Condicional"): {
+        "dados": "De **100** ocorrências, **40** foram à noite, e **10** foram à noite **e** com arma. **Sabendo que** foi à noite, qual a chance de ter arma?",
+        "passos": [
+            "Arma **e** noite: ⟦[[10 // 100]] = **0,10**⟧",
+            "Noite: ⟦[[40 // 100]] = **0,40**⟧",
+            "Divida: ⟦[[0,10 // 0,40]] = **0,25**⟧",
+        ],
+        "resposta": "P(arma | noite) = 25%",
+        "leia": "Atalho: o universo encolheu para as 40 da noite, então é 10 ÷ 40.",
+    },
+    (7, "Regra do produto"): {
+        "dados": "De **10** coletes, **3** estão vencidos. Dois são retirados, **sem reposição**. Qual a chance de os dois estarem vencidos?",
+        "passos": [
+            "1º vencido: [[3 // 10]]",
+            "2º vencido, dado que o 1º era: [[2 // 9]] (sobraram 9 coletes, 2 vencidos)",
+            "Multiplique: ⟦[[3 // 10]] × [[2 // 9]] = [[6 // 90]] = [[1 // 15]]⟧",
+        ],
+        "resposta": "P = 1/15 ≈ 6,7%",
+    },
+    (7, "Probabilidade total"): {
+        "dados": "A equipe 1 atende **60%** das ocorrências e resolve **50%** delas. A equipe 2 atende **40%** e resolve **75%**. Qual a chance de uma ocorrência ser resolvida?",
+        "passos": [
+            "Galho da equipe 1: 0,60 × 0,50 = **0,30**",
+            "Galho da equipe 2: 0,40 × 0,75 = **0,30**",
+            "Some os galhos: 0,30 + 0,30 = **0,60**",
+        ],
+        "resposta": "P(resolvida) = 60%",
+    },
+    (7, "Bayes"): {
+        "dados": "As mesmas equipes: a 1 atende **60%** e resolve **50%**; a 2 atende **40%** e resolve **75%**. Uma ocorrência **foi resolvida**. Qual a chance de ter sido da equipe 1?",
+        "passos": [
+            "Galho da equipe 1: 0,60 × 0,50 = **0,30**",
+            "Total resolvido: 0,30 + 0,40 × 0,75 = **0,60**",
+            "Divida o galho pelo total: ⟦[[0,30 // 0,60]] = **0,50**⟧",
+        ],
+        "resposta": "P(equipe 1 | resolvida) = 50%",
+        "leia": "Antes de saber que foi resolvida, a chance da equipe 1 era de 60%.",
+    },
+    (7, "Arranjo"): {
+        "dados": "Entre **5** agentes, serão escolhidos um **chefe** e um **subchefe**. De quantas formas?",
+        "passos": ["São 2 vagas diferentes: **2 fatores**.", "Comece no 5 e vá descendo: 5 × 4 = **20**"],
+        "resposta": "20 formas",
+        "leia": "Ana chefe e Beto subchefe é diferente de Beto chefe e Ana subchefe.",
+    },
+    (7, "Combinação"): {
+        "dados": "Entre **5** agentes, será escolhida uma **dupla** para a ronda. De quantas formas?",
+        "passos": ["2 fatores em cima: 5 × 4 = **20**", "Embaixo: 2! = 2 × 1 = **2**", "Divida: ⟦C(5, 2) = [[20 // 2]] = **10**⟧"],
+        "resposta": "10 duplas",
+        "leia": "Ana e Beto é a mesma dupla que Beto e Ana, por isso é metade do arranjo.",
+    },
+    (8, "Independentes"): {
+        "dados": "Dois alarmes independentes: em uma invasão, o A toca com chance **0,9** e o B, com **0,8**. Qual a chance de **os dois** tocarem?",
+        "passos": ["Multiplique: 0,9 × 0,8 = **0,72**"],
+        "resposta": "P = 0,72 = 72%",
+    },
+    (8, "Teste"): {
+        "dados": "De **100** ocorrências, **40** foram à noite, **30** foram com arma e **10** foram à noite **e** com arma. “Arma” e “noite” são independentes?",
+        "passos": [
+            "Chance de arma no geral: ⟦[[30 // 100]] = **0,30**⟧",
+            "Chance de arma, sabendo que foi à noite: ⟦[[10 // 40]] = **0,25**⟧",
+            "Compare: 0,25 é diferente de 0,30.",
+        ],
+        "resposta": "São dependentes",
+        "leia": "Seriam independentes com 12 casos à noite e com arma: 12 ÷ 40 = 0,30.",
+    },
+    (8, "Nenhum dos dois"): {
+        "dados": "Dois alarmes independentes: em uma invasão, o A toca com chance **0,9** e o B, com **0,8**. Qual a chance de **nenhum** tocar?",
+        "passos": ["A não toca: 1 − 0,9 = **0,1**", "B não toca: 1 − 0,8 = **0,2**", "Multiplique: 0,1 × 0,2 = **0,02**"],
+        "resposta": "P = 0,02 = 2%",
+    },
+    (8, "Pelo menos um dos dois"): {
+        "dados": "Dois alarmes independentes: em uma invasão, o A toca com chance **0,9** e o B, com **0,8**. Qual a chance de **pelo menos um** tocar?",
+        "passos": ["Nenhum toca: 0,1 × 0,2 = **0,02**", "Tire de 1: 1 − 0,02 = **0,98**"],
+        "resposta": "P = 0,98 = 98%",
+        "leia": "Só somar daria 0,9 + 0,8 = 1,7, e probabilidade não passa de 1.",
+    },
+    (9, "Aleatória simples: chance de entrar"): {
+        "dados": "De **200** servidores, **50** serão sorteados para uma pesquisa. Qual a chance de um deles entrar na amostra?",
+        "passos": ["Amostra: n = **50**. População: N = **200**.", "Divida: ⟦[[50 // 200]] = **0,25**⟧"],
+        "resposta": "Chance = 25%",
+        "leia": "1/200 seria só a chance de ele ser o primeiro sorteado.",
+    },
+    (9, "Sistemática: salto"): {
+        "dados": "De **1.000** fichas numeradas, serão escolhidas **50**.",
+        "passos": ["Divida a população pela amostra: ⟦k = [[1.000 // 50]] = **20**⟧"],
+        "resposta": "Salto de 20 em 20",
+        "leia": "O início é sorteado entre 1 e 20; depois, some 20 a cada vez.",
+    },
+    (9, "Sistemática: m-ésimo sorteado"): {
+        "dados": "Salto **k = 20** e início sorteado **r = 7**. Qual é a **4ª** ficha da amostra?",
+        "passos": ["Saltos até a 4ª ficha: 4 − 1 = **3**", "Some ao início: 7 + 3 × 20 = 7 + 60 = **67**"],
+        "resposta": "Ficha 67",
+        "leia": "Conferindo: 7, 27, 47, **67**.",
+    },
+    (10, "Uniforme"): {
+        "dados": ESTRATOS + " A amostra terá **60**.",
+        "passos": ["São **3** estratos.", "Divida: ⟦[[60 // 3]] = **20**⟧"],
+        "resposta": "20 de cada região",
+        "leia": "O tamanho da região não entra na conta.",
+    },
+    (10, "Proporcional"): {
+        "dados": ESTRATOS + " A amostra terá **60**.",
+        "passos": [
+            "Capital: ⟦60 × [[500 // 1.000]] = **30**⟧",
+            "Agreste: ⟦60 × [[300 // 1.000]] = **18**⟧",
+            "Sertão: ⟦60 × [[200 // 1.000]] = **12**⟧",
+        ],
+        "resposta": "30, 18 e 12",
+        "leia": "Confira a soma: 30 + 18 + 12 = 60. Em todas, entrou 6% da região.",
+    },
+    (10, "Ótima de Neyman"): {
+        "dados": ESTRATOS + " A amostra terá **60**. Desvios padrão: **6**, **10** e **20**, nessa ordem.",
+        "passos": [
+            ("Multiplique tamanho por desvio padrão:", [
+                ("Região", "N_{h} × S_{h}", "Produto"),
+                ("Capital", "500 × 6", "3.000"), ("Agreste", "300 × 10", "3.000"), ("Sertão", "200 × 20", "4.000"),
+                ("**Soma**", "", "**10.000**"),
+            ]),
+            "Capital: ⟦60 × [[3.000 // 10.000]] = **18**⟧",
+            "Agreste: ⟦60 × [[3.000 // 10.000]] = **18**⟧",
+            "Sertão: ⟦60 × [[4.000 // 10.000]] = **24**⟧",
+        ],
+        "resposta": "18, 18 e 24",
+        "leia": "O Sertão é a menor região, mas recebe mais, porque varia mais.",
+    },
+    (10, "Estimativa da população"): {
+        "dados": ESTRATOS + " Média de plantões por mês em cada uma: **8**, **5** e **3**, nessa ordem.",
+        "passos": [
+            "Multiplique e some: 500 × 8 + 300 × 5 + 200 × 3 = 4.000 + 1.500 + 600 = **6.100**",
+            "Divida pela população: ⟦[[6.100 // 1.000]] = **6,1**⟧",
+        ],
+        "resposta": "Média geral = 6,1 plantões",
+        "leia": "A média simples, (8 + 5 + 3) ÷ 3 ≈ 5,3, ignora o tamanho das regiões.",
+    },
+    (11, "Erro padrão da média"): {
+        "dados": "Tempo de atendimento com desvio padrão **12** minutos e amostra de **36** atendimentos.",
+        "passos": ["Raiz do tamanho: √{36} = **6**", "Divida: ⟦EP = [[12 // 6]] = **2**⟧"],
+        "resposta": "Erro padrão = 2 minutos",
+        "leia": "Com 144 atendimentos (4 vezes mais), seria 12 ÷ 12 = 1: a metade.",
+    },
+    (11, "Erro padrão da proporção"): {
+        "dados": "Em uma amostra de **400** moradores, **20%** já foram vítimas de furto.",
+        "passos": [
+            "p × (1 − p) = 0,2 × 0,8 = **0,16**",
+            "Divida por n: ⟦[[0,16 // 400]] = **0,0004**⟧",
+            "Tire a raiz: √{0,0004} = **0,02**",
+        ],
+        "resposta": "Erro padrão = 0,02 (2 pontos percentuais)",
+    },
+    (11, "Tamanho da amostra"): {
+        "dados": "Pesquisa com **95%** de confiança e erro máximo de **5%**, sem nenhuma ideia de p.",
+        "passos": [
+            "Use z = **1,96**, p = **0,5** e E = **0,05**",
+            "Em cima: 1,96^{2} × 0,5 × 0,5 = 3,8416 × 0,25 = **0,9604**",
+            "Embaixo: 0,05^{2} = **0,0025**",
+            "Divida: ⟦[[0,9604 // 0,0025]] = **384,16**⟧",
+        ],
+        "resposta": "385 pessoas",
+        "leia": "Tamanho de amostra se arredonda sempre **para cima**.",
+    },
+    (11, "Atalho (95% e p = 0,5)"): {
+        "dados": "A mesma pesquisa: **95%** de confiança e erro máximo de **5%**.",
+        "passos": ["Eleve o erro ao quadrado: 0,05^{2} = **0,0025**", "Divida: ⟦[[1 // 0,0025]] = **400**⟧"],
+        "resposta": "400 pessoas",
+        "leia": "Passa um pouco dos 385 da fórmula completa, porque o atalho arredonda o z para 2.",
+    },
+    (11, "População finita"): {
+        "dados": "O cálculo deu n_{0} = **400**, mas a cidade tem só **1.200** servidores.",
+        "passos": [
+            "Em cima: 1.200 × 400 = **480.000**",
+            "Embaixo: 1.200 + 400 = **1.600**",
+            "Divida: ⟦[[480.000 // 1.600]] = **300**⟧",
+        ],
+        "resposta": "300 servidores",
+        "leia": "Em população pequena, a amostra necessária diminui.",
+    },
+    (11, "Yamane"): {
+        "dados": "População de **1.200** servidores e erro máximo de **5%**.",
+        "passos": [
+            "Embaixo: 1 + 1.200 × 0,05^{2} = 1 + 1.200 × 0,0025 = 1 + 3 = **4**",
+            "Divida: ⟦[[1.200 // 4]] = **300**⟧",
+        ],
+        "resposta": "300 servidores",
+        "leia": "Deu o mesmo que calcular 400 no atalho e depois corrigir.",
+    },
 }
 
 
@@ -454,7 +769,7 @@ def exemplo(i, nome):
     if not e:
         return "", ""
     passos = "".join(f"<li>{f(x)}</li>" if isinstance(x, str) else f"<li><div>{f(x[0])}</div>{tabela(x[1][0], x[1][1:])}</li>" for x in e["passos"])
-    botao = f'<button type="button" class="rf-i" data-nt aria-expanded="false" aria-label="Exemplo resolvido: {nome}" title="Ver um exemplo resolvido"></button>'
+    botao = f'<button type="button" class="rf-i" data-nt aria-haspopup="dialog" aria-label="Exemplo resolvido: {nome}" title="Ver um exemplo resolvido"></button>'
     return botao, (f'<div class="rf-ex"><div class="ex-t">Exemplo resolvido</div><p>{f(e["dados"])}</p><ol>{passos}</ol>'
                    f'<div class="ex-r">{f(e["resposta"])}</div>' + (f'<p class="ex-l">{f(e["leia"])}</p>' if e.get("leia") else "") + "</div><!--/ex-->")
 
@@ -485,6 +800,7 @@ def pagina(i, p):
 for p in PAGINAS:
     for titulo, linhas in p["tabelas"]:
         assert len({len(l) for l in linhas}) == 1, f"tabela torta: {titulo}"
+assert set(EXEMPLOS) == {(i, n) for i, p in enumerate(PAGINAS, 1) for n, _, _ in p["formulas"]}, "fórmula sem exemplo (ou exemplo sem fórmula)"
 
 tmp = Path(sys.argv[1])
 partes = [{"topico_id": p["topico"], "titulo": p["curto"], "pg": i, "fim": i, "revisao": None} for i, p in enumerate(PAGINAS, 1)]

@@ -18,6 +18,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
 import { acertou, pintarQuestao, prepararQuestoes, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
+import { CaixaExemplo, lerExemplo, type Exemplo } from "./ExemploFormula";
 import { useGrifar } from "./useGrifar";
 import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
 
@@ -128,6 +129,10 @@ export function CadernoLeitorPage() {
     window.addEventListener("keydown", tecla, true);
     return () => window.removeEventListener("keydown", tecla, true);
   }, [zoom]);
+
+  // exemplo resolvido de uma fórmula, aberto pelo (!) do cartão
+  const [exemplo, setExemplo] = useState<Exemplo | null>(null);
+  const fecharExemplo = useCallback(() => setExemplo(null), []);
 
   // tela cheia: some o topo, o menu e as abas do site e, onde o navegador deixa, a barra dele também
   const [cheia, setCheia] = useState(false);
@@ -650,11 +655,10 @@ export function CadernoLeitorPage() {
         abrirGrifo(mark.dataset.h!);
         return;
       }
-      // (!) no canto da fórmula: abre ou fecha o exemplo resolvido dentro do próprio cartão
-      const exemplo = alvo.closest<HTMLElement>(".rf-i");
-      if (exemplo) {
-        const aberto = !!exemplo.closest(".rf")?.classList.toggle("aberto");
-        exemplo.setAttribute("aria-expanded", String(aberto));
+      // (!) no canto da fórmula: abre o exemplo resolvido numa caixinha por cima da página
+      const info = alvo.closest<HTMLElement>(".rf-i");
+      if (info) {
+        setExemplo(lerExemplo(info));
         return;
       }
       const coberta = alvo.closest<HTMLElement>(".res[data-r]:not(.aberta), .cobre:not(.aberta)");
@@ -822,6 +826,8 @@ export function CadernoLeitorPage() {
       </div>
 
       {barra}
+
+      {exemplo && <CaixaExemplo exemplo={exemplo} fonte={fonte} onFechar={fecharExemplo} />}
 
       {zoom &&
         createPortal(
