@@ -1,0 +1,15 @@
+{"comuns":{},
+"remissoes":[
+{"b":10010,"j":"Doutrina (mata em formação)","d":"Protege até a mata que ainda está nascendo.","t":"Preservação permanente","s":"Beira de rio, topo de morro","r":"Vale para **destruir**, **danificar** ou usar contra a regra."},
+{"b":20020,"j":"Doutrina (sem intenção)","d":"Cortou sem querer: metade da pena.","t":"Crime culposo","s":"Nem todo artigo tem","r":"Existe em **38**, **38-A**, **40**, **41** e **49**. No **39**, não."},
+{"b":40000,"f":"art. 27 do Decreto nº 99.274, de 6 de junho de 1990","t":"Decreto 99.274","s":"Em volta do parque também","r":"São **10 km** ao redor da unidade.","l":[{"n":"Decreto 99.274/1990, art. 27","itens":[["txt","","Nas áreas circundantes das Unidades de Conservação, num raio de dez quilômetros, qualquer atividade que possa afetar a biota ficará subordinada às normas editadas pelo Conama."]]}]},
+{"b":40020,"j":"Doutrina (integral ou uso)","d":"Parque, reserva biológica e refúgio: proteção total.","t":"Dois tipos de unidade","s":"A banca mistura as listas","r":"**APA** e **Reserva Extrativista** são de **uso sustentável**.","c":[{"t":"Proteção total","i":["Estação Ecológica","Reserva Biológica","Parque Nacional","Monumento Natural","Refúgio de Vida Silvestre"]},{"t":"Uso sustentável","i":["**APA**","Floresta Nacional","**Reserva Extrativista**","Reserva particular"]}]},
+{"b":60010,"j":"Doutrina (fogo na mata)","d":"Fogo na mata é aqui. Em casa ou prédio, é no Código.","t":"Incêndio","s":"Olhe o que queima","r":"Se põe **pessoas** em perigo, vai para o art. 250 do **Código Penal**."},
+{"b":70010,"j":"Doutrina (balão)","d":"Fabricar já é crime, sem soltar e sem fogo.","t":"Balão","s":"Precisa poder causar incêndio","r":"Também **vender** e **transportar**."},
+{"b":110010,"j":"STJ (crime que continua)","d":"Enquanto a mata não volta, o crime continua.","t":"Impedir a mata de crescer","s":"Prescrição","r":"O prazo só começa quando ele **para**. Casa em área proibida: segue acontecendo."},
+{"b":120030,"j":"Doutrina (silêncio autoriza)","d":"45 dias sem resposta: pode podar.","t":"Árvore perigosa","s":"Regra nova, de 2025","r":"Precisa de **laudo** do risco de acidente e de **pedido** feito ao órgão."},
+{"b":140020,"j":"Doutrina (sobreviver)","d":"Desmatar para o próprio sustento não é crime.","t":"Terra pública","s":"Só o necessário","r":"Para a **família comer**. Para **vender**, é crime."},
+{"b":150010,"j":"Doutrina (motosserra)","d":"Usar sem registro é crime, mesmo sem cortar muito.","t":"Motosserra","s":"Vender também","r":"O registro é no **órgão ambiental**."},
+{"b":160010,"j":"Doutrina (entrar com arma)","d":"Só entrar com arma de caça já é crime.","t":"Unidade de conservação","s":"Não precisa caçar","r":"Vale para **serra** e **armadilha**."},
+{"b":170010,"j":"Doutrina (aumento na flora)","d":"Seca, noite, domingo e espécie rara aumentam.","t":"De um sexto a um terço","s":"Só nos crimes de mata","r":"Aqui **domingo** aumenta. Na **caça**, não.","l":[{"n":"Lei 9.605/1998, art. 29","bloco":"l9605-29-37","art":"29","itens":["§ 4º"]}]}
+]}

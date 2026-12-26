@@ -1,0 +1,8 @@
+{"comuns":{},
+"remissoes":[
+{"b":10010,"j":"Doutrina (o que é droga)","d":"Só é droga o que está na lista da Anvisa.","t":"Lei que depende de outra norma","s":"Norma penal em branco","r":"A lista é do **Executivo da União**. Saiu da lista, deixa de ser crime.","a":"**Álcool** e **cigarro** causam dependência, mas não estão na lista."},
+{"b":20010,"j":"STJ HC 783.717","d":"Plantar para remédio, com prova médica, não é crime.","t":"HC 783.717 do STJ","s":"Salvo-conduto","r":"Com **receita** e prova da necessidade, o juiz pode impedir a prisão.","l":[{"n":"STJ, HC 783.717, 3ª Seção, 2023 (resumo)","itens":[["txt","","O plantio e a aquisição de sementes de cannabis para fins medicinais não configuram conduta criminosa, quando comprovada a necessidade do tratamento, e é possível conceder salvo-conduto."]]}]},
+{"b":30020,"j":"Doutrina (dois lados)","d":"Para o usuário, cuidado. Para o traficante, repressão.","t":"Finalidade do Sisnad","s":"As palavras certas","r":"**Usuário**: prevenção, atenção e reinserção. **Tráfico**: repressão.","a":"A banca troca e fala em **reprimir o uso**."},
+{"b":40010,"j":"Doutrina (princípio ou objetivo)","d":"Um é o jeito de agir. O outro, onde quer chegar.","t":"Art. 4º × art. 5º","s":"Olhe a primeira palavra","r":"Princípio: \"o respeito\", \"a promoção\". Objetivo: \"**contribuir**\", \"**promover**\", \"**assegurar**\"."},
+{"b":50040,"f":"art. 3º desta Lei","t":"Art. 3º desta lei","s":"As duas frentes do Sisnad","r":"**Cuidar** do usuário e **reprimir** o tráfico.","l":[{"n":"Lei de Drogas, art. 3","bloco":"l11343-1-5","art":"3","itens":["caput","I","II"]}]}
+]}

@@ -1,0 +1,9 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (proteção integral)","d":"Criança tem direitos, não é só objeto de cuidado.","t":"A base do ECA","s":"Família, sociedade e Estado respondem","r":"Antes, a lei só olhava o menor **abandonado** ou **infrator**. O ECA protege **todos**."},
+{"b":20000,"j":"Doutrina (conta da idade)","d":"Fez 12 anos, já é adolescente. Fez 18, não é mais.","t":"Criança ou adolescente","s":"O dia do aniversário conta","r":"**11 anos e 11 meses**: criança. No dia em que faz **12**: adolescente.","c":[{"t":"Criança","e":"até 12 incompletos","i":["Só **medida de proteção**"]},{"t":"Adolescente","e":"de 12 a 18","i":["Medida **socioeducativa**, até internação"]}]},
+{"b":20010,"j":"Doutrina (dos 18 aos 21)","d":"Fez antes dos 18? Pode cumprir medida até os 21.","t":"Quando o ECA alcança o adulto","s":"Só nos casos escritos na lei","r":"O exemplo é quem está **internado** e faz 18 anos.","l":[{"n":"ECA, art. 121","bloco":"l8069-103-128","art":"121","itens":["§ 5º"]}]},
+{"b":40050,"j":"Doutrina (prioridade)","d":"São quatro garantias, e a lista cai completa.","t":"Prioridade absoluta","s":"Primeiro da fila","r":"Socorro, serviço público, políticas e **dinheiro** público.","a":"A prioridade é **absoluta**. \"Relativa\" ou \"sempre que possível\" está **errado**."},
+{"b":40060,"f":"art. 3º desta Lei","t":"Art. 3º desta lei","s":"Todos os direitos da pessoa","r":"Os mesmos direitos de **qualquer pessoa**, mais a proteção especial.","l":[{"n":"ECA, art. 3º","bloco":"l8069-1-6","art":"3","itens":["caput"]}]},
+{"b":50010,"j":"Doutrina (abandono afetivo)","d":"O pai que some pode ter de pagar indenização.","t":"Regra nova, de 2025","s":"Não é obrigar a amar","r":"É o dever de **conviver** e **cuidar**. Só pagar pensão **não basta**."}
+]}

@@ -1,0 +1,9 @@
+{"comuns":{},
+"remissoes":[
+{"b":10010,"j":"Doutrina (15 a 29)","d":"Jovem é quem tem de 15 a 29 anos.","t":"Idade","s":"Não é 18 a 29","r":"Dos **15 aos 18**, ele é jovem **e** adolescente.","c":[{"t":"Criança","e":"ECA","i":["até **12** incompletos"]},{"t":"Adolescente","e":"ECA","i":["de **12** a **18**"]},{"t":"Jovem","e":"este Estatuto","i":["de **15** a **29**"]}]},
+{"b":10020,"f":"Lei nº 8.069, de 13 de julho de 1990 - Estatuto da Criança e do Adolescente","t":"ECA","s":"Vem primeiro dos 15 aos 18","r":"Este Estatuto só entra **se não atrapalhar** o ECA.","l":[{"n":"ECA, art. 2º","bloco":"l8069-1-6","art":"2","itens":["caput"]}]},
+{"b":20090,"j":"Doutrina (outra emancipação)","d":"Aqui é ter autonomia, não virar adulto no cartório.","t":"Emancipar o jovem","s":"A palavra engana","r":"A do **Código Civil** é ganhar capacidade antes dos **18**."},
+{"b":20090,"f":"Lei nº 10.406, de 10 de janeiro de 2002 - Código Civil","t":"Código Civil","s":"Emancipação no cartório","r":"Os pais assinam, e o filho de **16** vira capaz.","l":[{"n":"Código Civil, art. 5º, parágrafo único","itens":[["txt","","Cessará, para os menores, a incapacidade: I - pela concessão dos pais, ou de um deles na falta do outro, mediante instrumento público, independentemente de homologação judicial, ou por sentença do juiz, ouvido o tutor, se o menor tiver dezesseis anos completos; [...]"]]}]},
+{"b":30110,"j":"Doutrina (jovem preso)","d":"Quem está ou saiu da prisão também é cuidado.","t":"Diretriz","s":"De 18 a 29 anos","r":"Estudo e trabalho para **voltar** à sociedade."},
+{"b":40050,"j":"Doutrina (voz e voto)","d":"O jovem tem voz e também voto.","t":"Participar das decisões","s":"Os dois juntos","r":"A banca escreve \"**voz, sem voto**\"."}
+]}

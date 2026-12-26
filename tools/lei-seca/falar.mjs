@@ -56,11 +56,24 @@ function fracao(a, b) {
 const POR_EXTENSO = /^(?:(?:e|de|por|cento|cem|mil|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|cinqüenta|sessenta|setenta|oitenta|noventa|\p{L}+entos|\p{L}+entas|milhão|milhões|meio|terço|terços|quarto|quartos|quinto|quintos|sexto|sextos|sétimo|sétimos|oitavo|oitavos|nono|nonos|décimo|décimos|avos|metade|reais|real|centavos|centavo|inteiros?|décimos?|primeiro|segundo)[\s,]*)+$/iu;
 const FEM = /^\s+(?:horas?|vezes|vez|testemunhas|pessoas|parcelas|armas|vias|cópias|férias|remunerações|diárias|penas|partes|turmas|varas|propostas|publicações|infrações|sessões|votações|casas|câmaras|entidades|unidades|plantas|gramas|semanas|classes|faixas|matrizes|referências|zonas|provas|fases|etapas|vagas|licenças|faltas|refeições)\b/iu;
 
+// Erros de digitação do texto oficial (Alepe): a tela mostra como está lá, a voz lê o certo.
+const DIGITACAO = [
+  ["serexpressamente", "ser expressamente"], ["qualquerque", "qualquer que"], ["obriga-lo á à", "obrigá-lo-á à"], ["mebros", "membros"], ["ainda estitui", "ainda estatui"],
+  ["conveniência do sérvio", "conveniência do serviço"], ["Pátria, cuja hora", "Pátria, cuja honra"], ["12 (dose)", "12 (doze)"], ["pedida de inscrição", "pedido de inscrição"], ["desempeno", "desempenho"],
+  ["proveito pessoa em", "proveito pessoal em"], ["chefe da repatriação", "chefe da repartição"], ["aptidão para ao", "aptidão para o"], ["à autorização a que estiver", "à autoridade a que estiver"], ["sabendo o início", "cabendo o início"],
+  ["Pública indiciará dentre", "Pública indicará dentre"], ["outros definitivos em regulamento", "outros definidos em regulamento"], ["respectivos efetivos, ainda", "respectivos efeitos, ainda"], ["obtida deferimento", "obtido deferimento"],
+  ["candidatos aprovadas", "candidatos aprovados"], ["terá direito e transporte", "terá direito a transporte"], ["policial, regulamenta na forma", "policial, regulamentada na forma"], ["específica e isso destinada", "específica a isso destinada"],
+  ["obrigado a funcionário", "obrigado o funcionário"], ["considerada da procedente", "considerada procedente"], ["seus dependente e", "seus dependentes e"], ["aprovado no concurso curso", "aprovado no curso"], ["convoca-lo e presidí-lo", "convocá-lo e presidi-lo"],
+];
+
 /** Texto corrido de lei → texto para a voz. */
 export function falado(texto) {
   let t = texto.normalize("NFC").replace(/[“”"‘’']/g, "").replace(/\s+/g, " ").trim();
 
   const MES = { jan: "janeiro", fev: "fevereiro", mar: "março", abr: "abril", mai: "maio", jun: "junho", jul: "julho", ago: "agosto", set: "setembro", out: "outubro", nov: "novembro", dez: "dezembro" };
+  t = t.replace(/\bP2P\b/g, "pê dois pê");
+  t = t.replace(/\bLC\s+(?=(?:n[º°.]*\s*)?\d)/g, "Lei Complementar ");
+  for (const [errado, certo] of DIGITACAO) t = t.replaceAll(errado, certo);
   t = t.replace(/\b(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\/(\d{4})\b/gi, (_, m, y) => `${MES[m.toLowerCase()]} de ${y}`);
   t = t.replace(/\s+=\s+/g, ": ").replace(/\s+\+\s+/g, " mais ");
 
