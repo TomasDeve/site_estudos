@@ -215,8 +215,8 @@ export function ResumoRapido({ topico }: Props) {
         {aberto ? <X className="size-5" /> : <NotebookPen className="size-5" />}
       </button>
 
-      {/* Ao lado: o quadro do resumo (o que já foi e o que falta ir pro Anki) */}
-      <GavetaResumo materiaInicial={topico?.materia_id} />
+      {/* O quadro do resumo, aberto pelo "Ver no quadro" do aviso */}
+      <GavetaResumo />
 
       {verificando && (
         <ChatIA

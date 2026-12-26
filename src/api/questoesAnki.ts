@@ -7,8 +7,6 @@ import type { QuestaoAnki, QuestaoAnkiStatus } from "@/types/db";
 export type MarcaAnki = Pick<QuestaoAnki, "questao_id" | "status" | "origem" | "em">;
 
 const CHAVE = ["questoes_anki"] as const;
-/** Fica sob "topico_textos": adicionar ao resumo (que invalida os textos) já recalcula. */
-const CHAVE_FALTAM = ["topico_textos", "resumo-anki-faltam"] as const;
 
 /**
  * As marcas de Anki de todas as questões do resumo — uma linha por questão marcada
@@ -29,23 +27,6 @@ export function useQuestoesAnki(ativo = true) {
           .order("questao_id")
           .range(f, t)
       ),
-  });
-}
-
-/**
- * Quantas questões do resumo ainda faltam ir para o Anki (função no banco — não
- * baixa os resumos). É o numerozinho do menu e do botão do quadro.
- */
-export function useResumoAnkiFaltam(ativo = true) {
-  return useQuery({
-    queryKey: CHAVE_FALTAM,
-    enabled: ativo,
-    staleTime: 0,
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("resumo_anki_faltam");
-      if (error) throw error;
-      return data ?? 0;
-    },
   });
 }
 
@@ -96,7 +77,6 @@ export function useMarcarAnki() {
     },
     onSettled: () => {
       void qc.invalidateQueries({ queryKey: CHAVE });
-      void qc.invalidateQueries({ queryKey: CHAVE_FALTAM });
     },
   });
 }
