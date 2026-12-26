@@ -1,5 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
+import { juntarRevisoes, type Revisao } from "@/features/lei/revisaoLei";
 import type { ArtigoLei, IndiceArtigo, Remissao } from "@/features/lei/textoLei";
 import type { LeiGrifo, LeiLeitura, Tables } from "@/types/db";
 import type { NovoGrifo } from "./cadernoLeitor";
@@ -75,15 +76,15 @@ export interface FaixaLei {
   ideias: VersaoAudio | null;
 }
 
-/** Quais blocos têm áudio gravado (sem as marcas, que só vêm com a faixa). */
+/** Quais blocos têm áudio gravado e quantos segundos dura (sem as marcas, que só vêm com a faixa). */
 export function useLeiAudios() {
   return useQuery({
     queryKey: ["lei_audios"],
     staleTime: 10 * 60_000,
-    queryFn: async (): Promise<Set<string>> => {
-      const { data, error } = await supabase.from("lei_audios").select("bloco_id");
+    queryFn: async (): Promise<Map<string, number>> => {
+      const { data, error } = await supabase.from("lei_audios").select("bloco_id, duracao");
       if (error) throw error;
-      return new Set(data.map((a) => a.bloco_id));
+      return new Map(data.map((a) => [a.bloco_id, Number(a.duracao)]));
     },
   });
 }
@@ -113,9 +114,10 @@ export async function buscarFaixa(blocoId: string): Promise<FaixaLei | null> {
 }
 
 /** O progresso de todos os blocos (só tem linha quem já foi aberto). */
-export function useLeiLeituras() {
+export function useLeiLeituras(enabled = true) {
   return useQuery({
     queryKey: ["lei_leituras"],
+    enabled,
     queryFn: async (): Promise<LeiLeitura[]> => {
       const { data, error } = await supabase.from("lei_leituras").select("*");
       if (error) throw error;
@@ -158,6 +160,86 @@ export async function salvarLeiLeitura(l: LeituraSalva) {
   if (!user_id) return;
   await supabase.from("lei_leituras").upsert({ ...l, user_id }, { onConflict: "user_id,bloco_id" });
 }
+
+const CHAVE_REVISOES = "lei.revisoes";
+
+function revisoesDaqui(): Revisao[] {
+  try {
+    const l = JSON.parse(localStorage.getItem(CHAVE_REVISOES) ?? "[]") as Revisao[];
+    return Array.isArray(l) ? l : [];
+  } catch {
+    return [];
+  }
+}
+
+function gravarRevisoesAqui(l: Revisao[]) {
+  try {
+    localStorage.setItem(CHAVE_REVISOES, JSON.stringify(l));
+  } catch {
+    /* sem localStorage */
+  }
+}
+
+/**
+ * Onde a revisão está em cada bloco. Junta o banco com este aparelho (o mais recente de cada bloco
+ * vale) e sobe o que ficou só aqui; sem internet, vale o que está aqui.
+ */
+export function useLeiRevisoes(enabled = true) {
+  return useQuery({
+    queryKey: ["lei_revisoes"],
+    enabled,
+    staleTime: 0,
+    retry: false,
+    networkMode: "always",
+    queryFn: async (): Promise<Revisao[]> => {
+      const { data } = await supabase
+        .from("lei_revisoes")
+        .select("bloco_id, vezes, revisado_em, posicao, atualizado_em")
+        .abortSignal(AbortSignal.timeout(6000));
+      const { todas, faltaSubir } = juntarRevisoes(data ?? [], revisoesDaqui());
+      if (data) {
+        gravarRevisoesAqui(todas);
+        faltaSubir.forEach((r) => void subirRevisao(r));
+      }
+      return todas;
+    },
+  });
+}
+
+async function subirRevisao(r: Revisao) {
+  const { data } = await supabase.auth.getSession();
+  const user_id = data.session?.user.id;
+  if (!user_id) return;
+  await supabase.from("lei_revisoes").upsert({ ...r, user_id }, { onConflict: "user_id,bloco_id" });
+}
+
+const revisoesPorSubir = new Map<string, { timer: number; r: Revisao }>();
+
+/** Guarda neste aparelho na hora e no banco logo depois. Fora do React: a voz segue com a tela apagada. */
+export function guardarRevisao(qc: QueryClient, r: Revisao) {
+  const trocar = (l: Revisao[]) => [...l.filter((x) => x.bloco_id !== r.bloco_id), r];
+  gravarRevisoesAqui(trocar(revisoesDaqui()));
+  qc.setQueryData<Revisao[]>(["lei_revisoes"], (l) => l && trocar(l));
+  clearTimeout(revisoesPorSubir.get(r.bloco_id)?.timer);
+  const timer = window.setTimeout(() => {
+    revisoesPorSubir.delete(r.bloco_id);
+    void subirRevisao(r);
+  }, 700);
+  revisoesPorSubir.set(r.bloco_id, { timer, r });
+}
+
+export const revisaoDoBloco = (blocoId: string) => revisoesDaqui().find((r) => r.bloco_id === blocoId);
+
+// trocou de aplicativo ou fechou antes de subir: sobe já
+if (typeof document !== "undefined")
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "hidden") return;
+    for (const { timer, r } of revisoesPorSubir.values()) {
+      clearTimeout(timer);
+      void subirRevisao(r);
+    }
+    revisoesPorSubir.clear();
+  });
 
 export function useLeiGrifos(blocoId: string | undefined) {
   return useQuery({

@@ -4,32 +4,39 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, Headphones, ListChecks, Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
 import {
+  guardarRevisao,
+  revisaoDoBloco,
   salvarLeiLeitura,
   useLeiAudios,
   useLeiBlocos,
   useLeiGrifoMutations,
   useLeiGrifos,
   useLeiLeitura,
+  useLeiLeituras,
+  useLeiRevisoes,
   useLeiTexto,
   type BlocoLei,
   type LeituraSalva,
 } from "@/api/leiSeca";
 import { useBateriaDaLei } from "@/api/baterias";
+import { useConcursoMaterias } from "@/api/materias";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { useGrifar } from "@/features/cadernos/useGrifar";
 import { acertou, estaResolvida } from "@/features/conteudos/questaoModelo";
 import type { LeiLeitura } from "@/types/db";
-import { alternar, audioAgora, definirProximo, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
+import { alternar, audioAgora, definirRoteiro, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
 import { RemissaoLei } from "./RemissaoLei";
+import { filaDaRevisao, parouEm, terminou } from "./revisaoLei";
 import { ALTURA_TOCADOR, TocadorLei } from "./TocadorLei";
-import { chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, rotulosDasIdeias, rotulosDosTrechos, siglaDaLei, trechoDaLei, type ArtigoLei, type Remissao } from "./textoLei";
+import { caiNaMateria, chaveArtigo, htmlDoBloco, lidosDoBloco, palavrasDoArtigo, rotuloArtigo, rotulosDasIdeias, rotulosDosTrechos, siglaDaLei, trechoDaLei, type ArtigoLei, type Remissao } from "./textoLei";
 import { useTelaCheia } from "./useTelaCheia";
 
 /**
  * Leitor de um bloco de lei: ler, grifar e acompanhar. Cada artigo é dado como lido sozinho, pelo
  * tempo que ficou na tela (ou tocando no círculo), e a leitura reabre no trecho em que parou.
+ * Com ?revisao=, o bloco seguinte vem da fila da revisão, e a leitura normal não é mexida.
  */
 
 const FONTE_MIN = 13;
@@ -100,39 +107,94 @@ export function LeiLeitorPage() {
   const rotaRef = useRef(blocoId);
   rotaRef.current = blocoId;
 
-  // o áudio emenda no bloco seguinte da matéria, e a página vai junto
+  // revisão: "todas" ou a matéria escolhida na lista
+  const revisao = useSearchParams()[0].get("revisao");
+  const busca = revisao ? `?revisao=${revisao}` : "";
+  const qc = useQueryClient();
+  const { data: vinculos, isLoading: l3 } = useConcursoMaterias();
+  const { data: leituras, isLoading: l4 } = useLeiLeituras(!!revisao);
+  const { isLoading: l5 } = useLeiRevisoes(!!revisao);
+  const naRevisao = useMemo(() => {
+    const minhas = new Set((vinculos ?? []).filter((v) => v.concurso_id === concursoId).map((v) => v.materia_id));
+    return (blocos ?? []).filter((b) => minhas.has(b.materia_id) && (revisao === "todas" || caiNaMateria(b, revisao)));
+  }, [blocos, vinculos, concursoId, revisao]);
+  /** O que vem depois deste bloco na fila. Lê o progresso na hora: a voz pode estar com a tela apagada. */
+  const depoisDe = useCallback(
+    (id: string) => filaDaRevisao(naRevisao, leituras, qc.getQueryData(["lei_revisoes"])).find((x) => x.bloco.id !== id),
+    [naRevisao, leituras, qc]
+  );
+  // já contou como revisado ao chegar ao fim: o botão do fim da página não conta de novo
+  const contouRef = useRef<string | null>(null);
+  const contar = useCallback(
+    (id: string) => {
+      if (contouRef.current === id) return;
+      contouRef.current = id;
+      guardarRevisao(qc, terminou(revisaoDoBloco(id), id, new Date().toISOString()));
+    },
+    [qc]
+  );
+  const anotar = useCallback(
+    (id: string, posicao: number) => {
+      contouRef.current = null;
+      guardarRevisao(qc, parouEm(revisaoDoBloco(id), id, posicao, new Date().toISOString()));
+    },
+    [qc]
+  );
+
+  // o áudio emenda no bloco seguinte (o da matéria ou o da fila da revisão), e a página vai junto
   useEffect(() => {
-    definirProximo((id) => {
-      const b = blocos?.find((x) => x.id === id);
-      const daMateria = blocos?.filter((x) => x.materia_id === b?.materia_id) ?? [];
-      const prox = daMateria[daMateria.findIndex((x) => x.id === id) + 1];
-      return prox && audios?.has(prox.id) ? prox.id : null;
+    definirRoteiro({
+      acabou: revisao ? contar : undefined,
+      proximo: (id) => {
+        if (revisao) {
+          const x = depoisDe(id);
+          return x && audios?.has(x.bloco.id) ? { id: x.bloco.id, trecho: x.revisao?.posicao ?? undefined } : null;
+        }
+        const b = blocos?.find((x) => x.id === id);
+        const daMateria = blocos?.filter((x) => x.materia_id === b?.materia_id) ?? [];
+        const prox = daMateria[daMateria.findIndex((x) => x.id === id) + 1];
+        return prox && audios?.has(prox.id) ? { id: prox.id } : null;
+      },
     });
-  }, [blocos, audios]);
+  }, [blocos, audios, revisao, contar, depoisDe]);
   useEffect(() => {
-    if (noAudio && noAudio !== rotaRef.current) navegar(`${lista}/${noAudio}`, { replace: true });
-  }, [noAudio, navegar, lista]);
+    if (noAudio && noAudio !== rotaRef.current) navegar(`${lista}/${noAudio}${busca}`, { replace: true });
+  }, [noAudio, navegar, lista, busca]);
   // abriu outro bloco por conta própria, ou saiu da leitura: o áudio para
   useEffect(() => {
     if (audioAgora().blocoId && audioAgora().blocoId !== blocoId) fecharAudio();
   }, [blocoId]);
   useEffect(() => fecharAudio, []);
 
-  if (l1 || l2) return <FullScreenSpinner />;
+  if (l1 || l2 || (revisao && (l3 || l4 || l5))) return <FullScreenSpinner />;
   if (!bloco || !texto) {
     return <EmptyState icon="⚖️" title="Texto não encontrado" message="Volte para a Lei seca e escolha outro bloco." />;
   }
   return (
     <Leitor
-      key={bloco.id}
+      key={bloco.id + busca}
       bloco={bloco}
       blocos={blocos ?? []}
       artigos={texto.artigos}
       remissoes={texto.remissoes}
       lista={lista}
       temAudio={!!audios?.has(bloco.id)}
+      revendo={
+        revisao
+          ? { proximo: depoisDe(bloco.id)?.bloco, busca, anotar, contar }
+          : null
+      }
     />
   );
+}
+
+/** O bloco aberto pela revisão, e não pela leitura normal. */
+interface Revendo {
+  proximo: BlocoLei | undefined;
+  /** o que vai no endereço para continuar na revisão */
+  busca: string;
+  anotar: (blocoId: string, posicao: number) => void;
+  contar: (blocoId: string) => void;
 }
 
 /** Atalho para as questões que se fazem depois de ler este bloco (só aparece quando há). */
@@ -168,6 +230,7 @@ function Leitor({
   remissoes,
   lista,
   temAudio,
+  revendo,
 }: {
   bloco: BlocoLei;
   blocos: BlocoLei[];
@@ -175,7 +238,12 @@ function Leitor({
   remissoes: Remissao[];
   lista: string;
   temAudio: boolean;
+  revendo: Revendo | null;
 }) {
+  const naRevisao = !!revendo;
+  const anotarRevisao = revendo?.anotar;
+  // quantas vezes já tinha revisado quando abriu
+  const [vezes] = useState(() => (naRevisao ? (revisaoDoBloco(bloco.id)?.vezes ?? 0) : 0));
   const qc = useQueryClient();
   const navegar = useNavigate();
   const [params] = useSearchParams();
@@ -367,10 +435,11 @@ function Leitor({
       const voz = audioAgora();
       if (voz.blocoId === bloco.id) irAoTrecho(voz.trecho ?? 0); // chegou aqui pelo áudio
       else if (pedido) irAoArtigo(pedido, "instant");
+      else if (naRevisao) irAoTrecho(revisaoDoBloco(bloco.id)?.posicao ?? 0);
       else if (vale && vale.posicao > 0 && lidosDoBloco(bloco.indice, vale.lidos) < bloco.indice.length) irAoTrecho(vale.posicao);
       else window.scrollTo({ top: 0, behavior: "instant" });
     });
-  }, [pronto, leituraPronta, cansou, leitura, bloco, params, adotar, enviarDepois, irAoArtigo, irAoTrecho]);
+  }, [pronto, leituraPronta, cansou, leitura, bloco, params, adotar, enviarDepois, irAoArtigo, irAoTrecho, naRevisao]);
 
   // leu mais em outro aparelho (ou o banco demorou a responder): continua de lá
   useEffect(() => {
@@ -378,8 +447,8 @@ function Leitor({
     const { bloco_id, lidos: li, voltas, posicao, concluido_em, atualizado_em } = leitura;
     const mudou = posicao !== estadoRef.current.posicao;
     adotar({ bloco_id, lidos: li, voltas, posicao, concluido_em, atualizado_em });
-    if (mudou && posicao > 0 && !params.get("art")) irAoTrecho(posicao);
-  }, [leitura, adotar, irAoTrecho, params]);
+    if (mudou && posicao > 0 && !params.get("art") && !naRevisao) irAoTrecho(posicao);
+  }, [leitura, adotar, irAoTrecho, params, naRevisao]);
 
   // o ✓ de cada artigo acompanha o progresso
   useEffect(() => {
@@ -391,8 +460,9 @@ function Leitor({
     });
   }, [estado.lidos, pronto]);
 
-  // trecho no alto da tela, guardado quando a rolagem descansa
+  // trecho no alto da tela, guardado quando a rolagem descansa (na revisão, só a voz guarda o lugar)
   useEffect(() => {
+    if (naRevisao) return;
     let t = 0;
     const anotar = () => {
       if (!abriuRef.current || !raizRef.current?.isConnected) return;
@@ -414,7 +484,7 @@ function Leitor({
       clearTimeout(t);
       window.removeEventListener("scroll", rolou);
     };
-  }, [bloco.id, guardar, linha]);
+  }, [bloco.id, guardar, linha, naRevisao]);
 
   // ---- áudio: o trecho que está sendo lido fica marcado, e a tela vai com ele
   useEffect(() => {
@@ -480,8 +550,13 @@ function Leitor({
 
   // ouvir também é ler: guarda onde está e dá como lido o artigo ouvido
   useEffect(() => {
-    if (trecho === null || !abriuRef.current) return;
+    if (trecho === null) return;
     const daLei = trechoDaLei(trecho);
+    if (anotarRevisao) {
+      if (tocando) anotarRevisao(bloco.id, daLei);
+      return;
+    }
+    if (!abriuRef.current) return;
     if (tocando && daLei !== estadoRef.current.posicao) guardar({ posicao: daLei });
     const ouvidos = trechosOuvidos(bloco.id);
     const novos: string[] = [];
@@ -492,7 +567,7 @@ function Leitor({
       if (!estadoRef.current.lidos.includes(chaveArtigo(a))) novos.push(chaveArtigo(a));
     });
     if (novos.length) mudarLidos([...estadoRef.current.lidos, ...novos]);
-  }, [trecho, tocando, artigos, rotulos, bloco.id, guardar, mudarLidos]);
+  }, [trecho, tocando, artigos, rotulos, bloco.id, guardar, mudarLidos, anotarRevisao]);
 
   /** Começa do trecho que está no alto da tela. */
   function ouvir() {
@@ -509,6 +584,7 @@ function Leitor({
   // dá o artigo como lido pelo tempo de tela: o tempo vai para o primeiro artigo não lido que está à
   // vista, e o fim dele precisa ter aparecido. Rolar depressa não marca nada.
   useEffect(() => {
+    if (naRevisao) return;
     const precisa = new Map(artigos.map((a) => [chaveArtigo(a), palavrasDoArtigo(a) / PALAVRAS_POR_SEGUNDO]));
     const tempo = new Map<string, number>();
     const viuFim = new Set<string>();
@@ -545,7 +621,7 @@ function Leitor({
       clearInterval(iv);
       eventos.forEach((e) => window.removeEventListener(e, tocou));
     };
-  }, [artigos, linha, mudarLidos]);
+  }, [artigos, linha, mudarLidos, naRevisao]);
 
   // toques no texto: ✓ do artigo e abrir um grifo
   useEffect(() => {
@@ -595,13 +671,20 @@ function Leitor({
 
   const daMateria = blocos.filter((b) => b.materia_id === bloco.materia_id);
   const aqui = daMateria.findIndex((b) => b.id === bloco.id);
-  const anterior = daMateria[aqui - 1];
-  const proximo = daMateria[aqui + 1];
+  const anterior = naRevisao ? undefined : daMateria[aqui - 1];
+  const proximo = revendo ? revendo.proximo : daMateria[aqui + 1];
   const s = new Set(estado.lidos);
   const faltam = bloco.indice.filter((a) => !s.has(chaveArtigo(a)));
   const erroAoSalvar = gravar.criar.isError || gravar.editar.isError || gravar.apagar.isError;
 
   function concluir() {
+    if (revendo) {
+      const { proximo: prox, busca } = revendo;
+      const de = prox && revisaoDoBloco(prox.id)?.posicao;
+      revendo.contar(bloco.id);
+      if (prox && ouvindo) return void tocarBloco(prox.id, de ?? undefined); // a página vai com a voz
+      return navegar(prox ? `${lista}/${prox.id}${busca}` : lista);
+    }
     if (!completo) mudarLidos(bloco.indice.map(chaveArtigo));
     navegar(proximo ? `${lista}/${proximo.id}` : lista);
   }
@@ -624,12 +707,16 @@ function Leitor({
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-txt">{bloco.titulo}</p>
             <p className="truncate text-[11px] text-mut">
-              <span
-                className={`mr-1.5 font-bold tabular-nums ${completo ? "text-green" : "text-dim"}`}
-                title={`${lidos} de ${total} artigos lidos`}
-              >
-                {lidos}/{total}
-              </span>
+              {naRevisao ? (
+                <span className="mr-1.5 font-bold text-gold">Revisão</span>
+              ) : (
+                <span
+                  className={`mr-1.5 font-bold tabular-nums ${completo ? "text-green" : "text-dim"}`}
+                  title={`${lidos} de ${total} artigos lidos`}
+                >
+                  {lidos}/{total}
+                </span>
+              )}
               {siglaDaLei(bloco.lei, bloco.lei_nome)} · {bloco.faixa}
             </p>
           </div>
@@ -696,7 +783,9 @@ function Leitor({
       </div>
 
       <div className="mx-auto mt-4 max-w-[50rem] rounded-xl border border-line/50 bg-navy-800/60 p-4">
-        {completo ? (
+        {naRevisao ? (
+          <p className="text-sm text-dim">{vezes === 0 ? "Primeira revisão deste bloco." : `Já revisado ${vezes === 1 ? "1 vez" : `${vezes} vezes`}.`}</p>
+        ) : completo ? (
           <div className="flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-sm font-bold text-green">
               <Check className="size-4" /> {estado.voltas > 1 ? `Lido ${estado.voltas} vezes` : "Bloco lido"}
@@ -731,8 +820,8 @@ function Leitor({
         <QuestoesDaLei blocoId={bloco.id} />
         <Button className="mt-3 w-full !h-auto min-h-11 py-2" onClick={concluir}>
           <span className="min-w-0 text-balance">
-            {completo ? "" : proximo ? "Concluir e ir para: " : "Concluir"}
-            {proximo ? proximo.titulo : completo ? "Voltar para a lista" : ""}
+            {completo && !naRevisao ? "" : proximo ? "Concluir e ir para: " : "Concluir"}
+            {proximo ? proximo.titulo : completo && !naRevisao ? "Voltar para a lista" : ""}
           </span>
           <ArrowRight className="size-4 shrink-0" />
         </Button>

@@ -1073,6 +1073,41 @@ export type Database = {
           },
         ]
       }
+      lei_revisoes: {
+        Row: {
+          atualizado_em: string
+          bloco_id: string
+          posicao: number | null
+          revisado_em: string | null
+          user_id: string
+          vezes: number
+        }
+        Insert: {
+          atualizado_em?: string
+          bloco_id: string
+          posicao?: number | null
+          revisado_em?: string | null
+          user_id?: string
+          vezes?: number
+        }
+        Update: {
+          atualizado_em?: string
+          bloco_id?: string
+          posicao?: number | null
+          revisado_em?: string | null
+          user_id?: string
+          vezes?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lei_revisoes_bloco_id_fkey"
+            columns: ["bloco_id"]
+            isOneToOne: false
+            referencedRelation: "lei_blocos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       materia_aliases: {
         Row: {
           alias_normalizado: string

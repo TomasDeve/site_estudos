@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useSearchParams } from "react-router";
-import { ArrowRight, Check, ChevronDown, Search, Star, X } from "lucide-react";
-import { useLeiBlocos, useLeiLeituras, type BlocoLei } from "@/api/leiSeca";
+import { ArrowRight, Check, ChevronDown, Headphones, Search, Star, X } from "lucide-react";
+import { useLeiAudios, useLeiBlocos, useLeiLeituras, useLeiRevisoes, type BlocoLei } from "@/api/leiSeca";
 import { useConcursoMaterias, useMaterias } from "@/api/materias";
 import { Card, CardBody } from "@/components/Card";
 import { EmptyState } from "@/components/EmptyState";
@@ -9,7 +9,9 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { useConcursoAtual } from "@/layouts/ConcursoLayout";
 import type { LeiLeitura } from "@/types/db";
-import { chaveArtigo, duracao, lidosDoBloco, procurarArtigos, rotuloArtigo, siglaDaLei } from "./textoLei";
+import { prepararAudio, tocarBloco } from "./audioLei";
+import { filaDaRevisao, type Revisao } from "./revisaoLei";
+import { caiNaMateria, chaveArtigo, duracao, emHoras, lidosDoBloco, procurarArtigos, rotuloArtigo, siglaDaLei } from "./textoLei";
 
 /**
  * Lei seca: os textos de lei do edital, por matéria → lei → bloco de leitura (um assunto, de 1 a 16
@@ -49,7 +51,7 @@ export function LeiSecaPage() {
   const { data: vinculos, isLoading: l4 } = useConcursoMaterias();
   const [params, setParams] = useSearchParams();
   const [materiaId, setMateriaId] = useSessao<string | null>("lei.materia", null);
-  const [visao, setVisao] = useSessao<"leis" | "cobrados">("lei.visao", "leis");
+  const [visao, setVisao] = useSessao<"leis" | "cobrados" | "revisao">("lei.visao", "leis");
   const [abertas, setAbertas] = useSessao<string[] | null>("lei.abertas", null);
   const [busca, setBusca] = useState("");
 
@@ -119,9 +121,7 @@ export function LeiSecaPage() {
         : [...blocos.slice(iUltimo + 1), ...blocos.slice(0, iUltimo)].find(falta);
 
   const materiaAtiva = listaMaterias.some((m) => m.id === materiaId) ? materiaId : null;
-  const visiveis = blocos.filter(
-    (b) => !materiaAtiva || b.materia_id === materiaAtiva || b.tambem_em.includes(materiaAtiva)
-  );
+  const visiveis = blocos.filter((b) => !materiaAtiva || caiNaMateria(b, materiaAtiva));
   const achados = busca.trim() ? procurarArtigos(visiveis, busca) : null;
 
   // grupos por lei, na ordem dos textos; as leis próprias da matéria antes das que ela só pega emprestado
@@ -251,6 +251,7 @@ export function LeiSecaPage() {
               [
                 ["leis", "Por lei"],
                 ["cobrados", "Mais cobrados"],
+                ["revisao", "Revisão"],
               ] as const
             ).map(([id, nome]) => (
               <button
@@ -258,11 +259,12 @@ export function LeiSecaPage() {
                 type="button"
                 aria-pressed={visao === id}
                 onClick={() => setVisao(id)}
-                className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors max-sm:flex-1 ${
+                className={`flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-semibold transition-colors max-sm:flex-auto max-sm:px-2 ${
                   visao === id ? "bg-navy-600 text-txt" : "text-mut hover:text-txt"
                 }`}
               >
                 {id === "cobrados" && <Star className="size-3.5 text-gold" />}
+                {id === "revisao" && <Headphones className="size-3.5 text-gold" />}
                 {nome}
               </button>
             ))}
@@ -294,6 +296,8 @@ export function LeiSecaPage() {
             ))}
           </Card>
         )
+      ) : visao === "revisao" ? (
+        <FilaDeRevisao blocos={visiveis} leituras={leituras ?? []} base={base} materia={materiaAtiva} />
       ) : visao === "cobrados" ? (
         cobrados.length === 0 ? (
           <p className="py-8 text-center text-sm text-mut">Ainda há poucas questões reais desta matéria no seu banco.</p>
@@ -359,6 +363,95 @@ export function LeiSecaPage() {
         </div>
       )}
     </div>
+  );
+}
+
+/** Revisão em áudio: a voz passa só pelos blocos já lidos por completo e continua de onde parou. */
+function FilaDeRevisao({
+  blocos,
+  leituras,
+  base,
+  materia,
+}: {
+  blocos: BlocoLei[];
+  leituras: LeiLeitura[];
+  base: string;
+  materia: string | null;
+}) {
+  const { data: revisoes, isLoading } = useLeiRevisoes();
+  const { data: audios } = useLeiAudios();
+  const fila = useMemo(() => filaDaRevisao(blocos, leituras, revisoes), [blocos, leituras, revisoes]);
+  const primeiro = fila[0]?.bloco.id;
+  useEffect(() => {
+    if (primeiro && !isLoading) prepararAudio(primeiro).catch(() => {}); // para a voz sair no toque
+  }, [primeiro, isLoading]);
+
+  if (isLoading) return <p className="py-8 text-center text-sm text-mut">Abrindo a revisão…</p>;
+  if (!fila.length) {
+    return (
+      <p className="py-8 text-center text-sm text-mut">
+        {materia ? "Nenhum bloco desta matéria lido por completo ainda." : "Quando você ler um bloco inteiro, ele entra na revisão."}
+      </p>
+    );
+  }
+
+  const semRevisar = fila.filter((x) => !x.revisao?.vezes).length;
+  const comecou = fila.some((x) => x.revisao);
+  const detalhe = (bloco: BlocoLei, r: Revisao | undefined) => {
+    const parou = r && r.posicao !== null ? bloco.indice[Math.floor(r.posicao / 10_000) - 1] : undefined;
+    const seg = audios?.get(bloco.id);
+    return [
+      siglaDaLei(bloco.lei, bloco.lei_nome),
+      bloco.faixa,
+      seg && emHoras(Math.max(1, Math.round(seg / 60))),
+      parou ? `parou no art. ${rotuloArtigo(parou.n)}` : r?.vezes ? `revisado ${r.vezes === 1 ? "1 vez" : `${r.vezes} vezes`}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  };
+  const abrir = ({ bloco, revisao }: (typeof fila)[number]) => ({
+    to: `${base}/${bloco.id}?revisao=${materia ?? "todas"}`,
+    onClick: (e: MouseEvent) => {
+      if (!e.ctrlKey && !e.metaKey) void tocarBloco(bloco.id, revisao?.posicao ?? undefined);
+    },
+  });
+  const [atual, ...depois] = fila;
+
+  return (
+    <section className="space-y-2">
+      <Link
+        {...abrir(atual)}
+        className="flex items-center gap-3 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 transition-colors hover:bg-gold/15"
+      >
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold text-navy-950">
+          <Headphones className="size-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[11px] font-bold uppercase tracking-wider text-gold">
+            {comecou ? "Continuar a revisão" : "Começar a revisão"}
+          </span>
+          <span className="block text-sm font-bold leading-snug text-txt">{atual.bloco.titulo}</span>
+          <span className="block text-xs text-dim">{detalhe(atual.bloco, atual.revisao)}</span>
+        </span>
+      </Link>
+      <p className="px-1 text-xs text-mut">
+        {fila.length === 1 ? "1 bloco já lido" : `${fila.length} blocos já lidos`} ·{" "}
+        {semRevisar ? `${semRevisar} ainda sem revisar` : "todos revisados, repete do mais antigo"}
+      </p>
+      {depois.length > 0 && (
+        <Card className="divide-y divide-line/40">
+          {depois.map((x, i) => (
+            <Link key={x.bloco.id} {...abrir(x)} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-navy-700/40">
+              <span className="w-5 shrink-0 text-center text-xs font-bold tabular-nums text-mut">{i + 2}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold leading-snug text-txt">{x.bloco.titulo}</span>
+                <span className="block text-xs text-mut">{detalhe(x.bloco, x.revisao)}</span>
+              </span>
+            </Link>
+          ))}
+        </Card>
+      )}
+    </section>
   );
 }
 

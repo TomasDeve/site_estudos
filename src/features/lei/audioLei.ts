@@ -61,6 +61,13 @@ function guardarOpcao(chave: string, v: boolean) {
   }
 }
 
+/** O que tocar depois de cada bloco: quem sabe é a página (a ordem da matéria ou a fila da revisão). */
+export interface RoteiroAudio {
+  proximo: (blocoId: string) => { id: string; trecho?: number } | null;
+  /** a voz chegou ao fim do bloco (antes de perguntar o próximo) */
+  acabou?: (blocoId: string) => void;
+}
+
 const FECHADO = { blocoId: null, tocando: false, carregando: false, erro: false, i: 0, trecho: null, tempo: 0, duracao: 0, repetir: null };
 let estado: EstadoAudio = { ...FECHADO, velocidade: 1, emendar: true, ideias: false };
 let som: HTMLAudioElement | null = null;
@@ -69,7 +76,7 @@ let bloco: FaixaLei | null = null;
 let faixa: VersaoAudio | null = null;
 let renovou = false;
 let volta = 0;
-let proximoDe: (blocoId: string) => string | null = () => null;
+let roteiro: RoteiroAudio = { proximo: () => null };
 /** Trechos ouvidos até o fim, por bloco: a página usa para dar o artigo como lido. */
 const ouvidos = new Map<string, Set<number>>();
 const faixas = new Map<string, Promise<FaixaLei | null>>();
@@ -178,13 +185,14 @@ function criarSom(): HTMLAudioElement {
   return a;
 }
 
-/** Fim do arquivo: repete, emenda no bloco seguinte da matéria ou para, conforme a opção dele. */
+/** Fim do arquivo: repete, emenda no bloco seguinte ou para, conforme a opção dele. */
 function acabou() {
   if (!faixa || !bloco) return;
   if (estado.repetir) return recomecar();
   ouviu(estado.i, faixa.marcas.length);
-  const prox = estado.emendar ? proximoDe(bloco.blocoId) : null;
-  if (prox) void tocarBloco(prox);
+  roteiro.acabou?.(bloco.blocoId);
+  const prox = estado.emendar ? roteiro.proximo(bloco.blocoId) : null;
+  if (prox) void tocarBloco(prox.id, prox.trecho);
   else mudar({ tocando: false, tempo: faixa.duracao });
 }
 
@@ -256,8 +264,8 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
     const k = b === undefined ? 0 : posicaoDoTrecho(f.marcas, b);
     mudar({ duracao: f.duracao, i: k, trecho: f.marcas[k][0], tempo: f.marcas[k][1] });
     carregarNoSom(f, k === 0 ? 0 : f.marcas[k][1]);
-    const prox = estado.emendar ? proximoDe(blocoId) : null;
-    if (prox) prepararAudio(prox).catch(() => {});
+    const prox = estado.emendar ? roteiro.proximo(blocoId) : null;
+    if (prox) prepararAudio(prox.id).catch(() => {});
   }
   if (!faixa) return;
   const ini = b === undefined ? 0 : posicaoDoTrecho(faixa.marcas, b);
@@ -375,9 +383,8 @@ export function fecharAudio() {
   if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
 }
 
-/** Quem sabe a ordem dos blocos é a página. */
-export function definirProximo(f: (blocoId: string) => string | null) {
-  proximoDe = f;
+export function definirRoteiro(r: RoteiroAudio) {
+  roteiro = r;
 }
 
 estado.velocidade = lerVelocidade();

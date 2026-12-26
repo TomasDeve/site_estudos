@@ -103,11 +103,19 @@ export function minutos(palavras: number): number {
   return Math.max(1, Math.round(palavras / PALAVRAS_POR_MINUTO));
 }
 
-/** 75 → "1h15"; 40 → "40 min". */
 export function duracao(palavras: number): string {
-  const m = minutos(palavras);
+  return emHoras(minutos(palavras));
+}
+
+/** 75 → "1h15"; 40 → "40 min". */
+export function emHoras(m: number): string {
   if (m < 60) return `${m} min`;
   return m % 60 === 0 ? `${m / 60}h` : `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
+}
+
+/** O bloco é da matéria, ou também cai nela. */
+export function caiNaMateria(b: { materia_id: string; tambem_em: string[] }, materia: string | null): boolean {
+  return b.materia_id === materia || (materia !== null && b.tambem_em.includes(materia));
 }
 
 /** Artigo dentro do bloco: o número basta, menos nos blocos que juntam duas leis. */
