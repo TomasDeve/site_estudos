@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { Spinner } from "@/components/Spinner";
+import { carregarTela } from "@/lib/carregarTela";
 import {
   EVENTO_ABRIR_QUADRO,
   telaDoPedido,
@@ -11,7 +12,7 @@ import {
 } from "./navegacaoResumo";
 
 // O quadro só baixa quando a gaveta abre (e assim não entra no pacote das páginas de questões).
-const QuadroResumo = lazy(() => import("./QuadroResumo").then((m) => ({ default: m.QuadroResumo })));
+const QuadroResumo = lazy(() => carregarTela(() => import("./QuadroResumo")).then((m) => ({ default: m.QuadroResumo })));
 
 const botaoTopo =
   "shrink-0 cursor-pointer rounded-lg p-2 text-mut transition-colors hover:bg-navy-700 hover:text-txt sm:p-1.5";

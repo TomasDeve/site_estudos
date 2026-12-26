@@ -1,38 +1,43 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { createBrowserRouter, Navigate } from "react-router";
+import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import { LoginPage } from "@/auth/LoginPage";
 import { RequireAuth } from "@/auth/RequireAuth";
 import { ConcursoLayout } from "@/layouts/ConcursoLayout";
 import { SecaoTelaCheia } from "@/layouts/SecaoTelaCheia";
 import { EntryRedirect } from "@/features/home/EntryRedirect";
+import { ErroDaTela } from "@/components/ErroDaTela";
 import { FullScreenSpinner } from "@/components/Spinner";
+import { carregarTela } from "@/lib/carregarTela";
 
 // páginas em chunks separados: recharts (Painel) só baixa quando abre
-const HomePage = lazy(() => import("@/features/home/HomePage").then((m) => ({ default: m.HomePage })));
-const DashboardPage = lazy(() => import("@/features/dashboard/DashboardPage").then((m) => ({ default: m.DashboardPage })));
-const ConteudosPage = lazy(() => import("@/features/conteudos/ConteudosPage").then((m) => ({ default: m.ConteudosPage })));
-const MateriaPage = lazy(() => import("@/features/conteudos/MateriaPage").then((m) => ({ default: m.MateriaPage })));
-const TextoLeiPage = lazy(() => import("@/features/conteudos/TextoLeiPage").then((m) => ({ default: m.TextoLeiPage })));
-const QuestoesPage = lazy(() => import("@/features/conteudos/QuestoesPage").then((m) => ({ default: m.QuestoesPage })));
-const QuestoesMistasPage = lazy(() => import("@/features/conteudos/QuestoesMistasPage").then((m) => ({ default: m.QuestoesMistasPage })));
-const InformacoesPage = lazy(() => import("@/features/informacoes/InformacoesPage").then((m) => ({ default: m.InformacoesPage })));
-const ImpressaoPage = lazy(() => import("@/features/impressao/ImpressaoPage").then((m) => ({ default: m.ImpressaoPage })));
-const BateriasPage = lazy(() => import("@/features/baterias/BateriasPage").then((m) => ({ default: m.BateriasPage })));
-const TodasSimulados = lazy(() => import("@/features/baterias/TodasSimulados").then((m) => ({ default: m.TodasSimulados })));
-const ParagrafosPage = lazy(() => import("@/features/paragrafos/ParagrafosPage").then((m) => ({ default: m.ParagrafosPage })));
-const CadernosPage = lazy(() => import("@/features/cadernos/CadernosPage").then((m) => ({ default: m.CadernosPage })));
+const HomePage = lazy(() => carregarTela(() => import("@/features/home/HomePage")).then((m) => ({ default: m.HomePage })));
+const DashboardPage = lazy(() => carregarTela(() => import("@/features/dashboard/DashboardPage")).then((m) => ({ default: m.DashboardPage })));
+const ConteudosPage = lazy(() => carregarTela(() => import("@/features/conteudos/ConteudosPage")).then((m) => ({ default: m.ConteudosPage })));
+const MateriaPage = lazy(() => carregarTela(() => import("@/features/conteudos/MateriaPage")).then((m) => ({ default: m.MateriaPage })));
+const TextoLeiPage = lazy(() => carregarTela(() => import("@/features/conteudos/TextoLeiPage")).then((m) => ({ default: m.TextoLeiPage })));
+const QuestoesPage = lazy(() => carregarTela(() => import("@/features/conteudos/QuestoesPage")).then((m) => ({ default: m.QuestoesPage })));
+const QuestoesMistasPage = lazy(() => carregarTela(() => import("@/features/conteudos/QuestoesMistasPage")).then((m) => ({ default: m.QuestoesMistasPage })));
+const InformacoesPage = lazy(() => carregarTela(() => import("@/features/informacoes/InformacoesPage")).then((m) => ({ default: m.InformacoesPage })));
+const ImpressaoPage = lazy(() => carregarTela(() => import("@/features/impressao/ImpressaoPage")).then((m) => ({ default: m.ImpressaoPage })));
+const BateriasPage = lazy(() => carregarTela(() => import("@/features/baterias/BateriasPage")).then((m) => ({ default: m.BateriasPage })));
+const TodasSimulados = lazy(() => carregarTela(() => import("@/features/baterias/TodasSimulados")).then((m) => ({ default: m.TodasSimulados })));
+const ParagrafosPage = lazy(() => carregarTela(() => import("@/features/paragrafos/ParagrafosPage")).then((m) => ({ default: m.ParagrafosPage })));
+const CadernosPage = lazy(() => carregarTela(() => import("@/features/cadernos/CadernosPage")).then((m) => ({ default: m.CadernosPage })));
 const CadernoLeitorPage = lazy(() =>
-  import("@/features/cadernos/CadernoLeitorPage").then((m) => ({ default: m.CadernoLeitorPage }))
+  carregarTela(() => import("@/features/cadernos/CadernoLeitorPage")).then((m) => ({ default: m.CadernoLeitorPage }))
 );
-const LeiSecaPage = lazy(() => import("@/features/lei/LeiSecaPage").then((m) => ({ default: m.LeiSecaPage })));
-const LeiLeitorPage = lazy(() => import("@/features/lei/LeiLeitorPage").then((m) => ({ default: m.LeiLeitorPage })));
-const FingerbotPage = lazy(() => import("@/features/fingerbot/FingerbotPage").then((m) => ({ default: m.FingerbotPage })));
+const LeiSecaPage = lazy(() => carregarTela(() => import("@/features/lei/LeiSecaPage")).then((m) => ({ default: m.LeiSecaPage })));
+const LeiLeitorPage = lazy(() => carregarTela(() => import("@/features/lei/LeiLeitorPage")).then((m) => ({ default: m.LeiLeitorPage })));
+const FingerbotPage = lazy(() => carregarTela(() => import("@/features/fingerbot/FingerbotPage")).then((m) => ({ default: m.FingerbotPage })));
 
 function pagina(node: ReactNode) {
   return <Suspense fallback={<FullScreenSpinner />}>{node}</Suspense>;
 }
 
-export const router = createBrowserRouter([
+/** Tela que não abrir mostra o aviso no lugar dela, e o menu continua. */
+const comAviso = (children: RouteObject[]): RouteObject[] => [{ errorElement: <ErroDaTela />, children }];
+
+export const router = createBrowserRouter(comAviso([
   { path: "/login", element: <LoginPage /> },
   {
     element: <RequireAuth />,
@@ -69,7 +74,7 @@ export const router = createBrowserRouter([
       {
         path: "concurso/:concursoId",
         element: <ConcursoLayout />,
-        children: [
+        children: comAviso([
           { index: true, element: pagina(<DashboardPage />) },
           { path: "conteudos", element: pagina(<ConteudosPage />) },
           { path: "conteudos/:materiaId", element: pagina(<MateriaPage />) },
@@ -106,8 +111,8 @@ export const router = createBrowserRouter([
           { path: "rotina", element: <Navigate to=".." replace /> },
           // ficha do edital: vagas, datas, divisão da prova, TAF, requisitos
           { path: "informacoes", element: pagina(<InformacoesPage />) },
-        ],
+        ]),
       },
     ],
   },
-]);
+]));
