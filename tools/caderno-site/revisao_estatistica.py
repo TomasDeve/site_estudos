@@ -1,13 +1,6 @@
-# Caderno de REVISÃO de Estatística no site: um assunto por página, só conceitos e fórmulas, sem questões.
-# Uso: py -X utf8 tools/caderno-site/revisao_estatistica.py <tmp>
-#      node tools/caderno-site/rodar.mjs <tmp>/revisao.html <tmp>/vazio.json <tmp>/revisao.json
-#      node tools/caderno-site/subir.mjs <tmp>/revisao.json 6696230e-40f2-472d-b557-9172e43f01d9
-# Marcação: **negrito**, ^{2}, _{h}, √{...}, [[em cima // embaixo]] para fração ⟦conta que não quebra de linha⟧ e ⦅fração entre parênteses grandes⦆.
-# Os "partes" (atalhos dentro de cada assunto da matéria) entram no revisao.json pelo passo "partes" (ver o fim).
-import json
-import re
-import sys
-from pathlib import Path
+# Caderno de REVISÃO de Estatística no site (o desenho das páginas e o passo a passo estão em revisao.py).
+# Caderno: 6696230e-40f2-472d-b557-9172e43f01d9
+from revisao import gerar
 
 DESCRITIVA = "bc0a14bb-e4ad-43b8-b6cf-377e83afed21"
 MEDIDAS = "65f1e7f6-2500-49ce-bad8-10407ada6f8f"
@@ -822,90 +815,5 @@ EXEMPLOS = {
     },
 }
 
-
-def f(t):
-    """Marcação → HTML, com as mesmas classes do caderno (.fr = fração, .rad = raiz)."""
-    # P(A ∩ B) nunca quebra no meio (depois da barra do P(A | B) nem o espaço fixo segura: vai no ⟦⟧)
-    t = re.sub(r"P\([^()]*\)", lambda m: f"⟦{m[0]}⟧" if "|" in m[0] else m[0].replace(" ", "\u00a0"), t)
-    t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    t = re.sub(r"\^\{([^{}]*)\}", r"<sup>\1</sup>", t)
-    t = re.sub(r"_\{([^{}]*)\}", r"<sub>\1</sub>", t)
-    t = re.sub(r"√\{(\[\[.*?\]\]|[^{}]*)\}", r'<span class="rad">√<span class="rd">\1</span></span>', t)
-    t = re.sub(r"\[\[(.*?) // (.*?)\]\]", r'<span class="fr"><span>\1</span><span>\2</span></span>', t)
-    t = re.sub("[⦅⦆]", lambda m: f'<span class="gp">{"()"[m[0] == "⦆"]}</span>', t)
-    t = t.replace("⟦", '<span class="nq">').replace("⟧", "</span>")
-    t = re.sub("[∩∪]", r'<span class="op">\g<0></span>', t)
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
-
-
-def tabela(cab, linhas):
-    return ('<table class="curtas"><thead><tr>' + "".join(f"<th>{f(c)}</th>" for c in cab) + "</tr></thead><tbody>"
-            + "".join("<tr>" + "".join(f"<td>{f(c)}</td>" for c in l) + "</tr>" for l in linhas) + "</tbody></table>")
-
-
-def exemplo(i, nome):
-    e = EXEMPLOS.get((i, nome))
-    if not e:
-        return "", ""
-    passos = "".join(f"<li>{f(x)}</li>" if isinstance(x, str) else f"<li><div>{f(x[0])}</div>{tabela(x[1][0], x[1][1:])}</li>" for x in e["passos"])
-    botao = f'<button type="button" class="rf-i" data-nt aria-haspopup="dialog" aria-label="Exemplo resolvido: {nome}" title="Ver um exemplo resolvido"></button>'
-    return botao, (f'<div class="rf-ex"><div class="ex-t">Exemplo resolvido</div><p>{f(e["dados"])}</p><ol>{passos}</ol>'
-                   f'<div class="ex-r">{f(e["resposta"])}</div>' + (f'<p class="ex-l">{f(e["leia"])}</p>' if e.get("leia") else "") + "</div><!--/ex-->")
-
-
-def cartao(i, n, x, d):
-    botao, ex = exemplo(i, n)
-    return f'<div class="rf"><div class="rf-n">{f(n)}</div>{botao}<div class="fx">{f(x)}</div>' + (f"<p>{f(d)}</p>" if d else "") + ex + "</div>"
-
-
-def pagina(i, p):
-    h = f'<section class="bloco"><div class="rev" data-marca="{i}">'
-    if i == 1:
-        linhas = "".join(f'<div class="sl"><span class="t">{n}. {f(q["titulo"])}</span><span class="pgn">{n}</span></div>' for n, q in enumerate(PAGINAS, 1))
-        h += f'<div class="rev-t">Revisão: conceitos e fórmulas</div><div class="indice">{linhas}</div>'
-    h += f'<div class="rev-t">{i}. {f(p["titulo"])}</div>'
-    if p["formulas"]:
-        h += '<h3>Fórmulas</h3><div class="rfs">' + "".join(
-            cartao(i, n, x, d) for n, x, d in p["formulas"]) + "</div>"
-    for titulo, (cab, *linhas) in p["tabelas"]:
-        h += f"<h3>{f(titulo)}</h3>" + tabela(cab, linhas)
-    h += "<h3>Decore</h3><ul>" + "".join(f"<li>{f(x)}</li>" for x in p["decore"]) + "</ul>"
-    h += '<div class="box pega"><div class="bt">⚠ Cuidado</div><ul>' + "".join(f"<li>{f(x)}</li>" for x in p["cuidado"]) + "</ul></div>"
-    if i == len(PAGINAS):
-        h += '<p class="art">Revisão montada pelo Claude (IA) a partir do caderno de Estatística. Os exemplos resolvidos são inéditos.</p>'
-    return h + "</div></section>"
-
-
-for p in PAGINAS:
-    for titulo, linhas in p["tabelas"]:
-        assert len({len(l) for l in linhas}) == 1, f"tabela torta: {titulo}"
-assert set(EXEMPLOS) == {(i, n) for i, p in enumerate(PAGINAS, 1) for n, _, _ in p["formulas"]}, "fórmula sem exemplo (ou exemplo sem fórmula)"
-
-tmp = Path(sys.argv[1])
-partes = [{"topico_id": p["topico"], "titulo": p["curto"], "nome": p["titulo"], "pg": i, "fim": i, "revisao": None} for i, p in enumerate(PAGINAS, 1)]
-if (tmp / "revisao.json").exists() and "partes" in sys.argv:
-    d = json.loads((tmp / "revisao.json").read_text(encoding="utf8"))
-    # numeração própria (900000+): não se mistura com os grifos do caderno com questões
-    # os exemplos têm outra faixa, fixa por cartão: incluir um exemplo novo não desloca os grifos do resto
-    ordem = [f"{i}|{n}" for i, p in enumerate(PAGINAS, 1) for n, _, _ in p["formulas"]]
-    chaves = iter([ordem.index(f"{i}|{n}") for i, p in enumerate(PAGINAS, 1) for n, _, _ in p["formulas"] if (i, n) in EXEMPLOS])
-    texto = iter(range(900000, 950000))
-    trechos = re.split(r'(<div class="rf-ex">.*?<!--/ex-->)', d["html"], flags=re.S)
-    assert len(trechos) // 2 == len(EXEMPLOS), "exemplo sem cartão"
-    for k, t in enumerate(trechos):
-        conta = iter(range(950000 + next(chaves) * 100, 990000)) if k % 2 else texto
-        trechos[k] = re.sub(r'data-b="\d+"', lambda _: f'data-b="{next(conta)}"', t)
-    d["html"] = "".join(trechos)
-    ids = re.findall(r'data-b="(\d+)"', d["html"])
-    assert len(ids) == len(set(ids)), "data-b repetido"
-    assert re.findall(r'class="pgm" data-pg="(\d+)"', d["html"]) == [str(i) for i in range(1, len(PAGINAS) + 1)], "marcas de página"
-    assert not re.search(r"\*\*|\[\[|\]\]|[\^_]\{", d["html"]), "marcação sem converter"
-    d["partes"] = partes
-    d["rel"] = {}
-    (tmp / "revisao.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf8")
-    print(f"{len(PAGINAS)} páginas, {len(d['html'])} letras, {len(partes)} atalhos")
-else:
-    corpo = "".join(pagina(i, p) for i, p in enumerate(PAGINAS, 1))
-    (tmp / "revisao.html").write_text(f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"></head><body>{corpo}</body></html>', encoding="utf8")
-    (tmp / "vazio.json").write_text("[]", encoding="utf8")
-    print("revisao.html montado")
+gerar(PAGINAS, EXEMPLOS, "Revisão: conceitos e fórmulas",
+      "Revisão montada pelo Claude (IA) a partir do caderno de Estatística. Os exemplos resolvidos são inéditos.")

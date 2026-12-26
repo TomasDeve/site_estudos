@@ -177,6 +177,7 @@
 }
 .cad tbody tr:nth-child(even) td { background: rgb(255 255 255 / 0.025); }
 .cad td:first-child { font-weight: 600; }
+.cad table.pares td:first-child { font-weight: 400; }
 .cad th b, .cad th .ok, .cad th .no { color: #fff; }
 .cad td.cu, .cad th.cu { text-align: center; } .cad td.cu.nw { white-space: nowrap; }
 .cad table.pal td:first-child { border-left: 4px solid var(--c, #2f63a8); }
@@ -389,5 +390,14 @@
 .cad .rf-ex li::marker { color: var(--azul); font-weight: 800; }
 .cad .rf-ex table { margin: 0.4em 0 0.2em; text-align: center; }
 .cad .rf-ex table :is(th, td) { text-align: center; }
+/* lançamento contábil: débito em cima, crédito embaixo e recuado; no exemplo, o valor vai à direita */
+.cad .lc { display: grid; gap: 0.3em; text-align: left; }
+.cad .fx .lc { padding: 0.15em 0; font: 600 0.8em/1.35 var(--font-sans, inherit); }
+.cad .lc > div { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; column-gap: 0.55em; align-items: start; }
+.cad .lc .lc-c { padding-left: 1.3em; }
+.cad .lc b { border-radius: 5px; background: var(--azul-forte); color: #fff; font-size: 0.85em; line-height: 1.6; text-align: center; }
+.cad .lc .lc-c b { background: #8a5a12; }
+.cad .lc i { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cad .rf-ex .lc { margin: 0.35em 0 0.2em; padding: 0.5em 0.65em; border: 1px solid var(--line); border-radius: 8px; line-height: 1.4; }
 .cad .rf-ex .ex-r { padding: 0.4em 0.7em; border-left: 3px solid var(--verde); border-radius: 6px; background: var(--verde-bg); color: var(--verde); font-weight: 800; }
 .ex-caixa .rf-ex .ex-l { margin: 0.6em 0 0; color: var(--muted); }
