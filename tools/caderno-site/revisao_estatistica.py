@@ -2,7 +2,7 @@
 # Uso: py -X utf8 tools/caderno-site/revisao_estatistica.py <tmp>
 #      node tools/caderno-site/rodar.mjs <tmp>/revisao.html <tmp>/vazio.json <tmp>/revisao.json
 #      node tools/caderno-site/subir.mjs <tmp>/revisao.json 6696230e-40f2-472d-b557-9172e43f01d9
-# Marcação: **negrito**, ^{2}, _{h}, √{...} e [[em cima // embaixo]] para fração.
+# Marcação: **negrito**, ^{2}, _{h}, √{...}, [[em cima // embaixo]] para fração e ⟦conta que não quebra de linha⟧.
 # Os "partes" (atalhos dentro de cada assunto da matéria) entram no revisao.json pelo passo "partes" (ver o fim).
 import json
 import re
@@ -351,6 +351,85 @@ PAGINAS = [
     },
 ]
 
+# exemplo resolvido que abre no (!) do cartão: (página, nome da fórmula) → dados, passos (texto ou (texto, tabela)),
+# resposta e, se ajudar, como ler o resultado
+FURTOS = "Uma delegacia registrou, em 5 dias, **3, 5, 6, 7 e 9** furtos."
+EXEMPLOS = {
+    (4, "Amplitude"): {
+        "dados": FURTOS,
+        "passos": ["Maior valor: **9**. Menor valor: **3**.", "9 − 3 = **6**"],
+        "resposta": "Amplitude = 6 furtos",
+    },
+    (4, "Variância da população"): {
+        "dados": FURTOS + " São todos os dias que interessam: **N = 5**.",
+        "passos": [
+            "Some os valores: ⟦3 + 5 + 6 + 7 + 9 = **30**⟧",
+            "Média: ⟦μ = [[30 // 5]] = **6**⟧",
+            ("Desvio de cada valor, ao quadrado:", [
+                ("x", "x − μ", "(x − μ)^{2}"),
+                ("3", "−3", "9"), ("5", "−1", "1"), ("6", "0", "0"), ("7", "1", "1"), ("9", "3", "9"),
+                ("**Soma**", "0", "**20**"),
+            ]),
+            "Divida por N: σ^{2} = [[20 // 5]] = **4**",
+        ],
+        "resposta": "Variância = 4 furtos^{2}",
+    },
+    (4, "Variância da amostra"): {
+        "dados": FURTOS + " Agora eles são uma **amostra** do ano: **n = 5**.",
+        "passos": [
+            "Média: x̄ = [[30 // 5]] = **6**",
+            "Soma dos desvios ao quadrado: (−3)^{2} + (−1)^{2} + 0^{2} + 1^{2} + 3^{2} = 9 + 1 + 0 + 1 + 9 = **20**",
+            "Divida por n − 1: ⟦s^{2} = [[20 // 5 − 1]] = [[20 // 4]] = **5**⟧",
+        ],
+        "resposta": "Variância amostral = 5 furtos^{2}",
+        "leia": "Se fosse a população, seria 20 ÷ 5 = 4.",
+    },
+    (4, "Variância, fórmula curta"): {
+        "dados": FURTOS + " A média é **6**.",
+        "passos": [
+            "Eleve cada valor ao quadrado e some: 9 + 25 + 36 + 49 + 81 = **200**",
+            "Média dos quadrados: [[200 // 5]] = **40**",
+            "Quadrado da média: 6^{2} = **36**",
+            "Subtraia: 40 − 36 = **4**",
+        ],
+        "resposta": "Variância = 4 furtos^{2}",
+        "leia": "Mesmo resultado da fórmula longa, sem calcular desvio por desvio.",
+    },
+    (4, "Desvio padrão"): {
+        "dados": "Os furtos por dia de uma delegacia têm variância de **4 furtos^{2}**.",
+        "passos": ["Tire a raiz da variância: √{4} = **2**"],
+        "resposta": "Desvio padrão = 2 furtos",
+        "leia": "A unidade voltou de furtos^{2} para furtos.",
+    },
+    (4, "Intervalo interquartil"): {
+        "dados": "Tempo de 8 atendimentos, em minutos: **8, 3, 15, 2, 10, 6, 5 e 12**.",
+        "passos": [
+            "Ordene: 2, 3, 5, 6, 8, 10, 12, 15",
+            "Metade de baixo (2, 3, 5, 6): ⟦Q1 = [[3 + 5 // 2]] = **4**⟧",
+            "Metade de cima (8, 10, 12, 15): ⟦Q3 = [[10 + 12 // 2]] = **11**⟧",
+            "Subtraia: 11 − 4 = **7**",
+        ],
+        "resposta": "IIQ = 7 minutos",
+        "leia": "Os 50% centrais dos atendimentos ocupam um intervalo de 7 minutos.",
+    },
+    (4, "Coeficiente de variação"): {
+        "dados": "Em qual delegacia os furtos por dia variam mais, em proporção? **A:** média 6 e desvio padrão 2. **B:** média 20 e desvio padrão 4.",
+        "passos": [
+            "Delegacia A: ⟦CV = [[2 // 6]] ≈ 0,33 = **33%**⟧",
+            "Delegacia B: ⟦CV = [[4 // 20]] = 0,20 = **20%**⟧",
+            "Compare: 33% é maior que 20%.",
+        ],
+        "resposta": "A delegacia A varia mais",
+        "leia": "B tem o maior desvio padrão, mas o menor CV.",
+    },
+    (4, "Escore padronizado"): {
+        "dados": "Média de **6** furtos por dia e desvio padrão de **2**. Um dia teve **9** furtos.",
+        "passos": ["Valor menos média: 9 − 6 = **3**", "Divida pelo desvio padrão: ⟦z = [[3 // 2]] = **1,5**⟧"],
+        "resposta": "z = 1,5",
+        "leia": "O dia ficou 1,5 desvio padrão **acima** da média. Com 3 furtos, z = −1,5: **abaixo**.",
+    },
+}
+
 
 def f(t):
     """Marcação → HTML, com as mesmas classes do caderno (.fr = fração, .rad = raiz)."""
@@ -360,8 +439,29 @@ def f(t):
     t = re.sub(r"_\{([^{}]*)\}", r"<sub>\1</sub>", t)
     t = re.sub(r"√\{(\[\[.*?\]\]|[^{}]*)\}", r'<span class="rad">√<span class="rd">\1</span></span>', t)
     t = re.sub(r"\[\[(.*?) // (.*?)\]\]", r'<span class="fr"><span>\1</span><span>\2</span></span>', t)
+    t = t.replace("⟦", '<span class="nq">').replace("⟧", "</span>")
     t = re.sub("[∩∪]", r'<span class="op">\g<0></span>', t)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+
+
+def tabela(cab, linhas):
+    return ('<table class="curtas"><thead><tr>' + "".join(f"<th>{f(c)}</th>" for c in cab) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{f(c)}</td>" for c in l) + "</tr>" for l in linhas) + "</tbody></table>")
+
+
+def exemplo(i, nome):
+    e = EXEMPLOS.get((i, nome))
+    if not e:
+        return "", ""
+    passos = "".join(f"<li>{f(x)}</li>" if isinstance(x, str) else f"<li><div>{f(x[0])}</div>{tabela(x[1][0], x[1][1:])}</li>" for x in e["passos"])
+    botao = f'<button type="button" class="rf-i" data-nt aria-expanded="false" aria-label="Exemplo resolvido: {nome}" title="Ver um exemplo resolvido"></button>'
+    return botao, (f'<div class="rf-ex"><div class="ex-t">Exemplo resolvido</div><p>{f(e["dados"])}</p><ol>{passos}</ol>'
+                   f'<div class="ex-r">{f(e["resposta"])}</div>' + (f'<p class="ex-l">{f(e["leia"])}</p>' if e.get("leia") else "") + "</div><!--/ex-->")
+
+
+def cartao(i, n, x, d):
+    botao, ex = exemplo(i, n)
+    return f'<div class="rf"><div class="rf-n">{f(n)}</div>{botao}<div class="fx">{f(x)}</div>' + (f"<p>{f(d)}</p>" if d else "") + ex + "</div>"
 
 
 def pagina(i, p):
@@ -372,15 +472,13 @@ def pagina(i, p):
     h += f'<div class="rev-t">{i}. {f(p["titulo"])}</div>'
     if p["formulas"]:
         h += '<h3>Fórmulas</h3><div class="rfs">' + "".join(
-            f'<div class="rf"><div class="rf-n">{f(n)}</div><div class="fx">{f(x)}</div>' + (f"<p>{f(d)}</p>" if d else "") + "</div>"
-            for n, x, d in p["formulas"]) + "</div>"
+            cartao(i, n, x, d) for n, x, d in p["formulas"]) + "</div>"
     for titulo, (cab, *linhas) in p["tabelas"]:
-        h += (f'<h3>{f(titulo)}</h3><table class="curtas"><thead><tr>' + "".join(f"<th>{f(c)}</th>" for c in cab) + "</tr></thead><tbody>"
-              + "".join("<tr>" + "".join(f"<td>{f(c)}</td>" for c in l) + "</tr>" for l in linhas) + "</tbody></table>")
+        h += f"<h3>{f(titulo)}</h3>" + tabela(cab, linhas)
     h += "<h3>Decore</h3><ul>" + "".join(f"<li>{f(x)}</li>" for x in p["decore"]) + "</ul>"
     h += '<div class="box pega"><div class="bt">⚠ Cuidado</div><ul>' + "".join(f"<li>{f(x)}</li>" for x in p["cuidado"]) + "</ul></div>"
     if i == len(PAGINAS):
-        h += '<p class="art">Revisão montada pelo Claude (IA) a partir do caderno de Estatística.</p>'
+        h += '<p class="art">Revisão montada pelo Claude (IA) a partir do caderno de Estatística. Os exemplos resolvidos são inéditos.</p>'
     return h + "</div></section>"
 
 
@@ -393,7 +491,18 @@ partes = [{"topico_id": p["topico"], "titulo": p["curto"], "pg": i, "fim": i, "r
 if (tmp / "revisao.json").exists() and "partes" in sys.argv:
     d = json.loads((tmp / "revisao.json").read_text(encoding="utf8"))
     # numeração própria (900000+): não se mistura com os grifos do caderno com questões
-    d["html"] = re.sub(r'data-b="(\d+)"', lambda m: f'data-b="{900000 + int(m[1])}"', d["html"])
+    # os exemplos têm outra faixa, fixa por cartão: incluir um exemplo novo não desloca os grifos do resto
+    ordem = [f"{i}|{n}" for i, p in enumerate(PAGINAS, 1) for n, _, _ in p["formulas"]]
+    chaves = iter([ordem.index(f"{i}|{n}") for i, p in enumerate(PAGINAS, 1) for n, _, _ in p["formulas"] if (i, n) in EXEMPLOS])
+    texto = iter(range(900000, 950000))
+    trechos = re.split(r'(<div class="rf-ex">.*?<!--/ex-->)', d["html"], flags=re.S)
+    assert len(trechos) // 2 == len(EXEMPLOS), "exemplo sem cartão"
+    for k, t in enumerate(trechos):
+        conta = iter(range(950000 + next(chaves) * 100, 990000)) if k % 2 else texto
+        trechos[k] = re.sub(r'data-b="\d+"', lambda _: f'data-b="{next(conta)}"', t)
+    d["html"] = "".join(trechos)
+    ids = re.findall(r'data-b="(\d+)"', d["html"])
+    assert len(ids) == len(set(ids)), "data-b repetido"
     assert re.findall(r'class="pgm" data-pg="(\d+)"', d["html"]) == [str(i) for i in range(1, len(PAGINAS) + 1)], "marcas de página"
     assert not re.search(r"\*\*|\[\[|\]\]|[\^_]\{", d["html"]), "marcação sem converter"
     d["partes"] = partes

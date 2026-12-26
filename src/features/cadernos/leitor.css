@@ -369,3 +369,22 @@
 .cad .rf .fx { margin: 0.25em 0 0.3em; padding: 0.15em 0; border: 0; background: none; font-size: 1.2em; color: #fff; }
 .cad .rf p { margin: 0 0 0.3em; font-size: 0.92em; line-height: 1.45; }
 .cad .rf .rf-e { margin: 0; color: var(--muted); }
+/* (!) no canto da fórmula e o exemplo resolvido que ele abre */
+.cad .rf { position: relative; }
+.cad .rf:has(.rf-i) .rf-n { padding-right: 2em; }
+.cad .rf-i { position: absolute; top: 0.5em; right: 0.6em; display: inline-flex; align-items: center; justify-content: center; width: 1.55em; height: 1.55em; padding: 0; border: 1.5px solid var(--azul); border-radius: 50%; background: var(--azul-bg); color: var(--azul); font-size: 0.95em; font-weight: 800; line-height: 1; cursor: pointer; }
+.cad .rf-i::before { content: "!"; }
+.cad .rf-i::after { content: ""; position: absolute; inset: -0.6em; }
+.cad .rf-i:hover, .cad .rf.aberto .rf-i { background: var(--azul-forte); color: #fff; }
+.cad .rf.aberto { border-color: var(--azul-forte); } .cad .rfs:has(> .aberto) { align-items: start; }
+.cad .nq { white-space: nowrap; }
+.cad .rf-ex { display: none; margin-top: 0.7em; padding-top: 0.6em; border-top: 1px dashed var(--line); font-size: 0.95em; }
+.cad .rf.aberto .rf-ex { display: block; }
+.cad .rf-ex .ex-t { margin-bottom: 0.3em; color: var(--azul); font-size: 0.76em; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+.cad .rf-ex ol { margin: 0.5em 0 0.7em; padding-left: 1.4em; }
+.cad .rf-ex li { margin-bottom: 0.5em; line-height: 1.55; }
+.cad .rf-ex li::marker { color: var(--azul); font-weight: 800; }
+.cad .rf-ex table { margin: 0.4em 0 0.2em; text-align: center; }
+.cad .rf-ex table :is(th, td) { text-align: center; }
+.cad .rf-ex .ex-r { padding: 0.4em 0.7em; border-left: 3px solid var(--verde); border-radius: 6px; background: var(--verde-bg); color: var(--verde); font-weight: 800; }
+.cad .rf .ex-l { margin: 0.5em 0 0.2em; color: var(--muted); }

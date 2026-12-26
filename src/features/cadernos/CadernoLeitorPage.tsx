@@ -650,6 +650,13 @@ export function CadernoLeitorPage() {
         abrirGrifo(mark.dataset.h!);
         return;
       }
+      // (!) no canto da fórmula: abre ou fecha o exemplo resolvido dentro do próprio cartão
+      const exemplo = alvo.closest<HTMLElement>(".rf-i");
+      if (exemplo) {
+        const aberto = !!exemplo.closest(".rf")?.classList.toggle("aberto");
+        exemplo.setAttribute("aria-expanded", String(aberto));
+        return;
+      }
       const coberta = alvo.closest<HTMLElement>(".res[data-r]:not(.aberta), .cobre:not(.aberta)");
       if (coberta) {
         coberta.classList.add("aberta");
