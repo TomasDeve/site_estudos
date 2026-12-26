@@ -3,9 +3,13 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
 /**
  * Leitura em tela cheia: somem o topo, o menu e as abas do site e, onde o navegador deixa, a barra
  * dele também. O trecho que está no alto da tela continua no lugar quando o espaço muda.
- * `linha` = até onde vai o que fica grudado no topo (px).
+ * `linha` = até onde vai o que fica grudado no topo (px); `trechos` = o que conta como trecho.
  */
-export function useTelaCheia(raizRef: RefObject<HTMLDivElement | null>, linha: () => number): [boolean, () => void] {
+export function useTelaCheia(
+  raizRef: RefObject<HTMLDivElement | null>,
+  linha: () => number,
+  trechos = "[data-b]"
+): [boolean, () => void] {
   const [cheia, setCheia] = useState(false);
   const lugarRef = useRef<{ el: HTMLElement; px: number } | null>(null);
   const linhaRef = useRef(linha);
@@ -13,11 +17,11 @@ export function useTelaCheia(raizRef: RefObject<HTMLDivElement | null>, linha: (
 
   const guardar = useCallback(() => {
     const y = linhaRef.current();
-    const el = Array.from(raizRef.current?.querySelectorAll<HTMLElement>("[data-b]") ?? []).find(
+    const el = Array.from(raizRef.current?.querySelectorAll<HTMLElement>(trechos) ?? []).find(
       (e) => e.getBoundingClientRect().bottom > y
     );
     lugarRef.current = el ? { el, px: el.getBoundingClientRect().top - y } : null;
-  }, [raizRef]);
+  }, [raizRef, trechos]);
 
   const alternar = () => {
     guardar();

@@ -37,17 +37,23 @@ import { agruparPor, materiaDaBateria } from "./todas";
  * uma vez — as questões na ordem da prova, com o número dela. Resolvida no papel (o PDF
  * ou o "Imprimir" daqui), a correção é aqui pelo mesmo número, com tudo do caderno
  * (comentário, resumo, dúvida com IA). As questões continuam no caderno do assunto;
- * a bateria só as junta. Quem cria é a importação do QConcursos. Abre em aba própria.
+ * a bateria só as junta. Quem cria é a importação do QConcursos.
  *
- * Os simulados (prova inteira, `tipo = 'simulado'`) têm seção própria em /simulados,
- * com a mesma tela; em /baterias ficam as provas de uma matéria, divididas por matéria.
+ * Os simulados (prova inteira, `tipo = 'simulado'`) têm seção própria (simulados),
+ * com a mesma tela; em baterias ficam as provas de uma matéria, divididas por matéria.
  */
 type TipoBateria = Bateria["tipo"];
 
 const SECAO: Record<TipoBateria, { base: string; titulo: string; outra: TipoBateria }> = {
-  bateria: { base: "/baterias", titulo: "Baterias", outra: "simulado" },
-  simulado: { base: "/simulados", titulo: "Simulados", outra: "bateria" },
+  bateria: { base: "baterias", titulo: "Baterias", outra: "simulado" },
+  simulado: { base: "simulados", titulo: "Simulados", outra: "bateria" },
 };
+
+/** Endereço de uma seção dentro do concurso aberto. */
+function useEnderecoSecao() {
+  const { concursoId } = useParams();
+  return (tipo: TipoBateria) => `/concurso/${concursoId}/${SECAO[tipo].base}`;
+}
 
 export function BateriasPage({ tipo = "bateria" }: { tipo?: TipoBateria }) {
   const { bateriaId } = useParams();
@@ -60,7 +66,7 @@ export function BateriasPage({ tipo = "bateria" }: { tipo?: TipoBateria }) {
 
 /** A lista: cada bateria (ou simulado) com o placar da correção. */
 function ListaBaterias({ tipo }: { tipo: TipoBateria }) {
-  const navigate = useNavigate();
+  const endereco = useEnderecoSecao();
   const { data: todas, isLoading: carregandoBaterias } = useBaterias();
   const { data: situacao, isLoading: carregandoSituacao } = useSituacaoBaterias();
   const secao = SECAO[tipo];
@@ -88,19 +94,13 @@ function ListaBaterias({ tipo }: { tipo: TipoBateria }) {
 
   if (carregandoBaterias || carregandoSituacao) return <FullScreenSpinner />;
 
-  function voltar() {
-    // Aba aberta direto aqui não tem histórico: tenta fechar a aba.
-    if (window.history.length > 1) navigate(-1);
-    else window.close();
-  }
-
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Cabecalho titulo={secao.titulo} onVoltar={voltar}>
+    <div>
+      <Cabecalho titulo={secao.titulo}>
         {/* A outra seção (no celular as duas não estão no menu de baixo) */}
         <Link
-          to={outra.base}
-          className="ml-auto flex shrink-0 items-center gap-1.5 rounded-lg border border-line/60 px-2.5 py-1.5 text-xs font-medium text-dim transition-colors hover:border-line hover:bg-navy-700/60 hover:text-txt"
+          to={endereco(secao.outra)}
+          className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-line/50 px-2.5 text-xs font-medium text-dim transition-colors hover:border-line hover:bg-navy-700/60 hover:text-txt"
         >
           {secao.outra === "simulado" ? (
             <Flag className="size-3.5 text-gold" />
@@ -110,7 +110,7 @@ function ListaBaterias({ tipo }: { tipo: TipoBateria }) {
           {outra.titulo}
         </Link>
       </Cabecalho>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
+      <div className="mx-auto w-full max-w-3xl px-3 pb-24 pt-4 sm:px-6 sm:py-6">
         {!baterias.length ? (
           <EmptyState
             icon={tipo === "simulado" ? "🏁" : "📋"}
@@ -125,18 +125,18 @@ function ListaBaterias({ tipo }: { tipo: TipoBateria }) {
           <BateriasPorMateria baterias={baterias} porBateria={porBateria} />
         ) : (
           <ul className="space-y-2.5">
-            <ItemTodas questoes={baterias.flatMap((b) => porBateria.get(b.id) ?? [])} />
+            <ItemTodas para={`${endereco(tipo)}/todas`} questoes={baterias.flatMap((b) => porBateria.get(b.id) ?? [])} />
             {baterias.map((b) => (
               <ItemBateria
                 key={b.id}
                 bateria={b}
-                base={secao.base}
+                base={endereco(tipo)}
                 questoes={porBateria.get(b.id) ?? []}
               />
             ))}
           </ul>
         )}
-      </main>
+      </div>
     </div>
   );
 }
@@ -155,6 +155,7 @@ function BateriasPorMateria({
   baterias: Bateria[];
   porBateria: ReadonlyMap<string, QuestaoDeBateria[]>;
 }) {
+  const endereco = useEnderecoSecao();
   const [params, setParams] = useSearchParams();
   const { data: topicos, isLoading: carregandoTopicos } = useTopicos();
   const { data: materias, isLoading: carregandoMaterias } = useMaterias();
@@ -232,7 +233,7 @@ function BateriasPorMateria({
             </div>
             <ul className="space-y-2.5">
               {g.baterias.map((b) => (
-                <ItemBateria key={b.id} bateria={b} base={SECAO.bateria.base} questoes={porBateria.get(b.id) ?? []} />
+                <ItemBateria key={b.id} bateria={b} base={endereco("bateria")} questoes={porBateria.get(b.id) ?? []} />
               ))}
             </ul>
           </section>
@@ -243,12 +244,12 @@ function BateriasPorMateria({
 }
 
 /** "Todas": abre as questões de todos os simulados juntas, com o filtro por matéria. */
-function ItemTodas({ questoes }: { questoes: Parameters<typeof placarDe>[0] }) {
+function ItemTodas({ para, questoes }: { para: string; questoes: Parameters<typeof placarDe>[0] }) {
   const placar = placarDe(questoes);
   return (
     <li>
       <Link
-        to="/simulados/todas"
+        to={para}
         className="flex items-center gap-3 rounded-xl border border-gold/40 bg-gold/5 p-3.5 transition-colors hover:border-gold/60 hover:bg-gold/10"
       >
         <div className="min-w-0 flex-1">
@@ -319,6 +320,7 @@ function ItemBateria({
 /** Uma bateria aberta: a correção pelo número da prova e a folha para imprimir. */
 function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBateria }) {
   const navigate = useNavigate();
+  const endereco = useEnderecoSecao();
   // aberta pelo fim de uma leitura da Lei seca: o voltar leva de novo para a lei
   const origem = useLocation().state as { daLei?: boolean; filtro?: string } | null;
   const veioDaLei = !!origem?.daLei;
@@ -412,28 +414,29 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
     return <FullScreenSpinner />;
   }
 
-  // Volta para a seção da prova (um simulado aberto por um link antigo de /baterias vai para /simulados).
+  // Volta para a seção da prova (um simulado aberto por um link antigo de baterias vai para simulados).
   const secao = SECAO[bateria?.tipo ?? tipo];
+  const daSecao = endereco(bateria?.tipo ?? tipo);
   // Aberta pela lista filtrada por matéria, volta para ela com o mesmo filtro.
-  const enderecoLista = `${secao.base}${origem?.filtro ?? ""}`;
+  const enderecoLista = `${daSecao}${origem?.filtro ?? ""}`;
   const irParaLista = () => (veioDaLei ? navigate(-1) : navigate(enderecoLista));
 
   if (!bateria) {
     return (
-      <div className="flex min-h-dvh flex-col">
+      <div>
         <Cabecalho titulo={secao.titulo} onVoltar={irParaLista} />
-        <main className="mx-auto w-full max-w-3xl flex-1 px-3 pt-4 sm:px-6 sm:py-6">
+        <div className="mx-auto w-full max-w-3xl px-3 pt-4 sm:px-6 sm:py-6">
           <EmptyState
             icon="📋"
             title="Bateria não encontrada"
             message="Ela pode ter sido apagada. As questões continuam no caderno de cada assunto."
             action={
-              <Link to={secao.base} className="text-sm font-semibold text-gold hover:underline">
+              <Link to={daSecao} className="text-sm font-semibold text-gold hover:underline">
                 Ver a lista
               </Link>
             }
           />
-        </main>
+        </div>
       </div>
     );
   }
@@ -471,26 +474,25 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
   const cor = placar.pct !== null ? corDesempenho(placar.pct) : null;
 
   return (
-    <div className="flex min-h-dvh flex-col print:block print:min-h-0">
+    <div>
       <GrifosLayer />
       <Cabecalho titulo={bateria.nome} onVoltar={irParaLista}>
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <TemporizadorQuestao />
-          <Button
-            size="sm"
-            className="shrink-0"
-            onClick={() => window.print()}
-            disabled={lista.length === 0}
-            title="Imprimir (ou salvar em PDF) a bateria, só com as questões"
-          >
-            <Printer className="size-4" />
-            Imprimir
-          </Button>
-        </div>
+        <TemporizadorQuestao />
+        <Button
+          size="sm"
+          className="shrink-0"
+          onClick={() => window.print()}
+          disabled={lista.length === 0}
+          title="Imprimir (ou salvar em PDF) a bateria, só com as questões"
+          aria-label="Imprimir"
+        >
+          <Printer className="size-4" />
+          <span className="max-sm:hidden">Imprimir</span>
+        </Button>
       </Cabecalho>
 
-      <div className="flex-1">
-        <main className="mx-auto w-full max-w-3xl space-y-4 px-3 pb-24 pt-4 sm:px-6 sm:py-6 print:hidden">
+      <div>
+        <div className="mx-auto w-full max-w-3xl space-y-4 px-3 pb-24 pt-4 sm:px-6 sm:py-6 print:hidden">
           {lista.length > 0 && (
             <GradeBateria
               lista={lista}
@@ -554,7 +556,7 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
               materiaPorId={materiaPorId}
             />
           )}
-        </main>
+        </div>
 
         {/* A folha: só aparece ao imprimir, com as opções (colunas, letra) da seção Impressão */}
         <div className="hidden print:block">

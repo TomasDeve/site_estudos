@@ -40,6 +40,10 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
 }
+/* Baterias, Simulados e Redação: rolar até uma questão para abaixo do cabeçalho do site */
+html.na-secao {
+  scroll-padding-top: var(--topo-site, 0px);
+}
 
 /* Foco por teclado consistente e visível em todo o app (acessibilidade).
    Fica só no :focus-visible, então o mouse não dispara o anel. Inputs têm o

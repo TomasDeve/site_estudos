@@ -140,7 +140,7 @@ export function ResumoRapido({ topico }: Props) {
         <div
           className={`${
             aberto ? "flex" : "hidden"
-          } fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 max-h-[min(70dvh,32rem)] w-[min(100vw-1.5rem,26rem)] flex-col overflow-hidden rounded-card border border-line bg-navy-800 shadow-2xl sm:bottom-[5.5rem] sm:right-6`}
+          } fixed bottom-[calc(4.75rem+max(env(safe-area-inset-bottom),var(--abas-site,0px)))] right-3 z-40 max-h-[min(70dvh,32rem)] w-[min(100vw-1.5rem,26rem)] flex-col overflow-hidden rounded-card border border-line bg-navy-800 shadow-2xl sm:bottom-[calc(5.5rem+var(--abas-site,0px))] sm:right-6`}
         >
           <div className="flex items-start gap-2 border-b border-line/40 px-3 py-2.5">
             <NotebookPen className="mt-0.5 size-4 shrink-0 text-gold" />
@@ -208,7 +208,7 @@ export function ResumoRapido({ topico }: Props) {
 
       <button
         onClick={alternar}
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-3 z-40 flex size-12 cursor-pointer items-center justify-center rounded-full bg-gold text-navy-950 shadow-lg shadow-navy-950/50 transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-6"
+        className="fixed bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--abas-site,0px)))] right-3 z-40 flex size-12 cursor-pointer items-center justify-center rounded-full bg-gold text-navy-950 shadow-lg shadow-navy-950/50 transition-transform hover:scale-105 active:scale-95 sm:bottom-[calc(1.5rem+var(--abas-site,0px))] sm:right-6"
         title="Resumo rápido"
         aria-label={aberto ? "Fechar resumo rápido" : "Abrir resumo rápido"}
       >

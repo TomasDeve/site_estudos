@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import type { Bateria, Materia, Topico } from "@/types/db";
 import { useBaterias, useSituacaoBaterias, type QuestaoDeBateria } from "@/api/baterias";
 import { useQuestoesEmLotes } from "@/api/topicoQuestoes";
@@ -28,6 +28,7 @@ const POR_VEZ = 20;
  */
 export function TodasSimulados() {
   const navigate = useNavigate();
+  const { concursoId } = useParams();
   const [params, setParams] = useSearchParams();
   const { data: baterias, isLoading: carregandoBaterias } = useBaterias();
   const { data: situacao, isLoading: carregandoSituacao } = useSituacaoBaterias();
@@ -68,10 +69,10 @@ export function TodasSimulados() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div>
       <GrifosLayer />
-      <Cabecalho titulo="Simulados · Todas as questões" onVoltar={() => navigate("/simulados")} />
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-4 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
+      <Cabecalho titulo="Simulados · Todas as questões" onVoltar={() => navigate(`/concurso/${concursoId}/simulados`)} />
+      <div className="mx-auto w-full max-w-3xl space-y-4 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
         {todas.length === 0 ? (
           <EmptyState
             icon="🏁"
@@ -114,7 +115,7 @@ export function TodasSimulados() {
             />
           </>
         )}
-      </main>
+      </div>
       <ResumoRapido />
     </div>
   );

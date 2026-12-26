@@ -6,7 +6,7 @@ import { acertou, estaResolvida } from "@/features/conteudos/questaoModelo";
 
 /**
  * Onde cada questão do "Adicionar ao resumo" está em relação ao Anki — a cor do
- * quadradinho no quadro do resumo (/resumo):
+ * quadradinho no quadro do resumo:
  *   falta     ainda não virou card (e cai no edital do concurso ativo);
  *   no_anki   já virou card (importação, achada no Anki ou marcada à mão);
  *   ignorada  você decidiu que não vai para o Anki;

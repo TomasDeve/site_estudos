@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, NavLink, Outlet, useLocation, useOutletContext, useParams } from "react-router";
+import { Link, Navigate, NavLink, Outlet, useLocation, useMatches, useOutletContext, useParams } from "react-router";
 import {
   BookOpen,
-  Calculator,
   Check,
   ChevronRight,
   ChevronsUpDown,
@@ -12,12 +11,10 @@ import {
   LayoutGrid,
   ListChecks,
   LogOut,
-  MonitorPlay,
   NotebookText,
   PenLine,
   Pointer,
   Printer,
-  Repeat2,
   Scale,
   Shuffle,
   type LucideIcon,
@@ -27,8 +24,6 @@ import { concursoDeEstudo, useConcurso } from "@/api/concursos";
 import { useConcursoMaterias, useMaterias } from "@/api/materias";
 import { useTopicos } from "@/api/topicos";
 import { useContagemImpressao } from "@/api/topicoQuestoes";
-import { useResumoAnkiFaltam } from "@/api/questoesAnki";
-import { useRevisaoPendentes } from "@/api/revisaoSemanal";
 import { useCadernos } from "@/api/cadernos";
 import { pctGeral } from "@/features/cadernos/progresso";
 import { supabase } from "@/lib/supabase";
@@ -68,35 +63,27 @@ const NAV: {
   { to: "/questoes", label: "Questões", icon: Shuffle, end: false, novaAba: true },
   // questões marcadas (a caixinha 🖨 do card): folha para imprimir + correção, em aba própria
   { to: "/impressao", label: "Impressão", icon: Printer, end: false, novaAba: true },
-  // provas separadas para resolver de uma vez e corrigir pelo número, em aba própria;
+  // provas separadas para resolver de uma vez e corrigir pelo número;
   // no celular se chega pelo topo dos Simulados
-  { to: "/baterias", label: "Baterias", icon: ListChecks, end: false, novaAba: true },
-  // simulados (a prova inteira), separados das baterias de uma matéria, em aba própria
-  { to: "/simulados", label: "Simulados", icon: Flag, end: false, novaAba: true },
-  // revisão ativa da semana (premissas sobre os erros e dúvidas dos cadernos), em aba própria;
-  // no celular fica como ícone no topo
-  { to: "/revisao-semanal", label: "Revisão semanal", icon: Repeat2, end: false, novaAba: true },
-  // o "Adicionar ao resumo" em quadradinhos: o que já foi e o que falta ir pro Anki, em aba própria
-  { to: "/resumo", label: "Resumo", icon: LayoutGrid, end: false, novaAba: true },
-  // treino de redação no padrão Cebraspe, um parágrafo por vez, em aba própria
-  { to: "/redacao", label: "Redação", icon: PenLine, end: false, novaAba: true },
-  // aulas para assistir no tempo livre, em aba própria; no celular fica como ícone no topo
-  { to: "/aulas", label: "Aulas", icon: MonitorPlay, end: false, novaAba: true },
-  // laboratório de lançamentos contábeis, em aba própria; no celular o atalho fica na matéria Contabilidade
-  // (o topo do celular não tem mais espaço para ícone)
-  { to: "/contabilidade", label: "Contabilidade", icon: Calculator, end: false, novaAba: true },
+  { to: "baterias", label: "Baterias", icon: ListChecks, end: false },
+  // simulados (a prova inteira), separados das baterias de uma matéria
+  { to: "simulados", label: "Simulados", icon: Flag, end: false },
+  // treino de redação no padrão Cebraspe, um parágrafo por vez
+  { to: "redacao", label: "Redação", icon: PenLine, end: false },
   // horários do cubo que aperta o botão (via celular + MacroDroid), em aba própria; no celular fica no topo
   { to: "/fingerbot", label: "Fingerbot", icon: Pointer, end: false, novaAba: true },
   { to: "informacoes", label: "Informações", icon: Info, end: false },
 ];
 
-// As abas de baixo do celular, na ordem. Impressão e Resumo ficam só no computador (pedido de 25/12/2026).
-const ABAS_CELULAR = [".", "conteudos", "/questoes", "lei-seca", "/redacao", "/simulados"];
+// As abas de baixo do celular, na ordem. A Impressão fica só no computador (pedido de 25/12/2026).
+const ABAS_CELULAR = [".", "conteudos", "/questoes", "lei-seca", "redacao", "simulados"];
 
 export function ConcursoLayout() {
   const { concursoId } = useParams();
   const { concurso, concursos, isLoading } = useConcurso(concursoId);
   const location = useLocation();
+  // Baterias, Simulados e Redação ocupam a largura toda (a margem é da própria tela).
+  const larguraToda = useMatches().some((m) => (m.handle as { larguraToda?: boolean } | undefined)?.larguraToda);
   const [switcherAberto, setSwitcherAberto] = useState(false);
   const [conteudosAberto, setConteudosAberto] = useState(() =>
     location.pathname.includes("/conteudos")
@@ -105,38 +92,19 @@ export function ConcursoLayout() {
   const { data: materias } = useMaterias();
   const { data: vinculos } = useConcursoMaterias();
   const { data: topicos } = useTopicos();
-  // Quantas questões esperam na "Impressão" e quantas do resumo faltam ir pro Anki —
-  // os numerozinhos ao lado dos itens.
+  // Quantas questões esperam na "Impressão": o numerozinho ao lado do item.
   const { data: marcadasImpressao } = useContagemImpressao();
-  const { data: faltamNoAnki } = useResumoAnkiFaltam();
-  const { data: revisaoPendentes } = useRevisaoPendentes();
   // Porcentagem de páginas dos cadernos do concurso aberto, ao lado de "Cadernos".
   const { data: cadernos } = useCadernos();
   const cadernosDoConcurso = (cadernos ?? []).filter((c) => c.concurso_id === concursoId);
   const pctCadernos = cadernosDoConcurso.length > 0 ? pctGeral(cadernosDoConcurso) : null;
   const contagemDaAba: Record<string, { n: number; titulo: string } | undefined> = {
-    "/revisao-semanal": revisaoPendentes
-      ? {
-          n: revisaoPendentes,
-          titulo: `${revisaoPendentes} ${
-            revisaoPendentes === 1 ? "premissa da revisão falta" : "premissas da revisão faltam"
-          } responder`,
-        }
-      : undefined,
     "/impressao": marcadasImpressao
       ? {
           n: marcadasImpressao,
           titulo: `${marcadasImpressao} ${
             marcadasImpressao === 1 ? "questão marcada" : "questões marcadas"
           } para impressão`,
-        }
-      : undefined,
-    "/resumo": faltamNoAnki
-      ? {
-          n: faltamNoAnki,
-          titulo: `${faltamNoAnki} ${
-            faltamNoAnki === 1 ? "questão do resumo falta" : "questões do resumo faltam"
-          } ir pro Anki`,
         }
       : undefined,
   };
@@ -250,9 +218,9 @@ export function ConcursoLayout() {
   });
 
   return (
-    <div className="min-h-dvh md:flex">
+    <div className="min-h-dvh md:flex print:block print:min-h-0">
       {/* ===== Sidebar desktop — 100% sobre o concurso ativo ===== */}
-      <aside className="some-na-leitura fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line/40 bg-gradient-to-b from-navy-900/95 to-navy-950/95 backdrop-blur-xl md:flex">
+      <aside className="some-na-leitura fixed inset-y-0 left-0 z-40 hidden w-60 flex-col print:hidden! border-r border-line/40 bg-gradient-to-b from-navy-900/95 to-navy-950/95 backdrop-blur-xl md:flex">
         {/* marca do site */}
         <Link
           to="/concursos"
@@ -520,7 +488,7 @@ export function ConcursoLayout() {
       </aside>
 
       {/* ===== Topo mobile ===== */}
-      <header className="some-na-leitura sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-line/40 bg-navy-900/85 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
+      <header className="some-na-leitura print:hidden! sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-line/40 bg-navy-900/85 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] backdrop-blur-xl md:hidden">
         <Link to="/concursos" className="flex min-w-0 items-center gap-2">
           <span
             className="flex size-8 shrink-0 items-center justify-center rounded-lg text-base"
@@ -547,33 +515,7 @@ export function ConcursoLayout() {
           </span>
         </Link>
         <div className="flex shrink-0 items-center gap-1.5">
-          {/* Revisão semanal: não cabe nas abas de baixo, fica aqui como ícone */}
-          <a
-            href="/revisao-semanal"
-            target="_blank"
-            rel="noreferrer"
-            className="relative rounded-lg p-2 text-dim transition-colors hover:text-txt"
-            aria-label="Revisão semanal"
-            title={contagemDaAba["/revisao-semanal"]?.titulo ?? "Revisão semanal"}
-          >
-            <Repeat2 className="size-5" />
-            {revisaoPendentes ? (
-              <span className="absolute -right-0.5 top-0.5 min-w-4 rounded-full bg-gold px-1 text-center text-[9px] font-bold leading-4 tabular-nums text-navy-950">
-                {revisaoPendentes > 99 ? "99+" : revisaoPendentes}
-              </span>
-            ) : null}
-          </a>
-          {/* Aulas: também não cabe nas abas de baixo */}
-          <a
-            href="/aulas"
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-lg p-2 text-dim transition-colors hover:text-txt"
-            aria-label="Aulas"
-            title="Aulas"
-          >
-            <MonitorPlay className="size-5" />
-          </a>          {/* Fingerbot: horários do cubo, também fora das abas de baixo */}
+          {/* Fingerbot: horários do cubo, também fora das abas de baixo */}
           <a
             href="/fingerbot"
             target="_blank"
@@ -596,15 +538,15 @@ export function ConcursoLayout() {
       </header>
 
       {/* ===== Conteúdo ===== */}
-      <main className="min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:ml-60 md:pb-8">
-        <div className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 md:py-8">
+      <main className="min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:ml-60 md:pb-8 print:m-0! print:p-0!">
+        <div className={larguraToda ? undefined : "mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 md:py-8"}>
           <Outlet context={{ concurso } satisfies Ctx} />
         </div>
       </main>
 
       {/* ===== Tab bar mobile — uma coluna por item (sem sobrar espaço vazio) ===== */}
       <nav
-        className="some-na-leitura fixed inset-x-0 bottom-0 z-40 grid border-t border-line/40 bg-navy-900/85 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+        className="some-na-leitura print:hidden! fixed inset-x-0 bottom-0 z-40 grid border-t border-line/40 bg-navy-900/85 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
         style={{ gridTemplateColumns: `repeat(${navMobile.length}, minmax(0, 1fr))` }}
       >
         {abasMobile}

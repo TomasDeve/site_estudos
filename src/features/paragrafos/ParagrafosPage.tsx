@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router";
-import { ArrowLeft, Check, Eye, EyeOff, ListOrdered, PenLine, RotateCcw, Shuffle, Timer, Trash2 } from "lucide-react";
+import { Check, Eye, EyeOff, ListOrdered, PenLine, RotateCcw, Shuffle, Timer, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import type { RedacaoParagrafo } from "@/types/db";
 import {
@@ -15,6 +14,7 @@ import {
 } from "@/api/paragrafos";
 import { Button } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { Cabecalho } from "@/features/baterias/Cabecalho";
 import {
   TEMAS,
   CARACTERES_POR_LINHA,
@@ -115,12 +115,11 @@ function sorteioDoRascunho(r: Rascunho): Sorteio {
 }
 
 /**
- * Treino de parágrafos de redação (aba própria, como Impressão e Resumo): escolhe o
+ * Treino de parágrafos de redação: escolhe o
  * tipo, sorteia um tema no estilo Cebraspe, escreve UM parágrafo, a IA corrige e dá a
  * nota, e logo abaixo aparece o repertório coringa daquele parágrafo.
  */
 export function ParagrafosPage() {
-  const navigate = useNavigate();
   const { data: historico, isLoading } = useParagrafosRecentes();
   const salvar = useSalvarParagrafo();
   const excluir = useExcluirParagrafo();
@@ -274,14 +273,6 @@ export function ParagrafosPage() {
 
   function estudar(tema: TemaParagrafo, ancora?: string) {
     setEtapa({ tipo: "estudo", temaId: tema.id, ancora });
-  }
-
-
-  function voltar() {
-    if (etapa.tipo === "inicio") {
-      window.close();
-      window.setTimeout(() => navigate("/"), 150);
-    } else irParaInicio();
   }
 
   async function corrigir() {
@@ -476,31 +467,27 @@ export function ParagrafosPage() {
         }`;
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-10 flex shrink-0 items-center gap-2 border-b border-line/50 bg-navy-900/90 px-2 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] backdrop-blur-sm sm:gap-3 sm:px-4 sm:py-3">
-        <button
-          onClick={voltar}
-          className="shrink-0 cursor-pointer rounded-lg p-2 text-mut transition-colors hover:bg-navy-700 hover:text-txt sm:p-1.5"
-          title="Voltar"
-          aria-label="Voltar"
-        >
-          <ArrowLeft className="size-4" />
-        </button>
-        <PenLine className="size-4 shrink-0 text-gold" />
-        <h1 className="min-w-0 truncate text-base font-semibold text-txt">{titulo}</h1>
+    <div>
+      <Cabecalho
+        titulo={titulo}
+        icone={PenLine}
+        onVoltar={etapa.tipo === "inicio" ? undefined : irParaInicio}
+        faixa={
+          // na redação digitada o tema fica recolhido na própria tela: não aparece sozinho no topo
+          etapa.tipo === "escrevendo" && propostaFora && etapa.sorteio.tipo !== "redacao" ? (
+            <LembreteProposta tema={etapa.sorteio.tema} tipo={etapa.sorteio.tipo} aspecto={etapa.sorteio.aspecto} />
+          ) : null
+        }
+      >
         {etapa.tipo === "escrevendo" && (
-          <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-sm tabular-nums text-dim" title="Tempo escrevendo">
+          <span className="inline-flex shrink-0 items-center gap-1 text-sm tabular-nums text-dim" title="Tempo escrevendo">
             <Timer className="size-4" />
             {fmtTempo(Math.max(0, Math.round((agora - inicio) / 1000)))}
           </span>
         )}
-        {/* na redação digitada o tema fica recolhido na própria tela: não aparece sozinho no topo */}
-        {etapa.tipo === "escrevendo" && propostaFora && etapa.sorteio.tipo !== "redacao" && (
-          <LembreteProposta tema={etapa.sorteio.tema} tipo={etapa.sorteio.tipo} aspecto={etapa.sorteio.aspecto} />
-        )}
-      </header>
+      </Cabecalho>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
+      <div className="mx-auto w-full max-w-3xl px-3 pb-24 pt-4 sm:px-6 sm:py-6">
         {etapa.tipo === "inicio" && (
           <Inicio
             aba={aba}
@@ -599,7 +586,7 @@ export function ParagrafosPage() {
                 <Repertorio tema={etapa.sorteio.tema} tipo={etapa.sorteio.tipo} aspecto={etapa.sorteio.aspecto} />
               </>
             )}
-            <div className="sticky bottom-3 z-10 flex flex-wrap justify-center gap-2 rounded-2xl border border-line/50 bg-navy-900/90 p-2 shadow-card backdrop-blur-sm">
+            <div className="sticky bottom-[calc(0.75rem+var(--abas-site,0px))] z-10 flex flex-wrap justify-center gap-2 rounded-2xl border border-line/50 bg-navy-900/90 p-2 shadow-card backdrop-blur-sm">
               {etapa.doHistorico ? (
                 <Button
                   onClick={() => {
@@ -645,7 +632,7 @@ export function ParagrafosPage() {
             </div>
           </div>
         )}
-      </main>
+      </div>
 
       <ConfirmDialog
         open={apagar !== null}
@@ -1058,9 +1045,11 @@ function Escrevendo({
   useEffect(() => {
     const el = propostaRef.current;
     if (!el) return;
+    // no celular o cabeçalho do site fica acima do da Redação (em tela cheia, não)
+    const topoSite = parseFloat(document.documentElement.style.getPropertyValue("--topo-site")) || 0;
     const obs = new IntersectionObserver(
       ([e]) => onPropostaFora(!e.isIntersecting && e.boundingClientRect.top < (e.rootBounds?.top ?? 0)),
-      { rootMargin: "-64px 0px 0px 0px" }
+      { rootMargin: `-${64 + topoSite}px 0px 0px 0px` }
     );
     obs.observe(el);
     return () => {

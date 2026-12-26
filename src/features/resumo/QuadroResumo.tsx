@@ -287,16 +287,12 @@ type TeclaDaTela = MutableRefObject<((e: KeyboardEvent) => boolean) | null>;
 /* ───────────────────────────── quadro ───────────────────────────── */
 
 interface Props {
-  /** "pagina": a página /resumo. "gaveta": aberta de lado nas páginas de questões. */
-  modo: "pagina" | "gaveta";
   tela: TelaResumo;
   irPara: (t: TelaResumo, opcoes?: { substituir?: boolean }) => void;
   voltar: () => void;
-  /** O ← da tela inicial (a página: sai dela). */
-  onSair?: () => void;
-  /** Esc na tela inicial (a gaveta: fecha). */
+  /** Esc na tela inicial: fecha a gaveta. */
   onFechar?: () => void;
-  /** Botões do canto direito do topo, em todas as telas (a gaveta: tela cheia e fechar). */
+  /** Botões do canto direito do topo, em todas as telas (fechar). */
   acoesTopo?: ReactNode;
 }
 
@@ -304,10 +300,10 @@ interface Props {
  * O quadro do resumo: as questões do "Adicionar ao resumo" com a navegação do celular
  * do GTA. Tela inicial = uma matéria por app, com o selinho de quantas faltam ir para
  * o Anki; dentro do app, um quadradinho por questão — dourado falta, verde já está no
- * Anki. Anda com as setas, abre com Enter e volta com Esc. Ocupa o espaço que tiver: as
- * grades ganham colunas na página larga e ficam em 3 na gaveta e no celular.
+ * Anki. Anda com as setas, abre com Enter e volta com Esc. Mora na gaveta das páginas de
+ * questões (a página própria, /resumo, saiu em 26/12/2026).
  */
-export function QuadroResumo({ modo, tela, irPara, voltar, onSair, onFechar, acoesTopo }: Props) {
+export function QuadroResumo({ tela, irPara, voltar, onFechar, acoesTopo }: Props) {
   const { dados, carregando, erro, recarregar } = useDadosQuadro();
   const marcar = useMarcarAnki();
   const [editando, setEditando] = useState<ItemResumo | null>(null);
@@ -346,21 +342,11 @@ export function QuadroResumo({ modo, tela, irPara, voltar, onSair, onFechar, aco
     [editando, tela.tipo, onFechar, voltar]
   );
 
-  // Na página, as teclas valem mesmo sem foco dentro do quadro (clicou no fundo).
-  useEffect(() => {
-    if (modo !== "pagina") return;
-    const h = (e: KeyboardEvent) => {
-      if (!document.activeElement || document.activeElement === document.body) tratarTecla(e);
-    };
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, [modo, tratarTecla]);
-
   // Gaveta: o foco entra nela ao abrir (se a tela ainda não focou um app).
   useEffect(() => {
     const raiz = raizRef.current;
-    if (modo === "gaveta" && raiz && !raiz.contains(document.activeElement)) raiz.focus({ preventScroll: true });
-  }, [modo]);
+    if (raiz && !raiz.contains(document.activeElement)) raiz.focus({ preventScroll: true });
+  }, []);
 
   function mudarMarca(item: ItemResumo, status: QuestaoAnkiStatus | null) {
     marcar.mutate(
@@ -375,7 +361,7 @@ export function QuadroResumo({ modo, tela, irPara, voltar, onSair, onFechar, aco
   if (erro || carregando || !dados || dados.itens.length === 0) {
     conteudo = (
       <div className="flex min-h-0 flex-1 flex-col">
-        <Topo onVoltar={onSair} titulo="Resumo → Anki" icone={<IconeQuadro />} acoes={acoesTopo} />
+        <Topo titulo="Resumo → Anki" icone={<IconeQuadro />} acoes={acoesTopo} />
         {erro ? (
           <Aviso icone="⚠️" titulo="Não consegui carregar o resumo" texto="Confira a internet e tente de novo.">
             <button
@@ -407,7 +393,6 @@ export function QuadroResumo({ modo, tela, irPara, voltar, onSair, onFechar, aco
         sel={selInicio}
         onSel={setSelInicio}
         abrir={(escopo, filtro) => irPara({ tipo: "app", escopo, filtro })}
-        onSair={onSair}
         acoesTopo={acoesTopo}
         teclaDaTela={teclaDaTela}
       />
@@ -568,7 +553,6 @@ function TelaInicio({
   sel,
   onSel,
   abrir,
-  onSair,
   acoesTopo,
   teclaDaTela,
 }: {
@@ -577,7 +561,6 @@ function TelaInicio({
   sel: number;
   onSel: (i: number) => void;
   abrir: (escopo: string, filtro: FiltroResumo) => void;
-  onSair?: () => void;
   acoesTopo?: ReactNode;
   teclaDaTela: TeclaDaTela;
 }) {
@@ -614,7 +597,6 @@ function TelaInicio({
   return (
     <div className={`${animacao} flex min-h-0 flex-1 flex-col`}>
       <Topo
-        onVoltar={onSair}
         icone={<IconeQuadro />}
         titulo="Resumo → Anki"
         subtitulo="O que já foi e o que falta ir pro Anki"

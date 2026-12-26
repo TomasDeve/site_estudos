@@ -137,6 +137,7 @@ export function LeiLeitorPage() {
 
 /** Atalho para as questões que se fazem depois de ler este bloco (só aparece quando há). */
 function QuestoesDaLei({ blocoId }: { blocoId: string }) {
+  const { concursoId } = useParams();
   const { data: b } = useBateriaDaLei(blocoId);
   if (!b?.questoes.length) return null;
   const total = b.questoes.length;
@@ -144,7 +145,7 @@ function QuestoesDaLei({ blocoId }: { blocoId: string }) {
   const certas = feitas.filter((q) => acertou(q)).length;
   return (
     <Link
-      to={`/baterias/${b.id}`}
+      to={`/concurso/${concursoId}/baterias/${b.id}`}
       state={{ daLei: true }}
       className="mt-3 flex items-center gap-3 rounded-xl border border-gold/50 bg-gold/10 px-3.5 py-3 transition-colors hover:bg-gold/15"
     >

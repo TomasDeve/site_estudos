@@ -308,7 +308,7 @@ export function EstudoDoTema({
       </Bloco>
 
       {!compacto && onRedigir && (
-        <div className="sticky bottom-3 z-10 flex justify-center rounded-2xl border border-line/50 bg-navy-900/90 p-2 shadow-card backdrop-blur-sm">
+        <div className="sticky bottom-[calc(0.75rem+var(--abas-site,0px))] z-10 flex justify-center rounded-2xl border border-line/50 bg-navy-900/90 p-2 shadow-card backdrop-blur-sm">
           <Button onClick={onRedigir}>
             <PenLine className="size-4" />
             {temRascunho ? "Continuar redação digitada" : "Fazer redação digitada"}

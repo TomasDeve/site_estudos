@@ -1,11 +1,10 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { LayoutGrid, Maximize2, X } from "lucide-react";
+import { LayoutGrid, X } from "lucide-react";
 import { useResumoAnkiFaltam } from "@/api/questoesAnki";
 import { Spinner } from "@/components/Spinner";
 import {
   EVENTO_ABRIR_QUADRO,
-  paramsDaTela,
   telaDoPedido,
   telaPai,
   type PedidoQuadro,
@@ -30,7 +29,6 @@ export function GavetaResumo({ materiaInicial }: { materiaInicial?: string }) {
 
   useEffect(() => {
     const h = (e: Event) => {
-      e.preventDefault(); // avisa que esta página tem a gaveta (não abre aba nova)
       setTela(telaDoPedido((e as CustomEvent<PedidoQuadro>).detail ?? {}));
     };
     window.addEventListener(EVENTO_ABRIR_QUADRO, h);
@@ -46,7 +44,7 @@ export function GavetaResumo({ materiaInicial }: { materiaInicial?: string }) {
     <>
       <button
         onClick={alternar}
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[4.25rem] z-40 flex size-12 cursor-pointer items-center justify-center rounded-full border border-line bg-navy-700 text-txt shadow-lg shadow-navy-950/50 transition-transform hover:scale-105 active:scale-95 sm:bottom-6 sm:right-[5.5rem]"
+        className="fixed bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--abas-site,0px)))] right-[4.25rem] z-40 flex size-12 cursor-pointer items-center justify-center rounded-full border border-line bg-navy-700 text-txt shadow-lg shadow-navy-950/50 transition-transform hover:scale-105 active:scale-95 sm:bottom-[calc(1.5rem+var(--abas-site,0px))] sm:right-[5.5rem]"
         title="Resumo → Anki: o que já foi e o que falta"
         aria-label={`Quadro do resumo${faltam ? ` — ${faltam} faltam ir pro Anki` : ""}`}
       >
@@ -69,27 +67,14 @@ export function GavetaResumo({ materiaInicial }: { materiaInicial?: string }) {
               }
             >
               <QuadroResumo
-                modo="gaveta"
                 tela={tela}
                 irPara={(t) => setTela(t)}
                 voltar={() => setTela(telaPai(tela))}
                 onFechar={() => setTela(null)}
                 acoesTopo={
-                  <>
-                    <a
-                      href={`/resumo${paramsDaTela(tela)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`${botaoTopo} max-sm:hidden`}
-                      title="Abrir em tela cheia (nova aba)"
-                      aria-label="Abrir em tela cheia"
-                    >
-                      <Maximize2 className="size-4" />
-                    </a>
-                    <button onClick={() => setTela(null)} className={botaoTopo} title="Fechar (Esc)" aria-label="Fechar">
-                      <X className="size-4" />
-                    </button>
-                  </>
+                  <button onClick={() => setTela(null)} className={botaoTopo} title="Fechar (Esc)" aria-label="Fechar">
+                    <X className="size-4" />
+                  </button>
                 }
               />
             </Suspense>
