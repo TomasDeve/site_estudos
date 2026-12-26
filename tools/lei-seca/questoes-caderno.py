@@ -5,6 +5,7 @@ import re
 import sys
 from html.parser import HTMLParser
 
+ETIQUETA = "art"  # artigo em caixinha no caderno: no site vai entre parênteses
 VAZIAS = {"br", "img", "hr", "meta", "link", "input", "col", "source", "wbr"}
 
 
@@ -27,7 +28,8 @@ class No:
             return "\n"
         if "marca" in self.classes:
             return ""
-        return "".join(f if isinstance(f, str) else f.cru() for f in self.filhos)
+        t = "".join(f if isinstance(f, str) else f.cru() for f in self.filhos)
+        return f"({t.strip()})" if ETIQUETA in self.classes else t
 
     def texto(self):
         return re.sub(r" *\n *", "\n", re.sub(r"[ \t\r\xa0]+", " ", self.cru())).strip()
