@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const opcao = (n, v) => { const i = args.indexOf(n); return i < 0 ? v : args.splice(i, 2)[1]; };
 const tem = (n) => { const i = args.indexOf(n); return i >= 0 && !!args.splice(i, 1); };
 // voz escolhida por ele para cada matéria; Penal ficou na Charon
-const VOZ_DA_MATERIA = { "adea9d21-65fc-4995-a12b-564b56126be0": "Kore" /* Direito Constitucional */ };
+const VOZ_DA_MATERIA = { "adea9d21-65fc-4995-a12b-564b56126be0": "Kore" /* Direito Constitucional */, "37bd056b-3fa7-423c-8d98-bb08674c82b7": "Charon" /* Direito Processual Penal: a mesma de Penal */ };
 const vozPedida = opcao("--voz", ""), max = Number(opcao("--max", "1500000")), soGerar = tem("--so-gerar"), todos = tem("--todos");
 const [pasta, ...pedidos] = args;
 if (!pasta || (!todos && !pedidos.length)) throw new Error("uso: node audio.mjs <pasta> <bloco…> | --todos");

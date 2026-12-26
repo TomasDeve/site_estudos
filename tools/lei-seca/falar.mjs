@@ -74,7 +74,7 @@ export function falado(texto) {
   });
 
   // § e artigo
-  t = t.replace(/§§/g, "parágrafos").replace(/§/g, "parágrafo").replace(/\barts\./gi, "artigos").replace(/\bart\.?(?=\s*\d)/gi, "artigo").replace(/\bn\.?\s?[º°]s?\.?\s*(?=\d)/gi, "número ");
+  t = t.replace(/§§/g, "parágrafos").replace(/§/g, "parágrafo").replace(/\barts\./gi, "artigos").replace(/\bart\.?(?=\s*\d)/gi, "artigo").replace(/\bn[º°](s?)\.?\s*(?=[IVXLC]+(?!\p{L}))/gu, "inciso$1 ").replace(/\bn\.?\s?[º°]s?\.?\s*(?=\d)/gi, "número ");
   t = t.replace(/\b((?:Lei|Leis|Decreto|Decreto-Lei|Decretos-Leis|Complementar|Constitucional|Medida Provisória)),?\s+número\s+/gi, "$1 ");
 
   // 15.397/2026 → 15.397 de 2026; 1/3 → um terço; SDS/PCPE → SDS, PCPE
@@ -151,7 +151,7 @@ function obsFalada(o) {
   return m ? `Observação do Supremo: ${falado(m[2])}` : `Observação: ${falado(o)}`;
 }
 
-const PROCESSOS = [[/\bMIs\b/, "mandados de injunção"], [/\bInq\b/, "inquérito"], [/\bAPn?\b/, "ação penal"], [/\bAO\b/, "ação originária"], [/\bADCs\b/, "ações declaratórias"]];
+const PROCESSOS = [[/\bMIs\b/, "mandados de injunção"], [/\bInq\b/, "inquérito"], [/\bAPn?\b/, "ação penal"], [/\bAO\b/, "ação originária"], [/\bADCs\b/, "ações declaratórias"], [/\bPet\b/, "petição"], [/\bRcl\b/, "reclamação"]];
 
 /** Macetes e medidas das ideias, que não aparecem no texto de lei. */
 const paraOuvir = (s) =>
@@ -170,8 +170,9 @@ const paraOuvir = (s) =>
  * longo de processo (HC 598.051, REsp 1.689.173) fica só na tela: de ouvido não ajuda.
  */
 export function ideiaFalada({ j, d }) {
-  const m = j.match(/^(\S+)(?: \((.*)\)| (.*))?$/s); // "Doutrina (ultratividade)", "STF Súmula 711"
+  const m = j.match(/^(STF e STJ|\S+)(?: \((.*)\)| (.*))?$/s); // "Doutrina (ultratividade)", "STF Súmula 711"
   let dono = m[2] ? `${m[1]}: ${m[2]}` : m[3] && !/\d\.?\d{3}\.?\d|\d\d\.\d{3}/.test(m[3]) ? `${m[1]}, ${m[3]}` : m[1];
+  if (m[3] && !/^\p{Lu}{2,}$/u.test(m[1])) dono = j; // "Lei Maria da Penha", "Código Penal, art. 51"
   for (const [de, para] of PROCESSOS) dono = dono.replace(de, para);
   return `${falado(paraOuvir(dono))} ${falado(paraOuvir(d))}`;
 }
