@@ -2,7 +2,7 @@
 # Uso: py -X utf8 tools/caderno-site/revisao_estatistica.py <tmp>
 #      node tools/caderno-site/rodar.mjs <tmp>/revisao.html <tmp>/vazio.json <tmp>/revisao.json
 #      node tools/caderno-site/subir.mjs <tmp>/revisao.json 6696230e-40f2-472d-b557-9172e43f01d9
-# Marcação: **negrito**, ^{2}, _{h}, √{...}, [[em cima // embaixo]] para fração e ⟦conta que não quebra de linha⟧.
+# Marcação: **negrito**, ^{2}, _{h}, √{...}, [[em cima // embaixo]] para fração ⟦conta que não quebra de linha⟧ e ⦅fração entre parênteses grandes⦆.
 # Os "partes" (atalhos dentro de cada assunto da matéria) entram no revisao.json pelo passo "partes" (ver o fim).
 import json
 import re
@@ -37,11 +37,11 @@ PAGINAS = [
                 ("**Contínua**: vem de medir", "peso, tempo, valor em R$", "moda, mediana e média"),
             ]),
             ("Escalas de medida", [
-                ("Escala", "Ordena?", "Zero real?", "Exemplo"),
-                ("Nominal", "não", "não", "bairro"),
-                ("Ordinal", "sim", "não", "satisfação"),
-                ("Intervalar", "sim", "não", "°C, ano"),
-                ("Razão", "sim", "**sim**", "peso, renda"),
+                ("Escala", "Ordena?", "Subtrai?", "Zero real?"),
+                ("**Nominal**: bairro", "não", "não", "não"),
+                ("**Ordinal**: satisfação", "**sim**", "não", "não"),
+                ("**Intervalar**: °C, ano", "sim", "**sim**", "não"),
+                ("**Razão**: peso, renda", "sim", "sim", "**sim**"),
             ]),
         ],
         "decore": [
@@ -57,8 +57,9 @@ PAGINAS = [
     {
         "titulo": "Tabelas e gráficos", "curto": "Gráficos", "topico": DESCRITIVA,
         "formulas": [
-            ("Frequência relativa", "fr = [[f // n]]", "Fica entre 0 e 1. Todas somam 1 (100%)."),
+            ("Frequência relativa", "fr = [[f // n]]", "Fica entre 0 e 1. Todas somam 1 (100%): a que falta é 1 menos as outras."),
             ("Frequência acumulada", "F = soma das f até ali", "A última é o total n. Só vale para variável com ordem."),
+            ("Da acumulada para a simples", "f = F − F anterior", "A primeira acumulada já é a frequência do primeiro valor."),
             ("Ponto médio da classe", "[[limite inf. + limite sup. // 2]]", "Representa a classe nas contas."),
             ("Amplitude da classe", "limite sup. − limite inf.", "Em 18 ⊢ 25, o 18 entra e o 25 não."),
         ],
@@ -77,11 +78,12 @@ PAGINAS = [
         ],
         "decore": [
             "**Menos classes** = mais informação perdida.",
+            "No histograma com classes de larguras **diferentes**, a frequência está na **área** da coluna, não na altura.",
             "**Análise exploratória (AED)** é o primeiro olhar nos dados e pode ser refeita.",
         ],
         "cuidado": [
-            "**Outlier não é erro** e não se apaga automaticamente: investigue.",
-            "Boxplot **não** serve para variável categórica.",
+            "**Outlier não é erro** e não se apaga automaticamente: investigue. Já idade −3 é erro de digitação.",
+            "Boxplot **não** serve para variável categórica nem mostra dois picos (bimodal). Para isso, **histograma**.",
             "Eixo que não começa no zero **exagera** as diferenças entre as barras.",
         ],
     },
@@ -100,16 +102,21 @@ PAGINAS = [
                 ("**Q1**", "P25", "25%"),
                 ("**Q2**", "P50, D5 e **mediana**", "50%"),
                 ("**Q3**", "P75", "75%"),
+                ("**P90**", "D9", "90%"),
             ]),
         ],
         "decore": [
             "**Moda** = o valor mais frequente. Pode não existir (amodal) ou haver mais de uma (bimodal, multimodal).",
-            "**Q1** é a mediana da metade de baixo. **Q3** é a mediana da metade de cima.",
+            "**Q1** é a mediana da metade de baixo. **Q3** é a mediana da metade de cima. Com n ímpar, a mediana fica fora das duas metades.",
             "**Classe modal** = a de maior frequência. **Classe mediana** = onde a acumulada chega a n ÷ 2.",
             "A **média** é puxada pelos extremos. **Mediana** e **moda** são robustas.",
+            "Entrou um valor **acima** da média, ela sobe. **Abaixo**, desce. **Igual**, não muda.",
+            "A soma dos desvios em relação à média é sempre **zero**.",
+            "Médias de períodos seguidos (janelas): compare só o ano que **sai** com o que **entra**.",
         ],
         "cuidado": [
             "Em tabela, não faça a média só dos valores diferentes: use as frequências.",
+            "Ao juntar dois grupos, **não** faça a média das médias: pondere pelo tamanho de cada um.",
             "A moda é o **valor**, não a quantidade de vezes, nem o maior valor.",
             "Média 7,5 **não** diz que metade ficou acima de 7,5. Isso é a mediana.",
         ],
@@ -143,6 +150,9 @@ PAGINAS = [
             "**“DP menor que k?”** é o mesmo que **“variância menor que k^{2}?”**.",
             "O desvio padrão populacional nunca passa da **metade da amplitude**.",
             "Desvio padrão **zero** = todos os valores iguais. Nunca é negativo.",
+            "**Somar** k muda o CV (a média muda, o desvio padrão não). **Multiplicar** por k positivo não muda o CV.",
+            "O **IIQ** não sofre com extremos. Amplitude, variância e desvio padrão sofrem.",
+            "Maior **z** = mais bem colocado dentro do próprio grupo.",
         ],
         "cuidado": [
             "Falou em **amostra**, divida por **n − 1**. Populacional, por **N**.",
@@ -156,6 +166,7 @@ PAGINAS = [
             ("Cerca superior", "Q3 + 1,5 × IIQ", "Acima dela, é outlier."),
             ("Assimetria de Pearson", "[[média − moda // desvio padrão]]", "> 0 positiva · = 0 simétrica · < 0 negativa."),
             ("Assimetria de Bowley", "[[Q3 + Q1 − 2 × mediana // Q3 − Q1]]", "Mediana no meio de Q1 e Q3: dá 0."),
+            ("Curtose pelos percentis", "K = [[Q3 − Q1 // 2 × (P90 − P10)]]", "Normal: 0,263. Menor que isso: lepto. Maior: plati."),
         ],
         "tabelas": [
             ("Partes do boxplot", [
@@ -180,12 +191,14 @@ PAGINAS = [
         ],
         "decore": [
             "**A média corre para o lado da cauda.** O nome da assimetria é o lado da cauda.",
-            "Mediana perto de Q1 e bigode direito mais longo: assimetria **positiva**.",
+            "Mediana perto de **Q1**: assimetria **positiva**. Perto de **Q3**: **negativa**.",
+            "Assimetria e curtose são medidas de **forma**: não são de posição nem de dispersão.",
         ],
         "cuidado": [
             "Fora da **caixa** não é outlier. Outlier está fora das **cercas**.",
             "Média = mediana **não prova** simetria.",
             "Curtose **não** é dispersão e **não** diz o lado da cauda.",
+            "Curtose **negativa** no enunciado: a questão usa o **excesso**, e a curva é **platicúrtica**.",
         ],
     },
     {
@@ -196,10 +209,12 @@ PAGINAS = [
             ("Pelo menos um", "1 − P(nenhum)", ""),
             ("União (“ou”)", "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)", "Tire a interseção, contada duas vezes."),
             ("União de excludentes", "P(A ∪ B) = P(A) + P(B)", "Não há interseção para tirar."),
+            ("Nem A nem B", "1 − P(A ∪ B)", "Vale sempre, com ou sem independência."),
         ],
         "tabelas": [
             ("Vocabulário", [
                 ("Termo", "Significado"),
+                ("**Experimento aleatório**", "nas mesmas condições, o resultado pode mudar"),
                 ("**Espaço amostral (Ω)**", "todos os resultados possíveis"),
                 ("**Evento**", "uma parte do espaço amostral"),
                 ("**A ∪ B**", "A, ou B, ou os dois"),
@@ -215,6 +230,7 @@ PAGINAS = [
         ],
         "cuidado": [
             "Em tabela, “A e B” = célula do cruzamento ÷ **total geral**.",
+            "Em tabela, “A ou B” = some as células **sem contar ninguém duas vezes**.",
             "Em variável **contínua**, um valor exato tem probabilidade zero: P(X ≥ 1) = P(X > 1).",
         ],
     },
@@ -227,11 +243,15 @@ PAGINAS = [
             ("Bayes", "P(grupo | E) = [[galho do grupo // P(E)]]", "Inverte a condicional."),
             ("Arranjo", "n × (n − 1) × … (k fatores)", "A ordem **importa**: cargos, senhas."),
             ("Combinação", "C(n, k) = [[n × (n − 1) × … // k!]]", "k fatores em cima. A ordem **não importa**: comissão, grupo."),
+            ("Sorteio sem ordem", "[[grupos que servem // C(n, k)]]", "“Um de cada tipo”: multiplique as quantidades."),
         ],
         "tabelas": [],
         "decore": [
             "Avisam que é condicional: “**dado que**”, “**sabendo que**”, “**entre os que**”, “**considerando apenas**”.",
             "**Sem reposição:** o total diminui a cada retirada. Ex.: [[6 // 50]] × [[5 // 49]].",
+            "**Com reposição:** as chances não mudam. Ex.: [[6 // 50]] × [[6 // 50]].",
+            "“Exatamente 1 em 3 retiradas”: multiplique as frações e também pelas **3 ordens** possíveis.",
+            "**Teste rápido:** falso positivo = deu positivo em quem não tem. Falso negativo = deu negativo em quem tem. Eficiência = acertos ÷ total.",
             "C(n, 2) = [[n × (n − 1) // 2]]",
         ],
         "cuidado": [
@@ -245,7 +265,7 @@ PAGINAS = [
             ("Independentes", "P(A ∩ B) = P(A) × P(B)", "Vários: multiplique todos."),
             ("Teste", "P(A | B) = P(A)", "Igual: independentes. Diferente: dependentes."),
             ("Nenhum dos dois", "(1 − P(A)) × (1 − P(B))", "Só se A e B forem independentes."),
-            ("Pelo menos um dos dois", "1 − (1 − P(A)) × (1 − P(B))", "Só se A e B forem independentes."),
+            ("Pelo menos um dos dois", "1 − (1 − P(A)) × (1 − P(B))", "É a união, P(A ∪ B). Só se A e B forem independentes."),
         ],
         "tabelas": [
             ("Independentes ou excludentes? (probabilidades maiores que zero)", [
@@ -291,9 +311,12 @@ PAGINAS = [
         "decore": [
             "**Probabilística** = há sorteio, com chance conhecida e maior que zero. Permite generalizar e medir o erro.",
             "**Dois estágios:** sorteia os grupos e, depois, elementos dentro deles.",
+            "Na **aleatória simples**, qualquer grupo de n elementos tem a mesma chance de ser a amostra.",
         ],
         "cuidado": [
             "**Cotas** parece estratificada, mas não tem sorteio: é **não probabilística**.",
+            "Sorteou **domicílios** e ouviu **todos os moradores**: é por **conglomerados**.",
+            "Uma regra que deixa alguém **sem chance** de entrar: já não é aleatória simples.",
             "Amostra grande **não corrige viés**.",
             "Na sistemática, lista com padrão que se repete a cada k pode gerar viés.",
         ],
@@ -315,6 +338,7 @@ PAGINAS = [
         ],
         "decore": [
             "n_{h} = amostra do estrato · N_{h} = tamanho do estrato · S_{h} = desvio padrão do estrato.",
+            "Com alocação **proporcional**, essa média ponderada é igual à média simples de todas as respostas.",
         ],
         "cuidado": [
             "Na de Neyman, se a questão der a **variância**, tire a raiz antes.",
@@ -324,9 +348,11 @@ PAGINAS = [
         "titulo": "Erro padrão e tamanho da amostra", "curto": "Erro e tamanho da amostra", "topico": AMOSTRAGEM,
         "formulas": [
             ("Erro padrão da média", "EP = [[σ // √{n}]]", "Sem o σ, use o s da amostra."),
+            ("Amostra a partir do erro padrão", "n = ⦅[[σ // EP]]⦆^{2}", "Vem de EP = σ ÷ √{n}, isolando o n."),
             ("Erro padrão da proporção", "EP = √{[[p × (1 − p) // n]]}", "Maior quando p = 0,5."),
-            ("Tamanho da amostra", "n_{0} = [[z^{2} × p × (1 − p) // E^{2}]]", "95% de confiança: z = 1,96. Sem saber p, use 0,5."),
-            ("Atalho (95% e p = 0,5)", "n_{0} = [[1 // E^{2}]]", "E em decimal: 5% = 0,05."),
+            ("Tamanho da amostra para proporção", "n_{0} = [[z^{2} × p × (1 − p) // E^{2}]]", "95% de confiança: z = 1,96. Sem saber p, use 0,5."),
+            ("Tamanho da amostra para média", "n_{0} = ⦅[[z × σ // E]]⦆^{2}", "**E** na mesma unidade dos dados."),
+            ("Atalho (95% e p = 0,5)", "n_{0} = [[1 // E^{2}]]", "**E** em decimal: 5% = 0,05."),
             ("População finita", "n = [[N × n_{0} // N + n_{0}]]", "Corrige o n_{0}."),
             ("Yamane", "n = [[N // 1 + N × E^{2}]]", "É o atalho já corrigido."),
         ],
@@ -344,6 +370,8 @@ PAGINAS = [
         ],
         "decore": [
             "**Amostra maior** = erro menor.",
+            "**Erro amostral** = diferença entre a amostra e a população. Não é engano, e só se mede em amostra **probabilística**.",
+            "**Variância** da proporção = [[p × (1 − p) // n]]: é o erro padrão ao quadrado.",
         ],
         "cuidado": [
             "**Desvio padrão** mede a variação dos dados. **Erro padrão** mede a variação da média.",
@@ -447,6 +475,12 @@ EXEMPLOS = {
         "resposta": "13 plantões",
         "leia": "A última acumulada deu 20, que é o total: a conta fechou.",
     },
+    (2, "Da acumulada para a simples"): {
+        "dados": "Frequência acumulada de **20** plantões, pelo nº de ocorrências: **0 → 5**, **1 → 13**, **2 → 17** e **3 → 20**. Em quantos plantões houve **exatamente 2** ocorrências?",
+        "passos": ["Acumulada até o 2: **17**", "Acumulada anterior (até o 1): **13**", "Subtraia: 17 − 13 = **4**"],
+        "resposta": "4 plantões",
+        "leia": "Vale também para a acumulada relativa. A mediana é o primeiro valor em que ela chega a 50%.",
+    },
     (2, "Ponto médio da classe"): {
         "dados": "Idade dos presos em flagrante, na classe **18 ⊢ 25**.",
         "passos": ["Some os limites: 18 + 25 = **43**", "Divida por 2: ⟦[[43 // 2]] = **21,5**⟧"],
@@ -527,6 +561,17 @@ EXEMPLOS = {
         "resposta": "0,5: assimetria positiva",
         "leia": "A mediana está mais perto de Q1 (5 minutos) do que de Q3 (15 minutos).",
     },
+    (5, "Curtose pelos percentis"): {
+        "dados": "Tempo de atendimento: **Q1 = 40**, **Q3 = 60**, **P10 = 20** e **P90 = 70** minutos.",
+        "passos": [
+            "Em cima: 60 − 40 = **20**",
+            "Embaixo: 2 × (70 − 20) = 2 × 50 = **100**",
+            "Divida: ⟦K = [[20 // 100]] = **0,2**⟧",
+            "Compare com a normal: 0,2 é menor que 0,263.",
+        ],
+        "resposta": "K = 0,2: leptocúrtica",
+        "leia": "P10 é o 1º decil e P90 é o 9º. Aqui a régua é 0,263, não 3.",
+    },
     (6, "Probabilidade"): {
         "dados": "Uma delegacia tem **50** agentes, e **20** são mulheres. Um agente é sorteado. Qual a chance de ser mulher?",
         "passos": ["Casos favoráveis: **20**. Casos possíveis: **50**.", "Divida: ⟦[[20 // 50]] = **0,4**⟧"],
@@ -552,6 +597,12 @@ EXEMPLOS = {
         "passos": ["Some as duas: 0,40 + 0,30 = **0,70**", "Tire as que são as duas coisas: 0,70 − 0,10 = **0,60**"],
         "resposta": "P = 0,60 = 60%",
         "leia": "As 10 entraram nas 40 e nas 30: sem tirar, seriam contadas duas vezes.",
+    },
+    (6, "Nem A nem B"): {
+        "dados": "De **100** ocorrências, **40** foram à noite, **30** foram com arma e **10** foram à noite **e** com arma. Qual a chance de **não** ser à noite **nem** com arma?",
+        "passos": ["Noite ou arma: 0,40 + 0,30 − 0,10 = **0,60**", "Tire de 1: 1 − 0,60 = **0,40**"],
+        "resposta": "P = 0,40 = 40%",
+        "leia": "Ao contrário: se “nem A nem B” é 0,40, a união é 0,60.",
     },
     (6, "União de excludentes"): {
         "dados": "Um dado é lançado uma vez. Qual a chance de sair **2 ou 5**?",
@@ -607,6 +658,16 @@ EXEMPLOS = {
         "passos": ["2 fatores em cima: 5 × 4 = **20**", "Embaixo: 2! = 2 × 1 = **2**", "Divida: ⟦C(5, 2) = [[20 // 2]] = **10**⟧"],
         "resposta": "10 duplas",
         "leia": "Ana e Beto é a mesma dupla que Beto e Ana, por isso é metade do arranjo.",
+    },
+    (7, "Sorteio sem ordem"): {
+        "dados": "Um depósito tem **5** revólveres, **3** pistolas e **2** espingardas. Três armas são sorteadas, sem reposição. Qual a chance de sair **uma de cada tipo**?",
+        "passos": [
+            "Grupos que servem: 5 × 3 × 2 = **30**",
+            "Todos os grupos: ⟦C(10, 3) = [[10 × 9 × 8 // 3 × 2 × 1]] = **120**⟧",
+            "Divida: ⟦[[30 // 120]] = [[1 // 4]]⟧",
+        ],
+        "resposta": "P = 1/4 = 25%",
+        "leia": "Em sequência seria 5/10 × 3/9 × 2/8, e ainda × 6, porque os 3 tipos podem sair em 6 ordens.",
     },
     (8, "Independentes"): {
         "dados": "Dois alarmes independentes: em uma invasão, o A toca com chance **0,9** e o B, com **0,8**. Qual a chance de **os dois** tocarem?",
@@ -698,6 +759,12 @@ EXEMPLOS = {
         "resposta": "Erro padrão = 2 minutos",
         "leia": "Com 144 atendimentos (4 vezes mais), seria 12 ÷ 12 = 1: a metade.",
     },
+    (11, "Amostra a partir do erro padrão"): {
+        "dados": "Tempo de atendimento com desvio padrão **30** minutos. O erro padrão da média deve ser de, no máximo, **5** minutos. Quantos atendimentos são necessários?",
+        "passos": ["Divida o desvio pelo erro: ⟦[[30 // 5]] = **6**⟧", "Eleve ao quadrado: 6^{2} = **36**"],
+        "resposta": "36 atendimentos",
+        "leia": "Erro dado em % do desvio padrão: use σ = 1. Para 5%, 1 ÷ 0,05 = 20 e 20^{2} = 400.",
+    },
     (11, "Erro padrão da proporção"): {
         "dados": "Em uma amostra de **400** moradores, **20%** já foram vítimas de furto.",
         "passos": [
@@ -707,7 +774,7 @@ EXEMPLOS = {
         ],
         "resposta": "Erro padrão = 0,02 (2 pontos percentuais)",
     },
-    (11, "Tamanho da amostra"): {
+    (11, "Tamanho da amostra para proporção"): {
         "dados": "Pesquisa com **95%** de confiança e erro máximo de **5%**, sem nenhuma ideia de p.",
         "passos": [
             "Use z = **1,96**, p = **0,5** e E = **0,05**",
@@ -717,6 +784,16 @@ EXEMPLOS = {
         ],
         "resposta": "385 pessoas",
         "leia": "Tamanho de amostra se arredonda sempre **para cima**.",
+    },
+    (11, "Tamanho da amostra para média"): {
+        "dados": "Tempo médio de atendimento, com **95%** de confiança, desvio padrão **20** minutos e erro máximo de **4** minutos.",
+        "passos": [
+            "Em cima: 1,96 × 20 = **39,2**",
+            "Divida pelo erro: ⟦[[39,2 // 4]] = **9,8**⟧",
+            "Eleve ao quadrado: 9,8^{2} = **96,04**",
+        ],
+        "resposta": "97 atendimentos",
+        "leia": "Arredonde para cima. Aqui o erro está em minutos, não em porcentagem.",
     },
     (11, "Atalho (95% e p = 0,5)"): {
         "dados": "A mesma pesquisa: **95%** de confiança e erro máximo de **5%**.",
@@ -748,12 +825,14 @@ EXEMPLOS = {
 
 def f(t):
     """Marcação → HTML, com as mesmas classes do caderno (.fr = fração, .rad = raiz)."""
-    t = re.sub(r"P\([^()]*\)", lambda m: m[0].replace(" ", "\u00a0"), t)  # P(A ∩ B) nunca quebra no meio
+    # P(A ∩ B) nunca quebra no meio (depois da barra do P(A | B) nem o espaço fixo segura: vai no ⟦⟧)
+    t = re.sub(r"P\([^()]*\)", lambda m: f"⟦{m[0]}⟧" if "|" in m[0] else m[0].replace(" ", "\u00a0"), t)
     t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     t = re.sub(r"\^\{([^{}]*)\}", r"<sup>\1</sup>", t)
     t = re.sub(r"_\{([^{}]*)\}", r"<sub>\1</sub>", t)
     t = re.sub(r"√\{(\[\[.*?\]\]|[^{}]*)\}", r'<span class="rad">√<span class="rd">\1</span></span>', t)
     t = re.sub(r"\[\[(.*?) // (.*?)\]\]", r'<span class="fr"><span>\1</span><span>\2</span></span>', t)
+    t = re.sub("[⦅⦆]", lambda m: f'<span class="gp">{"()"[m[0] == "⦆"]}</span>', t)
     t = t.replace("⟦", '<span class="nq">').replace("⟧", "</span>")
     t = re.sub("[∩∪]", r'<span class="op">\g<0></span>', t)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
@@ -803,7 +882,7 @@ for p in PAGINAS:
 assert set(EXEMPLOS) == {(i, n) for i, p in enumerate(PAGINAS, 1) for n, _, _ in p["formulas"]}, "fórmula sem exemplo (ou exemplo sem fórmula)"
 
 tmp = Path(sys.argv[1])
-partes = [{"topico_id": p["topico"], "titulo": p["curto"], "pg": i, "fim": i, "revisao": None} for i, p in enumerate(PAGINAS, 1)]
+partes = [{"topico_id": p["topico"], "titulo": p["curto"], "nome": p["titulo"], "pg": i, "fim": i, "revisao": None} for i, p in enumerate(PAGINAS, 1)]
 if (tmp / "revisao.json").exists() and "partes" in sys.argv:
     d = json.loads((tmp / "revisao.json").read_text(encoding="utf8"))
     # numeração própria (900000+): não se mistura com os grifos do caderno com questões

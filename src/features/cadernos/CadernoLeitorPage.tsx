@@ -10,8 +10,10 @@ import {
   useCadernoGrifos,
   useCadernoLeitura,
   useCadernoRespostas,
+  useCadernosNoSite,
   useGrifoMutations,
   useRespostaMutations,
+  type ParteCaderno,
 } from "@/api/cadernoLeitor";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { EmptyState } from "@/components/EmptyState";
@@ -19,6 +21,7 @@ import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
 import { acertou, pintarQuestao, prepararQuestoes, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
 import { CaixaExemplo, lerExemplo, type Exemplo } from "./ExemploFormula";
+import { FiltroAssunto } from "./FiltroAssunto";
 import { useGrifar } from "./useGrifar";
 import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
 
@@ -85,6 +88,7 @@ export function CadernoLeitorPage() {
   const { data: cadernos } = useCadernos();
   const caderno = cadernos?.find((c) => c.id === cadernoId);
   const { data: conteudo, isLoading } = useCadernoConteudo(cadernoId);
+  const partes = useCadernosNoSite().data?.get(cadernoId ?? "") ?? [];
   const { data: leitura, isFetched: leituraPronta } = useCadernoLeitura(cadernoId);
   const { data: grifos } = useCadernoGrifos(cadernoId);
   const { data: respostas } = useCadernoRespostas(cadernoId);
@@ -110,6 +114,10 @@ export function CadernoLeitorPage() {
   const [modo, setModo] = useState<Modo>(lerModo);
   const modoRef = useRef(modo);
   modoRef.current = modo;
+  // rolagem mostrando só um assunto (página por página, escolher o assunto só leva até ele)
+  const [filtro, setFiltro] = useState<ParteCaderno | null>(null);
+  const filtroRef = useRef(filtro);
+  filtroRef.current = filtro;
   const areaRef = useRef<HTMLDivElement | null>(null);
   const folhaRef = useRef<HTMLDivElement | null>(null);
   const janelaRef = useRef<HTMLDivElement | null>(null);
@@ -176,19 +184,20 @@ export function CadernoLeitorPage() {
   }, [conteudo?.html]);
 
   // modo páginas: só os blocos da página ficam montados (com o caderno inteiro atrás, virar trava no
-  // celular) e a janela corta na marca, para o caso de a página virar no meio de um quadro
-  const recortar = useCallback((n: number) => {
+  // celular) e a janela corta na marca, para o caso de a página virar no meio de um quadro.
+  // O filtro por assunto usa o mesmo recorte, da primeira à última página do assunto
+  const recortar = useCallback((n: number, ate = n) => {
     const raiz = raizRef.current;
     const janela = janelaRef.current;
     if (!raiz || !janela) return;
-    for (const t of trechosRef.current) t.el.classList.toggle("fora", n < t.de || n > t.ate);
+    for (const t of trechosRef.current) t.el.classList.toggle("fora", ate < t.de || n > t.ate);
     const base = raiz.getBoundingClientRect().top;
     const altura = (pg: number) => {
       const m = raiz.querySelector<HTMLElement>(`.pgm[data-pg="${pg}"]`);
       return m?.getClientRects().length ? m.getBoundingClientRect().top - base : null;
     };
     const ini = n > 1 ? altura(n) ?? 0 : 0;
-    const fim = altura(n + 1) ?? raiz.offsetHeight;
+    const fim = altura(ate + 1) ?? raiz.offsetHeight;
     raiz.style.marginTop = `${-ini}px`;
     janela.style.height = `${fim - ini}px`;
   }, []);
@@ -253,6 +262,12 @@ export function CadernoLeitorPage() {
       return;
     }
     const el = raizRef.current?.querySelector<HTMLElement>(`#pg-${n}`);
+    const f = filtroRef.current;
+    if (el && f && (n < f.pg || n > f.fim)) {
+      lugarRef.current = { el, fracao: 0, px: 8 }; // fora do assunto filtrado: volta ao caderno inteiro, já nela
+      setFiltro(null);
+      return;
+    }
     if (el) el.scrollIntoView({ behavior: comportamento, block: "start" });
   }, [mostrarPagina]);
 
@@ -285,6 +300,7 @@ export function CadernoLeitorPage() {
   function trocarModo() {
     const novo: Modo = modo === "paginas" ? "rolagem" : "paginas";
     guardarLugar();
+    setFiltro(null);
     setModo(novo);
     try {
       localStorage.setItem(CHAVE_MODO, novo);
@@ -293,31 +309,51 @@ export function CadernoLeitorPage() {
     }
   }
 
-  // troca de modo: recorta (ou solta) o caderno e continua no mesmo trecho
+  function filtrar(parte: ParteCaderno | null) {
+    fecharBarra();
+    if (modo === "paginas") {
+      if (parte) irPara(parte.pg);
+      return;
+    }
+    if (parte) {
+      lugarRef.current = null; // começa do alto do assunto
+      setPagina(parte.pg);
+    } else guardarLugar();
+    setFiltro(parte);
+  }
+
+  // troca de modo ou de filtro: recorta (ou solta) o caderno e continua no mesmo trecho
   useLayoutEffect(() => {
     const raiz = raizRef.current;
     const janela = janelaRef.current;
     if (!pronto || !raiz || !janela) return;
-    if (modo === "paginas") recortar(paginaRef.current);
+    const cortar = () => {
+      if (modo === "paginas") recortar(paginaRef.current);
+      else if (filtro) recortar(filtro.pg, filtro.fim);
+    };
+    if (modo === "paginas" || filtro) cortar();
     else {
       for (const t of trechosRef.current) t.el.classList.remove("fora");
       raiz.style.marginTop = "";
       janela.style.height = "";
     }
-    voltarAoLugar();
+    const posicionar = () => {
+      if (!voltarAoLugar() && filtro) irAoAlto();
+    };
+    posicionar();
     const quadro = requestAnimationFrame(() => {
-      voltarAoLugar(); // o navegador ainda pode ajustar a rolagem no primeiro quadro
+      posicionar(); // o navegador ainda pode ajustar a rolagem no primeiro quadro
       lugarRef.current = null;
     });
-    if (modo !== "paginas") return () => cancelAnimationFrame(quadro);
+    if (modo !== "paginas" && !filtro) return () => cancelAnimationFrame(quadro);
     // a página muda de altura ao abrir uma resposta, mudar a letra ou virar o aparelho
-    const ro = new ResizeObserver(() => recortar(paginaRef.current));
+    const ro = new ResizeObserver(cortar);
     ro.observe(raiz);
     return () => {
       cancelAnimationFrame(quadro);
       ro.disconnect();
     };
-  }, [modo, pronto, recortar, voltarAoLugar]);
+  }, [modo, filtro, pronto, recortar, voltarAoLugar, irAoAlto]);
 
   // modo páginas: arrastar para o lado (celular) ou usar as setas do teclado (computador)
   useEffect(() => {
@@ -553,9 +589,11 @@ export function CadernoLeitorPage() {
       if (modoRef.current === "paginas") return; // aqui a página muda ao virar, não ao rolar
       if (!marcas[0]?.isConnected) marcas = Array.from(raizRef.current?.querySelectorAll<HTMLElement>(".pgm[data-pg]") ?? []);
       const linha = topoRef.current.cab + topoRef.current.barra + 40;
-      let lo = 0;
-      let hi = marcas.length - 1;
-      let achou = 0;
+      // com o filtro, só as páginas do assunto estão na tela
+      const f = filtroRef.current;
+      let lo = f ? Math.max(0, marcas.findIndex((m) => Number(m.dataset.pg) === f.pg)) : 0;
+      let hi = f ? lo + f.fim - f.pg : marcas.length - 1;
+      let achou = lo;
       while (lo <= hi) {
         const meio = (lo + hi) >> 1;
         if (marcas[meio].getBoundingClientRect().top <= linha) {
@@ -734,6 +772,15 @@ export function CadernoLeitorPage() {
               )}
             </p>
           </div>
+          {partes.length > 0 && (
+            <FiltroAssunto
+              partes={partes}
+              marcada={modo === "paginas" ? (partes.find((p) => pagina >= p.pg && pagina <= p.fim) ?? null) : filtro}
+              comTodos={modo !== "paginas"}
+              topo={topo.cab + topo.barra}
+              onEscolher={filtrar}
+            />
+          )}
           <div className="flex shrink-0 items-center gap-1">
             <div className="flex rounded-xl border border-line/50">
               <button
@@ -815,7 +862,7 @@ export function CadernoLeitorPage() {
 
       <div
         ref={areaRef}
-        className={`-mx-4 px-4 sm:-mx-6 sm:px-6 ${modo === "paginas" ? "area-paginas" : ""}`}
+        className={`-mx-4 px-4 sm:-mx-6 sm:px-6 ${modo === "paginas" ? "area-paginas" : filtro ? "area-filtro" : ""}`}
         style={{ ["--topo" as string]: `${topo.cab + topo.barra + 8}px` }}
       >
         <div ref={folhaRef} className="folha-cad">

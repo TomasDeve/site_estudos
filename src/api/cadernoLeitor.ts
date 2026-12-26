@@ -6,6 +6,8 @@ import type { CadernoGrifo, CadernoResposta } from "@/types/db";
 export interface ParteCaderno {
   topico_id: string;
   titulo: string;
+  /** Nome completo, para o filtro dentro do caderno (`titulo` é o curto, do atalho na matéria). */
+  nome?: string;
   pg: number;
   fim: number;
   revisao: number | null;
