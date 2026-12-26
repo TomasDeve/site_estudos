@@ -1,0 +1,14 @@
+{"comuns":{},
+"remissoes":[
+{"b":30000,"j":"Doutrina (contrato)","d":"Temporário não ocupa cargo público.","t":"Quem trabalha por contrato","s":"Exerce só a função","r":"A Constituição exige **necessidade temporária** e **excepcional**.","l":[{"n":"Constituição Federal, art. 37","bloco":"cf-37-38","art":"37","itens":["IX"]}]},
+{"b":40000,"j":"Doutrina (candidato que chefia)","d":"Sai na campanha e continua recebendo.","t":"Eleição","s":"Do registro ao dia seguinte","r":"Vale para **chefe**, fiscal e quem arrecada."},
+{"b":50000,"j":"Constituição (deputado e senador)","d":"Ficam fora do cargo o mandato inteiro.","t":"Servidor eleito","s":"O texto daqui é velho","r":"Pela Constituição, no mandato **federal** ou **estadual** ele se afasta.","l":[{"n":"Constituição Federal, art. 38","bloco":"cf-37-38","art":"38","itens":["I","II","III"]}]},
+{"b":90000,"j":"Doutrina (policial inválido)","d":"Sobe um padrão e se aposenta.","t":"Ferido no dever","s":"A lei do policial repete","r":"Lá ele também pode **continuar** em trabalho interno.","l":[{"n":"Lei 6.425/1972 (PE), art. 82","bloco":"l6425-72-88","art":"82","itens":["caput"]}]},
+{"b":100000,"j":"Doutrina (morreu em serviço)","d":"A família recebe pensão especial.","t":"Compare as duas leis","s":"A do policial paga mais","r":"Aqui: vencimento **integral**. Na 6.425: um padrão **acima**.","l":[{"n":"Lei 6.425/1972 (PE), art. 83","bloco":"l6425-72-88","art":"83","itens":["caput"]}]},
+{"b":120000,"j":"Doutrina (ex-combatente)","d":"É quem lutou na Segunda Guerra.","t":"Regra antiga","s":"Quase não cai","r":"Ter ficado em **zona de guerra** sem lutar não basta."},
+{"b":140000,"j":"Constituição (prefeito)","d":"Sai do cargo e escolhe o salário.","t":"Servidor eleito","s":"Não acumula","r":"Fica com o que for **maior** para ele.","l":[{"n":"Constituição Federal, art. 38","bloco":"cf-37-38","art":"38","itens":["II"]}]},
+{"b":140010,"j":"Constituição (vereador)","d":"Se o horário deixa, fica com os dois.","t":"O único que acumula","s":"Cargo e mandato","r":"Sem horário, segue a regra do **prefeito**.","l":[{"n":"Constituição Federal, art. 38","bloco":"cf-37-38","art":"38","itens":["III"]}]},
+{"b":150010,"j":"Doutrina (associação)","d":"Precisa ser registrada para falar por todos.","t":"Representar a classe","s":"O servidor ainda pode sozinho","r":"Sem **personalidade jurídica**, não representa ninguém."},
+{"b":160000,"j":"Doutrina (perto da eleição)","d":"3 meses antes e 3 depois, não nomeia.","t":"Eleição do estado ou município","s":"Tem duas exceções","r":"Pode **cargo em comissão** e quem passou em **concurso**."},
+{"b":180000,"j":"Doutrina (28 de outubro)","d":"É o Dia do Servidor Público.","t":"Data","s":"Não é feriado para todos","r":"A lei só diz que o dia é **dedicado** a ele."}
+]}

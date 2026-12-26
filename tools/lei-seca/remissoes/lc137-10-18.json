@@ -1,0 +1,15 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (por onde começa)","d":"Sempre no primeiro degrau.","t":"Ingresso","s":"Faixa e classe iniciais","r":"Nem **doutorado** faz entrar mais em cima."},
+{"b":10010,"j":"Doutrina (duas etapas)","d":"Provas e curso de formação. As duas eliminam.","t":"Concurso","s":"E as duas classificam","r":"O **curso** também dá nota."},
+{"b":20000,"j":"Doutrina (faculdade)","d":"Qualquer curso superior, se o edital não limitar.","t":"Escolaridade","s":"Vale para agente e escrivão","r":"Delegado: só **Direito** (Lei Complementar 317)."},
+{"b":20000,"j":"STJ Súmula 266","d":"O diploma é cobrado na posse, não na inscrição.","t":"Súmula 266 do STJ","s":"Quando mostrar o diploma","r":"Quem ainda está terminando a faculdade pode **fazer a prova**. Só precisa ter o diploma no dia da **posse**.","l":[{"n":"Súmula 266 do STJ","itens":[["txt","","O diploma ou habilitação legal para o exercício do cargo deve ser exigido na posse e não na inscrição para o concurso público."]]}]},
+{"b":30000,"j":"Doutrina (quem vai ao curso)","d":"Só quem ficou dentro do número do edital.","t":"Segunda etapa","s":"Passar não garante","r":"Ficou **fora** do número? Espera ser chamado."},
+{"b":50000,"j":"Doutrina (três jeitos de subir)","d":"Faixa, classe e estudo.","t":"Crescer na carreira","s":"Horizontal, vertical e qualificação","r":"**Promoção** aqui se chama **progressão**."},
+{"b":60000,"j":"Doutrina (quem não sobe)","d":"Estágio, licença sem salário ou punido.","t":"Fora da fila","s":"E quem trabalha fora da polícia","r":"Cedido para função **não policial** fica parado."},
+{"b":60050,"j":"Doutrina (punição que trava)","d":"Condenação final ou suspensão.","t":"Repreensão não trava","s":"Depois de cumprir, volta","r":"Só **responder** a processo não impede."},
+{"b":80000,"j":"Doutrina (subir pelo estudo)","d":"A qualquer tempo, depois do estágio.","t":"Qualificação","s":"Não espera a data dos outros","r":"**Pós-graduação** de instituição reconhecida."},
+{"b":80010,"j":"Doutrina (um diploma, uma vez)","d":"O mesmo curso não serve duas vezes.","t":"Certificado","s":"Nem se usou no concurso","r":"Usar de novo **anula** o ato."},
+{"b":80030,"j":"Doutrina (quem já pode receber)","d":"Conta da aprovação da Comissão, não do pedido.","t":"Dinheiro","s":"Conta do deferimento","r":"A banca troca por **data do pedido**."},
+{"b":90000,"j":"Doutrina (desempenho)","d":"Conhecer, produzir e se comportar.","t":"Avaliação","s":"Faltar e atrasar pesam","r":"Os critérios vêm em **decreto**, com ideia da Comissão."}
+]}

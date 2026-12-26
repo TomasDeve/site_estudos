@@ -1,0 +1,21 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (promoção)","d":"Sobe um degrau na mesma carreira.","t":"Conceito","s":"Não troca de carreira","r":"Mudar de carreira sem concurso é **proibido** pelo STF."},
+{"b":10010,"j":"Doutrina (quem fica parado)","d":"Quem está em estágio ou em disponibilidade.","t":"Sem promoção","s":"Dois casos","r":"Primeiro vira **estável**, depois sobe."},
+{"b":20000,"j":"Doutrina (uma de cada vez)","d":"Merecimento, depois antiguidade, e repete.","t":"Critérios alternados","s":"O ato diz qual foi","r":"Não são os dois **juntos**."},
+{"b":40000,"j":"Doutrina (interstício)","d":"É a espera de 1 ano na classe.","t":"Tempo mínimo","s":"365 dias de trabalho","r":"Conta o **efetivo exercício**, não o calendário."},
+{"b":60010,"j":"Doutrina (atrasou)","d":"Vale como se tivesse saído no prazo.","t":"Promoção fora do tempo","s":"Volta no tempo","r":"O **servidor** não paga pela demora do governo."},
+{"b":80000,"j":"Doutrina (saiu antes)","d":"Conta como promovido, se era a vez dele.","t":"Aposentou ou morreu","s":"Só por antiguidade","r":"A **família** ganha com isso na pensão."},
+{"b":90010,"j":"Doutrina (subiu por engano)","d":"Perde o lugar, mas não devolve o dinheiro.","t":"Promoção errada","s":"Três efeitos","r":"O certo **recebe** a diferença. Quem errou por culpa **paga**."},
+{"b":100000,"j":"Doutrina (suspenso)","d":"Sobe, mas só recebe se der tudo certo.","t":"Promoção com condição","s":"Inocente ou só repreensão","r":"Se a pena for **maior** que repreensão, a promoção cai."},
+{"b":110010,"j":"Doutrina (lista)","d":"São 3 nomes por vaga. O Governador escolhe.","t":"Merecimento","s":"O triplo das vagas","r":"**2** vagas: lista com **6** nomes."},
+{"b":120020,"j":"Doutrina (o que tira ponto)","d":"Faltar, atrasar e ser indisciplinado.","t":"Condições complementares","s":"As essenciais dão ponto","r":"A banca troca os nomes: **complementar** é a **negativa**."},
+{"b":150010,"f":"mandato eletivo federal, estadual ou municipal","t":"Art. 38 da Constituição","s":"O tempo conta para quase tudo","r":"**Menos** para promoção por **merecimento**.","l":[{"n":"Constituição Federal, art. 38","bloco":"cf-37-38","art":"38","itens":["IV"]}]},
+{"b":150010,"j":"Doutrina (com mandato)","d":"Só sobe por antiguidade.","t":"Eleito","s":"O art. 65 repete","r":"Quem está **longe** do cargo não prova mérito."},
+{"b":150070,"j":"Doutrina (nota mínima)","d":"Metade do máximo.","t":"Merecimento","s":"Abaixo disso, fora","r":"Vale mesmo que **sobre** vaga."},
+{"b":160000,"j":"Doutrina (volta ao zero)","d":"Subiu de classe, os pontos recomeçam.","t":"Merecimento","s":"É por classe","r":"Ponto da classe **antiga** não vai junto."},
+{"b":170090,"j":"Doutrina (desempate)","d":"Primeiro, tempo no Estado. Por último, idade.","t":"Ordem certa","s":"Cinco passos","r":"Estado, substituição de graça, serviço público, **filhos** e idade."},
+{"b":170150,"j":"Doutrina (classe inicial)","d":"Antes de tudo, olha a nota do concurso.","t":"Desempate no começo","s":"Só na primeira classe","r":"Quem passou **na frente** ganha."},
+{"b":190000,"j":"Doutrina (mesário)","d":"Trabalhou na eleição? Ajuda no desempate.","t":"Serviço eleitoral","s":"Depois dos outros critérios","r":"Quem serviu **mais vezes** passa na frente."},
+{"b":200000,"j":"Doutrina (dois cargos juntos)","d":"O mesmo tempo não conta duas vezes.","t":"Tempo concorrente","s":"Vale para qualquer função","r":"Escolhe **um** dos dois para contar."}
+]}

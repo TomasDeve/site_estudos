@@ -1,0 +1,16 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (medalha)","d":"Ouro, prata e bronze. Quem é de fora também ganha.","t":"Mérito Policial","s":"Policial ou não","r":"O de fora precisa de **serviço relevante** à polícia."},
+{"b":20000,"j":"Doutrina (quem é do Conselho)","d":"Secretário, Chefe do Gabinete e os diretores.","t":"Conselho Superior de Polícia","s":"São órgãos de 1972","r":"Alguns nem existem mais. A banca cobra a **letra**."},
+{"b":30000,"j":"Doutrina (presidente nato)","d":"O Secretário preside. O Chefe do Gabinete é vice.","t":"Quem comanda","s":"Nato: vem com o cargo","r":"Não há **eleição**."},
+{"b":40000,"j":"Doutrina (o que ele faz)","d":"Dá opinião e cria normas. Não executa.","t":"Três palavras","s":"Consultivo, normativo e opinativo","r":"A banca troca por **executivo** ou **deliberativo**."},
+{"b":50000,"j":"Doutrina (quem dá a medalha)","d":"O Conselho examina, julga e aprova.","t":"Medalha","s":"E escolhe a classe","r":"Ouro, prata ou bronze: **ele** decide."},
+{"b":70000,"j":"Doutrina (voto secreto)","d":"Abre com a maioria absoluta. Decide pela maioria.","t":"Reunião","s":"Duas contas","r":"**Absoluta**: mais da metade de **todos** os membros."},
+{"b":80000,"j":"Doutrina (Tribunal de Ética)","d":"Só dá parecer. Não pune ninguém.","t":"Reunião extraordinária","s":"Quem pede é a Comissão","r":"É o **mesmo** Conselho, com outro nome."},
+{"b":100000,"j":"Doutrina (inválido em serviço)","d":"Sobe um padrão e se aposenta com ele.","t":"Promoção e aposentadoria","s":"Em razão do serviço","r":"Conta como **merecimento**, mas não mexe na fila de promoção."},
+{"b":100020,"j":"Doutrina (quer continuar)","d":"Pode ficar no trabalho interno, se a junta aprovar.","t":"Readaptação","s":"Ele tem de pedir","r":"É **opção** dele, não ordem do chefe."},
+{"b":100030,"j":"Doutrina (um ou outro)","d":"Quem fica no trabalho não ganha a promoção.","t":"Escolha","s":"As duas juntas, não","r":"**Aposenta** com promoção ou **continua** sem ela."},
+{"b":110010,"j":"Doutrina (morreu em serviço)","d":"A família recebe um padrão acima.","t":"Pensão especial","s":"Soma com a da previdência","r":"Vale para **combate**, acidente em serviço ou doença que veio disso."},
+{"b":120000,"f":"citado no artigo 82","t":"Art. 82 desta lei","s":"Quem ficou inválido em serviço","r":"Se ele morrer **disso** depois, a família também recebe.","l":[{"n":"Lei 6.425/1972 (PE), art. 82","bloco":"l6425-72-88","art":"82","itens":["caput"]}]},
+{"b":140000,"j":"Doutrina (emprestado)","d":"Só para atividade policial e com prazo.","t":"Ceder o policial","s":"O Governador decide","r":"Trabalho de **escritório** em outro órgão: não pode."}
+]}

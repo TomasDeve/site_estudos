@@ -1,0 +1,14 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (o que é esta lei)","d":"É o plano de carreira da Polícia Civil.","t":"Cargos, carreiras e vencimentos","s":"De 2008","r":"Estatuto diz como se **comporta**. Este plano diz como se **sobe**."},
+{"b":20000,"j":"Doutrina (exclusiva de Estado)","d":"Não dá para entregar a uma empresa.","t":"Carreira policial","s":"Quatro atividades","r":"Apurar crime, manter a ordem, proteger pessoas e garantir **direitos**."},
+{"b":20050,"j":"Doutrina (autonomia)","d":"É de cada função. A Polícia segue o Governador.","t":"Autonomia e interdependência","s":"As duas palavras juntas","r":"Cada cargo faz **a sua parte**, e um depende do outro."},
+{"b":30010,"j":"Doutrina (outro trabalho)","d":"Não pode, salvo o que a lei deixa.","t":"Incompatível","s":"O Estatuto diz o que pode","r":"Aula, saúde e o que a **Constituição** permite.","l":[{"n":"Lei 6.425/1972 (PE), art. 4º","bloco":"l6425-1-11","art":"4","itens":["caput"]}]},
+{"b":40020,"j":"Doutrina (mérito)","d":"Sobe quem estuda e trabalha bem.","t":"Objetivo do plano","s":"Não é só tempo","r":"Diploma **e** avaliação de desempenho."},
+{"b":50060,"j":"Doutrina (classe e faixa)","d":"A primeira é o andar. A segunda, o degrau.","t":"Os nomes do plano","s":"A banca troca um pelo outro","r":"Do menor ao maior: faixa, classe, matriz e grade.","c":[{"t":"Faixa","i":["Degrau **dentro** da classe"]},{"t":"Classe","i":["Conjunto de **faixas**"]},{"t":"Matriz","i":["Classes e faixas por **estudo**"]},{"t":"Grade","i":["Todas as **matrizes** do cargo"]}]},
+{"b":50130,"j":"Doutrina (de lado ou para cima)","d":"Horizontal muda a faixa. Vertical, a classe.","t":"Progressão","s":"Dois movimentos","r":"A horizontal só começa **depois** do estágio probatório."},
+{"b":50150,"j":"Doutrina (10 anos parado)","d":"Sobe de classe sozinho.","t":"Tempo de serviço","s":"Mesma classe, faixa e matriz","r":"**Mais de** 10 anos seguidos no mesmo lugar."},
+{"b":70000,"j":"Doutrina (os 9 cargos)","d":"Delegado, perito e legista têm símbolo próprio.","t":"Quem faz parte","s":"Agente e escrivão são iguais","r":"Os outros seis têm o **mesmo** símbolo.","c":[{"t":"QAP","i":["Delegado"]},{"t":"QTP","i":["Perito criminal e médico legista"]},{"t":"QPC","i":["**Agente**, escrivão e os outros quatro"]}]},
+{"b":70100,"j":"Doutrina (4 classes)","d":"Da primeira à quarta, que se chama Especial.","t":"Hierarquia","s":"A primeira é a mais baixa","r":"A banca **inverte**: primeira classe **não** é a melhor."},
+{"b":90010,"j":"Doutrina (4, 4 e 7)","d":"4 matrizes, 4 classes e 7 faixas.","t":"Os números da grade","s":"Faixas de a até g","r":"Cada **matriz** tem as 4 classes. Cada **classe**, as 7 faixas."}
+]}

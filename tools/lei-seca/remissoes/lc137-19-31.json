@@ -1,0 +1,10 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (enquadramento)","d":"É encaixar quem já trabalhava no plano novo.","t":"Três etapas","s":"Uma depois da outra","r":"Não é **promoção**: é só achar o lugar de cada um.","c":[{"t":"1ª etapa","i":["Olha o **salário**"]},{"t":"2ª etapa","i":["Olha o **tempo** de serviço"]},{"t":"3ª etapa","i":["Olha o **estudo**"]}]},
+{"b":20000,"j":"Doutrina (emprestar o policial)","d":"Só para cargo em comissão parecido com o dele.","t":"Cessão","s":"Em regra é proibida","r":"Ou para a **Assistência** Policial Militar e Civil."},
+{"b":20010,"j":"Doutrina (5%)","d":"É o máximo de cedidos, e o Secretário autoriza.","t":"Limite","s":"Dos cargos ocupados","r":"Secretário de **Defesa Social**, e antes de sair."},
+{"b":30000,"j":"Doutrina (revisar o plano)","d":"Todo ano, com os dois lados na mesa.","t":"Comissão paritária","s":"Governo e servidores","r":"**Paritária**: mesmo número de cada lado."},
+{"b":60010,"j":"Doutrina (comissão fixa)","d":"Mandato de 2 anos, e só mais um.","t":"Acompanhar o plano","s":"Metade de cada lado","r":"Até **8** membros, contando os suplentes. **Sem** pagamento."},
+{"b":70000,"j":"Doutrina (não concordou)","d":"30 dias ao Secretário e 60 para recorrer.","t":"Reclamar do lugar","s":"Primeiro reconsideração","r":"O recurso vai para o **Conselho** de Política de Pessoal."},
+{"b":90000,"j":"Doutrina (chefiar na polícia)","d":"Só quem é da carreira.","t":"Cargo em comissão","s":"Se a função for policial","r":"Função **administrativa** pode ser de gente de fora."}
+]}

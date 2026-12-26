@@ -1,0 +1,19 @@
+{"comuns":{},
+"remissoes":[
+{"b":10030,"j":"Doutrina (só na polícia)","d":"Policial não vai para outro órgão do governo.","t":"Remoção","s":"Muda de setor ou de cidade","r":"Tudo **dentro** da Secretaria. **Ceder** é outra coisa: está no art. 86."},
+{"b":20010,"j":"Doutrina (mudar por vingança)","d":"É desvio de finalidade: o ato é nulo.","t":"Remoção de ofício","s":"O motivo tem de ser o serviço","r":"Quem quer punir usa o caminho da **punição**, com defesa."},
+{"b":30000,"j":"Doutrina (remover para corrigir)","d":"Precisa de motivo escrito e tira vantagens.","t":"Conveniência da disciplina","s":"É a mais dura das três","r":"Ele perde os direitos que as **outras** remoções dão."},
+{"b":40000,"j":"Doutrina (tem vaga?)","d":"Só remove se houver vaga, menos por disciplina.","t":"Claro de lotação","s":"É a vaga no lugar novo","r":"A exceção é **só** a remoção por **disciplina**."},
+{"b":70000,"j":"Doutrina (ajuda ou diária)","d":"Mudou de sede: ajuda. Foi e voltou: diária.","t":"Dinheiro de viagem","s":"As duas podem vir antes","r":"A ajuda de custo **não** cobre o transporte.","c":[{"t":"Ajuda de custo","e":"art. 18","i":["**Nova sede**, missão ou estudo","Até **1 mês** de vencimento"]},{"t":"Diária","e":"art. 19","i":["**Período fora** da sede","Comida e pousada"]}]},
+{"b":80010,"j":"STF Súmula Vinculante 4","d":"Salário mínimo não serve de base para vantagem.","t":"Súmula Vinculante 4","s":"A lei é mais antiga","r":"O texto daqui é de **1972**. Pela letra, a base é o **maior salário mínimo** do lugar.","l":[{"n":"Súmula Vinculante 4 do STF","itens":[["txt","","Salvo nos casos previstos na Constituição, o salário mínimo não pode ser usado como indexador de base de cálculo de vantagem de servidor público ou de empregado, nem ser substituído por decisão judicial."]]}]},
+{"b":100000,"j":"Doutrina (ferido em serviço)","d":"O Estado paga médico e hospital.","t":"Auxílio-acidente","s":"O chefe atesta, o Secretário confirma","r":"Precisa das **duas** assinaturas e de **comprovante** da despesa."},
+{"b":110010,"j":"Doutrina (15 ou 20%)","d":"Interior ganha mais: 20%. Grande Recife, 15%.","t":"Auxílio-moradia","s":"A banca inverte","r":"**Capital** entra nos 15%, junto com a Área Metropolitana."},
+{"b":120010,"j":"Doutrina (quem vai junto)","d":"Paga para ele, os dependentes e um empregado.","t":"Transporte na mudança","s":"Só na remoção de ofício","r":"Pediu para mudar? Paga do **próprio bolso**."},
+{"b":140000,"f":"artigo 4º desta Lei","t":"Art. 4º desta lei","s":"O que o policial pode acumular","r":"Aula, saúde e as exceções da **Constituição**.","l":[{"n":"Lei 6.425/1972 (PE), art. 4º","bloco":"l6425-1-11","art":"4","itens":["caput"]}]},
+{"b":140010,"j":"Doutrina (200 horas)","d":"É o mínimo de trabalho por mês.","t":"Dedicação integral","s":"Preço da gratificação","r":"Quem recebe a gratificação policial fica **preso** ao serviço."},
+{"b":140030,"j":"Doutrina (dois riscos)","d":"Não soma com outra gratificação de risco.","t":"Não acumula","s":"Uma ou outra","r":"A gratificação policial **já paga** o risco."},
+{"b":150000,"j":"Doutrina (de 100 a 150%)","d":"No mínimo, ela dobra o vencimento.","t":"Gratificação de função policial","s":"Conta sobre o cargo efetivo","r":"**Chefe** calcula sobre o cargo em comissão ou a função."},
+{"b":160000,"j":"Doutrina (leva para a aposentadoria)","d":"Só se recebeu nos 2 anos antes.","t":"Incorporar aos proventos","s":"Letra da lei","r":"Dois anos **imediatamente anteriores**, em dedicação integral."},
+{"b":180010,"j":"Doutrina (cursos)","d":"Cada um vale de 5 a 20%. Juntos, até 30%.","t":"Gratificação por curso","s":"Tem teto na soma","r":"Dois cursos de 20% **não** dão 40%: para em **30%**."},
+{"b":180020,"j":"Doutrina (350 horas)","d":"Curso menor que isso não dá aumento.","t":"Tamanho do curso","s":"Igual ou maior que 350","r":"Curso de **40 horas** não conta."}
+]}

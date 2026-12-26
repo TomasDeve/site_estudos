@@ -1,0 +1,23 @@
+{"comuns":{},
+"remissoes":[
+{"b":10000,"j":"Doutrina (6 horas)","d":"É o normal por dia, ou 30 por semana.","t":"Jornada","s":"O policial é diferente","r":"Policial civil: no mínimo **200 horas** por mês.","l":[{"n":"Lei 6.425/1972 (PE), art. 25","bloco":"l6425-12-29","art":"25","itens":["§ 1º"]}]},
+{"b":20010,"j":"Doutrina (noite)","d":"Vai das 22 horas às 5 da manhã.","t":"Trabalho noturno","s":"Também são 6 horas","r":"Salvo quando há **revezamento**."},
+{"b":60000,"j":"Doutrina (contar o tempo)","d":"Conta em dias. 365 dias são 1 ano.","t":"Tempo de serviço","s":"Sem arredondar mês","r":"Não importa se o ano é **bissexto**."},
+{"b":70000,"j":"Doutrina (fora, mas contando)","d":"Férias, luto, júri e licença valem como trabalho.","t":"Efetivo exercício","s":"A lista é grande","r":"Fora dela: licença para **interesse particular**."},
+{"b":70100,"j":"Doutrina (doença grave)","d":"Conta por até 2 anos.","t":"Licença de saúde","s":"Só as doenças da lei","r":"Passou disso, **para** de contar como exercício."},
+{"b":70180,"j":"Doutrina (agredido no serviço)","d":"Vale como acidente, se ele não provocou.","t":"Acidente no trabalho","s":"Corpo ou mente","r":"Serve também se foi **por causa** do serviço, na rua."},
+{"b":80050,"j":"Constituição (tempo em dobro)","d":"Contar tempo que não existiu é proibido.","t":"Tempo fictício","s":"Regra de 1998","r":"O texto daqui é de **1968**. O dobro só vale para quem já tinha direito.","l":[{"n":"Constituição Federal, art. 40","bloco":"cf-39-43","art":"40","itens":["§ 10"]}]},
+{"b":90000,"j":"Doutrina (dois ao mesmo tempo)","d":"O mesmo período não conta duas vezes.","t":"Tempo junto","s":"Nem com empresa que virou pública","r":"O tempo **anterior** ao período junto conta normal."},
+{"b":100000,"j":"Constituição (3 anos)","d":"Hoje a estabilidade vem em 3, não em 2.","t":"Estabilidade","s":"Este artigo ficou velho","r":"O art. **43** desta lei já diz **3 anos**.","l":[{"n":"Constituição Federal, art. 41","bloco":"cf-39-43","art":"41","itens":["caput"]},{"n":"Lei 6.123/1968 (PE), art. 43","bloco":"l6123-15-44","art":"43","itens":["caput"]}]},
+{"b":100010,"j":"Doutrina (estável onde)","d":"No serviço público, não no cargo.","t":"Estabilidade","s":"O cargo pode acabar","r":"Ele **continua** servidor, em outro lugar."},
+{"b":100020,"f":"assegurada ampla defesa","t":"Art. 41, § 1º, da Constituição","s":"Como o estável perde o cargo","r":"Aqui só há **um** caminho. A Constituição tem **três**.","l":[{"n":"Constituição Federal, art. 41","bloco":"cf-39-43","art":"41","itens":["§ 1º"]}]},
+{"b":110000,"j":"Doutrina (cargo extinto)","d":"O estável fica em casa e recebe pelo tempo.","t":"Disponibilidade","s":"Proporcional","r":"Não é o salário **inteiro**."},
+{"b":110010,"j":"Doutrina (acabar com cargo)","d":"Precisa de lei. Se está vago, decreto serve.","t":"Extinguir","s":"Dizer que é desnecessário é outra coisa","r":"**Desnecessidade**: ato do Executivo. O cargo vago está no art. 84, VI, da Constituição."},
+{"b":110040,"j":"Doutrina (parado não trabalha)","d":"Se pegar outro emprego público, perde.","t":"Proibição","s":"Salvo acumulação legal","r":"Perde a **disponibilidade**."},
+{"b":120010,"j":"Doutrina (falta)","d":"Não pode ser descontada das férias.","t":"Proibido trocar","s":"Falta se resolve no salário","r":"O chefe **não** pode tirar dia de férias."},
+{"b":120020,"j":"Doutrina (primeiras férias)","d":"Só depois de 1 ano de trabalho.","t":"30 dias","s":"Seguidos","r":"Do **segundo** ano em diante não precisa esperar 12 meses."},
+{"b":120040,"j":"Doutrina (dividir as férias)","d":"Só por necessidade do serviço.","t":"Regra: 30 dias direto","s":"O servidor não escolhe","r":"A banca diz que é **a pedido** dele."},
+{"b":140000,"j":"Doutrina (juntar férias)","d":"No máximo dois períodos, com motivo.","t":"Acumular","s":"Em regra é proibido","r":"Se o chefe **não avisou** o setor de pessoal, presume a necessidade."},
+{"b":170000,"j":"STF Tema 635","d":"Aposentou sem tirar férias? Recebe em dinheiro.","t":"Tema 635 do STF","s":"O governo não pode lucrar","r":"Vale para o **aposentado**. Quem está na ativa ainda pode tirar.","l":[{"n":"STF, Tema 635 (tese)","itens":[["txt","","É assegurada ao servidor público inativo a conversão de férias não gozadas, ou de outros direitos de natureza remuneratória, em indenização pecuniária, dada a responsabilidade objetiva da Administração Pública em virtude da vedação ao enriquecimento sem causa."]]}]},
+{"b":180000,"j":"Doutrina (saiu do cargo)","d":"Recebe as férias vencidas e o pedaço do ano.","t":"Exonerado","s":"Efetivo ou em comissão","r":"**Um doze avos** por mês. Mais de 14 dias já conta um mês."}
+]}

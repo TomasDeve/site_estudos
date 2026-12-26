@@ -1,0 +1,21 @@
+{"comuns":{},
+"remissoes":[
+{"b":30000,"j":"Doutrina (função e comissão)","d":"Quem tem cargo em comissão não ganha a de função.","t":"Uma ou outra","s":"A função é para o efetivo","r":"A gratificação paga a **chefia** de quem já é servidor."},
+{"b":30010,"j":"Doutrina (férias e luto)","d":"Não tiram a gratificação de função.","t":"Ausência que não corta","s":"Licença de saúde também não","r":"Licença para **interesse particular** corta."},
+{"b":40000,"j":"Doutrina (hora extra)","d":"Cargo em comissão não recebe.","t":"Serviço extraordinário","s":"Ele já é de dedicação","r":"A banca diz que recebe **a metade**. Não recebe nada."},
+{"b":50010,"j":"Doutrina (40 horas)","d":"É o máximo de hora extra por mês.","t":"Limite","s":"Cada uma vale 50% a mais","r":"**Trabalhar** mais que isso não dá mais dinheiro."},
+{"b":50030,"j":"Constituição (incorporar)","d":"Vantagem temporária não entra mais no salário.","t":"Reforma de 2019","s":"Este texto é antigo","r":"O art. 39, § 9º, **proibiu**. Só vale para quem já tinha direito.","l":[{"n":"Constituição Federal, art. 39","bloco":"cf-39-43","art":"39","itens":["§ 9º"]}]},
+{"b":70000,"j":"Doutrina (quinquênio)","d":"São 5% a cada 5 anos.","t":"Tempo de serviço","s":"Automático","r":"Cai no dia **seguinte** ao que completa 5 anos. Não precisa pedir."},
+{"b":80020,"j":"Doutrina (dedicação exclusiva)","d":"Não pode ter outro trabalho, nem particular.","t":"Tempo integral","s":"Tem cinco exceções","r":"Entre elas: dar **aula**, se o horário e a matéria combinarem."},
+{"b":100000,"f":"item V do art. 160","t":"Art. 160, V, desta lei","s":"Trabalho com risco","r":"Risco de **vida** ou de **saúde**.","l":[{"n":"Lei 6.123/1968 (PE), art. 160","bloco":"l6123-160-178","art":"160","itens":["V"]}]},
+{"b":100000,"j":"Doutrina (risco)","d":"Leva para a aposentadoria com 2 anos seguidos.","t":"Incorporar","s":"Letra da lei","r":"O valor é a **média** dos últimos 24 meses."},
+{"b":110000,"j":"Doutrina (8 dias)","d":"Casou ou perdeu alguém bem próximo.","t":"Falta permitida","s":"Seguidos, sem desconto","r":"Cônjuge, pais, filhos e irmãos. **Avô** e **sogro** não estão aqui."},
+{"b":130000,"j":"Doutrina (funeral)","d":"A família recebe 1 mês de vencimento.","t":"Auxílio","s":"Rápido: 48 horas","r":"Quem atrasar o pagamento leva **suspensão**."},
+{"b":150000,"j":"Doutrina (servidor que estuda)","d":"Ganha horário para a aula e folga na prova.","t":"Ensino médio ou superior","s":"Sem perder salário","r":"A jornada da **semana** continua a mesma."},
+{"b":160000,"j":"STF Tema 1.097","d":"Filho com deficiência: menos horas, mesmo salário.","t":"Tema 1.097 do STF","s":"PE já tem regra própria","r":"Onde não há lei local, vale a regra **federal**.","l":[{"n":"STF, Tema 1.097 (tese)","itens":[["txt","","Aos servidores públicos estaduais e municipais é aplicado, para todos os efeitos, o art. 98, § 2° e § 3°, da Lei 8.112/1990."]]}]},
+{"b":160010,"j":"Doutrina (quanto trabalha)","d":"No mínimo 4 horas por dia ou 20 por semana.","t":"Horário especial","s":"Sem compensar depois","r":"Pode ser um **dia inteiro** livre por semana."},
+{"b":160040,"j":"Doutrina (mesmo no começo)","d":"Vale também durante o estágio probatório.","t":"Horário especial","s":"A banca nega isso","r":"Com **dois** cargos, pede só em **um**."},
+{"b":200020,"j":"Doutrina (estudar com salário)","d":"18, 30 e 48 meses, conforme o curso.","t":"Afastar para estudo","s":"Cada um tem um extra","r":"O curso tem de **combinar** com o cargo.","c":[{"t":"Especialização","e":"I","i":["**18** meses + 3"]},{"t":"Mestrado","e":"II","i":["**30** meses + 6"]},{"t":"Doutorado","e":"III","i":["**48** meses + 6"]}]},
+{"b":200060,"j":"Doutrina (depois do curso)","d":"Fica no estado pelo menos o mesmo tempo.","t":"Compromisso","s":"Saiu antes, devolve","r":"Devolve os **vencimentos** do período."},
+{"b":200080,"j":"Doutrina (órgão de fora)","d":"Em organismo internacional, sem salário.","t":"Compare com o estudo","s":"Um recebe, o outro não","r":"**Estudo**: com remuneração. **Organismo**: sem."}
+]}
