@@ -491,7 +491,7 @@ export function TopicoRow({ topico, links, logs, textos, questoes, isLast, risca
               <Link
                 to={`${noCaderno.base}?pg=${p.pg}`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-blue/40 bg-blue/10 px-2.5 py-1 text-xs font-semibold text-blue transition-colors hover:bg-blue/20"
-                title={`Estudar no site: caderno, págs. ${p.pg} a ${p.fim}`}
+                title={`Estudar no site: caderno, ${p.fim > p.pg ? `págs. ${p.pg} a ${p.fim}` : `pág. ${p.pg}`}`}
               >
                 <BookOpen className="size-3.5 shrink-0" /> {p.titulo}
               </Link>

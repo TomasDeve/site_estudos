@@ -712,7 +712,7 @@ export function CadernoLeitorPage() {
                 }}
                 className="cursor-pointer font-semibold text-dim underline decoration-dotted underline-offset-2 hover:text-txt"
               >
-                pág. {pagina} {faixa && faixa.ini > 1 ? `(${faixa.ini} a ${faixa.fim})` : `de ${caderno.total_paginas}`}
+                pág. {pagina} {faixa && faixa.ini > 1 ? `(${faixa.ini} a ${faixa.fim})` : `de ${faixa?.fim ?? caderno.total_paginas}`}
               </button>
               {totalQuestoes > 0 && (
                 <>
