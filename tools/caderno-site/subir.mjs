@@ -29,7 +29,7 @@ const sb = createClient(env.VITE_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false },
 });
 
-const { html, rel } = JSON.parse(readFileSync(arq, "utf-8"));
+const { html, rel, partes } = JSON.parse(readFileSync(arq, "utf-8"));
 if (rel?.falhas?.length) {
   console.error("O caderno.json tem páginas sem marca:", JSON.stringify(rel.falhas));
   process.exit(1);
@@ -38,6 +38,6 @@ const { data: cad, error: e1 } = await sb.from("cadernos").select("id, user_id, 
 if (e1) throw e1;
 const { error } = await sb
   .from("caderno_conteudos")
-  .upsert({ caderno_id: cad.id, user_id: cad.user_id, html, versao, atualizado_em: new Date().toISOString() });
+  .upsert({ caderno_id: cad.id, user_id: cad.user_id, html, versao, atualizado_em: new Date().toISOString(), ...(partes ? { partes } : {}) });
 if (error) throw error;
 console.log(`ok: ${cad.titulo} · ${html.length} caracteres · versão ${versao}`);

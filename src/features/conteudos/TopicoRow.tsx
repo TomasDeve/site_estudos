@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Fragment, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { Link } from "react-router";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Link2, Trash2, ExternalLink, Plus, Target, X, Pencil, BookOpen, SeparatorHorizontal, Check, FileUp, Sparkles, Ban } from "lucide-react";
@@ -8,6 +9,7 @@ import { CICLO_STATUS, useAtualizarTopico, useExcluirTopico, useSetTopicoSeparad
 import { useAnexarPdf, useAtualizarTopicoLink, useCriarTopicoLink, useExcluirTopicoLink, removerArquivosPdf } from "@/api/topicoLinks";
 import { useCriarTopicoTexto, useExcluirTopicoTexto, type TextoMeta } from "@/api/topicoTextos";
 import type { QuestaoResumo } from "@/api/topicoQuestoes";
+import type { ParteCaderno } from "@/api/cadernoLeitor";
 import { estaResolvida } from "./questaoModelo";
 import { useAuth } from "@/auth/AuthProvider";
 import { Button } from "@/components/Button";
@@ -44,9 +46,11 @@ interface Props {
   onToggleRiscar?: () => void;
   /** Quais etiquetas mostrar ("COMUM <o próprio concurso>" e as de concurso parado somem). */
   etiquetaVisivel?: (tag: string) => boolean;
+  /** Partes do caderno sobre este assunto que já abrem no site. */
+  noCaderno?: { base: string; partes: ParteCaderno[] };
 }
 
-export function TopicoRow({ topico, links, logs, textos, questoes, isLast, riscado, onToggleRiscar, etiquetaVisivel }: Props) {
+export function TopicoRow({ topico, links, logs, textos, questoes, isLast, riscado, onToggleRiscar, etiquetaVisivel, noCaderno }: Props) {
   const etiquetas = (topico.tags ?? []).filter((tag) => !etiquetaVisivel || etiquetaVisivel(tag));
   const setStatus = useSetTopicoStatus();
   const setSeparador = useSetTopicoSeparador();
@@ -478,6 +482,32 @@ export function TopicoRow({ topico, links, logs, textos, questoes, isLast, risca
           ))}
         </div>
       ) : null}
+
+      {/* Caderno deste assunto, para estudar no site: a teoria com as questões e a revisão só com as fórmulas. */}
+      {!!noCaderno?.partes.length && (
+        <div className="mb-1.5 ml-8 flex flex-wrap items-center gap-1.5 sm:ml-15">
+          {noCaderno.partes.map((p) => (
+            <Fragment key={p.pg}>
+              <Link
+                to={`${noCaderno.base}?pg=${p.pg}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-blue/40 bg-blue/10 px-2.5 py-1 text-xs font-semibold text-blue transition-colors hover:bg-blue/20"
+                title={`Estudar no site: caderno, págs. ${p.pg} a ${p.fim}`}
+              >
+                <BookOpen className="size-3.5 shrink-0" /> {p.titulo}
+              </Link>
+              {p.revisao && (
+                <Link
+                  to={`${noCaderno.base}?pg=${p.revisao}`}
+                  className="inline-flex items-center rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-xs font-semibold text-gold transition-colors hover:bg-gold/20"
+                  title={`Revisão final de ${p.titulo}: só as fórmulas e o que decorar`}
+                >
+                  ★ Fórmulas
+                </Link>
+              )}
+            </Fragment>
+          ))}
+        </div>
+      )}
 
       {/* Chips dos links — sempre visíveis, abrem direto. */}
       {links.length > 0 && (

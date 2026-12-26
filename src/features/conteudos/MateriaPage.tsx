@@ -219,10 +219,12 @@ export function MateriaPage() {
   const etiquetaVisivel = (tag: string) =>
     !etiquetaDoProprioConcurso(tag, concurso.slug) && !etiquetaDeConcursoParado(tag, concursos ?? []);
 
-  // Caderno desta matéria que já dá para ler no site (hoje, só o de Informática).
+  // Caderno desta matéria que já dá para ler no site (inteiro ou só alguns assuntos).
   const cadernoNoSite = (cadernos ?? []).find(
     (c) => c.concurso_id === concurso.id && c.materia_id === materia.id && cadernosNoSite?.has(c.id)
   );
+
+  const partesDoCaderno = (cadernoNoSite && cadernosNoSite?.get(cadernoNoSite.id)) || [];
 
   const temLei = !!comLei?.has(materia.id);
 
@@ -497,6 +499,12 @@ export function MateriaPage() {
                         isLast={i === meusTopicos.length - 1}
                         etiquetaVisivel={etiquetaVisivel}
                         riscado={topicosRiscados.has(t.id)}
+                        noCaderno={
+                          cadernoNoSite && {
+                            base: `/concurso/${concurso.id}/cadernos/${cadernoNoSite.id}`,
+                            partes: partesDoCaderno.filter((p) => p.topico_id === t.id),
+                          }
+                        }
                         onToggleRiscar={() =>
                           riscarTopico.mutate({
                             vinculoId: vinculo.id,

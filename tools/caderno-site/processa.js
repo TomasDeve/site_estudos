@@ -10,7 +10,7 @@
   const norm = (s) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
   // 1) limpeza: espaçamentos do estica, paginação e o marcador §§q§§
-  body.querySelectorAll(".marca, script, style").forEach((e) => e.remove());
+  body.querySelectorAll(".marca, .check, script, style").forEach((e) => e.remove());
   body.querySelectorAll("[style]").forEach((el) => {
     const partes = el
       .getAttribute("style")
@@ -220,7 +220,7 @@
       chave = "e" + m[1];
       ex = true;
       nex++;
-    } else if ((m = rot.match(/QUEST[ÃA]O\s+(\d+)/))) {
+    } else if ((m = rot.match(/QUEST[ÃA]O\s+(?:COMENTADA\s*·\s*)?(\d+)/))) {
       chave = "q" + m[1];
       nq++;
     } else {
@@ -228,7 +228,8 @@
       return;
     }
     q.dataset.q = chave;
-    let r = q.nextElementSibling;
+    // a questão que divide a página com o texto do grupo vem dentro de um .keep: a resposta fica depois dele
+    let r = q.nextElementSibling || (q.parentElement.matches(".keep") ? q.parentElement.nextElementSibling : null);
     while (r && r.classList.contains("pgm")) r = r.nextElementSibling;
     if (!(r && r.classList.contains("res"))) {
       r = resSim[chave] || null;
@@ -243,6 +244,12 @@
     }
     r.dataset.r = chave;
     q.dataset.gab = gabDe(r);
+    // o nível (fácil, médio…) entregaria pista antes de responder: vai para a resposta
+    const nivel = q.querySelector(".lv");
+    if (nivel) {
+      r.querySelector(".resp")?.insertAdjacentHTML("beforeend", `<span class="dif">${nivel.textContent.toLowerCase()}</span>`);
+      nivel.remove();
+    }
     if (ex) {
       q.classList.add("exr");
       r.classList.add("exr");
@@ -266,6 +273,41 @@
   });
   // a "conferência rápida" do simulado entrega todas as letras: fica coberta também
   body.querySelectorAll(".gabsim p.big").forEach((p) => p.classList.add("cobre"));
+
+  // página cujo texto foi trocado no site (revisão final): a marca vem pronta em data-marca
+  body.querySelectorAll("[data-marca]").forEach((el) => {
+    const pg = el.dataset.marca;
+    el.removeAttribute("data-marca");
+    if (body.querySelector(`#pg-${pg}`)) return;
+    const m = document.createElement("div");
+    m.className = "pgm";
+    m.dataset.pg = pg;
+    m.id = "pg-" + pg;
+    m.setAttribute("data-nt", "");
+    el.parentElement.insertBefore(m, el);
+  });
+
+  // a página do PDF às vezes vira entre a questão e a resposta; no site as duas ficam na mesma página:
+  // a marca vai para depois da resposta ou, se a página ficaria vazia, para antes da questão
+  const letras = (de, ate) => {
+    const r = document.createRange();
+    if (de) r.setStartAfter(de);
+    else r.setStart(body, 0);
+    if (ate) r.setEndBefore(ate);
+    else r.setEndAfter(body.lastChild);
+    return norm(r.toString()).length;
+  };
+  const marcas = Array.from(body.querySelectorAll(".pgm[id]"));
+  for (let i = marcas.length - 1; i > 0; i--) {
+    const m = marcas[i];
+    const res = m.nextElementSibling;
+    const q = m.previousElementSibling;
+    if (!res?.matches(".res[data-r]") || !(q?.matches(".q") || q?.matches(".keep"))) continue;
+    res.after(m);
+    if (letras(m, marcas[i + 1]) >= 80) continue;
+    q.before(m);
+    if (letras(marcas[i - 1], m) < 80) res.before(m);
+  }
 
   // 5) sumário clicável
   body.querySelectorAll(".sl").forEach((sl) => {

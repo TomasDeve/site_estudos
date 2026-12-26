@@ -100,6 +100,9 @@ export function CadernoLeitorPage() {
   const [pronto, setPronto] = useState(false);
   const [pagina, setPagina] = useState(1);
   const [totalQuestoes, setTotalQuestoes] = useState(0);
+  // páginas que estão no site: o caderno inteiro ou só alguns assuntos dele
+  const paginasRef = useRef<number[]>([]);
+  const [faixa, setFaixa] = useState<{ ini: number; fim: number } | null>(null);
   const [fonte, setFonte] = useState(() => lerNumero("caderno.fonte", FONTE_PADRAO));
   const [irAberto, setIrAberto] = useState(false);
   const [irValor, setIrValor] = useState("");
@@ -160,6 +163,9 @@ export function CadernoLeitorPage() {
       arrumarViradas(raizRef.current);
       trechosRef.current = mapearPaginas(raizRef.current);
       setTotalQuestoes(raizRef.current.querySelectorAll(".q[data-q]").length);
+      const pgs = Array.from(raizRef.current.querySelectorAll<HTMLElement>(".pgm[data-pg][id]"), (m) => Number(m.dataset.pg));
+      paginasRef.current = pgs;
+      setFaixa(pgs.length ? { ini: pgs[0], fim: pgs[pgs.length - 1] } : null);
       setPronto(true);
     }
   }, [conteudo?.html]);
@@ -493,12 +499,15 @@ export function CadernoLeitorPage() {
     const antiga = aqui.em === 0 && aqui.pagina > (leitura?.pagina ?? 0);
     const parou = leitura && leitura.pagina > 0 && leitura.em >= aqui.em && !antiga ? leitura : aqui;
     const pedida = Number(params.get("pg")) || 0;
-    const alvo = Math.max(
+    const desejada = Math.max(
       1,
       pedida ||
         parou.pagina ||
         (caderno.pagina_atual > 0 ? Math.min(caderno.pagina_atual + 1, caderno.total_paginas) : 0)
     );
+    // a página do plano pode ser de um assunto que ainda não está no site: começa do primeiro que está
+    const tem = paginasRef.current;
+    const alvo = !tem.length || tem.includes(desejada) ? desejada : tem[0];
     // sem hora nenhuma e sem resposta do banco, fica 0: se ela chegar atrasada, vale a do banco
     parouRef.current = { pagina: alvo, em: pedida ? Date.now() : parou.em || (leitura ? Date.now() : 0) };
     setTimeout(() => {
@@ -703,7 +712,7 @@ export function CadernoLeitorPage() {
                 }}
                 className="cursor-pointer font-semibold text-dim underline decoration-dotted underline-offset-2 hover:text-txt"
               >
-                pág. {pagina} de {caderno.total_paginas}
+                pág. {pagina} {faixa && faixa.ini > 1 ? `(${faixa.ini} a ${faixa.fim})` : `de ${caderno.total_paginas}`}
               </button>
               {totalQuestoes > 0 && (
                 <>
@@ -760,7 +769,9 @@ export function CadernoLeitorPage() {
             className="mt-2 flex items-center gap-2"
             onSubmit={(e) => {
               e.preventDefault();
-              const n = Math.max(1, Math.min(caderno.total_paginas, Math.round(Number(irValor))));
+              const pedida = Math.max(1, Math.min(caderno.total_paginas, Math.round(Number(irValor))));
+              // só alguns assuntos no site: vai para a página mais perto da pedida
+              const n = paginasRef.current.reduce((a, p) => (Math.abs(p - pedida) < Math.abs(a - pedida) ? p : a), paginasRef.current[0] ?? pedida);
               if (n) irPara(n);
               setIrAberto(false);
             }}

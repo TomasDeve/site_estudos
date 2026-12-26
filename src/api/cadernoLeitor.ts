@@ -2,14 +2,23 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import type { CadernoGrifo, CadernoResposta } from "@/types/db";
 
-/** Ids dos cadernos que já têm a versão para ler no site (só o id: o HTML é pesado). */
+/** Um assunto do caderno que abre direto da matéria: páginas de `pg` a `fim`, com a revisão final em `revisao`. */
+export interface ParteCaderno {
+  topico_id: string;
+  titulo: string;
+  pg: number;
+  fim: number;
+  revisao: number | null;
+}
+
+/** Cadernos que já têm a versão para ler no site → os assuntos dele (vazio = caderno inteiro). O HTML é pesado e fica de fora. */
 export function useCadernosNoSite() {
   return useQuery({
     queryKey: ["caderno_conteudos", "ids"],
-    queryFn: async (): Promise<Set<string>> => {
-      const { data, error } = await supabase.from("caderno_conteudos").select("caderno_id");
+    queryFn: async (): Promise<Map<string, ParteCaderno[]>> => {
+      const { data, error } = await supabase.from("caderno_conteudos").select("caderno_id, partes");
       if (error) throw error;
-      return new Set(data.map((d) => d.caderno_id));
+      return new Map(data.map((d) => [d.caderno_id, (d.partes ?? []) as unknown as ParteCaderno[]]));
     },
   });
 }

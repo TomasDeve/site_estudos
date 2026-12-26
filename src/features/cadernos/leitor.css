@@ -43,6 +43,7 @@
 }
 .cad p { margin: 0 0 0.7em; }
 .cad ul, .cad ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.cad ul { list-style: disc; } .cad ol { list-style: decimal; }
 .cad li { margin: 0 0 0.3em; }
 .cad li::marker { color: var(--azul); font-weight: 700; }
 .cad b { color: #fff; font-weight: 700; }
@@ -335,3 +336,33 @@
 /* figura que veio na própria prova: no texto associado da questão ou no meio da frase (botão, teclas) */
 .cad .q .txt .tela { margin: 0.2em 0; padding: 0; border: 0; background: none; }
 .cad .fig-ico { display: inline-block; width: auto; height: 1.9em; vertical-align: middle; margin: 0.1em 0.15em; border-radius: 4px; background: #fff; }
+
+/* Estatística: raiz, gráficos do livro (feitos para papel branco) e texto que vale para várias questões */
+.cad .rad { white-space: nowrap; } .cad .rad > span { display: inline-block; border-top: 1px solid currentColor; padding: 0.08em 0.12em 0; margin-left: 0.04em; line-height: 1.15; }
+.cad svg.chart { display: block; width: 100%; margin: 0.6em auto 0.9em; padding: 0.5em; background: #f5f8fc; border-radius: 8px; }
+.cad .txtgrp { border: 1px dashed #4a6c98; border-radius: 10px; padding: 0.65em 0.85em; margin: 0 0 0.7em; background: var(--cinza-bg); font-size: 0.97em; }
+.cad .txtgrp .tg-h { font-size: 0.76em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--azul); margin-bottom: 0.4em; }
+.cad .txtgrp .ctx { color: #b6c4d6 !important; }
+.cad .q table, .cad .res table, .cad .txtgrp table { width: auto; max-width: 100%; margin-inline: auto; }
+.cad .card .chip.qtd { white-space: normal; }
+@media (max-width: 480px) {
+  .cad table.largas { width: 100%; font-size: min(0.74em, 3vw); }
+  .cad table.largas :is(td, th) { padding: 0.3em 0.22em; overflow-wrap: break-word; }
+  .cad table.empe { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--n), auto); grid-template-columns: 1fr auto; font-size: 0.86em; }
+  .cad table.empe :is(thead, tbody, tr) { display: contents; }
+  .cad table.empe :is(td, th) { padding: 0.3em 0.7em; }
+}
+.cad .indice { border: 1px solid var(--line); border-radius: 10px; padding: 0.3em 0.9em 0.5em; margin: 0 0 1.2em; }
+.cad .indice .sl:last-child { border-bottom: 0; }
+.cad .indice .rv { font-weight: 800; color: var(--amar); } .cad .indice .rv .pgn { color: var(--amar); }
+
+/* revisão final do assunto: um cartão por fórmula */
+.cad .rev-t { font-size: 1.5em; font-weight: 800; line-height: 1.2; color: var(--amar); }
+.cad .rev-s { color: var(--muted); }
+.cad .rev h3 { font-weight: 700; }
+.cad .rfs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5em), 1fr)); gap: 0.7em; margin: 0.6em 0 1.2em; }
+.cad .rf { border: 1px solid var(--line); border-top: 3px solid var(--azul-forte); border-radius: 10px; padding: 0.55em 0.8em 0.6em; background: rgb(255 255 255 / 0.025); }
+.cad .rf-n { font-weight: 800; color: #a9cbff; }
+.cad .rf .fx { margin: 0.4em 0 0.5em; font-size: 1.22em; color: #fff; }
+.cad .rf p { margin: 0 0 0.3em; font-size: 0.92em; line-height: 1.45; }
+.cad .rf .rf-e { margin: 0; color: var(--muted); }
