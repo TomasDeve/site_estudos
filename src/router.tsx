@@ -17,6 +17,7 @@ const QuestoesMistasPage = lazy(() => import("@/features/conteudos/QuestoesMista
 const InformacoesPage = lazy(() => import("@/features/informacoes/InformacoesPage").then((m) => ({ default: m.InformacoesPage })));
 const ImpressaoPage = lazy(() => import("@/features/impressao/ImpressaoPage").then((m) => ({ default: m.ImpressaoPage })));
 const BateriasPage = lazy(() => import("@/features/baterias/BateriasPage").then((m) => ({ default: m.BateriasPage })));
+const TodasSimulados = lazy(() => import("@/features/baterias/TodasSimulados").then((m) => ({ default: m.TodasSimulados })));
 const RevisaoSemanalPage = lazy(() => import("@/features/revisao/RevisaoSemanalPage").then((m) => ({ default: m.RevisaoSemanalPage })));
 const ResumoPage = lazy(() => import("@/features/resumo/ResumoPage").then((m) => ({ default: m.ResumoPage })));
 const ParagrafosPage = lazy(() => import("@/features/paragrafos/ParagrafosPage").then((m) => ({ default: m.ParagrafosPage })));
@@ -60,6 +61,8 @@ export const router = createBrowserRouter([
       { path: "baterias/:bateriaId", element: pagina(<BateriasPage />) },
       // simulados (prova inteira): mesma tela das baterias, em seção própria (aba própria)
       { path: "simulados", element: pagina(<BateriasPage tipo="simulado" />) },
+      // as questões de todos os simulados juntas, com filtro e desempenho por matéria
+      { path: "simulados/todas", element: pagina(<TodasSimulados />) },
       { path: "simulados/:bateriaId", element: pagina(<BateriasPage tipo="simulado" />) },
       // revisão ativa da semana: premissas Certo/Errado sobre o que errou ou ficou em dúvida
       // nos cadernos, por matéria (aba própria)

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router";
 import {
   Archive,
@@ -33,6 +33,7 @@ import { hojeISO } from "@/lib/dates";
 import { FullScreenSpinner, Spinner } from "@/components/Spinner";
 import { MenuMais } from "@/components/MenuMais";
 import { EmptyState } from "@/components/EmptyState";
+import { MostrarMais } from "./MostrarMais";
 import { corDesempenho } from "./desempenho";
 import { DesempenhoRecenteChip } from "./DesempenhoRecenteChip";
 import { ResumoRapido } from "./ResumoRapido";
@@ -824,6 +825,7 @@ export function QuestoesMistasPage() {
                 {!bloco.ativo && lista.length > limite && (
                   <MostrarMais
                     restantes={lista.length - limite}
+                    porVez={POR_VEZ}
                     onMais={() => setLimite((l) => l + POR_VEZ)}
                   />
                 )}
@@ -916,35 +918,6 @@ function CardCarregando({ erro }: { erro: boolean }) {
     <li className="flex min-h-32 items-center justify-center rounded-xl border border-line/40 bg-navy-800/40 text-xs text-mut">
       {erro ? "Não foi possível carregar esta questão — tente rolar ou embaralhar de novo." : <Spinner />}
     </li>
-  );
-}
-
-/**
- * Fim da parte visível da lista: mostra mais POR_VEZ sozinho quando chega à tela
- * (rolagem contínua), com o botão de reserva caso o observador não dispare.
- */
-function MostrarMais({ restantes, onMais }: { restantes: number; onMais: () => void }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entradas) => {
-        if (entradas.some((e) => e.isIntersecting)) onMais();
-      },
-      { rootMargin: "400px" }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [onMais, restantes]);
-  return (
-    <button
-      ref={ref}
-      onClick={onMais}
-      className="w-full cursor-pointer rounded-xl border border-line/50 py-3 text-xs font-semibold text-dim transition-colors hover:border-line hover:bg-navy-700/60 hover:text-txt"
-    >
-      Mostrar mais {Math.min(restantes, POR_VEZ)} (faltam {restantes})
-    </button>
   );
 }
 

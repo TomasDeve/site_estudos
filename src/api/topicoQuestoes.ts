@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  queryOptions,
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+  type UseQueryResult,
+} from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { fetchAll } from "@/lib/fetchAll";
 import type {
@@ -382,10 +390,13 @@ export function useContagemImpressao() {
  * originais das reformuladas (o "ver a questão original" revelado após responder).
  */
 export function useQuestoesPorIds(ids: string[]) {
+  return useQuery({ ...consultaPorIds(ids), enabled: ids.length > 0 });
+}
+
+function consultaPorIds(ids: string[]) {
   const chave = [...ids].sort().join(",");
-  return useQuery({
+  return queryOptions({
     queryKey: ["topico_questoes", "por-ids", chave],
-    enabled: ids.length > 0,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("topico_questoes")
@@ -395,6 +406,21 @@ export function useQuestoesPorIds(ids: string[]) {
       return data as TopicoQuestao[];
     },
   });
+}
+
+/**
+ * Questões completas em lotes fixos de ids, cada um com a sua consulta: pedir mais um
+ * lote não rebaixa os anteriores, e a resposta ou o grifo (patch otimista) vale neles.
+ */
+export function useQuestoesEmLotes(lotes: string[][]) {
+  return useQueries({ queries: lotes.map(consultaPorIds), combine: juntarLotes });
+}
+
+function juntarLotes(lotes: UseQueryResult<TopicoQuestao[]>[]) {
+  return {
+    porId: new Map(lotes.flatMap((l) => l.data ?? []).map((q) => [q.id, q])),
+    falhou: lotes.some((l) => l.isError),
+  };
 }
 
 /** O que o quadro do resumo precisa de cada questão: sem comentário, alternativas nem texto. */

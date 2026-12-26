@@ -23,12 +23,13 @@ export function useBaterias() {
   });
 }
 
-export type QuestaoDeBateria = QuestaoResumo & Pick<TopicoQuestao, "bateria_id">;
+export type QuestaoDeBateria = QuestaoResumo &
+  Pick<TopicoQuestao, "bateria_id" | "bateria_numero" | "marca_prova" | "card_anki" | "fora_edital">;
 
 /**
  * Só a situação das questões que estão em alguma bateria (sem enunciado) — o placar
- * de cada bateria na lista. Fica sob "topico_questoes" para a resposta dada em
- * outra tela (patch otimista) já contar aqui.
+ * de cada bateria na lista e a grade de "Todas" dos simulados. Fica sob "topico_questoes"
+ * para a resposta dada em outra tela (patch otimista) já contar aqui.
  */
 export function useSituacaoBaterias() {
   return useQuery({
@@ -38,7 +39,7 @@ export function useSituacaoBaterias() {
       fetchAll<QuestaoDeBateria>((f, t) =>
         supabase
           .from("topico_questoes")
-          .select("id,topico_id,status,resposta,resposta_letra,tipo,gabarito,gabarito_letra,respondida_em,bateria_id")
+          .select("id,topico_id,status,resposta,resposta_letra,tipo,gabarito,gabarito_letra,respondida_em,bateria_id,bateria_numero,marca_prova,card_anki,fora_edital")
           .not("bateria_id", "is", null)
           .order("id")
           .range(f, t)

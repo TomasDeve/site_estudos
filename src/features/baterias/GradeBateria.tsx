@@ -6,7 +6,36 @@ import { corDesempenho } from "@/features/conteudos/desempenho";
 /** `id` do card da questão na página, para a grade rolar até ele. */
 export const ancoraQuestao = (id: string) => `q-${id}`;
 
-/** Uma matéria da bateria, na ordem da prova, com as suas questões. */
+/**
+ * Depois de tocar num número: com várias matérias a grade é alta no celular, e se a
+ * questão aberta ficaria lá embaixo a tela rola até ela; senão volta ao topo (grade + questão).
+ */
+export function rolarAteQuestao(id: string | null) {
+  requestAnimationFrame(() => {
+    const card = id ? document.getElementById(ancoraQuestao(id)) : null;
+    if (card && card.getBoundingClientRect().top + window.scrollY > window.innerHeight * 0.6) {
+      card.scrollIntoView({ block: "start" });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  });
+}
+
+/** O que a grade precisa de cada questão (serve também a lista leve, sem enunciado). */
+export type QuestaoDaGrade = Pick<
+  TopicoQuestao,
+  | "id"
+  | "tipo"
+  | "resposta"
+  | "resposta_letra"
+  | "gabarito"
+  | "gabarito_letra"
+  | "marca_prova"
+  | "card_anki"
+  | "fora_edital"
+>;
+
+/** Uma matéria da bateria (ou, numa matéria só, um simulado), com as suas questões. */
 export interface GrupoBateria {
   id: string;
   nome: string;
@@ -28,7 +57,7 @@ const CURTOS: Record<string, string> = {
   "raciocínio lógico-matemático": "RLM",
   "estatística e análise de dados": "Estatística",
 };
-const nomeCurto = (nome: string) => CURTOS[nome.trim().toLowerCase()] ?? nome.split(",")[0].trim();
+export const nomeCurto = (nome: string) => CURTOS[nome.trim().toLowerCase()] ?? nome.split(",")[0].trim();
 
 /**
  * Grade de números no topo da bateria (igual à da revisão semanal): verde acertou,
@@ -48,7 +77,7 @@ export function GradeBateria({
   onSelecionar,
   grupos,
 }: {
-  lista: TopicoQuestao[];
+  lista: QuestaoDaGrade[];
   numeroDe: Map<string, number>;
   /** Questão aberta (anel dourado grosso por fora); null = placar com todas. */
   atual: string | null;
@@ -84,7 +113,7 @@ export function GradeBateria({
               <EtiquetaMateria
                 key={`m-${grupo.id}`}
                 grupo={grupo}
-                questoes={grupo.ids.map((id) => porId.get(id)).filter((x): x is TopicoQuestao => !!x)}
+                questoes={grupo.ids.map((id) => porId.get(id)).filter((x): x is QuestaoDaGrade => !!x)}
                 numeroDe={numeroDe}
               />
             ),
@@ -182,7 +211,7 @@ function EtiquetaMateria({
   numeroDe,
 }: {
   grupo: GrupoBateria;
-  questoes: TopicoQuestao[];
+  questoes: QuestaoDaGrade[];
   numeroDe: Map<string, number>;
 }) {
   const nums = questoes.map((q) => numeroDe.get(q.id) ?? 0);
