@@ -12,7 +12,7 @@ BALANCO_DRE = "f5cb0922-bd59-4828-b20a-a89f72e36a97"
 NORMAS = "5b66f180-bef9-47f9-a64e-7accc8ac1189"
 
 # cada página: titulo, curto (nome do atalho), topico, formulas (nome, fórmula, linha curta), tabelas (título, linhas),
-# lancamentos (nome, contas a débito e a crédito, linha curta), decore e cuidado
+# lancamentos (nome, contas a débito e a crédito, linha curta). Só teoria: sem "decore" nem "cuidado" (pedido de 27/12/2026)
 PAGINAS = [
     {
         "titulo": "Conceitos e princípios", "curto": "Conceitos e princípios", "topico": CONCEITOS,
@@ -20,8 +20,11 @@ PAGINAS = [
             ("O que a banca pergunta", [
                 ("Pergunta", "Resposta"),
                 ("**O que é?**", "ciência **social** aplicada"),
-                ("**Objeto**", "o **patrimônio** das entidades"),
+                ("**Objeto**", "o **patrimônio** das entidades: bens, direitos e obrigações"),
                 ("**Finalidade**", "dar **informação útil** para a tomada de decisão"),
+                ("**Funções**", "registrar, controlar e analisar o patrimônio"),
+                ("**Usuários internos**", "gestores e administradores"),
+                ("**Usuários externos**", "investidores, bancos, fornecedores e governo"),
                 ("**Onde se aplica**", "entidades (aziendas), com ou sem fins de lucro, até pessoa física"),
             ]),
             ("Técnicas contábeis", [
@@ -40,18 +43,6 @@ PAGINAS = [
                 ("**Competência**", "registra quando acontece, não quando paga"),
                 ("**Prudência**", "na dúvida, ativo menor e passivo maior"),
             ]),
-        ],
-        "decore": [
-            "**Três funções:** registrar, controlar e analisar o patrimônio.",
-            "**Usuários internos:** gestores e administradores. **Externos:** investidores, bancos, fornecedores e governo.",
-            "**Entidade** e **continuidade** são os pilares dos outros princípios.",
-            "A resolução dos princípios (CFC 750/1993) foi revogada em 2016, mas as ideias continuam caindo.",
-        ],
-        "cuidado": [
-            "**Controlar** o patrimônio não é a finalidade principal. A finalidade é **informar**.",
-            "O objeto é o **patrimônio**, não o lucro, o caixa ou os tributos.",
-            "Usa números, mas **não** é ciência exata.",
-            "Prudência só vale entre duas estimativas **igualmente válidas**.",
         ],
     },
     {
@@ -82,17 +73,6 @@ PAGINAS = [
                 ("**De uso**", "veículos, máquinas, móveis"),
                 ("**Intangível**", "marca, patente, software"),
             ]),
-        ],
-        "decore": [
-            "**Patrimônio** = bens + direitos + obrigações que dá para medir em dinheiro.",
-            "**Passivo + PL** = capital total à disposição da empresa.",
-            "**Adiantamento a fornecedor** é direito (ativo). **Adiantamento de cliente** é obrigação (passivo).",
-        ],
-        "cuidado": [
-            "**Patrimônio** é o conjunto. **Patrimônio líquido** é a diferença.",
-            "Depreciação acumulada **diminui o ativo**. Não some no passivo.",
-            "Empréstimo de **longo prazo** também é passivo.",
-            "PL negativo tem saldo **devedor**.",
         ],
     },
     {
@@ -125,16 +105,6 @@ PAGINAS = [
             ("Misto diminutivo", [("D", "Fornecedores"), ("D", "Juros passivos"), ("C", "Bancos")], "Paga a dívida (troca) e perde os juros."),
             ("Misto aumentativo", [("D", "Bancos"), ("C", "Terrenos"), ("C", "Ganho na venda")], "Troca o bem por dinheiro e ganha a diferença."),
         ],
-        "decore": [
-            "**O PL mudou?** Não: permutativo. Mudou sem troca: modificativo. Mudou com troca: misto.",
-            "O misto usa **no mínimo 3 contas**: nunca é lançamento de 1ª fórmula.",
-            "Toda receita ou despesa muda o PL. Mas **nem toda mudança do PL** é receita ou despesa: aporte, dividendos e recompra das próprias ações mexem direto nele.",
-        ],
-        "cuidado": [
-            "Contratar é **ato**. A folha do mês trabalhado é **fato**.",
-            "Pagar o salário do **mês passado** é permutativo: a despesa já foi lançada.",
-            "Pagar título com juros é **misto**. Mas a Cebraspe já deu como certo chamar de “modificativo”, num item que destacava a despesa (PCDF 2021).",
-        ],
     },
     {
         "titulo": "Contas e plano de contas", "curto": "Contas e plano de contas", "topico": CONTAS,
@@ -142,6 +112,13 @@ PAGINAS = [
             ("Saldo da conta", "débitos − créditos", "Positivo: saldo **devedor**. Negativo: saldo **credor**."),
         ],
         "tabelas": [
+            ("Plano de contas", [
+                ("Termo", "O que é"),
+                ("**Plano de contas**", "elenco + função + funcionamento + manual; cada empresa monta o seu"),
+                ("**Elenco**", "só a lista das contas"),
+                ("**Conta sintética**", "agrupa outras e **não** recebe lançamento"),
+                ("**Conta analítica**", "recebe o lançamento; fica no último nível"),
+            ]),
             ("Natureza das contas", [
                 ("Grupo", "Natureza", "Aumenta", "Diminui"),
                 ("**Ativo**", "devedora", "débito", "crédito"),
@@ -175,23 +152,11 @@ PAGINAS = [
                 ("**Materialista**", "integrais (ativo, passivo) e diferenciais (PL, receitas, despesas)"),
             ]),
         ],
-        "decore": [
-            "**Devedoras:** ativo e despesa (aplicações). **Credoras:** passivo, PL e receita (origens).",
-            "**Sintética** agrupa e não recebe lançamento. **Analítica** recebe o lançamento e fica no último nível.",
-            "**Plano de contas** = elenco + função + funcionamento + manual. O **elenco** é só a lista.",
-            "Cada empresa monta o seu plano, com no mínimo **4 níveis**, e pode incluir ou tirar contas.",
-            "No fim do exercício, receitas e despesas são **zeradas**. As contas patrimoniais continuam.",
-        ],
-        "cuidado": [
-            "“Devedora” não quer dizer dívida: é onde o recurso foi **aplicado**.",
-            "**Caixa** nunca tem saldo credor. **Banco** no negativo é dívida: vai para o passivo.",
-            "Ações da **própria** empresa (em tesouraria) reduzem o PL. Ações de **outra** empresa são ativo.",
-        ],
     },
     {
         "titulo": "Lançamentos, livros e correções", "curto": "Lançamentos e livros", "topico": ESCRITURACAO,
         "formulas": [
-            ("Partidas dobradas", "⟦total dos débitos⟧ = ⟦total dos créditos⟧", "Não existe débito sem crédito."),
+            ("Partidas dobradas", "⟦total dos débitos⟧ = ⟦total dos créditos⟧", "**Todo lançamento traz:** data, conta debitada, conta creditada, histórico e valor."),
         ],
         "tabelas": [
             ("Fórmulas de lançamento", [
@@ -225,17 +190,6 @@ PAGINAS = [
             ("Transferência", [("D", "Conta certa"), ("C", "Conta errada")], "Quando o engano foi no débito. No crédito, inverta."),
             ("Complementação", [("D", "Bancos"), ("C", "Clientes")], "As mesmas contas, só com a diferença."),
         ],
-        "decore": [
-            "**Partes do lançamento:** data, conta debitada, conta creditada, histórico e valor.",
-            "O **balancete** sai do **Razão**.",
-            "Pela norma do CFC (ITG 2000), **Diário e Razão** são obrigatórios. O Código Civil só exige o **Diário**.",
-            "O Código Civil dispensa da escrituração o **pequeno empresário** (MEI).",
-        ],
-        "cuidado": [
-            "Na fórmula, conte as **contas**, não os valores. Caixa e Veículos contra Capital Social: **3ª** fórmula.",
-            "Às vezes a Cebraspe junta a 2ª e a 3ª e fala em **só três fórmulas**. Siga o enunciado.",
-            "Só a **conta** está errada: é transferência, não estorno.",
-        ],
     },
     {
         "titulo": "Competência e caixa", "curto": "Competência e caixa", "topico": ESCRITURACAO,
@@ -262,16 +216,6 @@ PAGINAS = [
             ("Usei e ainda não paguei", [("D", "Despesa com salários"), ("C", "Salários a pagar (passivo)")], "A despesa já é deste mês."),
             ("Recebi antes de entregar", [("D", "Bancos"), ("C", "Receita a apropriar (passivo)")], "**Receita antecipada:** a empresa deve o serviço."),
             ("Entreguei e ainda não recebi", [("D", "Clientes (ativo)"), ("C", "Receita de serviços")], "A receita já é deste mês."),
-        ],
-        "decore": [
-            "“**A apropriar**”, “**a transcorrer**”, “**a vencer**” e “**antecipada**”: ainda **não** é resultado.",
-            "A receita nasce quando o cliente passa a ter o **controle** do bem ou recebe o serviço, mesmo sem pagar.",
-            "Competência é **obrigatória** nas demonstrações. A exceção é a **DFC**.",
-        ],
-        "cuidado": [
-            "Pagar dívida antiga **não** é despesa: ela foi lançada quando a dívida nasceu.",
-            "Pagou 12 meses adiantado em outubro: até dezembro, só **3** são despesa.",
-            "De 1º de outubro a 31 de dezembro são **3** meses, não 2.",
         ],
     },
     {
@@ -305,16 +249,6 @@ PAGINAS = [
             ("Duplicata descontada no banco", [("D", "Bancos"), ("D", "Encargos a transcorrer"), ("C", "Duplicatas descontadas")], "Funciona como empréstimo: a duplicata continua no ativo."),
             ("Dívida em dólar que subiu", [("D", "Variação cambial passiva"), ("C", "Fornecedores do exterior")], "Despesa, mesmo sem pagar nada."),
         ],
-        "decore": [
-            "**Juros** viram despesa com o **tempo**. **Tarifa** do banco é despesa no dia.",
-            "A variação cambial entra no resultado quando a **cotação muda**, não quando se paga.",
-            "**Variação monetária** (índice como o IPCA): a lógica é a mesma da cambial.",
-        ],
-        "cuidado": [
-            "“Juros **a transcorrer**” ainda não é despesa.",
-            "Se o cliente não pagar a duplicata descontada, o banco cobra **da empresa**. Por isso ela é passivo.",
-            "Se o enunciado disser que a diferença do desconto de duplicatas **é despesa**, o PL cai nesse valor.",
-        ],
     },
     {
         "titulo": "Compras, vendas e tributos", "curto": "Compras, vendas e tributos", "topico": CONTAS,
@@ -344,16 +278,6 @@ PAGINAS = [
             ("Venda, 2º: o estoque", [("D", "CMV"), ("C", "Estoques")], "Pelo **custo**, não pelo preço de venda."),
             ("Venda, 3º: os tributos", [("D", "ICMS sobre vendas"), ("C", "ICMS a recolher")], "Diminui a receita bruta."),
         ],
-        "decore": [
-            "Toda venda, nesta ordem: **R**eceita, **E**stoque, **I**mpostos (**REI**).",
-            "**A recuperar** = ativo (veio da compra). **A recolher** = passivo (veio da venda).",
-            "Desconto comercial, abatimento e devolução na **compra** diminuem o custo.",
-        ],
-        "cuidado": [
-            "O ICMS já está **dentro** do preço: não some de novo.",
-            "Vendeu só **uma parte** do estoque: só essa parte vai para o CMV.",
-            "Mercadoria comprada não é despesa. Só vira custo quando é **vendida**.",
-        ],
     },
     {
         "titulo": "Folha, provisões e perdas estimadas", "curto": "Folha e provisões", "topico": CONTAS,
@@ -372,7 +296,7 @@ PAGINAS = [
             ]),
             ("Provisão ou só nota? (CPC 25)", [
                 ("Chance de perder", "O que fazer"),
-                ("**Provável**", "**provisão** no passivo"),
+                ("**Provável**", "**provisão**: passivo de prazo ou valor incertos"),
                 ("**Possível**", "só **nota explicativa** (passivo contingente)"),
                 ("**Remota**", "nada"),
             ]),
@@ -384,17 +308,6 @@ PAGINAS = [
             ("Provisão", [("D", "Despesa com provisão"), ("C", "Provisão (passivo)")], "Perda provável e com valor estimado."),
             ("Perda estimada com clientes", [("D", "Despesa com perdas estimadas"), ("C", "Perdas estimadas (redutora do ativo)")], "É a antiga provisão para devedores duvidosos."),
             ("Cliente que não pagou", [("D", "Perdas estimadas"), ("C", "Clientes")], "Usa a estimativa: não há despesa nova."),
-        ],
-        "decore": [
-            "**Provisão** = passivo de **prazo ou valor incertos**.",
-            "Exige os três: obrigação **presente**, saída **provável** e valor estimado com **confiança**. Sem valor confiável, só nota.",
-            "**Férias e 13º** entram um pouco a cada mês, com os encargos.",
-            "Provisão que deixou de ser necessária é **revertida**: volta como receita.",
-        ],
-        "cuidado": [
-            "O **adiantamento** já pago não diminui a despesa: ela é o salário **bruto**.",
-            "“Quanto a folha aumentou o passivo?” Líquido + descontos a recolher. O adiantamento já pago fica fora.",
-            "Prejuízo **futuro** esperado não gera provisão.",
         ],
     },
     {
@@ -410,7 +323,7 @@ PAGINAS = [
             ("Um nome para cada tipo de bem", [
                 ("Nome", "Vale para"),
                 ("**Depreciação**", "bens físicos: máquinas, veículos, prédios"),
-                ("**Amortização**", "intangíveis: software, patente"),
+                ("**Amortização**", "intangíveis de vida útil **definida**: software, patente"),
                 ("**Exaustão**", "recursos naturais: mina, floresta"),
             ]),
             ("Vida útil mais usada", [
@@ -418,24 +331,13 @@ PAGINAS = [
                 ("Veículos e computadores", "5", "20%"),
                 ("Máquinas e móveis", "10", "10%"),
                 ("Prédios", "25", "4%"),
+                ("Terrenos", "—", "não deprecia"),
             ]),
         ],
         "lancamentos": [
             ("Depreciação do mês", [("D", "Despesa com depreciação"), ("C", "Depreciação acumulada")], "Despesa sem saída de dinheiro."),
             ("Venda com ganho", [("D", "Bancos"), ("D", "Depreciação acumulada"), ("C", "Máquinas"), ("C", "Ganho na venda")], "O bem sai pelo **custo**, e a depreciação sai junto."),
             ("Venda com perda", [("D", "Bancos"), ("D", "Depreciação acumulada"), ("D", "Perda na venda"), ("C", "Máquinas")], "A perda completa o débito."),
-        ],
-        "decore": [
-            "Começa quando o bem está **disponível para uso**, mesmo parado.",
-            "**Valor depreciável** = custo − valor residual. Residual menor, depreciação maior.",
-            "**Terreno** não deprecia.",
-            "**Soma dos dígitos**, em 5 anos: 5/15, 4/15, 3/15, 2/15 e 1/15 do valor depreciável.",
-        ],
-        "cuidado": [
-            "**Despesa com** depreciação é resultado. Depreciação **acumulada** é redutora do ativo.",
-            "Pronto em 1º de abril: até dezembro são **9** meses.",
-            "O ganho se mede pelo **valor contábil**, não pelo custo.",
-            "Intangível de vida útil **indefinida** não amortiza: o valor é testado todo ano.",
         ],
     },
     {
@@ -447,6 +349,12 @@ PAGINAS = [
             ("Resultado pelo balancete", "receitas − custos − despesas", "No encerramento, vai para o PL."),
         ],
         "tabelas": [
+            ("O que é o balancete", [
+                ("Pergunta", "Resposta"),
+                ("**O que traz**", "as contas e os saldos, tirados do **Razão**"),
+                ("**Para que serve**", "conferir se os débitos e os créditos são iguais"),
+                ("**É demonstração contábil?**", "**não**: é de uso interno, feito a qualquer tempo"),
+            ]),
             ("O balancete acusa o erro?", [
                 ("Erro", "Acusa?"),
                 ("débito de 500 e crédito de 50", "**sim**"),
@@ -469,29 +377,19 @@ PAGINAS = [
                 ("Contas", "patrimoniais **e** de resultado", "só patrimoniais"),
             ]),
         ],
-        "decore": [
-            "Sai do **Razão** e confere a soma dos dois lados.",
-            "**Não é** demonstração contábil, e a lei não obriga a empresa privada a fazer.",
-            "Uso **interno**, a **qualquer tempo**, e base para as demonstrações.",
-        ],
-        "cuidado": [
-            "Fechar **não prova** que está certo: só acusa quando débito e crédito são **diferentes**.",
-            "Ache as redutoras antes de somar: **depreciação acumulada** é credora; **ações em tesouraria** e **prejuízos acumulados** são devedoras.",
-            "“Movimento do período, seguido dos saldos”: a Cebraspe respondeu **só no de 8 colunas** (PC PB 2022).",
-        ],
     },
     {
         "titulo": "Balanço patrimonial", "curto": "Balanço patrimonial", "topico": BALANCO_DRE,
         "formulas": [
-            ("Ativo total", "circulante + não circulante", "Tem de dar igual a Passivo + PL."),
+            ("Ativo total", "circulante + não circulante", "**Não circulante:** realizável a longo prazo, investimentos, imobilizado e intangível."),
             ("Dívida parcelada: parte no circulante", "valor da parcela × 12", "Só as que vencem em até 12 meses. O resto é não circulante."),
             ("Equivalência patrimonial", "⟦% da participação⟧ × ⟦lucro da investida⟧", "O investimento sobe, e o valor é **receita** na DRE."),
         ],
         "tabelas": [
-            ("Ativo", [
+            ("Ativo, do mais para o menos líquido", [
                 ("Grupo", "O que entra"),
                 ("**Circulante**", "caixa, clientes, estoques, despesas antecipadas (até 12 meses)"),
-                ("**Realizável a longo prazo**", "direitos para depois de 12 meses"),
+                ("**Realizável a longo prazo**", "direitos para depois de 12 meses; empréstimo a sócio, diretor ou coligada"),
                 ("**Investimentos**", "participação em coligada, imóvel para alugar, obra de arte"),
                 ("**Imobilizado**", "bens físicos **em uso**: máquinas, veículos, prédios"),
                 ("**Intangível**", "marca, patente, software"),
@@ -507,20 +405,6 @@ PAGINAS = [
                 ("vem de fora e **não passa** pela DRE", "é **lucro** guardado"),
                 ("ágio na emissão de ações, venda de partes beneficiárias e de bônus de subscrição", "legal, estatutária, para contingências, retenção de lucros"),
             ], "pares"),
-        ],
-        "decore": [
-            "**Foto** de uma data: só contas patrimoniais.",
-            "**Não circulante** = realizável a longo prazo, investimentos, imobilizado e intangível.",
-            "Ativo em ordem **decrescente de liquidez**.",
-            "Ciclo operacional maior que 12 meses: vale o **ciclo**.",
-        ],
-        "cuidado": [
-            "Empréstimo a **sócio, diretor ou coligada** vai para o longo prazo, mesmo que vença logo (se não for negócio usual).",
-            "Carro à venda na concessionária é **estoque**. Carro em uso na empresa é **imobilizado**.",
-            "“Permanente” e “diferido” **não existem mais** como grupos do ativo.",
-            "Na S.A., o balanço **não fecha com lucros acumulados**: só com prejuízos.",
-            "Marca criada pela própria empresa e gasto com **pesquisa** não viram ativo.",
-            "**Tributo diferido** nunca vai para o circulante.",
         ],
     },
     {
@@ -544,7 +428,7 @@ PAGINAS = [
                 ("±", "receitas e despesas financeiras"),
                 ("=", "**lucro antes do IR**"),
                 ("−", "IR e CSLL"),
-                ("−", "participações no lucro"),
+                ("−", "participações no lucro: debêntures, empregados, administradores e partes beneficiárias"),
                 ("=", "**lucro líquido**"),
             ]),
             ("Passa pela DRE?", [
@@ -565,18 +449,6 @@ PAGINAS = [
                 ("matéria-prima, mão de obra da fábrica", "comissão, propaganda, aluguel do escritório"),
             ], "pares"),
         ],
-        "decore": [
-            "**Filme** do período: receitas, custos e despesas, pela competência.",
-            "**Participações, nesta ordem:** debêntures, empregados, administradores e partes beneficiárias.",
-            "Perda estimada com clientes é **despesa com vendas**.",
-            "Operação **descontinuada** aparece em linha separada.",
-        ],
-        "cuidado": [
-            "Desconto **comercial** é dedução da receita. Desconto **financeiro** é despesa financeira.",
-            "Compras não são CMV: ajuste pelo estoque inicial e pelo final.",
-            "É proibido chamar item da DRE de **“extraordinário”** (CPC 26).",
-            "**Pró-labore** é despesa administrativa, não participação.",
-        ],
     },
     {
         "titulo": "Normas: CPC 00 e Lei 6.404", "curto": "CPC 00 e Lei 6.404", "topico": NORMAS,
@@ -594,7 +466,7 @@ PAGINAS = [
             ]),
             ("Características da informação útil", [
                 ("Fundamentais", "De melhoria"),
-                ("**relevância**: faz diferença na decisão", "comparabilidade e verificabilidade"),
+                ("**relevância**: faz diferença na decisão (inclui a materialidade)", "comparabilidade e verificabilidade"),
                 ("**representação fidedigna**: completa, neutra e livre de erros", "tempestividade e compreensibilidade"),
             ], "pares"),
             ("O que cada demonstração mostra", [
@@ -606,6 +478,12 @@ PAGINAS = [
                 ("**DFC**", "o dinheiro que entrou e saiu"),
                 ("**DVA**", "a riqueza criada e para quem foi"),
             ]),
+            ("Quem é obrigado (Lei 6.404)", [
+                ("Demonstração", "Obrigatória para"),
+                ("**Balanço, DRE e DLPA**", "toda S.A."),
+                ("**DFC**", "toda S.A., menos a **fechada** com PL menor que R$ 2 milhões"),
+                ("**DVA**", "só a companhia **aberta**"),
+            ]),
             ("Bases de mensuração", [
                 ("Base", "Quanto"),
                 ("**Custo histórico**", "foi pago na compra"),
@@ -613,19 +491,6 @@ PAGINAS = [
                 ("**Valor em uso**", "o ativo ainda vai gerar, a valor presente"),
                 ("**Custo corrente**", "custaria comprar um igual hoje"),
             ]),
-        ],
-        "decore": [
-            "Fundamentais = **RE-RE**: **RE**levância e **RE**presentação fidedigna.",
-            "**Materialidade**, valor **preditivo** e valor **confirmatório** fazem parte da relevância.",
-            "**Usuários principais** (CPC 00): investidores, credores por empréstimos e outros credores.",
-            "A Lei 6.404 exige balanço, DLPA, DRE e DFC. A **DVA**, só da companhia **aberta**.",
-            "Companhia fechada com PL menor que **R$ 2 milhões** não precisa da DFC.",
-        ],
-        "cuidado": [
-            "Ativo exige **controle**, não propriedade: bem arrendado pode ser ativo.",
-            "“Livre de erros” **não** é exato: uma estimativa pode ser fidedigna.",
-            "Nem tudo o que cabe na definição é **reconhecido** no balanço.",
-            "**Goodwill** (ágio por rentabilidade futura) não amortiza: é testado todo ano.",
         ],
     },
 ]
