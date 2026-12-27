@@ -325,6 +325,7 @@ PAGINAS = [
                 ("**Depreciação**", "bens físicos: máquinas, veículos, prédios"),
                 ("**Amortização**", "intangíveis de vida útil **definida**: software, patente"),
                 ("**Exaustão**", "recursos naturais: mina, floresta"),
+                ("**Só teste anual**", "goodwill (ágio por rentabilidade futura) e intangível de vida útil indefinida: **não** amortizam"),
             ]),
             ("Vida útil mais usada", [
                 ("Bem", "Anos", "Por ano"),
@@ -389,10 +390,10 @@ PAGINAS = [
             ("Ativo, do mais para o menos líquido", [
                 ("Grupo", "O que entra"),
                 ("**Circulante**", "caixa, clientes, estoques, despesas antecipadas (até 12 meses)"),
-                ("**Realizável a longo prazo**", "direitos para depois de 12 meses; empréstimo a sócio, diretor ou coligada"),
+                ("**Realizável a longo prazo**", "direitos para depois de 12 meses; empréstimo a sócio, diretor ou coligada; tributo diferido (**nunca** no circulante)"),
                 ("**Investimentos**", "participação em coligada, imóvel para alugar, obra de arte"),
                 ("**Imobilizado**", "bens físicos **em uso**: máquinas, veículos, prédios"),
-                ("**Intangível**", "marca, patente, software"),
+                ("**Intangível**", "marca, patente, software. **Não** entram: marca criada pela própria empresa e gasto com pesquisa"),
             ]),
             ("Passivo e PL", [
                 ("Grupo", "O que entra"),
@@ -442,6 +443,7 @@ PAGINAS = [
                 ("Recompra das próprias ações", "não: reduz o PL"),
                 ("Aporte dos sócios", "não: vai para o capital"),
                 ("Ajuste de avaliação patrimonial", "não: vai direto ao PL"),
+                ("Item chamado de “extraordinário”", "**proibido** (CPC 26)"),
             ]),
             ("Custo ou despesa?", [
                 ("Custo", "Despesa"),
@@ -466,7 +468,7 @@ PAGINAS = [
             ]),
             ("Características da informação útil", [
                 ("Fundamentais", "De melhoria"),
-                ("**relevância**: faz diferença na decisão (inclui a materialidade)", "comparabilidade e verificabilidade"),
+                ("**relevância**: faz diferença na decisão. Tem valor **preditivo** e **confirmatório** e inclui a materialidade", "comparabilidade e verificabilidade"),
                 ("**representação fidedigna**: completa, neutra e livre de erros", "tempestividade e compreensibilidade"),
             ], "pares"),
             ("O que cada demonstração mostra", [
