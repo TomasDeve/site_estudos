@@ -7,13 +7,22 @@ MEDIDAS = "65f1e7f6-2500-49ce-bad8-10407ada6f8f"
 PROB = "da06d6e4-d3d8-4363-a4ab-f51232520ad5"
 AMOSTRAGEM = "b8d7b6f9-bf3a-4a52-9eb6-842b6112060f"
 
-# cada página: titulo, curto (nome do atalho), topico, formulas (nome, fórmula, linha curta), tabelas (título, linhas),
-# decore e cuidado
+# cada página: titulo, curto (nome do atalho), topico, formulas (nome, fórmula, linha curta), tabelas (título, linhas).
+# Só teoria: sem "decore" nem "cuidado" (pedido de 27/12/2026)
 PAGINAS = [
     {
         "titulo": "Conceitos e variáveis", "curto": "Variáveis", "topico": DESCRITIVA,
         "formulas": [],
         "tabelas": [
+            ("Termos", [
+                ("Termo", "O que é"),
+                ("**Descritiva**", "organiza e resume os dados"),
+                ("**Inferencial**", "usa a amostra para concluir sobre a população"),
+                ("**Análise exploratória**", "o primeiro olhar nos dados, com gráficos e medidas"),
+                ("**População**", "todos os elementos"),
+                ("**Amostra**", "uma parte da população"),
+                ("**Censo**", "observar todos"),
+            ]),
             ("População e amostra", [
                 ("", "População (parâmetro)", "Amostra (estatística)"),
                 ("tamanho", "N", "n"),
@@ -37,15 +46,6 @@ PAGINAS = [
                 ("**Razão**: peso, renda", "sim", "sim", "**sim**"),
             ]),
         ],
-        "decore": [
-            "**Descritiva** organiza e resume os dados. **Inferencial** usa a amostra para concluir sobre a população.",
-            "**População** = todos. **Amostra** = uma parte. **Censo** = observar todos.",
-        ],
-        "cuidado": [
-            "CPF, CEP, telefone, placa e matrícula são **nominais**: o número é só um código.",
-            "**Faixa** salarial ou etária é **ordinal**. Idade em anos é **quantitativa**.",
-            "Sim/não é **qualitativa**, mesmo codificada como 0 e 1.",
-        ],
     },
     {
         "titulo": "Tabelas e gráficos", "curto": "Gráficos", "topico": DESCRITIVA,
@@ -62,22 +62,12 @@ PAGINAS = [
                 ("**Barras ou colunas**", "comparar categorias"),
                 ("**Setores (pizza)**", "partes de um todo, com poucas fatias"),
                 ("**Linhas**", "evolução no tempo"),
-                ("**Histograma**", "uma variável numérica em classes (barras coladas)"),
+                ("**Histograma**", "uma variável numérica em classes (barras coladas); com larguras diferentes, a frequência está na **área**"),
                 ("**Dispersão**", "relação entre duas variáveis numéricas"),
                 ("**Boxplot**", "mediana, quartis e outliers; comparar grupos"),
                 ("**Ramo e folhas**", "a forma dos dados, sem perder os valores"),
                 ("**Pareto**", "causas mais frequentes, em ordem decrescente"),
             ]),
-        ],
-        "decore": [
-            "**Menos classes** = mais informação perdida.",
-            "No histograma com classes de larguras **diferentes**, a frequência está na **área** da coluna, não na altura.",
-            "**Análise exploratória (AED)** é o primeiro olhar nos dados e pode ser refeita.",
-        ],
-        "cuidado": [
-            "**Outlier não é erro** e não se apaga automaticamente: investigue. Já idade −3 é erro de digitação.",
-            "Boxplot **não** serve para variável categórica nem mostra dois picos (bimodal). Para isso, **histograma**.",
-            "Eixo que não começa no zero **exagera** as diferenças entre as barras.",
         ],
     },
     {
@@ -90,66 +80,59 @@ PAGINAS = [
             ("Variação percentual", "[[novo − antigo // antigo]]", "Divide pelo valor **antigo**."),
         ],
         "tabelas": [
+            ("Média, mediana e moda", [
+                ("Medida", "O que é", "Sofre com extremos?"),
+                ("**Média**", "a soma dividida pela quantidade", "**sim**"),
+                ("**Mediana**", "o valor do meio, com os dados em ordem", "não"),
+                ("**Moda**", "o valor mais frequente; pode não haver (amodal) ou haver mais de uma", "não"),
+            ]),
+            ("Propriedades da média", [
+                ("Situação", "O que acontece"),
+                ("soma dos desvios em relação a ela", "é sempre **zero**"),
+                ("entra um valor maior que ela", "a média sobe"),
+                ("entra um valor menor que ela", "a média desce"),
+                ("entra um valor igual a ela", "a média não muda"),
+            ]),
+            ("Dados em classes", [
+                ("Classe", "Qual é"),
+                ("**Modal**", "a de maior frequência"),
+                ("**Mediana**", "aquela em que a acumulada chega a ⟦n ÷ 2⟧"),
+            ]),
             ("Quartis e percentis", [
                 ("Medida", "Igual a", "Abaixo dela"),
-                ("**Q1**", "P25", "25%"),
+                ("**Q1**", "P25; mediana da metade de baixo", "25%"),
                 ("**Q2**", "P50, D5 e **mediana**", "50%"),
-                ("**Q3**", "P75", "75%"),
+                ("**Q3**", "P75; mediana da metade de cima", "75%"),
                 ("**P90**", "D9", "90%"),
             ]),
-        ],
-        "decore": [
-            "**Moda** = o valor mais frequente. Pode não existir (amodal) ou haver mais de uma (bimodal, multimodal).",
-            "**Q1** é a mediana da metade de baixo. **Q3** é a mediana da metade de cima. Com n ímpar, a mediana fica fora das duas metades.",
-            "**Classe modal** = a de maior frequência. **Classe mediana** = onde a acumulada chega a n ÷ 2.",
-            "A **média** é puxada pelos extremos. **Mediana** e **moda** são robustas.",
-            "Entrou um valor **acima** da média, ela sobe. **Abaixo**, desce. **Igual**, não muda.",
-            "A soma dos desvios em relação à média é sempre **zero**.",
-            "Médias de períodos seguidos (janelas): compare só o ano que **sai** com o que **entra**.",
-        ],
-        "cuidado": [
-            "Em tabela, não faça a média só dos valores diferentes: use as frequências.",
-            "Ao juntar dois grupos, **não** faça a média das médias: pondere pelo tamanho de cada um.",
-            "A moda é o **valor**, não a quantidade de vezes, nem o maior valor.",
-            "Média 7,5 **não** diz que metade ficou acima de 7,5. Isso é a mediana.",
         ],
     },
     {
         "titulo": "Medidas de dispersão", "curto": "Variância e desvio padrão", "topico": MEDIDAS,
         "formulas": [
-            ("Amplitude", "máximo − mínimo", "Só olha os dois extremos."),
+            ("Amplitude", "máximo − mínimo", "Só olha os dois extremos. O desvio padrão populacional nunca passa da metade dela."),
             ("Variância da população", "σ^{2} = [[Σ (x − μ)^{2} // N]]", "Fica na unidade **ao quadrado**."),
             ("Variância da amostra", "s^{2} = [[Σ (x − x̄)^{2} // n − 1]]", "Mesma soma, dividida por **n − 1**."),
             ("Variância, fórmula curta", "σ^{2} = [[Σ x^{2} // N]] − (média)^{2}", "Média dos quadrados menos o quadrado da média."),
-            ("Desvio padrão", "√{variância}", "Volta para a unidade dos dados."),
-            ("Intervalo interquartil", "IIQ = Q3 − Q1", "Espalhamento dos 50% centrais."),
+            ("Desvio padrão", "√{variância}", "Volta para a unidade dos dados. **Zero** = todos os valores iguais."),
+            ("Intervalo interquartil", "IIQ = Q3 − Q1", "Espalhamento dos 50% centrais. **Não** sofre com extremos."),
             ("Coeficiente de variação", "CV = [[desvio padrão // média]]", "Sem unidade. Maior CV = mais heterogêneo."),
             ("Escore padronizado", "z = [[valor − média // desvio padrão]]", "Quantos desvios acima (+) ou abaixo (−) da média."),
         ],
         "tabelas": [
             ("Mexeu em todos os dados", [
-                ("Conta", "Média", "DP", "Variância"),
-                ("**somar** k", "+ k", "não muda", "não muda"),
-                ("**multiplicar** por k", "× k", "× k (sem o sinal)", "× k^{2}"),
+                ("Medida", "Somar k", "Multiplicar por k"),
+                ("**Média**", "+ k", "× k"),
+                ("**Desvio padrão**", "não muda", "× k (sem o sinal)"),
+                ("**Variância**", "não muda", "× k^{2}"),
+                ("**CV**", "muda", "não muda (k positivo)"),
             ]),
-            ("Posição ou dispersão?", [
-                ("Posição", "Dispersão"),
-                ("média, mediana, moda", "amplitude, IIQ"),
-                ("Q1, Q3, percentis", "variância, desvio padrão"),
-                ("mínimo e máximo", "coeficiente de variação"),
+            ("Posição, dispersão ou forma?", [
+                ("Tipo", "Medidas"),
+                ("**Posição**", "média, mediana, moda, quartis, percentis, mínimo e máximo"),
+                ("**Dispersão**", "amplitude, IIQ, variância, desvio padrão, coeficiente de variação"),
+                ("**Forma**", "assimetria e curtose"),
             ]),
-        ],
-        "decore": [
-            "**“DP menor que k?”** é o mesmo que **“variância menor que k^{2}?”**.",
-            "O desvio padrão populacional nunca passa da **metade da amplitude**.",
-            "Desvio padrão **zero** = todos os valores iguais. Nunca é negativo.",
-            "**Somar** k muda o CV (a média muda, o desvio padrão não). **Multiplicar** por k positivo não muda o CV.",
-            "O **IIQ** não sofre com extremos. Amplitude, variância e desvio padrão sofrem.",
-            "Maior **z** = mais bem colocado dentro do próprio grupo.",
-        ],
-        "cuidado": [
-            "Falou em **amostra**, divida por **n − 1**. Populacional, por **N**.",
-            "Maior desvio padrão **não** garante maior variabilidade relativa: compare o **CV**.",
         ],
     },
     {
@@ -170,10 +153,10 @@ PAGINAS = [
                 ("**Pontos isolados**", "outliers"),
             ]),
             ("Assimetria", [
-                ("Forma", "Cauda", "Ordem"),
-                ("**Positiva**", "direita", "moda < mediana < média"),
-                ("**Simétrica**", "igual dos dois lados", "média = mediana = moda"),
-                ("**Negativa**", "esquerda", "média < mediana < moda"),
+                ("Forma", "Cauda", "Ordem", "Mediana na caixa"),
+                ("**Positiva**", "direita", "moda < mediana < média", "perto de Q1"),
+                ("**Simétrica**", "igual dos dois lados", "média = mediana = moda", "no meio"),
+                ("**Negativa**", "esquerda", "média < mediana < moda", "perto de Q3"),
             ]),
             ("Curtose", [
                 ("Tipo", "Forma", "Coeficiente", "Excesso"),
@@ -181,17 +164,6 @@ PAGINAS = [
                 ("**Meso**", "igual à normal", "= 3", "zero"),
                 ("**Plati**", "achatada", "< 3", "negativo"),
             ]),
-        ],
-        "decore": [
-            "**A média corre para o lado da cauda.** O nome da assimetria é o lado da cauda.",
-            "Mediana perto de **Q1**: assimetria **positiva**. Perto de **Q3**: **negativa**.",
-            "Assimetria e curtose são medidas de **forma**: não são de posição nem de dispersão.",
-        ],
-        "cuidado": [
-            "Fora da **caixa** não é outlier. Outlier está fora das **cercas**.",
-            "Média = mediana **não prova** simetria.",
-            "Curtose **não** é dispersão e **não** diz o lado da cauda.",
-            "Curtose **negativa** no enunciado: a questão usa o **excesso**, e a curva é **platicúrtica**.",
         ],
     },
     {
@@ -216,21 +188,18 @@ PAGINAS = [
                 ("**Evento certo**", "probabilidade 1"),
                 ("**Evento impossível**", "probabilidade 0"),
             ]),
-        ],
-        "decore": [
-            "**Axiomas:** P(A) ≥ 0 · P(Ω) = 1 · em eventos excludentes, as probabilidades se somam.",
-            "Toda probabilidade fica **entre 0 e 1**.",
-        ],
-        "cuidado": [
-            "Em tabela, “A e B” = célula do cruzamento ÷ **total geral**.",
-            "Em tabela, “A ou B” = some as células **sem contar ninguém duas vezes**.",
-            "Em variável **contínua**, um valor exato tem probabilidade zero: P(X ≥ 1) = P(X > 1).",
+            ("Axiomas", [
+                ("Regra", "Quer dizer"),
+                ("P(A) ≥ 0", "não existe probabilidade negativa"),
+                ("P(Ω) = 1", "o total é 1: nenhuma passa de 1"),
+                ("P(A ∪ B) = P(A) + P(B)", "em eventos **excludentes**, elas se somam"),
+            ]),
         ],
     },
     {
         "titulo": "Probabilidade condicional", "curto": "Condicional", "topico": PROB,
         "formulas": [
-            ("Condicional", "P(A | B) = [[P(A ∩ B) // P(B)]]", "O universo encolhe para B."),
+            ("Condicional", "P(A | B) = [[P(A ∩ B) // P(B)]]", "“**Dado que**”, “**sabendo que**”, “**entre os que**”: o universo encolhe para B."),
             ("Regra do produto", "P(A ∩ B) = P(B) × P(A | B)", ""),
             ("Probabilidade total", "P(E) = Σ P(grupo) × P(E | grupo)", "Multiplique no galho e some os galhos."),
             ("Bayes", "P(grupo | E) = [[galho do grupo // P(E)]]", "Inverte a condicional."),
@@ -238,24 +207,24 @@ PAGINAS = [
             ("Combinação", "C(n, k) = [[n × (n − 1) × … // k!]]", "k fatores em cima. A ordem **não importa**: comissão, grupo."),
             ("Sorteio sem ordem", "[[grupos que servem // C(n, k)]]", "“Um de cada tipo”: multiplique as quantidades."),
         ],
-        "tabelas": [],
-        "decore": [
-            "Avisam que é condicional: “**dado que**”, “**sabendo que**”, “**entre os que**”, “**considerando apenas**”.",
-            "**Sem reposição:** o total diminui a cada retirada. Ex.: [[6 // 50]] × [[5 // 49]].",
-            "**Com reposição:** as chances não mudam. Ex.: [[6 // 50]] × [[6 // 50]].",
-            "“Exatamente 1 em 3 retiradas”: multiplique as frações e também pelas **3 ordens** possíveis.",
-            "**Teste rápido:** falso positivo = deu positivo em quem não tem. Falso negativo = deu negativo em quem tem. Eficiência = acertos ÷ total.",
-            "C(n, 2) = [[n × (n − 1) // 2]]",
-        ],
-        "cuidado": [
-            "P(A | B) **não é** P(B | A).",
-            "Divida pelo grupo do “dado que”, não pelo total geral.",
+        "tabelas": [
+            ("Com ou sem reposição", [
+                ("Retirada", "O que acontece", "Exemplo"),
+                ("**Sem** reposição", "o total diminui a cada retirada", "⟦[[6 // 50]] × [[5 // 49]]⟧"),
+                ("**Com** reposição", "as chances não mudam", "⟦[[6 // 50]] × [[6 // 50]]⟧"),
+            ]),
+            ("Resultado de um teste", [
+                ("Nome", "O que é"),
+                ("**Falso positivo**", "deu positivo em quem **não** tem"),
+                ("**Falso negativo**", "deu negativo em quem **tem**"),
+                ("**Eficiência**", "acertos ÷ total"),
+            ]),
         ],
     },
     {
         "titulo": "Independência", "curto": "Independência", "topico": PROB,
         "formulas": [
-            ("Independentes", "P(A ∩ B) = P(A) × P(B)", "Vários: multiplique todos."),
+            ("Independentes", "P(A ∩ B) = P(A) × P(B)", "Vários: multiplique todos. Os **complementares** também são independentes."),
             ("Teste", "P(A | B) = P(A)", "Igual: independentes. Diferente: dependentes."),
             ("Nenhum dos dois", "(1 − P(A)) × (1 − P(B))", "Só se A e B forem independentes."),
             ("Pelo menos um dos dois", "1 − (1 − P(A)) × (1 − P(B))", "É a união, P(A ∪ B). Só se A e B forem independentes."),
@@ -269,13 +238,6 @@ PAGINAS = [
                 ("Um afeta o outro?", "não", "**sim**"),
             ]),
         ],
-        "decore": [
-            "Se A e B são independentes, os **complementares** também são.",
-        ],
-        "cuidado": [
-            "Excludentes com probabilidade maior que zero são sempre **dependentes**.",
-            "Covariância zero **não prova** independência.",
-        ],
     },
     {
         "titulo": "Técnicas de amostragem", "curto": "Técnicas", "topico": AMOSTRAGEM,
@@ -285,6 +247,11 @@ PAGINAS = [
             ("Sistemática: m-ésimo sorteado", "r + (m − 1) × k", ""),
         ],
         "tabelas": [
+            ("Probabilística ou não?", [
+                ("Amostra", "O que é"),
+                ("**Probabilística**", "há sorteio, com chance conhecida e maior que zero; permite generalizar e medir o erro"),
+                ("**Não probabilística**", "sem sorteio; não permite medir o erro"),
+            ]),
             ("Como reconhecer", [
                 ("Técnica", "No enunciado"),
                 ("**Aleatória simples**", "sorteio entre todos, com a mesma chance"),
@@ -296,22 +263,10 @@ PAGINAS = [
             ("Estratificada ou conglomerados?", [
                 ("", "Estratificada", "Conglomerados"),
                 ("Grupos que entram", "**todos**", "alguns, sorteados"),
-                ("Dentro do grupo", "sorteia uma parte", "**todos** (1 estágio)"),
+                ("Dentro do grupo", "sorteia uma parte", "**todos** (1 estágio) ou uma parte sorteada (2 estágios)"),
                 ("Grupos por dentro", "homogêneos", "heterogêneos"),
                 ("Vantagem", "precisão", "custo menor"),
             ]),
-        ],
-        "decore": [
-            "**Probabilística** = há sorteio, com chance conhecida e maior que zero. Permite generalizar e medir o erro.",
-            "**Dois estágios:** sorteia os grupos e, depois, elementos dentro deles.",
-            "Na **aleatória simples**, qualquer grupo de n elementos tem a mesma chance de ser a amostra.",
-        ],
-        "cuidado": [
-            "**Cotas** parece estratificada, mas não tem sorteio: é **não probabilística**.",
-            "Sorteou **domicílios** e ouviu **todos os moradores**: é por **conglomerados**.",
-            "Uma regra que deixa alguém **sem chance** de entrar: já não é aleatória simples.",
-            "Amostra grande **não corrige viés**.",
-            "Na sistemática, lista com padrão que se repete a cada k pode gerar viés.",
         ],
     },
     {
@@ -320,21 +275,21 @@ PAGINAS = [
             ("Uniforme", "n_{h} = [[n // número de estratos]]", "A mesma quantidade em todos."),
             ("Proporcional", "n_{h} = n × [[N_{h} // N]]", "A mesma **porcentagem** em todos."),
             ("Ótima de Neyman", "n_{h} = n × [[N_{h} × S_{h} // Σ (N_{h} × S_{h})]]", "Tamanho × **desvio padrão**. O maior produto recebe mais."),
-            ("Estimativa da população", "[[Σ (N_{h} × resultado do estrato) // N]]", "Média ponderada pelo tamanho do estrato."),
+            ("Estimativa da população", "[[Σ (N_{h} × resultado do estrato) // N]]", "Média ponderada pelo tamanho do estrato. Na alocação proporcional, é igual à média simples das respostas."),
         ],
         "tabelas": [
+            ("Símbolos", [
+                ("Símbolo", "O que é"),
+                ("n_{h}", "amostra do estrato"),
+                ("N_{h}", "tamanho do estrato"),
+                ("S_{h}", "desvio padrão do estrato"),
+                ("n e N", "amostra e população inteiras"),
+            ]),
             ("Para a mesma precisão da aleatória simples", [
                 ("Técnica", "Tamanho da amostra"),
                 ("**Estratificada**", "menor ou igual"),
                 ("**Conglomerados**", "maior"),
             ]),
-        ],
-        "decore": [
-            "n_{h} = amostra do estrato · N_{h} = tamanho do estrato · S_{h} = desvio padrão do estrato.",
-            "Com alocação **proporcional**, essa média ponderada é igual à média simples de todas as respostas.",
-        ],
-        "cuidado": [
-            "Na de Neyman, se a questão der a **variância**, tire a raiz antes.",
         ],
     },
     {
@@ -342,7 +297,7 @@ PAGINAS = [
         "formulas": [
             ("Erro padrão da média", "EP = [[σ // √{n}]]", "Sem o σ, use o s da amostra."),
             ("Amostra a partir do erro padrão", "n = ⦅[[σ // EP]]⦆^{2}", "Vem de EP = σ ÷ √{n}, isolando o n."),
-            ("Erro padrão da proporção", "EP = √{[[p × (1 − p) // n]]}", "Maior quando p = 0,5."),
+            ("Erro padrão da proporção", "EP = √{[[p × (1 − p) // n]]}", "Maior quando p = 0,5. Ao quadrado, é a **variância** da proporção."),
             ("Tamanho da amostra para proporção", "n_{0} = [[z^{2} × p × (1 − p) // E^{2}]]", "95% de confiança: z = 1,96. Sem saber p, use 0,5."),
             ("Tamanho da amostra para média", "n_{0} = ⦅[[z × σ // E]]⦆^{2}", "**E** na mesma unidade dos dados."),
             ("Atalho (95% e p = 0,5)", "n_{0} = [[1 // E^{2}]]", "**E** em decimal: 5% = 0,05."),
@@ -350,6 +305,12 @@ PAGINAS = [
             ("Yamane", "n = [[N // 1 + N × E^{2}]]", "É o atalho já corrigido."),
         ],
         "tabelas": [
+            ("Três nomes parecidos", [
+                ("Nome", "O que mede"),
+                ("**Desvio padrão**", "quanto os **dados** variam"),
+                ("**Erro padrão**", "quanto a **média** varia de uma amostra para outra"),
+                ("**Erro amostral**", "a diferença entre a amostra e a população; só se mede em amostra probabilística"),
+            ]),
             ("Erro máximo e amostra (atalho)", [
                 ("Erro", "10%", "5%", "4%", "2%", "1%"),
                 ("n_{0}", "100", "**400**", "625", "2.500", "10.000"),
@@ -360,14 +321,6 @@ PAGINAS = [
                 ("um terço", "× 9"),
                 ("um décimo", "× 100"),
             ]),
-        ],
-        "decore": [
-            "**Amostra maior** = erro menor.",
-            "**Erro amostral** = diferença entre a amostra e a população. Não é engano, e só se mede em amostra **probabilística**.",
-            "**Variância** da proporção = [[p × (1 − p) // n]]: é o erro padrão ao quadrado.",
-        ],
-        "cuidado": [
-            "**Desvio padrão** mede a variação dos dados. **Erro padrão** mede a variação da média.",
         ],
     },
 ]

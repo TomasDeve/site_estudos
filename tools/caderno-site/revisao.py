@@ -89,10 +89,6 @@ def pagina(paginas, exemplos, titulo_geral, rodape, i, p):
     for titulo, (cab, *linhas), *modo in p["tabelas"]:  # modo "pares": as duas colunas têm o mesmo peso
         h += f"<h3>{f(titulo)}</h3>" + tabela(cab, linhas, *modo)
     h += grade("Lançamentos", p.get("lancamentos"))
-    if p.get("decore"):  # estes dois são opcionais: a Contabilidade não usa
-        h += "<h3>Decore</h3><ul>" + "".join(f"<li>{f(x)}</li>" for x in p["decore"]) + "</ul>"
-    if p.get("cuidado"):
-        h += '<div class="box pega"><div class="bt">⚠ Cuidado</div><ul>' + "".join(f"<li>{f(x)}</li>" for x in p["cuidado"]) + "</ul></div>"
     if i == len(paginas):
         h += f'<p class="art">{rodape}</p>'
     return h + "</div></section>"
