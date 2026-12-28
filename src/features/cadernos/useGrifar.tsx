@@ -1,5 +1,5 @@
 import "./grifos.css";
-import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { PencilLine, Play, Repeat, Trash2, X } from "lucide-react";
 import type { NovoGrifo } from "@/api/cadernoLeitor";
@@ -12,6 +12,10 @@ import { ancoraDe, apagarGrifo, desenharGrifo, grifosDesenhados, type Ancora, ty
  * num grifo abre a mesma barra para trocar a cor, anotar ou apagar. O texto fica no DOM (blocos com
  * data-b, ver ancoras.ts); aqui ficam a barra, a nota e o desenho dos grifos salvos.
  */
+
+// Os botões da barra seguram a seleção ao encostar o dedo, mas só agem no clique: agindo antes, a barra
+// some no meio do toque e o clique cai no texto que estava embaixo dela.
+const segurar = (e: PointerEvent) => e.preventDefault();
 
 const CORES = [
   { id: "amarelo", nome: "Amarelo", fundo: "rgb(240 200 80)" },
@@ -53,15 +57,10 @@ export function useGrifar({
   fechar: () => void;
   fecharGrifo: () => void;
   abrirGrifo: (id: string) => void;
-  /** há um grifo aberto na barra? */
-  grifoAberto: () => boolean;
 } {
   const [barra, setBarra] = useState<Barra | null>(null);
   const [nota, setNota] = useState<{ id: string; texto: string } | null>(null);
-
-  const barraRef = useRef(barra);
-  barraRef.current = barra;
-  const grifoAberto = useCallback(() => barraRef.current?.tipo === "grifo", []);
+  const tocouNaBarra = useRef(-Infinity);
 
   const fechar = useCallback(() => setBarra(null), []);
   const fecharGrifo = useCallback(() => setBarra((b) => (b?.tipo === "grifo" ? null : b)), []);
@@ -83,7 +82,11 @@ export function useGrifar({
     let raf = 0;
     function avaliar() {
       const sel = window.getSelection();
-      const limpar = () => setBarra((b) => (b?.tipo === "nova" ? null : b));
+      const limpar = () => {
+        // o próprio toque na barra pode desfazer a seleção: ela espera o clique terminar
+        if (performance.now() - tocouNaBarra.current < 700) return;
+        setBarra((b) => (b?.tipo === "nova" ? null : b));
+      };
       if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return limpar();
       const r = sel.getRangeAt(0);
       if (!raiz!.contains(r.commonAncestorContainer)) return limpar();
@@ -149,7 +152,12 @@ export function useGrifar({
             }`}
             style={{ marginBottom: acima }}
           >
-            <div className="w-full max-w-md rounded-2xl border border-line/60 bg-navy-800/95 p-2.5 shadow-pop backdrop-blur-xl">
+            <div
+              onPointerDown={() => {
+                tocouNaBarra.current = performance.now();
+              }}
+              className="w-full max-w-md rounded-2xl border border-line/60 bg-navy-800/95 p-2.5 shadow-pop backdrop-blur-xl"
+            >
               {barra.tipo === "grifo" && grifoAtivo?.nota && (
                 <p className="mb-2 max-h-28 overflow-y-auto whitespace-pre-wrap rounded-lg bg-navy-900/80 px-3 py-2 text-[13px] leading-snug text-txt">
                   {grifoAtivo.nota}
@@ -167,8 +175,8 @@ export function useGrifar({
                       type="button"
                       aria-label={c.nome}
                       title={c.nome}
-                      onPointerDown={(e) => {
-                        e.preventDefault();
+                      onPointerDown={segurar}
+                      onClick={() => {
                         if (barra.tipo === "nova") criarGrifo(c.id);
                         else if (grifoAtivo && grifoAtivo.cor !== c.id) gravar.editar.mutate({ id: grifoAtivo.id, cor: c.id });
                       }}
@@ -182,8 +190,8 @@ export function useGrifar({
                 <span className="flex-1" />
                 <button
                   type="button"
-                  onPointerDown={(e) => {
-                    e.preventDefault();
+                  onPointerDown={segurar}
+                  onClick={() => {
                     if (barra.tipo === "nova") criarGrifo("amarelo", true);
                     else if (grifoAtivo) setNota({ id: grifoAtivo.id, texto: grifoAtivo.nota });
                   }}
@@ -208,8 +216,8 @@ export function useGrifar({
                 )}
                 <button
                   type="button"
-                  onPointerDown={(e) => {
-                    e.preventDefault();
+                  onPointerDown={segurar}
+                  onClick={() => {
                     if (barra.tipo === "nova") window.getSelection()?.removeAllRanges();
                     setBarra(null);
                   }}
@@ -228,7 +236,7 @@ export function useGrifar({
                     <button
                       key={nome}
                       type="button"
-                      onPointerDown={(e) => e.preventDefault()}
+                      onPointerDown={segurar}
                       onClick={() => tocar(repetir)}
                       className="flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-navy-700/50 px-2 text-xs font-semibold text-txt transition-colors hover:bg-navy-700"
                     >
@@ -276,5 +284,5 @@ export function useGrifar({
     </>
   );
 
-  return { barra: ui, fechar, fecharGrifo, abrirGrifo, grifoAberto };
+  return { barra: ui, fechar, fecharGrifo, abrirGrifo };
 }

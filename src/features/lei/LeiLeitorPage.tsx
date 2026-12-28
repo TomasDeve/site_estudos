@@ -49,6 +49,8 @@ const PALAVRAS_POR_SEGUNDO = 8;
 const naTela = (raiz: HTMLElement | null, b: number) => raiz?.querySelector<HTMLElement>(`[data-b="${b}"], [data-i="${b}"]`);
 /** Artigo ouvido até aqui conta como lido. */
 const PARTE_OUVIDA = 0.8;
+/** Tempo máximo entre os dois toques que levam a voz a um trecho. */
+const DOIS_TOQUES_MS = 450;
 /** Sem tocar na tela por esse tempo, a leitura para de contar. */
 const PARADO_MS = 120_000;
 
@@ -273,7 +275,7 @@ function Leitor({
     if (calouRef.current && audioAgora().blocoId === bloco.id && !audioAgora().tocando) alternar();
     calouRef.current = false;
   }, [bloco.id]);
-  const { barra, fecharGrifo, abrirGrifo, grifoAberto } = useGrifar({
+  const { barra, fecharGrifo, abrirGrifo } = useGrifar({
     raizRef,
     pronto,
     grifos,
@@ -623,10 +625,11 @@ function Leitor({
     };
   }, [artigos, linha, mudarLidos, naRevisao]);
 
-  // toques no texto: ✓ do artigo e abrir um grifo
+  // toques no texto: ✓ do artigo, abrir um grifo e, com o áudio aberto, dois toques levam a voz ao trecho
   useEffect(() => {
     const raiz = raizRef.current;
     if (!raiz) return;
+    let ultimo = { b: "", em: 0 };
     function aoClicar(e: MouseEvent) {
       const alvo = e.target as HTMLElement;
       const nota = alvo.closest<HTMLElement>(".nota, .juris");
@@ -644,20 +647,26 @@ function Leitor({
         return;
       }
       const sel = window.getSelection();
+      const trechoTocado = alvo.closest<HTMLElement>("[data-b]") ?? alvo.closest(".artigo")?.querySelector<HTMLElement>("[data-b]");
+      if (trechoTocado && audioAgora().blocoId === bloco.id) {
+        const b = trechoTocado.dataset.b!;
+        const segundo = ultimo.b === b && e.timeStamp - ultimo.em <= DOIS_TOQUES_MS;
+        ultimo = segundo ? { b: "", em: 0 } : { b, em: e.timeStamp };
+        if (segundo) {
+          sel?.removeAllRanges(); // no computador, dois cliques selecionam a palavra
+          fecharGrifo();
+          setSeguindo(true);
+          return void tocarBloco(bloco.id, Number(b));
+        }
+      }
       if (sel && !sel.isCollapsed && raiz!.contains(sel.anchorNode)) return; // está selecionando para grifar
       const mark = alvo.closest<HTMLElement>("mark.gr[data-h]");
-      if (mark) return abrirGrifo(mark.dataset.h!);
-      if (grifoAberto()) return fecharGrifo();
-      // com o áudio aberto, tocar num trecho leva a voz para ele
-      if (audioAgora().blocoId !== bloco.id) return;
-      const el = alvo.closest<HTMLElement>("[data-b]") ?? alvo.closest(".artigo")?.querySelector<HTMLElement>("[data-b]");
-      if (!el) return;
-      setSeguindo(true);
-      void tocarBloco(bloco.id, Number(el.dataset.b));
+      if (mark) abrirGrifo(mark.dataset.h!);
+      else fecharGrifo();
     }
     raiz.addEventListener("click", aoClicar);
     return () => raiz.removeEventListener("click", aoClicar);
-  }, [bloco.id, remissoes, mudarLidos, abrirGrifo, fecharGrifo, grifoAberto]);
+  }, [bloco.id, remissoes, mudarLidos, abrirGrifo, fecharGrifo]);
 
   function mudarFonte(d: number) {
     const n = Math.max(FONTE_MIN, Math.min(FONTE_MAX, fonte + d));

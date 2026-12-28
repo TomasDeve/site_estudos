@@ -2,7 +2,7 @@
 
 .folha-lei { max-width: 50rem; margin-inline: auto; background: #121e31; border: 1px solid rgb(37 64 95 / 0.6); border-radius: 12px; overflow: hidden; overflow: clip; }
 
-.lei { color: #dce5f0; line-height: 1.66; overflow-wrap: break-word; padding: 0.4em 1em 1.2em; -webkit-tap-highlight-color: transparent; }
+.lei { color: #dce5f0; line-height: 1.66; overflow-wrap: break-word; padding: 0.4em 1em 1.2em; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media (min-width: 640px) { .lei { padding: 1em 2.4em 2em; } }
 
 /* título e capítulo */
