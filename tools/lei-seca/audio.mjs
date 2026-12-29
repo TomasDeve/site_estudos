@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { dividir, LIMITE } from "./dividir.mjs";
 import { trechos } from "./falar.mjs";
 import { montarM4a, pacotesOgg, SEGUNDOS_POR_PACOTE, SILENCIO } from "./opus.mjs";
 
@@ -67,20 +68,20 @@ async function pedir(texto) {
     throw new Error(`Google ${r.status}: ${msg}`);
   }
 }
-/** Pacotes de um trecho; frase longa demais para a voz é partida numa pausa do texto. */
-async function gravar(texto) {
+/** Uma gravação. A voz corta sem avisar a frase que passa de uns 30 s: se chegou perto disso, divide mais. */
+async function gravarParte(texto, limite = LIMITE) {
   const arq = path.join(pasta, "trechos", createHash("sha1").update(`${voz}|${texto}`).digest("hex") + ".ogg");
-  if (fs.existsSync(arq)) return [pacotesOgg(fs.readFileSync(arq))];
-  const som = await pedir(texto);
-  if (som) {
-    fs.writeFileSync(arq, som);
-    return [pacotesOgg(som)];
-  }
-  const cortes = [...texto.matchAll(/[;,] /g)].map((m) => m.index).sort((a, b) => Math.abs(a - texto.length / 2) - Math.abs(b - texto.length / 2));
-  if (!cortes.length) throw new Error(`Frase longa sem pausa: ${texto.slice(0, 80)}`);
-  const c = cortes[0];
-  return [...(await gravar(texto.slice(0, c) + ".")), ...(await gravar(texto[c + 2].toUpperCase() + texto.slice(c + 3)))];
+  const som = fs.existsSync(arq) ? fs.readFileSync(arq) : await pedir(texto);
+  if (som && !fs.existsSync(arq)) fs.writeFileSync(arq, som);
+  const p = som && pacotesOgg(som);
+  const frase = Math.max(...texto.split(/(?<=[.!?])\s+/).map((f) => f.length));
+  if (p && p.pac.length * SEGUNDOS_POR_PACOTE - (texto.length - frase) / 12.5 < 29.5) return [p];
+  const menores = dividir(texto, Math.min(limite, frase) * 0.7);
+  if (menores.length < 2) throw new Error(`Frase longa sem pausa: ${texto.slice(0, 80)}`);
+  return (await emParalelo(menores, 2, (x) => gravarParte(x, limite * 0.7))).flat();
 }
+/** Pacotes de um trecho, uma lista por gravação. */
+const gravar = async (texto) => (await emParalelo(dividir(texto), 2, (x) => gravarParte(x))).flat();
 
 async function emParalelo(lista, n, f) {
   const out = Array(lista.length);
@@ -93,12 +94,13 @@ const filtro = todos ? "" : `&id=in.(${pedidos.join(",")})`;
 const resp = await fetch(`${URL_SB}/rest/v1/lei_blocos?select=id,user_id,materia_id,titulo,artigos,remissoes&order=ordem${filtro}`, { headers: cab });
 if (!resp.ok) throw new Error(`banco ${resp.status}`);
 const blocos = await resp.json();
-const prontos = new Map((await (await fetch(`${URL_SB}/rest/v1/lei_audios?select=bloco_id,assinatura,ideias:ideias->>assinatura`, { headers: cab })).json()).map((a) => [a.bloco_id, a]));
+const prontos = new Map((await (await fetch(`${URL_SB}/rest/v1/lei_audios?select=bloco_id,arquivo,assinatura,ideias:ideias->>assinatura,arquivoIdeias:ideias->>arquivo`, { headers: cab })).json()).map((a) => [a.bloco_id, a]));
 
-const assinar = (versao, T) => createHash("sha1").update(`${versao}|${voz}|${JSON.stringify(T)}`).digest("hex").slice(0, 12);
+// "p" = tem frase gravada em partes (29/12/2026: antes disso o fim dela se perdia)
+const assinar = (versao, T) => createHash("sha1").update(`${versao}${T.some((x) => dividir(x.t).length > 1) ? "p" : ""}|${voz}|${JSON.stringify(T)}`).digest("hex").slice(0, 12);
 
 /** Grava os trechos, emenda num arquivo só e sobe: { arquivo, duracao, marcas, assinatura }. */
-async function versao(b, T, assinatura, nome) {
+async function versao(b, T, assinatura, nome, noAr) {
   const sons = await emParalelo(T, 12, (x) => gravar(x.t));
   const pac = [], marcas = [];
   let preskip = 312;
@@ -113,7 +115,8 @@ async function versao(b, T, assinatura, nome) {
   const m4a = montarM4a(pac, preskip), duracao = Math.round(pac.length * SEGUNDOS_POR_PACOTE * 100) / 100;
   fs.writeFileSync(path.join(pasta, `${nome}.m4a`), m4a);
   fs.writeFileSync(path.join(pasta, `${nome}.json`), JSON.stringify({ duracao, marcas, trechos: T }));
-  const arquivo = `${b.user_id}/${nome}-${assinatura}.m4a`;
+  // grava por cima do que está no ar: arquivo velho não fica ocupando espaço
+  const arquivo = noAr || `${b.user_id}/${nome}-${assinatura}.m4a`;
   if (!soGerar) {
     const up = await fetch(`${URL_SB}/storage/v1/object/${BALDE}/${arquivo}`, { method: "POST", headers: { ...cab, "content-type": "audio/mp4", "cache-control": "max-age=31536000", "x-upsert": "true" }, body: m4a });
     if (!up.ok) throw new Error(`envio ${nome}: ${up.status} ${await up.text()}`);
@@ -129,8 +132,8 @@ for (const b of blocos) {
   const assLei = assinar("v1", T), assIdeias = temIdeias ? assinar("v1i", TI) : null;
   const tinha = soGerar ? undefined : prontos.get(b.id);
   const linha = {};
-  if (tinha?.assinatura !== assLei) Object.assign(linha, await versao(b, T, assLei, b.id), { voz });
-  if ((tinha?.ideias ?? null) !== assIdeias) linha.ideias = temIdeias ? await versao(b, TI, assIdeias, `${b.id}.ideias`) : null;
+  if (tinha?.assinatura !== assLei) Object.assign(linha, await versao(b, T, assLei, b.id, tinha?.arquivo), { voz });
+  if ((tinha?.ideias ?? null) !== assIdeias) linha.ideias = temIdeias ? await versao(b, TI, assIdeias, `${b.id}.ideias`, tinha?.arquivoIdeias) : null;
   if (!soGerar && Object.keys(linha).length) {
     linha.atualizado_em = new Date().toISOString();
     const url = `${URL_SB}/rest/v1/lei_audios`, h = { ...cab, "content-type": "application/json", Prefer: "return=minimal" };
