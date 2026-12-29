@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { Eraser, PenLine, Trash2, Undo2, X } from "lucide-react";
+import { createPortal, flushSync } from "react-dom";
+import { CircleAlert, Eraser, Highlighter, PenLine, Trash2, Type, Undo2, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   ateRetangulo,
@@ -7,12 +8,13 @@ import {
   centro,
   CORES,
   distancia,
-  gravarTracos,
+  guardaNoAparelho,
   impressaoDigital,
-  lerTracos,
   type Cor,
+  type Guarda,
   type Traco,
 } from "./caneta";
+import { CaixaObservacao, EditorTexto, Nota } from "./NotasCaneta";
 
 /** Um risco já posto no lugar: x, y dentro da área e a escala da letra. */
 interface Desenho {
@@ -21,6 +23,8 @@ interface Desenho {
   x: number;
   y: number;
   s: number;
+  /** Tamanho da letra da página, para os textos escritos por cima. */
+  fonte: number;
 }
 
 /** Um pedaço da página a que um risco pode se prender, e o nome com que ele fica guardado. */
@@ -33,6 +37,44 @@ export interface Mapa {
   cards: string;
   chave: (card: HTMLElement) => string;
   textos: (card: HTMLElement) => Peca[];
+  /** Até quantos pixels do texto o risco ainda se prende a ele (40); além disso, prende-se ao card. */
+  alcance?: number;
+}
+
+/** O que só o caderno tem: marca-texto, texto solto, (!) com observação e tudo guardado na conta. */
+export interface Completa {
+  guarda: Guarda & { ouvir: (f: () => void) => () => void };
+  /** As cores do marca-texto. */
+  cores: readonly { id: string; nome: string; fundo: string }[];
+  /** O texto entre dois pontos da tela. */
+  trecho: (x0: number, y0: number, x1: number, y1: number) => Range | null;
+  /** Grifa e devolve como desfazer. */
+  grifar: (trecho: Range, cor: string) => (() => void) | null;
+  /** O grifo que está num ponto da tela. */
+  grifoEm: (x: number, y: number) => string | null;
+  apagarGrifo: (id: string) => (() => void) | null;
+  /** Dois dedos para o lado. */
+  virar: (dir: 1 | -1) => void;
+}
+
+type Ferramenta = "caneta" | "marca" | "texto" | "obs" | "borracha";
+const FERRAMENTAS = [
+  { id: "caneta", nome: "Riscar", dica: "Passe para riscar, circular ou fazer seta", Icone: PenLine },
+  { id: "marca", nome: "Marca-texto", dica: "Passe por cima do texto", Icone: Highlighter },
+  { id: "texto", nome: "Texto", dica: "Toque onde quer escrever; arraste para mover", Icone: Type },
+  { id: "obs", nome: "Observação (!)", dica: "Toque onde quer o (!); arraste para mover", Icone: CircleAlert },
+  { id: "borracha", nome: "Borracha", dica: "Passe por cima do que quer apagar", Icone: Eraser },
+] as const;
+
+/** O texto solto ou a observação que está sendo escrita; `de`: a que já existia. */
+interface Escrita {
+  tipo: "texto" | "obs";
+  cor: Cor;
+  x: number;
+  y: number;
+  fonte: number;
+  texto: string;
+  de?: { chave: string; traco: Traco };
 }
 
 /** Questões: cards com `id="q-<id da questão>"`. O texto associado vale para todas as questões dele. */
@@ -70,6 +112,11 @@ function letrasDe(el: HTMLElement) {
 }
 
 const fonteDe = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize) || 14;
+/** Está na tela (e não num pedaço escondido, como as outras páginas do caderno). */
+const aparece = (el: HTMLElement) => el.getClientRects().length > 0;
+/** Tamanho dos textos escritos por cima, perto da letra da página. */
+const LETRA_NOTA = 0.92;
+const novoId = () => crypto.randomUUID();
 
 /**
  * Caneta para riscar por cima do texto. Envolve a área das questões e põe no canto o botão
@@ -80,25 +127,32 @@ const fonteDe = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize) |
  * a fonte muda ou a resposta aparece.
  *
  * Com `controle`, o botão de ligar é da página (na Lei seca, na barra de cima) e a barra das cores
- * fica no rodapé, `acima` pixels mais alta.
+ * fica no rodapé, `acima` pixels mais alta. Com `completa` (cadernos) entram também o marca-texto, o
+ * texto solto e o (!).
  */
 export function AreaCaneta({
   children,
   className = "",
   mapa = QUESTOES,
   controle,
+  completa,
 }: {
   children: ReactNode;
   className?: string;
   /** Precisa ser sempre o mesmo objeto (fora do componente ou num useMemo). */
   mapa?: Mapa;
   controle?: { ligada: boolean; mudar: (ligada: boolean) => void; lugar: string; acima: number };
+  /** Precisa ser sempre o mesmo objeto. */
+  completa?: Completa;
 }) {
   const [minha, setMinha] = useState(false);
   const ligada = controle?.ligada ?? minha;
   const mudar = controle?.mudar ?? setMinha;
   const [cor, setCor] = useState<Cor>("vermelho");
-  const [borracha, setBorracha] = useState(false);
+  const [ferramenta, setFerramenta] = useState<Ferramenta>("caneta");
+  const borracha = ferramenta === "borracha";
+  const [corMarca, setCorMarca] = useState("amarelo");
+  const [escrita, setEscrita] = useState<Escrita | null>(null);
   const [desenhos, setDesenhos] = useState<Desenho[]>([]);
   const [passos, setPassos] = useState(0);
 
@@ -106,13 +160,35 @@ export function AreaCaneta({
   const svgRef = useRef<SVGSVGElement>(null);
   const camadaRef = useRef<HTMLDivElement>(null);
   const vivoRef = useRef<SVGPathElement>(null);
-  const [tracos] = useState(() => lerTracos());
+  const marcaRef = useRef<SVGPathElement>(null);
+  const [noAparelho] = useState(() => (completa ? null : guardaNoAparelho()));
+  const guarda = completa?.guarda ?? noAparelho!;
+  const { tracos } = guarda;
   const desenhosRef = useRef<Desenho[]>([]);
-  /** Para desfazer: em cada passo, como estava cada bloco mexido. */
-  const pilha = useRef<Map<string, Traco[]>[]>([]);
+  /** O que está sendo escrito, com o texto de agora. */
+  const escritaRef = useRef<Escrita | null>(null);
+  /** Para desfazer, um passo de cada vez. */
+  const pilha = useRef<(() => void)[]>([]);
   const semEspaco = useRef(false);
 
   // ---------- Onde cada risco fica ----------
+  /** Texto e (!) nunca ficam cortados na borda da página, mesmo escritos numa tela maior. */
+  const encaixar = useCallback(() => {
+    const area = areaRef.current;
+    const notas = [...(area?.querySelectorAll<HTMLElement>("[data-nota], [data-editor]") ?? [])];
+    if (!area || !notas.length) return;
+    const [a, j] = [area.getBoundingClientRect(), area.parentElement!.getBoundingClientRect()];
+    const [esq, dir, alto, baixo] = [Math.max(a.left, j.left), Math.min(a.right, j.right), Math.max(a.top, j.top), Math.min(a.bottom, j.bottom)];
+    for (const el of notas) el.style.translate = "";
+    const lugares = notas.map((el) => el.getBoundingClientRect());
+    notas.forEach((el, i) => {
+      const r = lugares[i];
+      const dx = Math.max(Math.min(0, dir - 4 - r.right), esq + 4 - r.left);
+      const dy = Math.max(Math.min(0, baixo - 4 - r.bottom), alto + 4 - r.top);
+      if (dx || dy) el.style.translate = `${dx}px ${dy}px`;
+    });
+  }, []);
+
   const medir = useCallback(() => {
     const area = areaRef.current;
     if (!area) return;
@@ -120,9 +196,10 @@ export function AreaCaneta({
     const out: Desenho[] = [];
     if (tracos.size) {
       for (const card of area.querySelectorAll<HTMLElement>(mapa.cards)) {
+        const daPagina = fonteDe(card);
         for (const { el, chave } of [{ el: card, chave: mapa.chave(card) }, ...mapa.textos(card)]) {
           const lista = tracos.get(chave);
-          if (!lista?.length) continue;
+          if (!lista?.length || !aparece(el)) continue;
           const letras = letrasDe(el);
           const fonte = fonteDe(el);
           for (const traco of lista) {
@@ -134,6 +211,7 @@ export function AreaCaneta({
               x: Math.round((r.left - base.left) * 10) / 10,
               y: Math.round((r.top - base.top) * 10) / 10,
               s: letra ? fonte / traco.fonte : 1,
+              fonte: daPagina * LETRA_NOTA,
             });
           }
         }
@@ -142,11 +220,16 @@ export function AreaCaneta({
     const antes = desenhosRef.current;
     const igual =
       antes.length === out.length &&
-      out.every((d, i) => d.traco === antes[i].traco && d.x === antes[i].x && d.y === antes[i].y && d.s === antes[i].s);
-    if (igual) return;
+      out.every((d, i) => {
+        const a = antes[i];
+        return d.traco === a.traco && d.x === a.x && d.y === a.y && d.s === a.s && d.fonte === a.fonte;
+      });
+    if (igual) return encaixar();
     desenhosRef.current = out;
     setDesenhos(out);
-  }, [tracos, mapa]);
+  }, [tracos, mapa, encaixar]);
+
+  useLayoutEffect(encaixar, [encaixar, desenhos, escrita]);
 
   useLayoutEffect(() => {
     const area = areaRef.current!;
@@ -161,40 +244,52 @@ export function AreaCaneta({
     const conteudo = new MutationObserver((ms) => {
       if (ms.some((m) => !svgRef.current?.contains(m.target))) agendar();
     });
-    conteudo.observe(area, { childList: true, subtree: true });
+    // no caderno, virar a página só troca classes: a altura pode até ficar igual
+    if (completa) {
+      tamanho.observe(area.parentElement!);
+      conteudo.observe(area, { childList: true, subtree: true, attributeFilter: ["class"] });
+    } else conteudo.observe(area, { childList: true, subtree: true });
+    const parar = completa?.guarda.ouvir(medir);
     return () => {
       cancelAnimationFrame(raf);
       tamanho.disconnect();
       conteudo.disconnect();
+      parar?.();
     };
-  }, [medir]);
+  }, [medir, completa]);
 
   // ---------- Mudar, guardar e desfazer ----------
   const trocar = useCallback(
     (chave: string, lista: Traco[]) => {
-      tracos.set(chave, lista);
       try {
-        gravarTracos(chave, lista);
+        guarda.gravar(chave, lista);
       } catch {
         if (!semEspaco.current) toast.error("Sem espaço neste aparelho: os riscos novos somem ao fechar a página.");
         semEspaco.current = true;
       }
     },
-    [tracos]
+    [guarda]
   );
 
-  const empilhar = useCallback((passo: Map<string, Traco[]>) => {
-    if (!passo.size) return;
-    pilha.current = [...pilha.current.slice(-99), passo];
+  const paraDesfazer = useCallback((voltar: (() => void) | null) => {
+    if (!voltar) return;
+    pilha.current = [...pilha.current.slice(-99), voltar];
     setPassos(pilha.current.length);
   }, []);
 
+  /** Um passo de riscos: como estava cada bloco mexido. */
+  const empilhar = useCallback(
+    (passo: Map<string, Traco[]>) => {
+      if (passo.size) paraDesfazer(() => passo.forEach((lista, chave) => trocar(chave, lista)));
+    },
+    [paraDesfazer, trocar]
+  );
+
   const desfazer = useCallback(() => {
-    const passo = pilha.current.pop();
+    pilha.current.pop()?.();
     setPassos(pilha.current.length);
-    passo?.forEach((lista, chave) => trocar(chave, lista));
     medir();
-  }, [trocar, medir]);
+  }, [medir]);
 
   function limpar() {
     const passo = new Map<string, Traco[]>();
@@ -208,7 +303,8 @@ export function AreaCaneta({
     if (!ligada) return;
     const tecla = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable=true]")) return;
-      if (document.body.style.overflow === "hidden") return; // tem uma janela aberta: o Esc é dela
+      // tem uma janela aberta: o Esc é dela
+      if (document.body.style.overflow === "hidden" || document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       if (e.key === "Escape") mudar(false);
       else if (e.key.toLowerCase() === "z" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
@@ -224,13 +320,36 @@ export function AreaCaneta({
   const dedos = useRef(new Map<number, { x: number; y: number }>());
   const rolando = useRef(false);
   const ritmo = useRef({ v: 0, t: 0, raf: 0 });
+  /** Quanto os dois dedos já andaram, para saber se era para virar a página. */
+  const andado = useRef({ x: 0, y: 0 });
   /** O gesto em andamento: pontos na área, onde começou na tela e, na borracha, o que ela já tirou. */
-  const gesto = useRef<{ p: number[]; x0: number; y0: number; andou: boolean; passo: Map<string, Traco[]> } | null>(null);
+  const gesto = useRef<{
+    p: number[];
+    x0: number;
+    y0: number;
+    andou: boolean;
+    passo: Map<string, Traco[]>;
+    /** Borracha: grifos por onde ela passou. */
+    grifos: Set<string>;
+    /** Marca-texto: o trecho até aqui. */
+    trecho?: Range | null;
+    /** Texto ou (!) sendo levado para outro lugar. */
+    nota?: { d: Desenho; el: HTMLElement; dx: number; dy: number };
+  } | null>(null);
 
-  const mostrarVivo = () => vivoRef.current?.setAttribute("d", caminho(gesto.current && !borracha ? gesto.current.p : []));
+  const mostrarVivo = () => {
+    const g = gesto.current;
+    vivoRef.current?.setAttribute("d", caminho(g && ferramenta === "caneta" ? g.p : []));
+    let marca = "";
+    if (g?.trecho) {
+      const base = areaRef.current!.getBoundingClientRect();
+      for (const r of g.trecho.getClientRects()) if (r.width) marca += `M${r.left - base.left} ${r.top - base.top}h${r.width}v${r.height}h${-r.width}z`;
+    }
+    marcaRef.current?.setAttribute("d", marca);
+  };
 
-  /** Prende o risco à letra mais perto do meio dele; longe de qualquer texto, ao canto do card. */
-  function guardar(p: number[]) {
+  /** Prende à letra mais perto do meio; longe de qualquer texto, ao canto do card. */
+  function prender(p: number[], resto: Pick<Traco, "id" | "cor"> & Partial<Traco>) {
     const area = areaRef.current!;
     const base = area.getBoundingClientRect();
     const [cx, cy] = centro(p);
@@ -241,10 +360,10 @@ export function AreaCaneta({
         return !m || d < m.d ? { item, d } : m;
       }, null);
     const card = perto([...area.querySelectorAll<HTMLElement>(mapa.cards)].map((el) => ({ el })))?.item.el;
-    if (!card) return;
-    const bloco = perto(mapa.textos(card));
+    if (!card) return null;
+    const bloco = perto(mapa.textos(card).filter(({ el }) => aparece(el)));
     let alvo = { el: card, chave: mapa.chave(card), em: -1, r: card.getBoundingClientRect() };
-    if (bloco && bloco.d <= 40) {
+    if (bloco && bloco.d <= (mapa.alcance ?? 40)) {
       const { total, ret } = letrasDe(bloco.item.el);
       let menor = Infinity;
       for (let i = 0; i < total; i++) {
@@ -260,21 +379,50 @@ export function AreaCaneta({
     }
     const [ox, oy] = [alvo.r.left - base.left, alvo.r.top - base.top];
     const traco: Traco = {
-      id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-      cor,
+      ...resto,
       em: alvo.em,
       fonte: fonteDe(alvo.el),
       p: p.map((v, i) => Math.round((v - (i % 2 ? oy : ox)) * 10) / 10),
     };
-    const antes = tracos.get(alvo.chave) ?? [];
-    trocar(alvo.chave, [...antes, traco]);
-    empilhar(new Map([[alvo.chave, antes]]));
+    return { chave: alvo.chave, traco };
+  }
+
+  /** Põe um risco ou texto na página; com o que já existia, ele muda de lugar. */
+  function guardar(p: number[], resto: Pick<Traco, "id" | "cor"> & Partial<Traco>, chaveAntiga?: string) {
+    const novo = prender(p, resto);
+    if (!novo) return;
+    const passo = new Map<string, Traco[]>();
+    if (chaveAntiga) {
+      const lista = tracos.get(chaveAntiga) ?? [];
+      passo.set(chaveAntiga, lista);
+      if (chaveAntiga !== novo.chave) trocar(chaveAntiga, lista.filter((t) => t.id !== novo.traco.id));
+    }
+    const lista = tracos.get(novo.chave) ?? [];
+    if (!passo.has(novo.chave)) passo.set(novo.chave, lista);
+    trocar(novo.chave, [...lista.filter((t) => t.id !== novo.traco.id), novo.traco]);
+    empilhar(passo);
     medir();
+  }
+
+  /** O texto ou o (!) que está num ponto da tela. */
+  function notaEm(x: number, y: number, folga: number) {
+    for (const d of [...desenhosRef.current].reverse()) {
+      if (!d.traco.tipo) continue;
+      const el = areaRef.current!.querySelector<HTMLElement>(`[data-nota="${d.traco.id}"]`);
+      if (el && ateRetangulo(el.getBoundingClientRect(), x, y) <= folga) return { d, el };
+    }
+    return null;
   }
 
   function apagarEm(x: number, y: number, folga: number) {
     const g = gesto.current!;
-    const fora = desenhosRef.current.filter((d) => distancia(d.traco.p, (x - d.x) / d.s, (y - d.y) / d.s) * d.s <= folga);
+    const base = areaRef.current!.getBoundingClientRect();
+    const nota = notaEm(x + base.left, y + base.top, 2)?.d;
+    const fora = desenhosRef.current.filter(
+      (d) => d === nota || (!d.traco.tipo && distancia(d.traco.p, (x - d.x) / d.s, (y - d.y) / d.s) * d.s <= folga)
+    );
+    const grifo = completa && !fora.length ? porBaixo(() => completa.grifoEm(x + base.left, y + base.top)) : null;
+    if (grifo) g.grifos.add(grifo);
     if (!fora.length) return;
     for (const { chave, traco } of fora) {
       const lista = tracos.get(chave) ?? [];
@@ -284,42 +432,118 @@ export function AreaCaneta({
     medir();
   }
 
-  /** Toque sem arrastar: aperta o botão que está debaixo da caneta (alternativa, Responder…). */
-  function tocar(camada: HTMLElement, x: number, y: number) {
-    camada.style.pointerEvents = "none";
-    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>("button, a, summary, label");
-    camada.style.pointerEvents = "";
-    if (el && areaRef.current?.contains(el)) el.click();
+  /** Olha para o que está debaixo da camada da caneta. */
+  function porBaixo<T>(olhar: () => T): T {
+    const camada = camadaRef.current;
+    if (camada) camada.style.pointerEvents = "none";
+    const r = olhar();
+    if (camada) camada.style.pointerEvents = "";
+    return r;
   }
 
-  const meioY = () => [...dedos.current.values()].reduce((s, d) => s + d.y, 0) / dedos.current.size;
+  /** Toque sem arrastar: aperta o botão que está debaixo da caneta (alternativa, Responder…). */
+  function tocar(x: number, y: number) {
+    const el = porBaixo(() => document.elementFromPoint(x, y));
+    // no caderno os toques são do texto inteiro (alternativa, grifo, resposta coberta), não de botões
+    const alvo = completa ? el : el?.closest("button, a, summary, label");
+    if (alvo instanceof HTMLElement && areaRef.current?.contains(alvo)) alvo.click();
+  }
+
+  // ---------- Escrever ----------
+  const abrirEscrita = useCallback((e: Escrita) => {
+    escritaRef.current = e;
+    // já com o campo na tela dentro do toque: fora dele o celular não abre o teclado
+    flushSync(() => setEscrita(e));
+  }, []);
+
+  function abrirNota(d: Desenho) {
+    const { tipo, cor, texto = "", p } = d.traco;
+    abrirEscrita({ tipo: tipo!, cor, x: d.x + p[0] * d.s, y: d.y + p[1] * d.s, fonte: d.fonte, texto, de: d });
+  }
+
+  /** Terminou de escrever: guarda; vazio, tira da página. */
+  function concluir() {
+    const e = escritaRef.current;
+    if (!e) return;
+    escritaRef.current = null;
+    setEscrita(null);
+    const texto = e.texto.trim();
+    if (!e.de) {
+      if (texto) guardar([e.x, e.y], { id: novoId(), cor: e.cor, tipo: e.tipo, texto });
+      return;
+    }
+    const { chave, traco } = e.de;
+    if (texto === traco.texto && e.cor === traco.cor) return;
+    const lista = tracos.get(chave) ?? [];
+    trocar(chave, texto ? lista.map((t) => (t.id === traco.id ? { ...t, texto, cor: e.cor } : t)) : lista.filter((t) => t.id !== traco.id));
+    empilhar(new Map([[chave, lista]]));
+    medir();
+  }
+  const concluirRef = useRef(concluir);
+  useLayoutEffect(() => {
+    concluirRef.current = concluir;
+  });
+  useEffect(() => {
+    // trocou de aplicativo no meio: guarda o que já estava escrito
+    const aoEsconder = () => {
+      if (document.visibilityState === "hidden") concluirRef.current();
+    };
+    document.addEventListener("visibilitychange", aoEsconder);
+    return () => document.removeEventListener("visibilitychange", aoEsconder);
+  }, []);
+  // no layout effect a página ainda está montada, e dá para saber a que letra prender o texto
+  useLayoutEffect(() => () => concluirRef.current(), []);
+
+  const meio = (eixo: "x" | "y") => [...dedos.current.values()].reduce((s, d) => s + d[eixo], 0) / dedos.current.size;
 
   function aoDescer(e: PointerEvent<HTMLDivElement>) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     cancelAnimationFrame(ritmo.current.raf);
     e.currentTarget.setPointerCapture(e.pointerId);
     dedos.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (escritaRef.current) {
+      concluir(); // tocar fora do texto só termina de escrever
+      return;
+    }
     if (dedos.current.size > 1) {
       // segundo dedo: era para rolar, não para riscar
       if (gesto.current) empilhar(gesto.current.passo);
+      const nota = gesto.current?.nota;
+      if (nota) soltarNota(nota);
       gesto.current = null;
       mostrarVivo();
       rolando.current = true;
+      andado.current = { x: 0, y: 0 };
       ritmo.current = { v: 0, t: e.timeStamp, raf: 0 };
       return;
     }
     if (rolando.current) return;
     const base = areaRef.current!.getBoundingClientRect();
-    gesto.current = { p: [e.clientX - base.left, e.clientY - base.top], x0: e.clientX, y0: e.clientY, andou: false, passo: new Map() };
+    gesto.current = { p: [e.clientX - base.left, e.clientY - base.top], x0: e.clientX, y0: e.clientY, andou: false, passo: new Map(), grifos: new Set() };
+    if (ferramenta === "texto" || ferramenta === "obs") {
+      const nota = notaEm(e.clientX, e.clientY, 8);
+      const r = nota?.el.getBoundingClientRect();
+      if (nota && r) gesto.current.nota = { ...nota, dx: e.clientX - r.left, dy: e.clientY - r.top };
+    }
   }
+
+  /** Volta o texto ao lugar que o React conhece; quem muda o lugar de verdade é o guardar. */
+  const soltarNota = ({ d, el }: { d: Desenho; el: HTMLElement }) => {
+    el.style.left = `${d.x + d.traco.p[0] * d.s}px`;
+    el.style.top = `${d.y + d.traco.p[1] * d.s}px`;
+  };
 
   function aoMover(e: PointerEvent<HTMLDivElement>) {
     const dedo = dedos.current.get(e.pointerId);
     if (!dedo) return;
     if (rolando.current) {
-      const antes = meioY();
+      const antes = { x: meio("x"), y: meio("y") };
       dedos.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      const dy = antes - meioY();
+      const dy = antes.y - meio("y");
+      if (dedos.current.size > 1) {
+        andado.current.x += meio("x") - antes.x;
+        andado.current.y += dy;
+      }
       window.scrollBy({ top: dy, behavior: "instant" });
       const dt = Math.max(1, e.timeStamp - ritmo.current.t);
       ritmo.current = { v: ritmo.current.v * 0.7 + (dy / dt) * 0.3, t: e.timeStamp, raf: 0 };
@@ -328,9 +552,21 @@ export function AreaCaneta({
     dedos.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const g = gesto.current;
     if (!g) return;
-    if (!g.andou && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 5) return;
+    if (!g.andou && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < (ferramenta === "texto" || ferramenta === "obs" ? 10 : 5)) return;
     g.andou = true;
     const base = areaRef.current!.getBoundingClientRect();
+    if (g.nota) {
+      g.nota.el.style.translate = "";
+      g.nota.el.style.left = `${e.clientX - g.nota.dx - base.left}px`;
+      g.nota.el.style.top = `${e.clientY - g.nota.dy - base.top}px`;
+      return;
+    }
+    if (ferramenta === "marca") {
+      g.trecho = porBaixo(() => completa!.trecho(g.x0, g.y0, e.clientX, e.clientY)) ?? g.trecho;
+      mostrarVivo();
+      return;
+    }
+    if (ferramenta !== "caneta" && !borracha) return;
     const eventos = e.nativeEvent.getCoalescedEvents?.() ?? [];
     for (const ev of eventos.length ? eventos : [e.nativeEvent]) {
       const [x, y] = [ev.clientX - base.left, ev.clientY - base.top];
@@ -352,6 +588,11 @@ export function AreaCaneta({
     if (rolando.current) {
       if (dedos.current.size) return;
       rolando.current = false;
+      const { x, y } = andado.current;
+      if (completa && Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 1.5) {
+        completa.virar(x < 0 ? 1 : -1);
+        return;
+      }
       // solta no embalo, como a rolagem normal
       if (e.timeStamp - ritmo.current.t > 60) return;
       let antes = performance.now();
@@ -366,13 +607,40 @@ export function AreaCaneta({
       return;
     }
     const g = gesto.current;
+    const cancelou = e.type === "pointercancel";
+    if (g && borracha && !g.andou && !cancelou) apagarEm(g.p[0], g.p[1], e.pointerType === "mouse" ? 9 : 14);
     gesto.current = null;
     mostrarVivo();
     if (!g) return;
-    if (borracha) empilhar(g.passo);
-    if (e.type === "pointercancel") return;
-    if (!g.andou) tocar(e.currentTarget, e.clientX, e.clientY);
-    else if (!borracha) guardar(g.p);
+    if (g.nota?.d && g.andou) soltarNota(g.nota);
+    if (borracha) {
+      empilhar(g.passo);
+      if (cancelou) return;
+      // o grifo só sai se não havia risco nem texto para tirar: em geral a borracha era para eles
+      const voltar = g.passo.size ? [] : [...g.grifos].flatMap((id) => completa?.apagarGrifo(id) ?? []);
+      if (voltar.length) paraDesfazer(() => voltar.forEach((f) => f()));
+      else if (!g.andou && !g.passo.size) tocar(e.clientX, e.clientY);
+      return;
+    }
+    if (cancelou) return medir();
+    const base = areaRef.current!.getBoundingClientRect();
+    const [x, y] = [e.clientX - base.left, e.clientY - base.top];
+    if (g.andou) {
+      if (g.nota) guardar([x - g.nota.dx, y - g.nota.dy], g.nota.d.traco, g.nota.d.chave);
+      else if (ferramenta === "caneta") guardar(g.p, { id: novoId(), cor });
+      else if (g.trecho) paraDesfazer(completa!.grifar(g.trecho, corMarca));
+      return;
+    }
+    const nota = g.nota ?? notaEm(e.clientX, e.clientY, 8);
+    if (nota) return abrirNota(nota.d);
+    if (ferramenta === "texto" || ferramenta === "obs") {
+      const fonte = fonteDe(areaRef.current!.querySelector<HTMLElement>(mapa.cards)!) * LETRA_NOTA;
+      // o texto começa na altura do dedo; o (!) fica com o meio nele
+      const [mx, my] = ferramenta === "obs" ? [fonte * 0.8, fonte * 0.8] : [6, fonte * 0.8];
+      abrirEscrita({ tipo: ferramenta, cor, x: x - mx, y: y - my, fonte, texto: "" });
+      return;
+    }
+    tocar(e.clientX, e.clientY);
   }
 
   useEffect(() => {
@@ -390,62 +658,125 @@ export function AreaCaneta({
 
   const lugar =
     "fixed bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--abas-site,0px)))] z-40 sm:bottom-[calc(1.5rem+var(--abas-site,0px))] print:hidden";
-  const ferramenta = "flex size-10 cursor-pointer items-center justify-center rounded-full transition-colors";
+  const botao = "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors";
+  const bolinha = (c: { id: string; nome: string; valor: string }, ativa: boolean, escolher: () => void) => (
+    <button key={c.id} type="button" onClick={escolher} aria-pressed={ativa} aria-label={c.nome} title={c.nome} className={botao}>
+      <span
+        className={`size-5 rounded-full transition-shadow ${ativa ? "ring-2 ring-txt ring-offset-2 ring-offset-navy-800" : ""}`}
+        style={{ background: c.valor }}
+      />
+    </button>
+  );
+  const desfazerBotao = (
+    <button
+      type="button"
+      onClick={desfazer}
+      disabled={!passos}
+      aria-label="Desfazer"
+      title="Desfazer (Ctrl+Z)"
+      className={`${botao} text-dim hover:text-txt disabled:cursor-default disabled:opacity-35`}
+    >
+      <Undo2 className="size-5" />
+    </button>
+  );
+  const guardarBotao = (
+    <button
+      type="button"
+      onClick={() => mudar(false)}
+      aria-label="Guardar a caneta"
+      title="Guardar a caneta (os riscos ficam)"
+      className={`${botao} text-dim hover:text-txt`}
+    >
+      <X className="size-5" />
+    </button>
+  );
   const ferramentas = (
     <>
-      {CORES.map((c) => {
-        const ativa = !borracha && cor === c.id;
-        return (
-          <button
-            key={c.id}
-            type="button"
-            onClick={() => {
-              setCor(c.id);
-              setBorracha(false);
-            }}
-            aria-pressed={ativa}
-            aria-label={c.nome}
-            title={c.nome}
-            className={ferramenta}
-          >
-            <span
-              className={`size-5 rounded-full transition-shadow ${ativa ? "ring-2 ring-txt ring-offset-2 ring-offset-navy-800" : ""}`}
-              style={{ background: c.valor }}
-            />
-          </button>
-        );
-      })}
+      {CORES.map((c) =>
+        bolinha(c, !borracha && cor === c.id, () => {
+          setCor(c.id);
+          setFerramenta("caneta");
+        })
+      )}
       <button
         type="button"
-        onClick={() => setBorracha(true)}
+        onClick={() => setFerramenta("borracha")}
         aria-pressed={borracha}
         aria-label="Borracha"
         title="Borracha: passe por cima do risco"
-        className={`${ferramenta} ${borracha ? "bg-navy-600 text-txt" : "text-dim hover:text-txt"}`}
+        className={`${botao} ${borracha ? "bg-navy-600 text-txt" : "text-dim hover:text-txt"}`}
       >
         <Eraser className="size-5" />
       </button>
-      <button
-        type="button"
-        onClick={desfazer}
-        disabled={!passos}
-        aria-label="Desfazer"
-        title="Desfazer (Ctrl+Z)"
-        className={`${ferramenta} text-dim hover:text-txt disabled:cursor-default disabled:opacity-35`}
-      >
-        <Undo2 className="size-5" />
-      </button>
+      {desfazerBotao}
       <button
         type="button"
         onClick={limpar}
         disabled={!desenhos.length}
         aria-label="Apagar todos os riscos"
         title="Apagar todos os riscos (dá para desfazer)"
-        className={`${ferramenta} text-dim hover:text-red disabled:cursor-default disabled:opacity-35`}
+        className={`${botao} text-dim hover:text-red disabled:cursor-default disabled:opacity-35`}
       >
         <Trash2 className="size-5" />
       </button>
     </>
+  );
+  // no caderno: as ferramentas numa linha e as cores da escolhida na outra (no computador, uma linha só)
+  const completas = completa && (
+    <div
+      role="toolbar"
+      aria-label="Caneta"
+      // o clique na barra não tira o foco do texto que está sendo escrito
+      onMouseDown={(e) => e.preventDefault()}
+      className="pointer-events-auto flex flex-col-reverse rounded-3xl border border-line bg-navy-800 p-1 shadow-2xl sm:flex-row sm:items-center"
+    >
+      <div className="flex">
+        {FERRAMENTAS.map(({ id, nome, dica, Icone }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => {
+              concluir();
+              setFerramenta(id);
+            }}
+            aria-pressed={ferramenta === id}
+            aria-label={nome}
+            title={`${nome}: ${dica[0].toLowerCase()}${dica.slice(1)}`}
+            className={`${botao} ${ferramenta === id ? "bg-gold/20 text-gold" : "text-dim hover:text-txt"}`}
+          >
+            <Icone className="size-5" />
+          </button>
+        ))}
+        {desfazerBotao}
+        {guardarBotao}
+      </div>
+      <div className="flex min-h-10 items-center max-sm:justify-center sm:ml-1 sm:border-l sm:border-line/60 sm:pl-1">
+        {ferramenta === "marca"
+          ? completa.cores.map((c) => bolinha({ ...c, valor: c.fundo }, corMarca === c.id, () => setCorMarca(c.id)))
+          : !borracha &&
+            CORES.map((c) =>
+              bolinha(c, cor === c.id, () => {
+                setCor(c.id);
+                if (escritaRef.current) setEscrita((escritaRef.current = { ...escritaRef.current, cor: c.id }));
+              })
+            )}
+        <span className="max-w-36 px-1.5 text-[11px] leading-tight text-dim sm:max-w-44">{FERRAMENTAS.find((f) => f.id === ferramenta)!.dica}</span>
+      </div>
+    </div>
+  );
+  const rodape = controle && (
+    <div className={`pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 print:hidden ${controle.lugar}`} style={{ marginBottom: controle.acima }}>
+      {completas ?? (
+        <div
+          role="toolbar"
+          aria-label="Caneta"
+          className="pointer-events-auto flex h-12 items-center rounded-full border border-line bg-navy-800 px-1 shadow-2xl"
+        >
+          {ferramentas}
+          {guardarBotao}
+        </div>
+      )}
+    </div>
   );
 
   return (
@@ -461,17 +792,66 @@ export function AreaCaneta({
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {desenhos.map(({ traco: t, x, y, s }, i) => (
-          <path
-            key={`${t.id}-${i}`}
-            data-risco
-            d={caminho(t.p)}
-            transform={`translate(${x} ${y}) scale(${s})`}
-            stroke={CORES.find((c) => c.id === t.cor)?.valor ?? CORES[0].valor}
-          />
-        ))}
+        {desenhos.map(
+          ({ traco: t, x, y, s }, i) =>
+            !t.tipo && (
+              <path
+                key={`${t.id}-${i}`}
+                data-risco
+                d={caminho(t.p)}
+                transform={`translate(${x} ${y}) scale(${s})`}
+                stroke={CORES.find((c) => c.id === t.cor)?.valor ?? CORES[0].valor}
+              />
+            )
+        )}
         <path ref={vivoRef} stroke={CORES.find((c) => c.id === cor)!.valor} />
+        {completa && <path ref={marcaRef} stroke="none" fill={completa.cores.find((c) => c.id === corMarca)?.fundo} fillOpacity={0.38} />}
       </svg>
+
+      {desenhos.map(
+        (d) =>
+          d.traco.tipo &&
+          d.traco.id !== escrita?.de?.traco.id && (
+            <Nota
+              key={d.traco.id}
+              traco={d.traco}
+              x={d.x + d.traco.p[0] * d.s}
+              y={d.y + d.traco.p[1] * d.s}
+              fonte={d.fonte}
+              parada={ligada}
+              onAbrir={() => abrirNota(d)}
+            />
+          )
+      )}
+      {escrita?.tipo === "texto" && (
+        <EditorTexto
+          inicial={escrita.texto}
+          cor={escrita.cor}
+          x={escrita.x}
+          y={escrita.y}
+          fonte={escrita.fonte}
+          onMudar={(texto) => {
+            if (escritaRef.current) escritaRef.current.texto = texto;
+            encaixar();
+          }}
+          onPronto={(texto) => {
+            if (escritaRef.current) escritaRef.current.texto = texto;
+            concluir();
+          }}
+        />
+      )}
+      {escrita?.tipo === "obs" && (
+        <CaixaObservacao
+          inicial={escrita.texto}
+          onMudar={(texto) => {
+            if (escritaRef.current) escritaRef.current.texto = texto;
+          }}
+          onPronto={(texto) => {
+            if (escritaRef.current) escritaRef.current.texto = texto;
+            concluir();
+          }}
+        />
+      )}
 
       {ligada && (
         <div
@@ -486,26 +866,8 @@ export function AreaCaneta({
         />
       )}
 
-      {ligada && controle && (
-        <div className={`pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 ${controle.lugar}`} style={{ marginBottom: controle.acima }}>
-          <div
-            role="toolbar"
-            aria-label="Caneta"
-            className="pointer-events-auto flex h-12 items-center rounded-full border border-line bg-navy-800 px-1 shadow-2xl"
-          >
-            {ferramentas}
-            <button
-              type="button"
-              onClick={() => mudar(false)}
-              aria-label="Guardar a caneta"
-              title="Guardar a caneta (os riscos ficam)"
-              className={`${ferramenta} text-dim hover:text-txt`}
-            >
-              <X className="size-5" />
-            </button>
-          </div>
-        </div>
-      )}
+      {/* fora daqui: enquanto a página do caderno vira, o que é fixo dentro dela andaria junto */}
+      {ligada && rodape && createPortal(rodape, document.body)}
 
       {ligada && !controle && (
         <div

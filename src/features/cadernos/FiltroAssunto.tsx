@@ -85,7 +85,7 @@ export function FiltroAssunto({
         }`}
       >
         <ListFilter className="size-4 shrink-0" />
-        <span className="hidden min-[380px]:inline sm:hidden">Filtro</span>
+        <span className="hidden min-[430px]:inline sm:hidden">Filtro</span>
         <span className="hidden max-w-64 truncate sm:inline">{filtrando ? nome(marcada!) : "Filtro por assunto"}</span>
       </button>
       {aberto && (

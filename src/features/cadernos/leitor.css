@@ -9,6 +9,9 @@
 /* .area-filtro: rolagem mostrando só um assunto (Filtro por assunto) */
 :is(.area-paginas, .area-filtro) .fora { display: none !important; }
 :is(.area-paginas, .area-filtro) .janela-cad { display: flow-root; overflow: hidden; overflow: clip; }
+/* página curta: o espaço vazio até o fim da tela também serve para anotar */
+.area-paginas .janela-cad { min-height: calc(100dvh - var(--topo, 0px) - 1.8rem - 2px); }
+.area-paginas .area-anotar { min-height: calc(100dvh - var(--topo, 0px) + 4rem); }
 
 .cad {
   overflow-wrap: break-word;

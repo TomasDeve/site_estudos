@@ -1,6 +1,7 @@
 /**
  * A conta por trás da caneta (ver AreaCaneta.tsx): o risco, onde ele fica guardado e a que
- * letra do texto ele está preso. Fica só neste aparelho (localStorage), um item por bloco.
+ * letra do texto ele está preso. Fica só neste aparelho (localStorage), um item por bloco; nos
+ * cadernos fica na conta (ver cadernos/riscosCaderno.ts).
  */
 
 export const CORES = [
@@ -17,15 +18,38 @@ export interface Traco {
   em: number;
   /** Tamanho da letra quando foi riscado: se a fonte mudar, o risco acompanha. */
   fonte: number;
-  /** Pontos x, y, x, y… contados a partir da letra (ou do canto). */
+  /** Pontos x, y, x, y… contados a partir da letra (ou do canto). Texto e observação têm um ponto só. */
   p: number[];
+  /** Sem tipo é um risco. "texto": escrito solto por cima da página; "obs": um (!) que abre a observação. */
+  tipo?: "texto" | "obs";
+  texto?: string;
+}
+
+/** Onde os riscos de uma página ficam guardados, por bloco. */
+export interface Guarda {
+  tracos: Map<string, Traco[]>;
+  /** Troca os riscos de um bloco. Dá erro se não couber no aparelho. */
+  gravar: (chave: string, lista: Traco[]) => void;
+}
+
+/** O padrão: só neste aparelho. */
+export function guardaNoAparelho(): Guarda {
+  const tracos = lerTracos();
+  return {
+    tracos,
+    gravar(chave, lista) {
+      tracos.set(chave, lista);
+      gravarTracos(chave, lista);
+    },
+  };
 }
 
 const PREFIXO = "caneta:";
 
-const ehTraco = (t: unknown): t is Traco => {
+export const ehTraco = (t: unknown): t is Traco => {
   const x = t as Traco | null;
-  return !!x && typeof x.id === "string" && typeof x.em === "number" && x.fonte > 0 && Array.isArray(x.p) && x.p.length >= 4;
+  if (!x || typeof x.id !== "string" || typeof x.em !== "number" || !(x.fonte > 0) || !Array.isArray(x.p)) return false;
+  return x.tipo ? x.p.length === 2 && !!x.texto : x.p.length >= 4;
 };
 
 /** Todos os riscos deste aparelho, por bloco. */

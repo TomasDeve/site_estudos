@@ -2,7 +2,7 @@ import "./leitor.css";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Link, useParams, useSearchParams } from "react-router";
-import { ArrowLeft, BookOpen, Maximize, Minimize, Minus, Plus, ScrollText } from "lucide-react";
+import { ArrowLeft, BookOpen, Maximize, Minimize, Minus, PenLine, Plus, ScrollText } from "lucide-react";
 import { useCadernos } from "@/api/cadernos";
 import {
   salvarCadernoLeitura,
@@ -19,17 +19,66 @@ import { FullScreenSpinner } from "@/components/Spinner";
 import { EmptyState } from "@/components/EmptyState";
 import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
+import { AreaCaneta, type Completa, type Mapa } from "@/features/conteudos/AreaCaneta";
 import { acertou, pintarQuestao, prepararQuestoes, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
 import { CaixaExemplo, lerExemplo, type Exemplo } from "./ExemploFormula";
 import { FiltroAssunto } from "./FiltroAssunto";
-import { useGrifar } from "./useGrifar";
+import { chaveDoBloco } from "./riscosCaderno";
+import { CORES as CORES_GRIFO, useGrifar } from "./useGrifar";
+import { useRiscosCaderno } from "./useRiscosCaderno";
 import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
 
 /**
  * Caderno no site: o caderno impresso (mesmo conteúdo e mesmas páginas do PDF) para ler, grifar,
  * anotar e responder as questões (as dos exemplos resolvidos também). Fundo escuro; a resposta fica
- * coberta até ele escolher uma letra e tocar em "Responder".
+ * coberta até ele escolher uma letra e tocar em "Responder". O lápis da barra abre a caneta, o
+ * marca-texto, o texto solto e o (!) com observação.
  */
+
+/** Onde a caneta prende os riscos: sempre ao texto mais perto, mesmo riscando na margem. */
+const MAPA_CANETA: Mapa = {
+  cards: ".cad",
+  chave: () => "caderno",
+  textos: (cad) =>
+    [...cad.querySelectorAll<HTMLElement>("[data-b]")]
+      .filter((el) => el.textContent?.trim())
+      .map((el) => ({ el, chave: chaveDoBloco(el.dataset.b!) })),
+  alcance: Infinity,
+};
+
+/** O lugar do texto que está num ponto da tela. */
+function pontoDoTexto(x: number, y: number): [Node, number] | null {
+  const p = document.caretPositionFromPoint?.(x, y);
+  if (p) return [p.offsetNode, p.offset];
+  const r = document.caretRangeFromPoint?.(x, y);
+  return r ? [r.startContainer, r.startOffset] : null;
+}
+const LETRA = /[\p{L}\p{N}%$]/u;
+
+/** O texto entre dois pontos da tela, com as palavras das pontas inteiras (o dedo não é tão preciso). */
+function trechoEntre(raiz: HTMLElement, x0: number, y0: number, x1: number, y1: number): Range | null {
+  const [a, b] = [pontoDoTexto(x0, y0), pontoDoTexto(x1, y1)];
+  if (!a || !b || !raiz.contains(a[0]) || !raiz.contains(b[0])) return null;
+  const r = document.createRange();
+  r.setStart(...a);
+  r.setEnd(...a);
+  if (r.comparePoint(...b) < 0) r.setStart(...b);
+  else r.setEnd(...b);
+  const [ini, fim] = [r.startContainer, r.endContainer];
+  if (ini instanceof Text) {
+    let i = r.startOffset;
+    while (i > 0 && LETRA.test(ini.data[i - 1]) && LETRA.test(ini.data[i] ?? "")) i--;
+    r.setStart(ini, i);
+  }
+  if (fim instanceof Text) {
+    let i = r.endOffset;
+    while (i < fim.length && LETRA.test(fim.data[i]) && LETRA.test(fim.data[i - 1] ?? "")) i++;
+    r.setEnd(fim, i);
+  }
+  return r.collapsed ? null : r;
+}
+/** Altura da barra da caneta: a do grifo fica logo acima dela. */
+const ALTURA_CANETA = () => (window.matchMedia("(min-width: 640px)").matches ? 60 : 96);
 
 const FONTE_MIN = 13;
 const FONTE_MAX = 23;
@@ -144,7 +193,20 @@ export function CadernoLeitorPage() {
 
   // tela cheia: some o topo, o menu e as abas do site e, onde o navegador deixa, a barra dele também
   const [cheia, setCheia] = useState(false);
-  const { barra, fechar: fecharBarra, fecharGrifo, abrirGrifo } = useGrifar({ raizRef, pronto, grifos, gravar: gm, cheia });
+  const [caneta, setCaneta] = useState(false);
+  const canetaRef = useRef(caneta);
+  canetaRef.current = caneta;
+  const {
+    barra,
+    fechar: fecharBarra,
+    fecharGrifo,
+    abrirGrifo,
+    grifar,
+    apagarPorId,
+  } = useGrifar({ raizRef, pronto, grifos, gravar: gm, cheia, acima: caneta ? ALTURA_CANETA() : 0 });
+  const grifarRef = useRef({ grifar, apagarPorId });
+  grifarRef.current = { grifar, apagarPorId };
+  const { riscos, semSubir } = useRiscosCaderno(cadernoId ?? "");
   const lugarRef = useRef<{ el: HTMLElement; fracao: number; px: number } | null>(null);
 
   const respostasRef = useRef(new Map<string, CadernoResposta>());
@@ -211,6 +273,9 @@ export function CadernoLeitorPage() {
 
   const mostrarPagina = useCallback(
     (n: number) => {
+      // texto sendo escrito por cima da página: termina antes de ela sair da tela
+      const campo = document.activeElement;
+      if (campo instanceof HTMLTextAreaElement) campo.blur();
       paginaRef.current = n;
       setPagina(n);
       fecharBarra();
@@ -255,6 +320,29 @@ export function CadernoLeitorPage() {
     },
     [mostrarPagina]
   );
+
+  const completa = useMemo<Completa>(() => {
+    riscos.trechoDe = (b) => raizRef.current?.querySelector(`[data-b="${b}"]`)?.textContent ?? "";
+    return {
+      guarda: riscos,
+      cores: CORES_GRIFO,
+      trecho: (x0, y0, x1, y1) => (raizRef.current ? trechoEntre(raizRef.current, x0, y0, x1, y1) : null),
+      grifar: (r, cor) => grifarRef.current.grifar(r, cor),
+      grifoEm: (x, y) => document.elementFromPoint(x, y)?.closest<HTMLElement>("mark.gr[data-h]")?.dataset.h ?? null,
+      apagarGrifo: (id) => grifarRef.current.apagarPorId(id),
+      virar: (dir) => {
+        if (modoRef.current === "paginas") void virar(dir);
+      },
+    };
+  }, [riscos, virar]);
+
+  function mudarCaneta(ligar: boolean) {
+    if (ligar) {
+      window.getSelection()?.removeAllRanges();
+      fecharBarra();
+    }
+    setCaneta(ligar);
+  }
 
   const irPara = useCallback((n: number, comportamento: ScrollBehavior = "smooth") => {
     if (modoRef.current === "paginas") {
@@ -374,7 +462,8 @@ export function CadernoLeitorPage() {
       fase = "nada";
     };
     const comecar = (e: TouchEvent) => {
-      if (e.touches.length !== 1 || virandoRef.current || selecionando()) return desistir();
+      // com a caneta na mão um dedo risca; quem vira a página são dois (ver AreaCaneta)
+      if (e.touches.length !== 1 || virandoRef.current || canetaRef.current || selecionando()) return desistir();
       x0 = e.touches[0].clientX;
       y0 = e.touches[0].clientY;
       t0 = e.timeStamp;
@@ -782,6 +871,18 @@ export function CadernoLeitorPage() {
             />
           )}
           <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => mudarCaneta(!caneta)}
+              className={`flex size-9 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
+                caneta ? "border-gold/60 bg-gold/15 text-gold" : "border-line/50 text-dim hover:text-txt"
+              }`}
+              aria-pressed={caneta}
+              aria-label="Anotar"
+              title={caneta ? "Guardar a caneta (o que você fez fica)" : "Anotar: caneta, marca-texto, texto e observação (!)"}
+            >
+              <PenLine className="size-4" />
+            </button>
             <div className="flex rounded-xl border border-line/50">
               <button
                 type="button"
@@ -858,16 +959,35 @@ export function CadernoLeitorPage() {
             A última marcação não foi salva (sem internet?). Ela volta ao normal quando recarregar.
           </p>
         )}
+        {semSubir && (
+          <p className="mt-1.5 text-[11px] font-semibold text-gold">
+            Sem internet: suas anotações estão guardadas neste aparelho e sobem sozinhas quando ela voltar.
+          </p>
+        )}
       </div>
 
       <div
         ref={areaRef}
-        className={`-mx-4 px-4 sm:-mx-6 sm:px-6 ${modo === "paginas" ? "area-paginas" : filtro ? "area-filtro" : ""}`}
+        className={`-mx-4 px-4 sm:-mx-6 sm:px-6 ${modo === "paginas" ? "area-paginas" : filtro ? "area-filtro" : ""} ${
+          caneta ? "pb-28 sm:pb-20" : "" // folga para a barra da caneta não cobrir o fim da página
+        }`}
         style={{ ["--topo" as string]: `${topo.cab + topo.barra + 8}px` }}
       >
         <div ref={folhaRef} className="folha-cad">
           <div ref={janelaRef} className="janela-cad">
-            <Conteudo html={conteudo.html} fonte={fonte} raizRef={raizRef} />
+            <AreaCaneta
+              className="area-anotar"
+              mapa={MAPA_CANETA}
+              completa={completa}
+              controle={{
+                ligada: caneta,
+                mudar: mudarCaneta,
+                lugar: `md:bottom-6 ${cheia ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]" : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:left-60"}`,
+                acima: 0,
+              }}
+            >
+              <Conteudo html={conteudo.html} fonte={fonte} raizRef={raizRef} />
+            </AreaCaneta>
           </div>
         </div>
       </div>

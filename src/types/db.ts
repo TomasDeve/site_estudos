@@ -367,6 +367,44 @@ export type Database = {
           },
         ]
       }
+      caderno_riscos: {
+        Row: {
+          bloco: number
+          caderno_id: string
+          created_at: string
+          dados: Json
+          id: string
+          trecho: string
+          user_id: string
+        }
+        Insert: {
+          bloco: number
+          caderno_id: string
+          created_at?: string
+          dados: Json
+          id?: string
+          trecho?: string
+          user_id?: string
+        }
+        Update: {
+          bloco?: number
+          caderno_id?: string
+          created_at?: string
+          dados?: Json
+          id?: string
+          trecho?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "caderno_riscos_caderno_id_fkey"
+            columns: ["caderno_id"]
+            isOneToOne: false
+            referencedRelation: "cadernos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cadernos: {
         Row: {
           atualizado_em: string

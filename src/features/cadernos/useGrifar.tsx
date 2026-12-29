@@ -17,14 +17,30 @@ import { ancoraDe, apagarGrifo, desenharGrifo, grifosDesenhados, type Ancora, ty
 // some no meio do toque e o clique cai no texto que estava embaixo dela.
 const segurar = (e: PointerEvent) => e.preventDefault();
 
-const CORES = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const CORES = [
   { id: "amarelo", nome: "Amarelo", fundo: "rgb(240 200 80)" },
   { id: "verde", nome: "Verde", fundo: "rgb(63 191 127)" },
   { id: "rosa", nome: "Rosa", fundo: "rgb(236 72 153)" },
   { id: "azul", nome: "Azul", fundo: "rgb(79 157 222)" },
 ] as const;
 
-type Barra = { tipo: "nova"; ini: Ancora; fim: Ancora; texto: string } | { tipo: "grifo"; id: string };
+type Trecho = { ini: Ancora; fim: Ancora; texto: string };
+type Barra = ({ tipo: "nova" } & Trecho) | { tipo: "grifo"; id: string };
+
+/** O trecho do caderno (ou da lei) que uma seleção pega; null se não pega texto nenhum. */
+function trechoDe(raiz: HTMLElement, r: Range): Trecho | null {
+  const texto = r.toString().replace(/\s+/g, " ").trim();
+  if (!texto) return null;
+  const ini = ancoraDe(raiz, r.startContainer, r.startOffset, false);
+  const fim = ancoraDe(raiz, r.endContainer, r.endOffset, true);
+  if (!ini || !fim || (ini.b === fim.b && ini.o >= fim.o)) return null;
+  // vale a ordem na página: o número do bloco nem sempre cresce (os que entraram depois levam números altos)
+  const [a, b] = [ini.b, fim.b].map((n) => raiz.querySelector(`[data-b="${n}"]`));
+  const posicao = a && b && a !== b ? a.compareDocumentPosition(b) : 0;
+  if (posicao & Node.DOCUMENT_POSITION_PRECEDING && !(posicao & Node.DOCUMENT_POSITION_CONTAINS)) return null;
+  return { ini, fim, texto: texto.slice(0, 600) };
+}
 
 export interface GravarGrifo {
   criar: { mutate: (g: NovoGrifo) => void };
@@ -57,6 +73,10 @@ export function useGrifar({
   fechar: () => void;
   fecharGrifo: () => void;
   abrirGrifo: (id: string) => void;
+  /** Grifa sem passar pela barra (marca-texto) e devolve como desfazer. */
+  grifar: (r: Range, cor: string) => (() => void) | null;
+  /** Apaga e devolve como desfazer. */
+  apagarPorId: (id: string) => (() => void) | null;
 } {
   const [barra, setBarra] = useState<Barra | null>(null);
   const [nota, setNota] = useState<{ id: string; texto: string } | null>(null);
@@ -90,12 +110,9 @@ export function useGrifar({
       if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return limpar();
       const r = sel.getRangeAt(0);
       if (!raiz!.contains(r.commonAncestorContainer)) return limpar();
-      const texto = r.toString().replace(/\s+/g, " ").trim();
-      if (!texto) return limpar();
-      const ini = ancoraDe(raiz!, r.startContainer, r.startOffset, false);
-      const fim = ancoraDe(raiz!, r.endContainer, r.endOffset, true);
-      if (!ini || !fim || ini.b > fim.b || (ini.b === fim.b && ini.o >= fim.o)) return limpar();
-      setBarra({ tipo: "nova", ini, fim, texto: texto.slice(0, 600) });
+      const trecho = trechoDe(raiz!, r);
+      if (!trecho) return limpar();
+      setBarra({ tipo: "nova", ...trecho });
     }
     const agendar = () => {
       cancelAnimationFrame(raf);
@@ -108,22 +125,37 @@ export function useGrifar({
     };
   }, [pronto, raizRef]);
 
-  function criarGrifo(cor: string, comNota = false) {
-    const raiz = raizRef.current;
-    if (barra?.tipo !== "nova" || !raiz) return;
-    const g = {
-      id: crypto.randomUUID(),
-      ini_b: barra.ini.b,
-      ini_o: barra.ini.o,
-      fim_b: barra.fim.b,
-      fim_o: barra.fim.o,
-      texto: barra.texto,
-      cor,
-      nota: "",
-    };
-    window.getSelection()?.removeAllRanges();
-    desenharGrifo(raiz, g);
+  function novoGrifo({ ini, fim, texto }: Trecho, cor: string): NovoGrifo {
+    const g = { id: crypto.randomUUID(), ini_b: ini.b, ini_o: ini.o, fim_b: fim.b, fim_o: fim.o, texto, cor, nota: "" };
+    porDeVolta(g);
+    return g;
+  }
+  function porDeVolta(g: NovoGrifo) {
+    if (raizRef.current) desenharGrifo(raizRef.current, g);
     gravar.criar.mutate(g);
+  }
+  function tirar(id: string) {
+    if (raizRef.current) apagarGrifo(raizRef.current, id);
+    gravar.apagar.mutate(id);
+  }
+  function grifar(r: Range, cor: string) {
+    const trecho = raizRef.current && trechoDe(raizRef.current, r);
+    if (!trecho) return null;
+    const { id } = novoGrifo(trecho, cor);
+    return () => tirar(id);
+  }
+  function apagarPorId(id: string) {
+    const g = grifos?.find((x) => x.id === id) as NovoGrifo | undefined;
+    if (!g) return null;
+    const { ini_b, ini_o, fim_b, fim_o, texto, cor, nota } = g;
+    tirar(id);
+    return () => porDeVolta({ id, ini_b, ini_o, fim_b, fim_o, texto, cor, nota });
+  }
+
+  function criarGrifo(cor: string, comNota = false) {
+    if (barra?.tipo !== "nova") return;
+    window.getSelection()?.removeAllRanges();
+    const g = novoGrifo(barra, cor);
     if (comNota) {
       setBarra({ tipo: "grifo", id: g.id });
       setNota({ id: g.id, texto: "" });
@@ -204,8 +236,7 @@ export function useGrifar({
                   <button
                     type="button"
                     onClick={() => {
-                      if (raizRef.current) apagarGrifo(raizRef.current, grifoAtivo.id);
-                      gravar.apagar.mutate(grifoAtivo.id);
+                      tirar(grifoAtivo.id);
                       setBarra(null);
                     }}
                     className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-dim hover:bg-navy-700/60 hover:text-red"
@@ -284,5 +315,5 @@ export function useGrifar({
     </>
   );
 
-  return { barra: ui, fechar, fecharGrifo, abrirGrifo };
+  return { barra: ui, fechar, fecharGrifo, abrirGrifo, grifar, apagarPorId };
 }
