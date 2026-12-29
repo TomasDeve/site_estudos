@@ -168,6 +168,7 @@ function criarSom(): HTMLAudioElement {
     posicaoNaTelaBloqueada();
   });
   a.addEventListener("canplay", () => mudar({ carregando: false }));
+  a.addEventListener("loadedmetadata", () => void conferirTempos());
   a.addEventListener("seeked", () => {
     acompanhar();
     posicaoNaTelaBloqueada();
@@ -213,6 +214,36 @@ async function falhou() {
     faixas.delete(blocoId);
     if (faixa === f) mudar({ erro: true, tocando: false, carregando: false });
   }
+}
+
+/**
+ * O bloco foi regravado com a página aberta: o arquivo já é o novo, e os tempos guardados aqui são do
+ * antigo, então o destaque andaria fora da voz. A duração denuncia: busca os tempos de novo.
+ */
+async function conferirTempos() {
+  if (!som || !faixa || !bloco || !Number.isFinite(som.duration)) return;
+  if (Math.abs(som.duration - faixa.duracao) < 0.05) return;
+  const velha = faixa;
+  const { blocoId } = bloco;
+  const de = estado.i;
+  faixas.delete(blocoId);
+  const achado = await prepararAudio(blocoId).catch(() => null);
+  if (!achado || faixa !== velha) return;
+  const nova = versaoCerta(achado);
+  if (JSON.stringify(nova.marcas) === JSON.stringify(velha.marcas)) return; // é só o navegador arredondando
+  const mesmos = nova.marcas.length === velha.marcas.length && nova.marcas.every(([b], k) => b === velha.marcas[k][0]);
+  const k = posicaoDoTrecho(nova.marcas, velha.marcas[de][0]);
+  const inicio = k === 0 ? 0 : nova.marcas[k][1];
+  bloco = achado;
+  faixa = nova;
+  clearTimeout(volta);
+  mudar({ duracao: nova.duracao, i: k, trecho: nova.marcas[k][0], tempo: inicio, repetir: mesmos ? estado.repetir : null });
+  if (nova.arquivo !== velha.arquivo) {
+    const tocava = !som.paused;
+    carregarNoSom(nova, inicio);
+    if (tocava) void tocar();
+  } else if (Math.abs(inicio - (de === 0 ? 0 : velha.marcas[de][1])) > 0.05) som.currentTime = inicio;
+  else acompanhar();
 }
 
 function carregarNoSom(f: VersaoAudio, t: number) {
