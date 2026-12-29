@@ -25,7 +25,7 @@ import { useOpcoesFolha } from "@/features/impressao/opcoes";
 import type { MateriaImpressao } from "@/features/impressao/organizar";
 import { TemporizadorQuestao } from "@/features/conteudos/TemporizadorQuestao";
 import { Cabecalho } from "./Cabecalho";
-import { AreaCaneta } from "./AreaCaneta";
+import { AreaCaneta } from "@/features/conteudos/AreaCaneta";
 import { GradeBateria, nomeCurto, rolarAteQuestao, type GrupoBateria } from "./GradeBateria";
 import { ListaQuestoes } from "./ListaQuestoes";
 import { PilulaMateria } from "./PilulaMateria";

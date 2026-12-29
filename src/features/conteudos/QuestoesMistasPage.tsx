@@ -36,7 +36,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { MostrarMais } from "./MostrarMais";
 import { corDesempenho } from "./desempenho";
 import { DesempenhoRecenteChip } from "./DesempenhoRecenteChip";
-import { ResumoRapido } from "./ResumoRapido";
+import { AreaCaneta } from "./AreaCaneta";
 import { RelogioQuestoes } from "./RelogioQuestoes";
 import {
   BarraFiltroPadrao,
@@ -635,213 +635,212 @@ export function QuestoesMistasPage() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
-        {vivas.length === 0 ? (
-          <EmptyState
-            icon="🎲"
-            title={materiaEscopo ? "Nenhuma questão nesta matéria ainda" : "Nenhuma questão no site ainda"}
-            message={
-              materiaEscopo
-                ? "Peça questões à IA dentro dos assuntos desta matéria e elas aparecem aqui, todas misturadas."
-                : "Peça questões à IA dentro dos assuntos de cada matéria e elas aparecem aqui, todas misturadas."
-            }
-          />
-        ) : (
-          <div className="space-y-4">
-            {/* Placar geral */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line/50 bg-navy-900/60 px-3 py-2.5">
-              <span className="text-xs text-dim">
-                Resolvidas{" "}
-                <strong className="tabular-nums text-txt">
-                  {placar.respondidas}/{misturadas.length}
-                </strong>
-              </span>
-              {placar.pct !== null && cor && (
-                <span className={`text-xs font-semibold tabular-nums ${cor.texto}`}>
-                  {placar.acertos} acertos · {placar.pct}%
+      <AreaCaneta className="flex-1">
+        <main className="mx-auto w-full max-w-3xl px-3 pb-24 pt-4 sm:px-6 sm:py-6">
+          {vivas.length === 0 ? (
+            <EmptyState
+              icon="🎲"
+              title={materiaEscopo ? "Nenhuma questão nesta matéria ainda" : "Nenhuma questão no site ainda"}
+              message={
+                materiaEscopo
+                  ? "Peça questões à IA dentro dos assuntos desta matéria e elas aparecem aqui, todas misturadas."
+                  : "Peça questões à IA dentro dos assuntos de cada matéria e elas aparecem aqui, todas misturadas."
+              }
+            />
+          ) : (
+            <div className="space-y-4">
+              {/* Placar geral */}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line/50 bg-navy-900/60 px-3 py-2.5">
+                <span className="text-xs text-dim">
+                  Resolvidas{" "}
+                  <strong className="tabular-nums text-txt">
+                    {placar.respondidas}/{misturadas.length}
+                  </strong>
                 </span>
-              )}
-              <DesempenhoRecenteChip logs={logsEscopo} />
-              <span className="text-[11px] text-mut">
-                A 1ª resposta entra no desempenho do assunto
-              </span>
-              <BotaoBloquinhos b={bloco} className="ml-auto" />
-            </div>
-
-            {/* Filtros: recolhidos numa linha com o resumo do que está valendo; um toque abre. */}
-            <div className="rounded-card border border-line/50 bg-navy-800/50 shadow-card">
-              <button
-                onClick={alternarFiltros}
-                aria-expanded={filtrosAbertos}
-                className="flex w-full cursor-pointer items-center gap-2.5 px-3.5 py-3 text-left"
-              >
-                <SlidersHorizontal className="size-4 shrink-0 text-gold" />
-                <span className="shrink-0 text-sm font-bold text-txt">Filtros</span>
-                <span className="min-w-0 flex-1 truncate text-xs text-mut">
-                  {resumoDoFiltro(filtroAtual, padrao).join(" · ")}
+                {placar.pct !== null && cor && (
+                  <span className={`text-xs font-semibold tabular-nums ${cor.texto}`}>
+                    {placar.acertos} acertos · {placar.pct}%
+                  </span>
+                )}
+                <DesempenhoRecenteChip logs={logsEscopo} />
+                <span className="text-[11px] text-mut">
+                  A 1ª resposta entra no desempenho do assunto
                 </span>
-                <ChevronDown
-                  className={`size-4 shrink-0 text-mut transition-transform ${filtrosAbertos ? "rotate-180" : ""}`}
-                />
-              </button>
-              {filtrosAbertos && (
-                <div className="animar-surgir space-y-4 border-t border-line/40 px-3.5 py-3.5">
-                  {/* Filtro por matéria e assunto (estilo QConcursos) — abre sem filtro ou com o padrão;
-                      matéria sem assunto marcado traz todos os assuntos dela. */}
-                  <FiltroMateriaAssunto
-                    grupos={gruposFiltro}
-                    aplicado={filtro}
-                    onAplicar={setFiltro}
-                    contar={contarFiltro}
-                    materiaFixa={materiaId}
+                <BotaoBloquinhos b={bloco} className="ml-auto" />
+              </div>
+
+              {/* Filtros: recolhidos numa linha com o resumo do que está valendo; um toque abre. */}
+              <div className="rounded-card border border-line/50 bg-navy-800/50 shadow-card">
+                <button
+                  onClick={alternarFiltros}
+                  aria-expanded={filtrosAbertos}
+                  className="flex w-full cursor-pointer items-center gap-2.5 px-3.5 py-3 text-left"
+                >
+                  <SlidersHorizontal className="size-4 shrink-0 text-gold" />
+                  <span className="shrink-0 text-sm font-bold text-txt">Filtros</span>
+                  <span className="min-w-0 flex-1 truncate text-xs text-mut">
+                    {resumoDoFiltro(filtroAtual, padrao).join(" · ")}
+                  </span>
+                  <ChevronDown
+                    className={`size-4 shrink-0 text-mut transition-transform ${filtrosAbertos ? "rotate-180" : ""}`}
                   />
-
-                  <FiltroConcluidos
-                    ativo={soConcluidos}
-                    onMudar={setSoConcluidos}
-                    total={vivas.length}
-                    concluidas={vivasConcluidas.length}
-                    assuntos={new Set(vivasConcluidas.map((q) => q.topico_id)).size}
-                  />
-
-                  <FiltroFormato questoes={emFoco} formato={formato} onMudar={setFormato} />
-
-                  <FiltroBanca questoes={paraBanca} bancas={bancas} onMudar={setBancas} />
-
-                  {/* Filtro por origem — as mesmas pílulas do caderno do assunto. Dá para
-                      marcar várias (o escopo vira a união); "Todas" limpa e junta tudo. */}
-                  <div className="flex flex-wrap items-center gap-1.5 [scrollbar-width:none] max-sm:-mx-3 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-3 [&::-webkit-scrollbar]:hidden">
-                    <span className="mr-0.5 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-mut">
-                      Tipo
-                    </span>
-                    <PillCategoria
-                      ativo={cats.size === 0}
-                      onClick={() => setCats(new Set())}
-                      label="Todas"
-                      contagem={noFiltro.length}
+                </button>
+                {filtrosAbertos && (
+                  <div className="animar-surgir space-y-4 border-t border-line/40 px-3.5 py-3.5">
+                    {/* Filtro por matéria e assunto (estilo QConcursos) — abre sem filtro ou com o padrão;
+                        matéria sem assunto marcado traz todos os assuntos dela. */}
+                    <FiltroMateriaAssunto
+                      grupos={gruposFiltro}
+                      aplicado={filtro}
+                      onAplicar={setFiltro}
+                      contar={contarFiltro}
+                      materiaFixa={materiaId}
                     />
-                    {CATEGORIAS_FILTRO.map((c) => (
-                      <PillCategoria
-                        key={c.chave}
-                        ativo={cats.has(c.chave)}
-                        onClick={() => alternarCategoria(c.chave)}
-                        label={c.curto}
-                        title={c.label}
-                        contagem={contagemCategoria[c.chave]}
-                      />
-                    ))}
-                  </div>
 
-                  {!materiaId && concursoAtivo && (
-                    <BarraFiltroPadrao
-                      atual={filtroAtual}
-                      padrao={padrao}
-                      salvando={salvarPadrao.isPending}
-                      onSalvar={() => gravarPadrao(filtroAtual)}
-                      onVoltar={() => padrao && aplicarPadrao(padrao)}
-                      onRemover={() => gravarPadrao(null)}
+                    <FiltroConcluidos
+                      ativo={soConcluidos}
+                      onMudar={setSoConcluidos}
+                      total={vivas.length}
+                      concluidas={vivasConcluidas.length}
+                      assuntos={new Set(vivasConcluidas.map((q) => q.topico_id)).size}
+                    />
+
+                    <FiltroFormato questoes={emFoco} formato={formato} onMudar={setFormato} />
+
+                    <FiltroBanca questoes={paraBanca} bancas={bancas} onMudar={setBancas} />
+
+                    {/* Filtro por origem — as mesmas pílulas do caderno do assunto. Dá para
+                        marcar várias (o escopo vira a união); "Todas" limpa e junta tudo. */}
+                    <div className="flex flex-wrap items-center gap-1.5 [scrollbar-width:none] max-sm:-mx-3 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-3 [&::-webkit-scrollbar]:hidden">
+                      <span className="mr-0.5 shrink-0 text-[11px] font-semibold uppercase tracking-wide text-mut">
+                        Tipo
+                      </span>
+                      <PillCategoria
+                        ativo={cats.size === 0}
+                        onClick={() => setCats(new Set())}
+                        label="Todas"
+                        contagem={noFiltro.length}
+                      />
+                      {CATEGORIAS_FILTRO.map((c) => (
+                        <PillCategoria
+                          key={c.chave}
+                          ativo={cats.has(c.chave)}
+                          onClick={() => alternarCategoria(c.chave)}
+                          label={c.curto}
+                          title={c.label}
+                          contagem={contagemCategoria[c.chave]}
+                        />
+                      ))}
+                    </div>
+
+                    {!materiaId && concursoAtivo && (
+                      <BarraFiltroPadrao
+                        atual={filtroAtual}
+                        padrao={padrao}
+                        salvando={salvarPadrao.isPending}
+                        onSalvar={() => gravarPadrao(filtroAtual)}
+                        onVoltar={() => padrao && aplicarPadrao(padrao)}
+                        onRemover={() => gravarPadrao(null)}
+                      />
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Abas — rolam na horizontal em telas estreitas */}
+              <div className="flex gap-1 overflow-x-auto border-b border-line/40 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {ABAS.map((a) => (
+                  <button
+                    key={a.chave}
+                    onClick={() => setAba(a.chave)}
+                    className={`-mb-px shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors ${
+                      aba === a.chave
+                        ? "border-gold text-gold"
+                        : "border-transparent text-mut hover:text-dim"
+                    }`}
+                  >
+                    {a.label}
+                    <span className="ml-1.5 tabular-nums opacity-70">{contagem[a.chave]}</span>
+                  </button>
+                ))}
+              </div>
+
+              {lista.length === 0 ? (
+                <p className="py-8 text-center text-sm text-mut">
+                  {misturadas.length === 0
+                    ? soConcluidos && vivasConcluidas.length === 0
+                      ? "Nenhum assunto concluído com questões ainda — marque a bolinha verde nos assuntos que já estudou."
+                      : cats.size > 0
+                      ? `Nenhuma questão em “${catsLabel}”${filtro.length ? " neste filtro" : ""} ainda.`
+                      : formato !== "todos" || bancas.size > 0
+                        ? "Nenhuma questão neste formato/banca ainda."
+                        : "Nenhuma questão neste filtro ainda."
+                    : aba === "responder"
+                      ? "Tudo resolvido 🎉 Use “Responder de novo” nas resolvidas para revisar."
+                      : "Nenhuma questão resolvida ainda."}
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  <CabecalhoBloco b={bloco} rotulo={rotuloMateria(bloco.grupo)} />
+                  <ul className="space-y-3">
+                    {naTela.map((qi) => {
+                      const completa = conteudo.get(qi.id);
+                      if (!completa) {
+                        return <CardCarregando key={qi.id} erro={!!erroConteudo} />;
+                      }
+                      // O índice manda no estado (resposta, grifos, marcas — patch otimista lá).
+                      const q: TopicoQuestao = { ...completa, ...qi };
+                      return (
+                      <QuestaoMistaCard
+                        key={q.id}
+                        questao={q}
+                        materia={materiaPorId.get(topicoPorId.get(q.topico_id)?.materia_id ?? "")}
+                        mostrarMateria={!materiaId}
+                        onResponder={onResponder}
+                        onGrifar={(campo, g) => aoGrifar(q, campo, g)}
+                        onToggleRisco={(letra) => aoRiscar(q, letra)}
+                        onRefazer={mudarRefazer}
+                        onImprimir={() => alternarImpressao(q)}
+                        onArquivar={() => arquivar(q)}
+                        origem={q.reformulada_de ? conteudo.get(q.reformulada_de) : undefined}
+                        onDuvida={() => setDuvida(q)}
+                        onConferirLei={comLei?.has(q.topico_id) ? () => setNaLei(q) : undefined}
+                        onAdicionarResumo={() => {
+                          const topicoDaQuestao = topicoPorId.get(q.topico_id);
+                          void adicionarAoResumo({
+                            questao: q,
+                            materiaNome: materiaPorId.get(topicoDaQuestao?.materia_id ?? "")?.nome,
+                            assunto: topicoDaQuestao?.titulo,
+                            // A nota vai para o resumo do assunto da questão (não o geral
+                            // da matéria) — assim cada trecho fica junto do seu tema.
+                            destino: { topicoId: q.topico_id },
+                          });
+                        }}
+                        resumindo={resumindoId === q.id}
+                        naResumo={idsNoBanco.has(q.id) || adicionadas.has(q.id)}
+                        onVerResumo={() => setVerResumoDe(q)}
+                      />
+                      );
+                    })}
+                  </ul>
+                  {!bloco.ativo && lista.length > limite && (
+                    <MostrarMais
+                      restantes={lista.length - limite}
+                      porVez={POR_VEZ}
+                      onMais={() => setLimite((l) => l + POR_VEZ)}
                     />
                   )}
+                  <RodapeBloco
+                    b={bloco}
+                    logs={logsEscopo}
+                    proximo={rotuloMateria(bloco.proximoGrupo)}
+                  />
                 </div>
               )}
             </div>
-
-            {/* Abas — rolam na horizontal em telas estreitas */}
-            <div className="flex gap-1 overflow-x-auto border-b border-line/40 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {ABAS.map((a) => (
-                <button
-                  key={a.chave}
-                  onClick={() => setAba(a.chave)}
-                  className={`-mb-px shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-semibold transition-colors ${
-                    aba === a.chave
-                      ? "border-gold text-gold"
-                      : "border-transparent text-mut hover:text-dim"
-                  }`}
-                >
-                  {a.label}
-                  <span className="ml-1.5 tabular-nums opacity-70">{contagem[a.chave]}</span>
-                </button>
-              ))}
-            </div>
-
-            {lista.length === 0 ? (
-              <p className="py-8 text-center text-sm text-mut">
-                {misturadas.length === 0
-                  ? soConcluidos && vivasConcluidas.length === 0
-                    ? "Nenhum assunto concluído com questões ainda — marque a bolinha verde nos assuntos que já estudou."
-                    : cats.size > 0
-                    ? `Nenhuma questão em “${catsLabel}”${filtro.length ? " neste filtro" : ""} ainda.`
-                    : formato !== "todos" || bancas.size > 0
-                      ? "Nenhuma questão neste formato/banca ainda."
-                      : "Nenhuma questão neste filtro ainda."
-                  : aba === "responder"
-                    ? "Tudo resolvido 🎉 Use “Responder de novo” nas resolvidas para revisar."
-                    : "Nenhuma questão resolvida ainda."}
-              </p>
-            ) : (
-              <div className="space-y-3">
-                <CabecalhoBloco b={bloco} rotulo={rotuloMateria(bloco.grupo)} />
-                <ul className="space-y-3">
-                  {naTela.map((qi) => {
-                    const completa = conteudo.get(qi.id);
-                    if (!completa) {
-                      return <CardCarregando key={qi.id} erro={!!erroConteudo} />;
-                    }
-                    // O índice manda no estado (resposta, grifos, marcas — patch otimista lá).
-                    const q: TopicoQuestao = { ...completa, ...qi };
-                    return (
-                    <QuestaoMistaCard
-                      key={q.id}
-                      questao={q}
-                      materia={materiaPorId.get(topicoPorId.get(q.topico_id)?.materia_id ?? "")}
-                      mostrarMateria={!materiaId}
-                      onResponder={onResponder}
-                      onGrifar={(campo, g) => aoGrifar(q, campo, g)}
-                      onToggleRisco={(letra) => aoRiscar(q, letra)}
-                      onRefazer={mudarRefazer}
-                      onImprimir={() => alternarImpressao(q)}
-                      onArquivar={() => arquivar(q)}
-                      origem={q.reformulada_de ? conteudo.get(q.reformulada_de) : undefined}
-                      onDuvida={() => setDuvida(q)}
-                      onConferirLei={comLei?.has(q.topico_id) ? () => setNaLei(q) : undefined}
-                      onAdicionarResumo={() => {
-                        const topicoDaQuestao = topicoPorId.get(q.topico_id);
-                        void adicionarAoResumo({
-                          questao: q,
-                          materiaNome: materiaPorId.get(topicoDaQuestao?.materia_id ?? "")?.nome,
-                          assunto: topicoDaQuestao?.titulo,
-                          // A nota vai para o resumo do assunto da questão (não o geral
-                          // da matéria) — assim cada trecho fica junto do seu tema.
-                          destino: { topicoId: q.topico_id },
-                        });
-                      }}
-                      resumindo={resumindoId === q.id}
-                      naResumo={idsNoBanco.has(q.id) || adicionadas.has(q.id)}
-                      onVerResumo={() => setVerResumoDe(q)}
-                    />
-                    );
-                  })}
-                </ul>
-                {!bloco.ativo && lista.length > limite && (
-                  <MostrarMais
-                    restantes={lista.length - limite}
-                    porVez={POR_VEZ}
-                    onMais={() => setLimite((l) => l + POR_VEZ)}
-                  />
-                )}
-                <RodapeBloco
-                  b={bloco}
-                  logs={logsEscopo}
-                  proximo={rotuloMateria(bloco.proximoGrupo)}
-                />
-              </div>
-            )}
-          </div>
-        )}
-      </main>
-
-      {/* Bloco de resumo sempre à mão — escolhe a matéria onde a nota entra */}
-      <ResumoRapido />
+          )}
+        </main>
+      </AreaCaneta>
 
       {duvida && (
         <DuvidaIAModal
@@ -975,7 +974,7 @@ function QuestaoMistaCard({
   const fonteQC = q.fonte && ehFonteQC(q.fonte) ? q.fonte : null;
 
   return (
-    <li className="rounded-xl border border-line/50 bg-navy-900/40 p-3.5">
+    <li id={`q-${q.id}`} className="rounded-xl border border-line/50 bg-navy-900/40 p-3.5">
       {/* Matéria e fonte à esquerda; a caixinha de impressão sempre no canto */}
       <div className="mb-2 flex items-start gap-2">
         <div className="min-w-0 flex-1">
@@ -1008,7 +1007,10 @@ function QuestaoMistaCard({
       />
 
       {q.contexto && (
-        <p className="mb-2 whitespace-pre-wrap border-l-2 border-line pl-2.5 text-xs italic leading-relaxed text-mut">
+        <p
+          data-caneta="contexto"
+          className="mb-2 whitespace-pre-wrap border-l-2 border-line pl-2.5 text-xs italic leading-relaxed text-mut"
+        >
           {q.contexto}
         </p>
       )}
@@ -1033,7 +1035,7 @@ function QuestaoMistaCard({
           <ResultadoResposta questao={q} />
 
           {q.comentario && (
-            <div className="border-l-2 border-gold/60 pl-2.5">
+            <div data-caneta="comentario" className="border-l-2 border-gold/60 pl-2.5">
               <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wide text-gold">
                 Comentário
               </p>

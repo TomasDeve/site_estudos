@@ -11,7 +11,7 @@ import { corDesempenho } from "@/features/conteudos/desempenho";
 import { GrifosLayer } from "@/features/conteudos/grifos";
 import { MostrarMais } from "@/features/conteudos/MostrarMais";
 import { Cabecalho } from "./Cabecalho";
-import { AreaCaneta } from "./AreaCaneta";
+import { AreaCaneta } from "@/features/conteudos/AreaCaneta";
 import { GradeBateria, nomeCurto, rolarAteQuestao, type GrupoBateria } from "./GradeBateria";
 import { ListaQuestoes } from "./ListaQuestoes";
 import { PilulaMateria } from "./PilulaMateria";

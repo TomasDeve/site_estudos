@@ -65,9 +65,9 @@ const fonteDe = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize) |
  * toque simples continua apertando o botão que está embaixo); desligada, os riscos ficam à mostra.
  *
  * Cada risco se prende à letra mais perto do meio dele. Assim ele anda junto quando o texto abre,
- * a fonte muda ou a resposta aparece.
+ * a fonte muda ou a resposta aparece. Os cards precisam de `id="q-<id da questão>"`.
  */
-export function AreaCaneta({ children }: { children: ReactNode }) {
+export function AreaCaneta({ children, className = "" }: { children: ReactNode; className?: string }) {
   const [ligada, setLigada] = useState(false);
   const [cor, setCor] = useState<Cor>("vermelho");
   const [borracha, setBorracha] = useState(false);
@@ -356,7 +356,7 @@ export function AreaCaneta({ children }: { children: ReactNode }) {
   const ferramenta = "flex size-10 cursor-pointer items-center justify-center rounded-full transition-colors";
 
   return (
-    <div ref={areaRef} className="relative print:static">
+    <div ref={areaRef} className={`relative print:static ${className}`}>
       {children}
 
       <svg

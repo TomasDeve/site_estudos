@@ -46,7 +46,7 @@ import { corDesempenho } from "./desempenho";
 import { DesempenhoRecenteChip } from "./DesempenhoRecenteChip";
 import { parsearQuestoesJson } from "./questoesJson";
 import { CATEGORIAS, CATEGORIAS_FILTRO, CATEGORIA_PADRAO } from "./categorias";
-import { ResumoRapido } from "./ResumoRapido";
+import { AreaCaneta } from "./AreaCaneta";
 import { TextoAssociado } from "./TextoAssociado";
 import {
   Grifavel,
@@ -174,13 +174,12 @@ export function QuestoesPage() {
         </div>
       </header>
 
-      {/* Folga embaixo no celular: o fim da página não fica sob o botão do resumo rápido */}
-      <main className="mx-auto w-full max-w-3xl flex-1 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
-        <Caderno topico={topico} />
-      </main>
-
-      {/* Bloco de resumo sempre à mão durante a rolagem */}
-      <ResumoRapido topico={topico} />
+      {/* Folga embaixo no celular: o fim da página não fica sob o botão da caneta */}
+      <AreaCaneta className="flex-1">
+        <main className="mx-auto w-full max-w-3xl px-3 pb-24 pt-4 sm:px-6 sm:py-6">
+          <Caderno topico={topico} />
+        </main>
+      </AreaCaneta>
     </div>
   );
 }
@@ -829,7 +828,7 @@ function QuestaoCard({
   const status = q.status as QuestaoStatus;
 
   return (
-    <li className="group/q rounded-xl border border-line/50 bg-navy-900/40 p-3.5">
+    <li id={`q-${q.id}`} className="group/q rounded-xl border border-line/50 bg-navy-900/40 p-3.5">
       <div className="mb-2">
         <div className="flex items-center gap-2">
           <span className="shrink-0 whitespace-nowrap text-[11px] font-bold uppercase tracking-wide text-mut">
@@ -877,7 +876,10 @@ function QuestaoCard({
       />
 
       {q.contexto && (
-        <p className="mb-2 whitespace-pre-wrap border-l-2 border-line pl-2.5 text-xs italic leading-relaxed text-mut">
+        <p
+          data-caneta="contexto"
+          className="mb-2 whitespace-pre-wrap border-l-2 border-line pl-2.5 text-xs italic leading-relaxed text-mut"
+        >
           {q.contexto}
         </p>
       )}
@@ -902,7 +904,7 @@ function QuestaoCard({
           <ResultadoResposta questao={q} />
 
           {q.comentario && (
-            <div className="border-l-2 border-gold/60 pl-2.5">
+            <div data-caneta="comentario" className="border-l-2 border-gold/60 pl-2.5">
               <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wide text-gold">
                 Comentário
               </p>
