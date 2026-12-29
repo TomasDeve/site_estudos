@@ -913,7 +913,10 @@ export function QuestaoImpressaoCard({
       />
 
       {q.contexto && (
-        <p className="mb-2 whitespace-pre-wrap border-l-2 border-line pl-2.5 text-xs italic leading-relaxed text-mut">
+        <p
+          data-caneta="contexto"
+          className="mb-2 whitespace-pre-wrap border-l-2 border-line pl-2.5 text-xs italic leading-relaxed text-mut"
+        >
           {q.contexto}
         </p>
       )}
@@ -938,7 +941,7 @@ export function QuestaoImpressaoCard({
           <ResultadoResposta questao={q} />
 
           {q.comentario && (
-            <div className="border-l-2 border-gold/60 pl-2.5">
+            <div data-caneta="comentario" className="border-l-2 border-gold/60 pl-2.5">
               <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wide text-gold">
                 Comentário
               </p>

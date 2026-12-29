@@ -10,8 +10,8 @@ import { FullScreenSpinner } from "@/components/Spinner";
 import { corDesempenho } from "@/features/conteudos/desempenho";
 import { GrifosLayer } from "@/features/conteudos/grifos";
 import { MostrarMais } from "@/features/conteudos/MostrarMais";
-import { ResumoRapido } from "@/features/conteudos/ResumoRapido";
 import { Cabecalho } from "./Cabecalho";
+import { AreaCaneta } from "./AreaCaneta";
 import { GradeBateria, nomeCurto, rolarAteQuestao, type GrupoBateria } from "./GradeBateria";
 import { ListaQuestoes } from "./ListaQuestoes";
 import { PilulaMateria } from "./PilulaMateria";
@@ -72,51 +72,52 @@ export function TodasSimulados() {
     <div>
       <GrifosLayer />
       <Cabecalho titulo="Simulados · Todas as questões" onVoltar={() => navigate(`/concurso/${concursoId}/simulados`)} />
-      <div className="mx-auto w-full max-w-3xl space-y-4 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
-        {todas.length === 0 ? (
-          <EmptyState
-            icon="🏁"
-            title="Nenhuma questão de simulado ainda"
-            message="Quando houver um simulado, as questões dele aparecem aqui, com o filtro por matéria."
-          />
-        ) : (
-          <>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Matéria">
-              <PilulaMateria
-                rotulo="Todas"
-                titulo="Todas as matérias"
-                questoes={todas}
-                ativa={materiaId === null}
-                onClick={() => escolher(null)}
-              />
-              {[...porMateria].map(([id, questoes]) => {
-                const nome = materiaPorId.get(id)?.nome ?? "Outras";
-                return (
-                  <PilulaMateria
-                    key={id}
-                    rotulo={nomeCurto(nome)}
-                    titulo={nome}
-                    questoes={questoes}
-                    ativa={materiaId === id}
-                    onClick={() => escolher(id)}
-                  />
-                );
-              })}
-            </div>
-            {/* `key`: trocar de matéria fecha a questão aberta e recomeça a lista */}
-            <Selecao
-              key={materiaId ?? "todas"}
-              questoes={materiaId ? porMateria.get(materiaId)! : todas}
-              materia={materia}
-              comGrade={materiaId !== null}
-              baterias={baterias ?? []}
-              topicoPorId={topicoPorId}
-              materiaPorId={materiaPorId}
+      <AreaCaneta>
+        <div className="mx-auto w-full max-w-3xl space-y-4 px-3 pb-24 pt-4 sm:px-6 sm:py-6">
+          {todas.length === 0 ? (
+            <EmptyState
+              icon="🏁"
+              title="Nenhuma questão de simulado ainda"
+              message="Quando houver um simulado, as questões dele aparecem aqui, com o filtro por matéria."
             />
-          </>
-        )}
-      </div>
-      <ResumoRapido />
+          ) : (
+            <>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Matéria">
+                <PilulaMateria
+                  rotulo="Todas"
+                  titulo="Todas as matérias"
+                  questoes={todas}
+                  ativa={materiaId === null}
+                  onClick={() => escolher(null)}
+                />
+                {[...porMateria].map(([id, questoes]) => {
+                  const nome = materiaPorId.get(id)?.nome ?? "Outras";
+                  return (
+                    <PilulaMateria
+                      key={id}
+                      rotulo={nomeCurto(nome)}
+                      titulo={nome}
+                      questoes={questoes}
+                      ativa={materiaId === id}
+                      onClick={() => escolher(id)}
+                    />
+                  );
+                })}
+              </div>
+              {/* `key`: trocar de matéria fecha a questão aberta e recomeça a lista */}
+              <Selecao
+                key={materiaId ?? "todas"}
+                questoes={materiaId ? porMateria.get(materiaId)! : todas}
+                materia={materia}
+                comGrade={materiaId !== null}
+                baterias={baterias ?? []}
+                topicoPorId={topicoPorId}
+                materiaPorId={materiaPorId}
+              />
+            </>
+          )}
+        </div>
+      </AreaCaneta>
     </div>
   );
 }

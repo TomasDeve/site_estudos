@@ -166,6 +166,7 @@ function AlternativasResposta({
                 {a.letra}
               </span>
               <span
+                data-caneta={`alt-${a.letra}`}
                 className={`text-sm leading-relaxed ${
                   riscada
                     ? "text-dim/50 line-through decoration-red/60 decoration-2"
@@ -249,6 +250,7 @@ export function ResultadoResposta({ questao: q }: { questao: TopicoQuestao }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <span
+                    data-caneta={`alt-${a.letra}`}
                     className={`leading-relaxed ${
                       riscada ? "line-through decoration-red/60 decoration-2 opacity-60" : ""
                     }`}

@@ -19,13 +19,13 @@ import { EmptyState } from "@/components/EmptyState";
 import { MenuMais } from "@/components/MenuMais";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { corDesempenho } from "@/features/conteudos/desempenho";
-import { ResumoRapido } from "@/features/conteudos/ResumoRapido";
 import { GrifosLayer } from "@/features/conteudos/grifos";
 import { FolhaImpressao } from "@/features/impressao/FolhaImpressao";
 import { useOpcoesFolha } from "@/features/impressao/opcoes";
 import type { MateriaImpressao } from "@/features/impressao/organizar";
 import { TemporizadorQuestao } from "@/features/conteudos/TemporizadorQuestao";
 import { Cabecalho } from "./Cabecalho";
+import { AreaCaneta } from "./AreaCaneta";
 import { GradeBateria, nomeCurto, rolarAteQuestao, type GrupoBateria } from "./GradeBateria";
 import { ListaQuestoes } from "./ListaQuestoes";
 import { PilulaMateria } from "./PilulaMateria";
@@ -491,7 +491,7 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
         </Button>
       </Cabecalho>
 
-      <div>
+      <AreaCaneta>
         <div className="mx-auto w-full max-w-3xl space-y-4 px-3 pb-24 pt-4 sm:px-6 sm:py-6 print:hidden">
           {lista.length > 0 && (
             <GradeBateria
@@ -567,11 +567,7 @@ function BateriaAberta({ bateriaId, tipo }: { bateriaId: string; tipo: TipoBater
             concurso={bateria.nome}
           />
         </div>
-      </div>
-
-      <div className="print:hidden">
-        <ResumoRapido />
-      </div>
+      </AreaCaneta>
     </div>
   );
 }
