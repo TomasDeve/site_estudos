@@ -23,16 +23,28 @@ interface Desenho {
   s: number;
 }
 
-const CARDS = 'li[id^="q-"]';
-
-/** Os textos de um card em que o risco pode se prender. O texto associado vale para todas as questões dele. */
-function blocosDe(card: HTMLElement) {
-  const base = `q:${card.id.slice(2)}`;
-  return [...card.querySelectorAll<HTMLElement>("[data-grifo-chave], [data-caneta]")].map((el) => {
-    const nome = el.dataset.caneta ?? el.dataset.grifoChave!.split(":").pop()!;
-    return { el, chave: nome === "texto_associado" ? `t:${impressaoDigital(el.textContent ?? "")}` : `${base}:${nome}` };
-  });
+/** Um pedaço da página a que um risco pode se prender, e o nome com que ele fica guardado. */
+export interface Peca {
+  el: HTMLElement;
+  chave: string;
 }
+/** Como a página se divide: os cards e, dentro de cada um, os textos. */
+export interface Mapa {
+  cards: string;
+  chave: (card: HTMLElement) => string;
+  textos: (card: HTMLElement) => Peca[];
+}
+
+/** Questões: cards com `id="q-<id da questão>"`. O texto associado vale para todas as questões dele. */
+const QUESTOES: Mapa = {
+  cards: 'li[id^="q-"]',
+  chave: (card) => `q:${card.id.slice(2)}`,
+  textos: (card) =>
+    [...card.querySelectorAll<HTMLElement>("[data-grifo-chave], [data-caneta]")].map((el) => {
+      const nome = el.dataset.caneta ?? el.dataset.grifoChave!.split(":").pop()!;
+      return { el, chave: nome === "texto_associado" ? `t:${impressaoDigital(el.textContent ?? "")}` : `${QUESTOES.chave(card)}:${nome}` };
+    }),
+};
 
 /** O retângulo de cada letra de um bloco, pela posição dela no texto. */
 function letrasDe(el: HTMLElement) {
@@ -60,15 +72,31 @@ function letrasDe(el: HTMLElement) {
 const fonteDe = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize) || 14;
 
 /**
- * Caneta para riscar por cima das questões. Envolve a área das questões e põe no canto o botão
+ * Caneta para riscar por cima do texto. Envolve a área das questões e põe no canto o botão
  * que liga e desliga: ligada, o dedo ou o mouse desenha (dois dedos ou a roda rolam a página e um
  * toque simples continua apertando o botão que está embaixo); desligada, os riscos ficam à mostra.
  *
  * Cada risco se prende à letra mais perto do meio dele. Assim ele anda junto quando o texto abre,
- * a fonte muda ou a resposta aparece. Os cards precisam de `id="q-<id da questão>"`.
+ * a fonte muda ou a resposta aparece.
+ *
+ * Com `controle`, o botão de ligar é da página (na Lei seca, na barra de cima) e a barra das cores
+ * fica no rodapé, `acima` pixels mais alta.
  */
-export function AreaCaneta({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const [ligada, setLigada] = useState(false);
+export function AreaCaneta({
+  children,
+  className = "",
+  mapa = QUESTOES,
+  controle,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Precisa ser sempre o mesmo objeto (fora do componente ou num useMemo). */
+  mapa?: Mapa;
+  controle?: { ligada: boolean; mudar: (ligada: boolean) => void; lugar: string; acima: number };
+}) {
+  const [minha, setMinha] = useState(false);
+  const ligada = controle?.ligada ?? minha;
+  const mudar = controle?.mudar ?? setMinha;
   const [cor, setCor] = useState<Cor>("vermelho");
   const [borracha, setBorracha] = useState(false);
   const [desenhos, setDesenhos] = useState<Desenho[]>([]);
@@ -76,6 +104,7 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
 
   const areaRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const camadaRef = useRef<HTMLDivElement>(null);
   const vivoRef = useRef<SVGPathElement>(null);
   const [tracos] = useState(() => lerTracos());
   const desenhosRef = useRef<Desenho[]>([]);
@@ -90,8 +119,8 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
     const base = area.getBoundingClientRect();
     const out: Desenho[] = [];
     if (tracos.size) {
-      for (const card of area.querySelectorAll<HTMLElement>(CARDS)) {
-        for (const { el, chave } of [{ el: card, chave: `q:${card.id.slice(2)}` }, ...blocosDe(card)]) {
+      for (const card of area.querySelectorAll<HTMLElement>(mapa.cards)) {
+        for (const { el, chave } of [{ el: card, chave: mapa.chave(card) }, ...mapa.textos(card)]) {
           const lista = tracos.get(chave);
           if (!lista?.length) continue;
           const letras = letrasDe(el);
@@ -117,7 +146,7 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
     if (igual) return;
     desenhosRef.current = out;
     setDesenhos(out);
-  }, [tracos]);
+  }, [tracos, mapa]);
 
   useLayoutEffect(() => {
     const area = areaRef.current!;
@@ -179,15 +208,17 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
     if (!ligada) return;
     const tecla = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable=true]")) return;
-      if (e.key === "Escape") setLigada(false);
+      if (document.body.style.overflow === "hidden") return; // tem uma janela aberta: o Esc é dela
+      if (e.key === "Escape") mudar(false);
       else if (e.key.toLowerCase() === "z" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         desfazer();
       }
     };
-    window.addEventListener("keydown", tecla);
-    return () => window.removeEventListener("keydown", tecla);
-  }, [ligada, desfazer]);
+    // na captura, para ver a janela antes de ela se fechar
+    window.addEventListener("keydown", tecla, true);
+    return () => window.removeEventListener("keydown", tecla, true);
+  }, [ligada, mudar, desfazer]);
 
   // ---------- O gesto ----------
   const dedos = useRef(new Map<number, { x: number; y: number }>());
@@ -209,10 +240,10 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
         const d = ateRetangulo(item.el.getBoundingClientRect(), mx, my);
         return !m || d < m.d ? { item, d } : m;
       }, null);
-    const card = perto([...area.querySelectorAll<HTMLElement>(CARDS)].map((el) => ({ el })))?.item.el;
+    const card = perto([...area.querySelectorAll<HTMLElement>(mapa.cards)].map((el) => ({ el })))?.item.el;
     if (!card) return;
-    const bloco = perto(blocosDe(card));
-    let alvo = { el: card, chave: `q:${card.id.slice(2)}`, em: -1, r: card.getBoundingClientRect() };
+    const bloco = perto(mapa.textos(card));
+    let alvo = { el: card, chave: mapa.chave(card), em: -1, r: card.getBoundingClientRect() };
     if (bloco && bloco.d <= 40) {
       const { total, ret } = letrasDe(bloco.item.el);
       let menor = Infinity;
@@ -344,16 +375,78 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
     else if (!borracha) guardar(g.p);
   }
 
-  function alternar() {
+  useEffect(() => {
+    // ligou ou desligou no meio de um gesto: começa limpo
     dedos.current.clear();
     rolando.current = false;
     gesto.current = null;
-    setLigada((v) => !v);
-  }
+    // o toque é só da caneta: sem isto, depois de um risco rápido o navegador engole o toque seguinte
+    // (acha que era o embalo de uma rolagem), e o Desfazer não respondia
+    const camada = camadaRef.current;
+    const segurar = (e: TouchEvent) => e.preventDefault();
+    camada?.addEventListener("touchstart", segurar, { passive: false });
+    return () => camada?.removeEventListener("touchstart", segurar);
+  }, [ligada]);
 
   const lugar =
     "fixed bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--abas-site,0px)))] z-40 sm:bottom-[calc(1.5rem+var(--abas-site,0px))] print:hidden";
   const ferramenta = "flex size-10 cursor-pointer items-center justify-center rounded-full transition-colors";
+  const ferramentas = (
+    <>
+      {CORES.map((c) => {
+        const ativa = !borracha && cor === c.id;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => {
+              setCor(c.id);
+              setBorracha(false);
+            }}
+            aria-pressed={ativa}
+            aria-label={c.nome}
+            title={c.nome}
+            className={ferramenta}
+          >
+            <span
+              className={`size-5 rounded-full transition-shadow ${ativa ? "ring-2 ring-txt ring-offset-2 ring-offset-navy-800" : ""}`}
+              style={{ background: c.valor }}
+            />
+          </button>
+        );
+      })}
+      <button
+        type="button"
+        onClick={() => setBorracha(true)}
+        aria-pressed={borracha}
+        aria-label="Borracha"
+        title="Borracha: passe por cima do risco"
+        className={`${ferramenta} ${borracha ? "bg-navy-600 text-txt" : "text-dim hover:text-txt"}`}
+      >
+        <Eraser className="size-5" />
+      </button>
+      <button
+        type="button"
+        onClick={desfazer}
+        disabled={!passos}
+        aria-label="Desfazer"
+        title="Desfazer (Ctrl+Z)"
+        className={`${ferramenta} text-dim hover:text-txt disabled:cursor-default disabled:opacity-35`}
+      >
+        <Undo2 className="size-5" />
+      </button>
+      <button
+        type="button"
+        onClick={limpar}
+        disabled={!desenhos.length}
+        aria-label="Apagar todos os riscos"
+        title="Apagar todos os riscos (dá para desfazer)"
+        className={`${ferramenta} text-dim hover:text-red disabled:cursor-default disabled:opacity-35`}
+      >
+        <Trash2 className="size-5" />
+      </button>
+    </>
+  );
 
   return (
     <div ref={areaRef} className={`relative print:static ${className}`}>
@@ -382,6 +475,7 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
 
       {ligada && (
         <div
+          ref={camadaRef}
           data-camada-caneta
           className="absolute inset-0 z-[5] cursor-crosshair touch-none select-none"
           onPointerDown={aoDescer}
@@ -392,77 +486,49 @@ export function AreaCaneta({ children, className = "" }: { children: ReactNode; 
         />
       )}
 
-      {ligada && (
+      {ligada && controle && (
+        <div className={`pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 ${controle.lugar}`} style={{ marginBottom: controle.acima }}>
+          <div
+            role="toolbar"
+            aria-label="Caneta"
+            className="pointer-events-auto flex h-12 items-center rounded-full border border-line bg-navy-800 px-1 shadow-2xl"
+          >
+            {ferramentas}
+            <button
+              type="button"
+              onClick={() => mudar(false)}
+              aria-label="Guardar a caneta"
+              title="Guardar a caneta (os riscos ficam)"
+              className={`${ferramenta} text-dim hover:text-txt`}
+            >
+              <X className="size-5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {ligada && !controle && (
         <div
           role="toolbar"
           aria-label="Caneta"
           className={`${lugar} right-[4.25rem] flex h-12 items-center rounded-full border border-line bg-navy-800 px-1 shadow-2xl sm:right-[5.25rem]`}
         >
-          {CORES.map((c) => {
-            const ativa = !borracha && cor === c.id;
-            return (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => {
-                  setCor(c.id);
-                  setBorracha(false);
-                }}
-                aria-pressed={ativa}
-                aria-label={c.nome}
-                title={c.nome}
-                className={ferramenta}
-              >
-                <span
-                  className={`size-5 rounded-full transition-shadow ${ativa ? "ring-2 ring-txt ring-offset-2 ring-offset-navy-800" : ""}`}
-                  style={{ background: c.valor }}
-                />
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setBorracha(true)}
-            aria-pressed={borracha}
-            aria-label="Borracha"
-            title="Borracha: passe por cima do risco"
-            className={`${ferramenta} ${borracha ? "bg-navy-600 text-txt" : "text-dim hover:text-txt"}`}
-          >
-            <Eraser className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={desfazer}
-            disabled={!passos}
-            aria-label="Desfazer"
-            title="Desfazer (Ctrl+Z)"
-            className={`${ferramenta} text-dim hover:text-txt disabled:cursor-default disabled:opacity-35`}
-          >
-            <Undo2 className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={limpar}
-            disabled={!desenhos.length}
-            aria-label="Apagar todos os riscos"
-            title="Apagar todos os riscos (dá para desfazer)"
-            className={`${ferramenta} text-dim hover:text-red disabled:cursor-default disabled:opacity-35`}
-          >
-            <Trash2 className="size-5" />
-          </button>
+          {ferramentas}
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={alternar}
-        aria-pressed={ligada}
-        aria-label={ligada ? "Guardar a caneta" : "Caneta"}
-        title={ligada ? "Guardar a caneta (os riscos ficam)" : "Caneta: riscar por cima das questões"}
-        className={`${lugar} right-3 flex size-12 cursor-pointer items-center justify-center rounded-full bg-gold text-navy-950 shadow-lg shadow-navy-950/50 transition-transform hover:scale-105 active:scale-95 sm:right-6`}
-      >
-        {ligada ? <X className="size-5" /> : <PenLine className="size-5" />}
-      </button>
+      {!controle && (
+        <button
+          type="button"
+          onClick={() => mudar(!ligada)}
+          aria-pressed={ligada}
+          aria-label={ligada ? "Guardar a caneta" : "Caneta"}
+          title={ligada ? "Guardar a caneta (os riscos ficam)" : "Caneta: riscar por cima das questões"}
+          className={`${lugar} right-3 flex size-12 cursor-pointer items-center justify-center rounded-full bg-gold text-navy-950 shadow-lg shadow-navy-950/50 transition-transform hover:scale-105 active:scale-95 sm:right-6`}
+        >
+          {ligada ? <X className="size-5" /> : <PenLine className="size-5" />}
+        </button>
+      )}
     </div>
   );
 }

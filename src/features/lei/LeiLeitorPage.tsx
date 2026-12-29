@@ -2,7 +2,7 @@ import "./lei.css";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Check, Headphones, ListChecks, Maximize, Minimize, Minus, Plus, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Headphones, ListChecks, Maximize, Minimize, Minus, PenLine, Plus, RotateCcw } from "lucide-react";
 import {
   guardarRevisao,
   revisaoDoBloco,
@@ -24,6 +24,7 @@ import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { FullScreenSpinner } from "@/components/Spinner";
 import { useGrifar } from "@/features/cadernos/useGrifar";
+import { AreaCaneta, type Mapa } from "@/features/conteudos/AreaCaneta";
 import { acertou, estaResolvida } from "@/features/conteudos/questaoModelo";
 import type { LeiLeitura } from "@/types/db";
 import { alternar, audioAgora, definirRoteiro, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
@@ -47,6 +48,22 @@ const CHAVE_FONTE = "lei.fonte";
 const PALAVRAS_POR_SEGUNDO = 8;
 /** Onde a marca do áudio está na tela: um trecho da lei ou uma caixa roxa. */
 const naTela = (raiz: HTMLElement | null, b: number) => raiz?.querySelector<HTMLElement>(`[data-b="${b}"], [data-i="${b}"]`);
+/**
+ * Onde a caneta prende os riscos: o título, os trechos e as caixas de cada artigo. O nome sai do
+ * artigo e do lugar dentro dele, para o risco não mudar de dono se entrar outro artigo antes.
+ */
+const mapaDaLei = (blocoId: string): Mapa => {
+  const chave = (artigo: HTMLElement) => `l:${blocoId}:${artigo.dataset.a}`;
+  return {
+    cards: ".artigo[data-a]",
+    chave,
+    textos: (artigo) =>
+      [...artigo.querySelectorAll<HTMLElement>("h2, [data-b], [data-i]")].map((el) => {
+        const onde = el.dataset.b ?? el.dataset.i;
+        return { el, chave: `${chave(artigo)}:${onde ? +(Number(onde) % 10_000).toFixed(2) : "titulo"}` };
+      }),
+  };
+};
 /** Artigo ouvido até aqui conta como lido. */
 const PARTE_OUVIDA = 0.8;
 /** Tempo máximo entre os dois toques que levam a voz a um trecho. */
@@ -267,6 +284,10 @@ function Leitor({
   const trecho = useAudioLei((e) => (e.blocoId === bloco.id ? e.trecho : null));
   const tocando = useAudioLei((e) => e.blocoId === bloco.id && e.tocando);
   const [seguindo, setSeguindo] = useState(true);
+  const [caneta, setCaneta] = useState(false);
+  const canetaRef = useRef(caneta);
+  canetaRef.current = caneta;
+  const mapaCaneta = useMemo(() => mapaDaLei(bloco.id), [bloco.id]);
   // o (!) aberto; se a voz estava lendo, ela espera e continua quando fechar
   const [remissao, setRemissao] = useState<Remissao | null>(null);
   const calouRef = useRef(false);
@@ -520,8 +541,10 @@ function Leitor({
     // rolou para outro lugar, mas a voz já chegou no que está na tela: volta a acompanhar
     const r = el.getBoundingClientRect();
     const aVista = r.top >= linha() && r.bottom <= window.innerHeight - ALTURA_TOCADOR;
-    if (seguindoRef.current) levarAoTrecho(trecho!, false);
-    else if (aVista) setSeguindo(true);
+    // com a caneta na mão a página fica parada: rolar no meio de um risco estraga o desenho
+    if (seguindoRef.current) {
+      if (!canetaRef.current) levarAoTrecho(trecho!, false);
+    } else if (aVista) setSeguindo(true);
     return () => el.classList.remove("falando");
   }, [trecho, levarAoTrecho, linha]);
 
@@ -530,6 +553,8 @@ function Leitor({
     if (!ouvindo) return;
     const soltar = (e: Event) => {
       if ((e.target as HTMLElement).closest?.(".tocador-lei")) return;
+      // um dedo com a caneta ligada é risco; dois dedos rolam
+      if (e.type === "touchmove" && canetaRef.current && (e as TouchEvent).touches.length < 2) return;
       if (e.type === "keydown" && !["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes((e as KeyboardEvent).key)) return;
       if (e.type === "mousedown" && (e as MouseEvent).clientX < document.documentElement.clientWidth) return;
       setSeguindo(false);
@@ -544,7 +569,7 @@ function Leitor({
     if (!ouvindo) return;
     const aoVoltar = () => {
       const b = audioAgora().trecho;
-      if (document.visibilityState === "visible" && b !== null && seguindoRef.current) levarAoTrecho(b, false);
+      if (document.visibilityState === "visible" && b !== null && seguindoRef.current && !canetaRef.current) levarAoTrecho(b, false);
     };
     document.addEventListener("visibilitychange", aoVoltar);
     return () => document.removeEventListener("visibilitychange", aoVoltar);
@@ -668,6 +693,14 @@ function Leitor({
     return () => raiz.removeEventListener("click", aoClicar);
   }, [bloco.id, remissoes, mudarLidos, abrirGrifo, fecharGrifo]);
 
+  function mudarCaneta(ligar: boolean) {
+    if (ligar) {
+      window.getSelection()?.removeAllRanges();
+      fecharGrifo();
+    }
+    setCaneta(ligar);
+  }
+
   function mudarFonte(d: number) {
     const n = Math.max(FONTE_MIN, Math.min(FONTE_MAX, fonte + d));
     setFonte(n);
@@ -743,6 +776,18 @@ function Leitor({
                 <Headphones className="size-4" />
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => mudarCaneta(!caneta)}
+              className={`flex size-9 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
+                caneta ? "border-gold/60 bg-gold/15 text-gold" : "border-line/50 text-dim hover:text-txt"
+              }`}
+              aria-pressed={caneta}
+              aria-label="Caneta"
+              title={caneta ? "Guardar a caneta (os riscos ficam)" : "Caneta: riscar por cima do texto"}
+            >
+              <PenLine className="size-4" />
+            </button>
             <div className="flex rounded-xl border border-line/50">
               <button
                 type="button"
@@ -787,9 +832,19 @@ function Leitor({
         </div>
       </div>
 
-      <div className="folha-lei">
-        <Texto html={html} fonte={fonte} raizRef={raizRef} />
-      </div>
+      <AreaCaneta
+        mapa={mapaCaneta}
+        controle={{
+          ligada: caneta,
+          mudar: mudarCaneta,
+          lugar: `md:bottom-6 ${cheia ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]" : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:left-60"}`,
+          acima: ouvindo ? ALTURA_TOCADOR : 0,
+        }}
+      >
+        <div className="folha-lei">
+          <Texto html={html} fonte={fonte} raizRef={raizRef} />
+        </div>
+      </AreaCaneta>
 
       <div className="mx-auto mt-4 max-w-[50rem] rounded-xl border border-line/50 bg-navy-800/60 p-4">
         {naRevisao ? (
