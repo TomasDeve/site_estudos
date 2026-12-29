@@ -1,6 +1,6 @@
 // Lei em áudio: grava os blocos da Lei seca com a voz do Google (Chirp 3 HD) e sobe para o site.
 //   node tools/lei-seca/audio.mjs <pasta de trabalho> <bloco> [<bloco>…]   ou   --todos
-//   --voz <nome> (padrão: a voz da matéria, em VOZ_DA_MATERIA; sem ela, Charon)   --so-gerar (não sobe)   --max 1500000 (trava de caracteres cobrados)
+//   --voz <nome> (padrão: a voz da matéria, em VOZ_DA_MATERIA; sem ela, Charon)   --so-gerar (não sobe)   --de-novo (monta e sobe mesmo sem mudança no texto)   --max 1500000 (trava de caracteres cobrados)
 // Cada trecho é uma gravação; a pasta guarda todas, então repetir não paga de novo. Precisa de
 // GOOGLE_TTS_KEY no .env.local. O que muda no texto é regravado só no trecho que mudou.
 // Bloco com caixas roxas ganha duas versões: só a lei, e a lei com as ideias (coluna ideias, chave "Ideias").
@@ -17,7 +17,7 @@ const opcao = (n, v) => { const i = args.indexOf(n); return i < 0 ? v : args.spl
 const tem = (n) => { const i = args.indexOf(n); return i >= 0 && !!args.splice(i, 1); };
 // voz escolhida por ele para cada matéria; Penal ficou na Charon
 const VOZ_DA_MATERIA = { "adea9d21-65fc-4995-a12b-564b56126be0": "Kore" /* Direito Constitucional */, "37bd056b-3fa7-423c-8d98-bb08674c82b7": "Charon" /* Direito Processual Penal: a mesma de Penal */, "cdc4ac76-f8a2-4c20-ae4c-c40c504184bf": "Charon" /* Legislação Penal Especial */, "766f14d1-6f28-4e51-a0cb-6cfcb5ac56c3": "Kore" /* Direito Administrativo */, "d0d15ae3-55da-47a7-9cc5-41d93c09864f": "Kore" /* Legislação Estadual de Pernambuco */ };
-const vozPedida = opcao("--voz", ""), max = Number(opcao("--max", "1500000")), soGerar = tem("--so-gerar"), todos = tem("--todos");
+const vozPedida = opcao("--voz", ""), max = Number(opcao("--max", "1500000")), soGerar = tem("--so-gerar"), todos = tem("--todos"), deNovo = tem("--de-novo");
 const [pasta, ...pedidos] = args;
 if (!pasta || (!todos && !pedidos.length)) throw new Error("uso: node audio.mjs <pasta> <bloco…> | --todos");
 
@@ -132,8 +132,8 @@ for (const b of blocos) {
   const assLei = assinar("v1", T), assIdeias = temIdeias ? assinar("v1i", TI) : null;
   const tinha = soGerar ? undefined : prontos.get(b.id);
   const linha = {};
-  if (tinha?.assinatura !== assLei) Object.assign(linha, await versao(b, T, assLei, b.id, tinha?.arquivo), { voz });
-  if ((tinha?.ideias ?? null) !== assIdeias) linha.ideias = temIdeias ? await versao(b, TI, assIdeias, `${b.id}.ideias`, tinha?.arquivoIdeias) : null;
+  if (deNovo || tinha?.assinatura !== assLei) Object.assign(linha, await versao(b, T, assLei, b.id, tinha?.arquivo), { voz });
+  if ((deNovo && temIdeias) || (tinha?.ideias ?? null) !== assIdeias) linha.ideias = temIdeias ? await versao(b, TI, assIdeias, `${b.id}.ideias`, tinha?.arquivoIdeias) : null;
   if (!soGerar && Object.keys(linha).length) {
     linha.atualizado_em = new Date().toISOString();
     const url = `${URL_SB}/rest/v1/lei_audios`, h = { ...cab, "content-type": "application/json", Prefer: "return=minimal" };
