@@ -118,8 +118,13 @@ async function versao(b, T, assinatura, nome, noAr) {
   // grava por cima do que está no ar: arquivo velho não fica ocupando espaço
   const arquivo = noAr || `${b.user_id}/${nome}-${assinatura}.m4a`;
   if (!soGerar) {
-    const up = await fetch(`${URL_SB}/storage/v1/object/${BALDE}/${arquivo}`, { method: "POST", headers: { ...cab, "content-type": "audio/mp4", "cache-control": "max-age=31536000", "x-upsert": "true" }, body: m4a });
-    if (!up.ok) throw new Error(`envio ${nome}: ${up.status} ${await up.text()}`);
+    for (let i = 0; ; i++) {
+      const up = await fetch(`${URL_SB}/storage/v1/object/${BALDE}/${arquivo}`, { method: "POST", headers: { ...cab, "content-type": "audio/mp4", "cache-control": "max-age=31536000", "x-upsert": "true" }, body: m4a, signal: AbortSignal.timeout(180_000) }).catch((e) => ({ ok: false, status: 0, text: () => e.message }));
+      if (up.ok) break;
+      // falha passageira do servidor: espera e manda de novo
+      if (i >= 6 || (up.status > 0 && up.status < 500 && up.status !== 429)) throw new Error(`envio ${nome}: ${up.status} ${String(await up.text()).slice(0, 200)}`);
+      await dorme(5000 * (i + 1));
+    }
   }
   console.log(`  ${nome} · ${T.length} trechos · ${(duracao / 60).toFixed(1)} min · ${(m4a.length / 1e6).toFixed(2)} MB · ${cobrados} caracteres cobrados`);
   return { arquivo, duracao, marcas, assinatura };
