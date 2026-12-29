@@ -145,12 +145,6 @@ PAGINAS = [
                 ("Depreciação acumulada", "redutora do **ativo**"),
                 ("Despesa com depreciação", "**resultado**"),
             ]),
-            ("Teorias das contas", [
-                ("Teoria", "Divide em"),
-                ("**Patrimonialista** (a usada hoje)", "patrimoniais (ativo, passivo, PL) e de resultado (receitas, despesas)"),
-                ("**Personalista**", "proprietário (PL, receitas, despesas), consignatários (bens) e correspondentes (direitos, obrigações)"),
-                ("**Materialista**", "integrais (ativo, passivo) e diferenciais (PL, receitas, despesas)"),
-            ]),
         ],
     },
     {
