@@ -280,7 +280,7 @@
 .cad .q .ctx { color: #b6c4d6; font-style: italic; margin-bottom: 0.35em; }
 .cad .q .nota { font-size: 0.85em; color: var(--amar); font-style: italic; margin-top: 0.4em; }
 .cad .q .alts { list-style: none; padding: 0; margin: 0.6em 0 0; }
-.cad .q .alts li { position: relative; padding: 0.5em 2.9em 0.5em 0.7em; margin: 0 0 0.4em; border: 1px solid #2c4769; border-radius: 9px; line-height: 1.45; }
+.cad .q .alts li { position: relative; padding: 0.5em 0.7em 0.5em 2.9em; margin: 0 0 0.4em; border: 1px solid #2c4769; border-radius: 9px; line-height: 1.45; }
 .cad .q .alts li:last-child { margin-bottom: 0; }
 .cad .q .alts b { color: var(--azul); margin-right: 0.15em; }
 .cad .q:not(.respondida) .alts li[data-l] { cursor: pointer; transition: background-color 0.12s, border-color 0.12s; }
@@ -293,10 +293,11 @@
 .cad .q .alts li.errada { border-color: var(--verm); background: var(--verm-bg); }
 .cad .q .alts li.errada b { color: var(--verm); }
 .cad .q .alts li.marcada { font-weight: 600; }
-.cad .q .alts li.marcada::after { position: absolute; right: 0.9em; top: 0.5em; font-weight: 800; }
+/* a tesoura fica à esquerda; depois de responder, o ✓ ou o ✗ entra no lugar dela e o texto não sai do lugar */
+.cad .q .alts li.marcada::after, .cad .q .alts li.errada::after { position: absolute; left: 0.4em; top: 50%; width: 1.7em; transform: translateY(-50%); text-align: center; font-weight: 800; }
 .cad .q .alts li.certa.marcada::after { content: "✓"; color: var(--verde); }
-.cad .q .alts li.errada::after { content: "✗"; color: var(--verm); position: absolute; right: 0.9em; top: 0.5em; font-weight: 800; }
-.cad .tes { position: absolute; right: 0.4em; top: 50%; transform: translateY(-50%); width: 2em; height: 2em; border-radius: 50%;
+.cad .q .alts li.errada::after { content: "✗"; color: var(--verm); }
+.cad .tes { position: absolute; left: 0.4em; top: 50%; transform: translateY(-50%); width: 2em; height: 2em; border-radius: 50%;
   border: 1px solid #34527a; background: transparent; color: var(--muted); font-size: 0.85em; cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center; }
 .cad .tes:hover { color: var(--ink); border-color: #4b6f9c; }
