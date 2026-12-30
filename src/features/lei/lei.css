@@ -39,8 +39,12 @@
 /* palavra que muda a resposta da questão */
 .lei .vira { font-style: normal; color: #f0c874; }
 
-.lei .cai { display: inline-block; flex: none; font-size: 0.72rem; font-weight: 700; line-height: 1.5; color: #e0a83e; white-space: nowrap; }
+.lei .cai { position: relative; display: inline-block; flex: none; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; font-size: 0.72rem; font-weight: 700; line-height: 1.5; color: #e0a83e; white-space: nowrap; }
+.lei .cai:hover, .lei .cai:focus-visible { color: #ffd98a; text-decoration: underline; text-underline-offset: 3px; }
+/* alvo de toque maior que o número */
+.lei .cai::after { content: ""; position: absolute; inset: -0.7rem -0.6rem; }
 .lei header .cai { margin-top: 0.2rem; }
+.lei header .cai::after { inset: -0.9rem -0.9rem; }
 .lei p .cai { margin-left: 0.55em; }
 .lei .novo { display: inline-block; font-size: 0.68rem; font-weight: 700; line-height: 1.5; padding: 0.06rem 0.5rem; border-radius: 99px; color: #7fe0ea; background: rgb(63 200 214 / 0.13); white-space: nowrap; }
 .lei p .novo { margin-left: 0.55em; vertical-align: 0.08em; }

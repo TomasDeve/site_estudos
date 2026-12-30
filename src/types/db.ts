@@ -923,6 +923,7 @@ export type Database = {
           materia_id: string
           ordem: number
           palavras: number
+          questoes: Json
           remissoes: Json
           tambem_em: string[]
           titulo: string
@@ -943,6 +944,7 @@ export type Database = {
           materia_id: string
           ordem?: number
           palavras?: number
+          questoes?: Json
           remissoes?: Json
           tambem_em?: string[]
           titulo: string
@@ -963,6 +965,7 @@ export type Database = {
           materia_id?: string
           ordem?: number
           palavras?: number
+          questoes?: Json
           remissoes?: Json
           tambem_em?: string[]
           titulo?: string

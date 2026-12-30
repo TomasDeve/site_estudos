@@ -6,7 +6,7 @@ import type { LeiGrifo, LeiLeitura, Tables } from "@/types/db";
 import type { NovoGrifo } from "./cadernoLeitor";
 
 /** Bloco de leitura (um assunto de uma lei) sem o texto: é o que a lista e a busca usam. */
-export type BlocoLei = Omit<Tables<"lei_blocos">, "artigos" | "remissoes" | "indice" | "user_id" | "atualizado_em" | "versao" | "fonte"> & {
+export type BlocoLei = Omit<Tables<"lei_blocos">, "artigos" | "remissoes" | "questoes" | "indice" | "user_id" | "atualizado_em" | "versao" | "fonte"> & {
   indice: IndiceArtigo[];
 };
 
@@ -42,6 +42,8 @@ export function useMateriasComLei() {
 interface TextoDaLei {
   artigos: ArtigoLei[];
   remissoes: Remissao[];
+  /** As questões de cada ★: {"53": [ids]} é o artigo, {"5#12": [ids]} é o item 12 do art. 5º. */
+  questoes?: Record<string, string[]>;
   fonte: string;
 }
 
@@ -52,9 +54,48 @@ export function useLeiTexto(blocoId: string | undefined) {
     enabled: !!blocoId,
     staleTime: Infinity,
     queryFn: async (): Promise<TextoDaLei | null> => {
-      const { data, error } = await supabase.from("lei_blocos").select("artigos, remissoes, fonte").eq("id", blocoId!).maybeSingle();
+      const { data, error } = await supabase.from("lei_blocos").select("artigos, remissoes, questoes, fonte").eq("id", blocoId!).maybeSingle();
       if (error) throw error;
       return data as unknown as TextoDaLei | null;
+    },
+  });
+}
+
+const COLUNAS_QUESTAO =
+  "id, topico_id, tipo, fonte, texto_associado, contexto, enunciado, alternativas, comentario, gabarito, gabarito_letra, resposta, resposta_letra, topicos(materia_id)";
+
+/** Uma questão da caixinha da ★. */
+export type QuestaoDaLei = Pick<
+  Tables<"topico_questoes">,
+  | "id"
+  | "topico_id"
+  | "tipo"
+  | "fonte"
+  | "texto_associado"
+  | "contexto"
+  | "enunciado"
+  | "alternativas"
+  | "comentario"
+  | "gabarito"
+  | "gabarito_letra"
+  | "resposta"
+  | "resposta_letra"
+> & { topicos: { materia_id: string } | null };
+
+/** As questões atrás de uma ★. A lista de ids vai na URL, por isso em lotes. */
+export function useQuestoesDaLei(ids: string[]) {
+  return useQuery({
+    queryKey: ["topico_questoes", "lei", ids],
+    queryFn: async (): Promise<QuestaoDaLei[]> => {
+      const lotes = Array.from({ length: Math.ceil(ids.length / 60) }, (_, i) => ids.slice(i * 60, (i + 1) * 60));
+      const partes = await Promise.all(
+        lotes.map(async (lote) => {
+          const { data, error } = await supabase.from("topico_questoes").select(COLUNAS_QUESTAO).in("id", lote).neq("status", "arquivada");
+          if (error) throw error;
+          return data as unknown as QuestaoDaLei[];
+        })
+      );
+      return partes.flat();
     },
   });
 }

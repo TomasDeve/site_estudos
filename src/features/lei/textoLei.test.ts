@@ -174,3 +174,18 @@ describe("ideias dos entendimentos na voz", () => {
     expect(html.match(/data-i=/g)).toHaveLength(3);
   });
 });
+
+describe("★ que abre as questões", () => {
+  it("leva a chave do artigo e a do item, e só existe quando há questão", () => {
+    const h = htmlDoBloco([
+      { n: "5", r: "direitos", q: 7, it: [["art", "", "Todos"], ["inc", "XI", "casa", { q: 3 }]] },
+      { n: "155", r: "furto", f: "cp", q: 1, it: [["art", "", "Subtrair"]] },
+      { n: "6", r: "sociais", it: [["art", "", "São"]] },
+    ]);
+    expect([...h.matchAll(/class="cai" data-nt data-q="([^"]+)" title="([^"]+)"/g)].map((m) => [m[1], m[2]])).toEqual([
+      ["5", "Ver as 7 questões que cobram este artigo"],
+      ["5#1", "Ver as 3 questões que cobram este trecho"],
+      ["cp:155", "Ver a questão que cobra este artigo"],
+    ]);
+  });
+});

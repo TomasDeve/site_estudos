@@ -251,10 +251,11 @@ function rotuloItem(tipo: ItemLei[0], rot: string): string {
 const selo = ([lei, criou]: [string, 0 | 1 | undefined]) =>
   `<span class="novo" data-nt>${criou ? "Novo" : "Mudou"} · ${esc(lei)}</span>`;
 
-const questoes = (q: number | undefined, oque: string) =>
-  q
-    ? `<span class="cai" data-nt title="${q === 1 ? "1 questão real do seu banco cobra" : `${q} questões reais do seu banco cobram`} ${oque}">★ ${q}</span>`
-    : "";
+/** A ★: tocar abre as questões. `chave` é a de lei_blocos.questoes ("53" ou "5#12"). */
+const questoes = (q: number | undefined, oque: string, chave: string) => {
+  const ver = q === 1 ? `Ver a questão que cobra ${oque}` : `Ver as ${q} questões que cobram ${oque}`;
+  return q ? `<button type="button" class="cai" data-nt data-q="${esc(chave)}" title="${ver}" aria-label="${ver}">★ ${q}</button>` : "";
+};
 
 function observacao(texto: string, b: number): string {
   const m = texto.match(/^(STF[^:]{0,60}):\s*(.*)$/s);
@@ -328,7 +329,7 @@ export function htmlDoBloco(artigos: ArtigoLei[], remissoes: Remissao[] = [], es
           const daqui = remissoes.map((x, i): [Remissao, number] => [x, i]).filter(([x]) => x.b === b);
           return (
             `<p class="${CLASSE[tipo]}" data-b="${b}">${r ? `<b class="rot">${esc(r)}</b> ` : ""}${comRemissoes(realcar(tipo, texto), daqui.filter(([x]) => !x.j))}` +
-            `${questoes(x?.q, "este trecho")}${x?.n ? selo([x.n, x.i]) : ""}</p>` +
+            `${questoes(x?.q, "este trecho", `${chave}#${k}`)}${x?.n ? selo([x.n, x.i]) : ""}</p>` +
             (x?.o ? observacao(x.o, b + 5) : "") +
             entendimentos(daqui.filter(([x]) => x.j))
           );
@@ -338,7 +339,7 @@ export function htmlDoBloco(artigos: ArtigoLei[], remissoes: Remissao[] = [], es
         (caps ? `<div class="caps" data-nt>${caps}</div>` : "") +
         `<section class="artigo" data-a="${esc(chave)}">` +
         `<header data-nt><button type="button" class="tique" aria-pressed="false" aria-label="Marcar ${esc(nome)} como lido"></button>` +
-        `<h2><b>${esc(nome)}</b>${a.p ? ` <small>${esc(a.p)}</small>` : ""} <span>${esc(a.r)}</span></h2>${questoes(a.q, "este artigo")}</header>` +
+        `<h2><b>${esc(nome)}</b>${a.p ? ` <small>${esc(a.p)}</small>` : ""} <span>${esc(a.r)}</span></h2>${questoes(a.q, "este artigo", chave)}</header>` +
         (a.nv ? selo(a.nv) : "") +
         itens +
         `</section>`

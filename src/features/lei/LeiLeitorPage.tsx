@@ -30,6 +30,7 @@ import type { LeiLeitura } from "@/types/db";
 import { alternar, audioAgora, definirRoteiro, fecharAudio, lerSo, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
 import { BotaoEstrelas } from "./BotaoEstrelas";
 import { comEstrelas, escolherEstrelas, filtroDaVoz, useEstrelas } from "./estrelas";
+import { QuestoesDaEstrela, type AlvoQuestoes } from "./QuestoesDaEstrela";
 import { RemissaoLei } from "./RemissaoLei";
 import { filaDaRevisao, parouEm, terminou } from "./revisaoLei";
 import { ALTURA_TOCADOR, TocadorLei } from "./TocadorLei";
@@ -240,6 +241,7 @@ export function LeiLeitorPage() {
       aoEscolherEstrelas={escolher}
       artigos={texto.artigos}
       remissoes={texto.remissoes}
+      questoes={texto.questoes}
       lista={lista}
       temAudio={!!audios?.has(bloco.id)}
       revendo={revisao ? { busca, anotar, contar } : null}
@@ -289,6 +291,7 @@ function Leitor({
   aoEscolherEstrelas,
   artigos,
   remissoes,
+  questoes,
   lista,
   temAudio,
   revendo,
@@ -301,6 +304,8 @@ function Leitor({
   aoEscolherEstrelas: (n: number) => void;
   artigos: ArtigoLei[];
   remissoes: Remissao[];
+  /** as questões de cada ★ (ver lei_blocos.questoes) */
+  questoes: Record<string, string[]> | undefined;
   lista: string;
   temAudio: boolean;
   revendo: Revendo | null;
@@ -336,11 +341,13 @@ function Leitor({
   const canetaRef = useRef(caneta);
   canetaRef.current = caneta;
   const mapaCaneta = useMemo(() => mapaDaLei(bloco.id), [bloco.id]);
-  // o (!) aberto; se a voz estava lendo, ela espera e continua quando fechar
+  // o (!) ou as questões da ★; se a voz estava lendo, ela espera e continua quando fechar
   const [remissao, setRemissao] = useState<Remissao | null>(null);
+  const [alvoQuestoes, setAlvoQuestoes] = useState<AlvoQuestoes | null>(null);
   const calouRef = useRef(false);
-  const fecharRemissao = useCallback(() => {
+  const fecharJanela = useCallback(() => {
     setRemissao(null);
+    setAlvoQuestoes(null);
     if (calouRef.current && audioAgora().blocoId === bloco.id && !audioAgora().tocando) alternar();
     calouRef.current = false;
   }, [bloco.id]);
@@ -708,12 +715,17 @@ function Leitor({
     let ultimo = { b: "", em: 0 };
     function aoClicar(e: MouseEvent) {
       const alvo = e.target as HTMLElement;
-      const nota = alvo.closest<HTMLElement>(".nota, .juris");
+      const nota = alvo.closest<HTMLElement>(".nota, .juris, .cai");
       if (nota) {
+        const ids = nota.dataset.q && questoes?.[nota.dataset.q];
+        if (nota.dataset.q && !ids) return;
         fecharGrifo();
         calouRef.current = audioAgora().blocoId === bloco.id && audioAgora().tocando;
         if (calouRef.current) alternar();
-        return setRemissao(remissoes[Number(nota.dataset.r)] ?? null);
+        if (!ids) return setRemissao(remissoes[Number(nota.dataset.r)] ?? null);
+        const trecho = nota.closest<HTMLElement>("[data-b]");
+        const nome = trecho ? rotulos.get(Number(trecho.dataset.b)) : nota.closest(".artigo")?.querySelector("h2 b")?.textContent;
+        return setAlvoQuestoes({ nome: nome ?? "", ids });
       }
       const tique = alvo.closest(".tique");
       if (tique) {
@@ -742,7 +754,7 @@ function Leitor({
     }
     raiz.addEventListener("click", aoClicar);
     return () => raiz.removeEventListener("click", aoClicar);
-  }, [bloco.id, remissoes, mudarLidos, abrirGrifo, fecharGrifo]);
+  }, [bloco.id, remissoes, questoes, rotulos, mudarLidos, abrirGrifo, fecharGrifo]);
 
   function mudarCaneta(ligar: boolean) {
     if (ligar) {
@@ -976,7 +988,8 @@ function Leitor({
         />
       )}
       {barra}
-      <RemissaoLei remissao={remissao} aoFechar={fecharRemissao} lista={lista} />
+      <RemissaoLei remissao={remissao} aoFechar={fecharJanela} lista={lista} />
+      {alvoQuestoes && <QuestoesDaEstrela alvo={alvoQuestoes} aoFechar={fecharJanela} />}
     </div>
   );
 }

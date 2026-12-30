@@ -14,6 +14,7 @@ export function Caixinha({
   children,
   rodape,
   alta,
+  larga,
 }: {
   titulo: string;
   /** Nome para o leitor de tela, se for diferente do título. */
@@ -23,6 +24,8 @@ export function Caixinha({
   rodape?: ReactNode;
   /** Tem campo para escrever: no celular fica mais para cima, livre do teclado. */
   alta?: boolean;
+  /** Para ler com calma no computador (no celular é a mesma). */
+  larga?: boolean;
 }) {
   const fundoRef = useRef<HTMLDivElement>(null);
   const corpoRef = useRef<HTMLDivElement>(null);
@@ -71,7 +74,7 @@ export function Caixinha({
         role="dialog"
         aria-modal="true"
         aria-label={rotulo ?? titulo}
-        className="flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-line bg-navy-800 shadow-2xl"
+        className={`flex max-h-[85dvh] w-full ${larga ? "max-w-2xl" : "max-w-lg"} flex-col overflow-hidden rounded-2xl border border-line bg-navy-800 shadow-2xl`}
       >
         <div className="flex items-center gap-2 border-b border-line/50 py-1.5 pl-4 pr-1.5">
           <h2 className="min-w-0 flex-1 text-sm font-bold text-txt">{titulo}</h2>
