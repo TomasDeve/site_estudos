@@ -8,9 +8,10 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { dividir, LIMITE } from "./dividir.mjs";
+import { dividir } from "./dividir.mjs";
 import { trechos } from "./falar.mjs";
-import { montarM4a, pacotesOgg, SEGUNDOS_POR_PACOTE, SILENCIO } from "./opus.mjs";
+import { montarM4a, SEGUNDOS_POR_PACOTE, SILENCIO } from "./opus.mjs";
+import { criarGravador, dorme, emParalelo } from "./voz.mjs";
 
 const args = process.argv.slice(2);
 const opcao = (n, v) => { const i = args.indexOf(n); return i < 0 ? v : args.splice(i, 2)[1]; };
@@ -28,67 +29,9 @@ const env = Object.fromEntries(
 const URL_SB = env.VITE_SUPABASE_URL, SB = env.SUPABASE_SERVICE_ROLE_KEY, TTS = env.GOOGLE_TTS_KEY;
 const cab = { apikey: SB, Authorization: `Bearer ${SB}` };
 const BALDE = "lei-audios";
-const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
-fs.mkdirSync(path.join(pasta, "trechos"), { recursive: true });
 
-// 200 pedidos por minuto é o limite da voz; fica um pouco abaixo
-let vez = 0, cobrados = 0, voz = "";
-async function esperarVez() {
-  const agora = Date.now();
-  vez = Math.max(vez + 340, agora);
-  if (vez > agora) await dorme(vez - agora);
-}
-async function pedir(texto) {
-  for (let i = 0; ; i++) {
-    await esperarVez();
-    if (cobrados + texto.length > max) throw new Error(`Trava: passaria de ${max} caracteres.`);
-    let r;
-    try {
-      r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
-        method: "POST",
-        headers: { "content-type": "application/json", "X-Goog-Api-Key": TTS },
-        body: JSON.stringify({ input: { text: texto }, voice: { languageCode: "pt-BR", name: `pt-BR-Chirp3-HD-${voz}` }, audioConfig: { audioEncoding: "OGG_OPUS" } }),
-        signal: AbortSignal.timeout(60_000),
-      });
-    } catch (e) {
-      if (i >= 5) throw e;
-      await dorme(2000 * (i + 1));
-      continue;
-    }
-    if (r.ok) {
-      cobrados += texto.length;
-      return Buffer.from((await r.json()).audioContent, "base64");
-    }
-    const msg = ((await r.json().catch(() => ({}))).error?.message ?? "").replaceAll(TTS, "***");
-    if (/too long/i.test(msg)) return null;
-    if ((r.status === 429 || r.status >= 500) && i < 7) {
-      await dorme(4000 * (i + 1));
-      continue;
-    }
-    throw new Error(`Google ${r.status}: ${msg}`);
-  }
-}
-/** Uma gravação. A voz corta sem avisar a frase que passa de uns 30 s: se chegou perto disso, divide mais. */
-async function gravarParte(texto, limite = LIMITE) {
-  const arq = path.join(pasta, "trechos", createHash("sha1").update(`${voz}|${texto}`).digest("hex") + ".ogg");
-  const som = fs.existsSync(arq) ? fs.readFileSync(arq) : await pedir(texto);
-  if (som && !fs.existsSync(arq)) fs.writeFileSync(arq, som);
-  const p = som && pacotesOgg(som);
-  const frase = Math.max(...texto.split(/(?<=[.!?])\s+/).map((f) => f.length));
-  if (p && p.pac.length * SEGUNDOS_POR_PACOTE - (texto.length - frase) / 12.5 < 29.5) return [p];
-  const menores = dividir(texto, Math.min(limite, frase) * 0.7);
-  if (menores.length < 2) throw new Error(`Frase longa sem pausa: ${texto.slice(0, 80)}`);
-  return (await emParalelo(menores, 2, (x) => gravarParte(x, limite * 0.7))).flat();
-}
-/** Pacotes de um trecho, uma lista por gravação. */
-const gravar = async (texto) => (await emParalelo(dividir(texto), 2, (x) => gravarParte(x))).flat();
-
-async function emParalelo(lista, n, f) {
-  const out = Array(lista.length);
-  let i = 0;
-  await Promise.all(Array.from({ length: n }, async () => { while (i < lista.length) { const k = i++; out[k] = await f(lista[k]); } }));
-  return out;
-}
+const { gravar, cobrados } = criarGravador({ chave: TTS, pasta, max });
+let voz = "";
 
 const filtro = todos ? "" : `&id=in.(${pedidos.join(",")})`;
 const resp = await fetch(`${URL_SB}/rest/v1/lei_blocos?select=id,user_id,materia_id,titulo,artigos,remissoes&order=ordem${filtro}`, { headers: cab });
@@ -101,7 +44,7 @@ const assinar = (versao, T) => createHash("sha1").update(`${versao}${T.some((x) 
 
 /** Grava os trechos, emenda num arquivo só e sobe: { arquivo, duracao, marcas, assinatura }. */
 async function versao(b, T, assinatura, nome, noAr) {
-  const sons = await emParalelo(T, 12, (x) => gravar(x.t));
+  const sons = await emParalelo(T, 12, (x) => gravar(x.t, voz));
   const pac = [], marcas = [];
   let preskip = 312;
   sons.forEach((partes, i) => {
@@ -126,7 +69,7 @@ async function versao(b, T, assinatura, nome, noAr) {
       await dorme(5000 * (i + 1));
     }
   }
-  console.log(`  ${nome} · ${T.length} trechos · ${(duracao / 60).toFixed(1)} min · ${(m4a.length / 1e6).toFixed(2)} MB · ${cobrados} caracteres cobrados`);
+  console.log(`  ${nome} · ${T.length} trechos · ${(duracao / 60).toFixed(1)} min · ${(m4a.length / 1e6).toFixed(2)} MB · ${cobrados()} caracteres cobrados`);
   return { arquivo, duracao, marcas, assinatura };
 }
 
@@ -150,4 +93,4 @@ for (const b of blocos) {
   feitos++;
   console.log(`${feitos}/${blocos.length} ${b.id}${Object.keys(linha).length ? "" : " · já estava pronto"}`);
 }
-console.log(`fim: ${feitos} blocos, ${cobrados} caracteres cobrados nesta rodada`);
+console.log(`fim: ${feitos} blocos, ${cobrados()} caracteres cobrados nesta rodada`);

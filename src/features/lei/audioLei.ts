@@ -221,7 +221,10 @@ function posicaoNaTelaBloqueada() {
 function criarSom(): HTMLAudioElement {
   const a = new Audio();
   a.preload = "auto";
-  a.addEventListener("play", () => mudar({ tocando: true, erro: false }));
+  a.addEventListener("play", () => {
+    botoesDaTelaBloqueada();
+    mudar({ tocando: true, erro: false });
+  });
   a.addEventListener("pause", () => {
     if (!a.ended) mudar({ tocando: false });
   });
@@ -240,14 +243,17 @@ function criarSom(): HTMLAudioElement {
   a.addEventListener("timeupdate", acompanhar);
   a.addEventListener("ended", acabou);
   a.addEventListener("error", () => void falhou());
-  if ("mediaSession" in navigator) {
-    const m = navigator.mediaSession;
-    m.setActionHandler("play", () => alternar());
-    m.setActionHandler("pause", () => alternar());
-    m.setActionHandler("previoustrack", voltar);
-    m.setActionHandler("nexttrack", avancar);
-  }
   return a;
+}
+
+/** A cada vez que toca, porque o áudio do dia também usa estes botões. */
+function botoesDaTelaBloqueada() {
+  if (!("mediaSession" in navigator)) return;
+  const m = navigator.mediaSession;
+  m.setActionHandler("play", () => alternar());
+  m.setActionHandler("pause", () => alternar());
+  m.setActionHandler("previoustrack", voltar);
+  m.setActionHandler("nexttrack", avancar);
 }
 
 /** Fim do arquivo, ou do último artigo escolhido: repete, emenda no bloco seguinte ou para, conforme a opção dele. */

@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ChevronsUpDown,
   Flag,
+  Headphones,
   Info,
   LayoutDashboard,
   LayoutGrid,
@@ -59,6 +60,8 @@ const NAV: {
   { to: "cadernos", label: "Cadernos", icon: NotebookText, end: false },
   // textos de lei do edital para ler e grifar
   { to: "lei-seca", label: "Lei seca", icon: Scale, end: false },
+  // a revisão falada do dia, com o que ele errou
+  { to: "audios", label: "Áudio", icon: Headphones, end: false },
   // modo misturado: todas as questões do site, em aba própria como o caderno
   { to: "/questoes", label: "Questões", icon: Shuffle, end: false, novaAba: true },
   // questões marcadas (a caixinha 🖨 do card): folha para imprimir + correção, em aba própria
@@ -76,7 +79,7 @@ const NAV: {
 ];
 
 // As abas de baixo do celular, na ordem. A Impressão fica só no computador (pedido de 25/12/2026).
-const ABAS_CELULAR = [".", "conteudos", "/questoes", "lei-seca", "redacao", "simulados"];
+const ABAS_CELULAR = [".", "conteudos", "/questoes", "lei-seca", "audios", "redacao", "simulados"];
 
 export function ConcursoLayout() {
   const { concursoId } = useParams();
@@ -180,7 +183,7 @@ export function ConcursoLayout() {
 
   // Abas do celular: uma coluna por item, ícone em cima e rótulo curto embaixo.
   const itemMobile =
-    "relative flex min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap pb-2 pt-2 text-[10px] font-semibold leading-none tracking-tight transition-colors";
+    "relative flex min-w-0 flex-col items-center justify-center gap-1 whitespace-nowrap pb-2 pt-2 text-[10px] font-semibold leading-none tracking-tight max-[374px]:text-[9px] transition-colors";
   const navMobile = ABAS_CELULAR.flatMap((to) => NAV.filter((n) => n.to === to));
   const abasMobile = navMobile.map(({ to, label, icon: Icon, end, novaAba }) => {
     if (novaAba) {

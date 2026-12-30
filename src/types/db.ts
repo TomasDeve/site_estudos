@@ -104,6 +104,48 @@ export type Database = {
           },
         ]
       }
+      audios_do_dia: {
+        Row: {
+          arquivo: string | null
+          created_at: string
+          data: string
+          duracao: number
+          id: string
+          ouvido_em: string | null
+          partes: Json
+          posicao: number
+          roteiro: Json
+          user_id: string
+          voz: string
+        }
+        Insert: {
+          arquivo?: string | null
+          created_at?: string
+          data: string
+          duracao?: number
+          id?: string
+          ouvido_em?: string | null
+          partes?: Json
+          posicao?: number
+          roteiro?: Json
+          user_id?: string
+          voz?: string
+        }
+        Update: {
+          arquivo?: string | null
+          created_at?: string
+          data?: string
+          duracao?: number
+          id?: string
+          ouvido_em?: string | null
+          partes?: Json
+          posicao?: number
+          roteiro?: Json
+          user_id?: string
+          voz?: string
+        }
+        Relationships: []
+      }
       aulas: {
         Row: {
           concluida: boolean

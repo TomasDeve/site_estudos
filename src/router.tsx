@@ -28,6 +28,7 @@ const CadernoLeitorPage = lazy(() =>
 );
 const LeiSecaPage = lazy(() => carregarTela(() => import("@/features/lei/LeiSecaPage")).then((m) => ({ default: m.LeiSecaPage })));
 const LeiLeitorPage = lazy(() => carregarTela(() => import("@/features/lei/LeiLeitorPage")).then((m) => ({ default: m.LeiLeitorPage })));
+const AudioPage = lazy(() => carregarTela(() => import("@/features/audio/AudioPage")).then((m) => ({ default: m.AudioPage })));
 const FingerbotPage = lazy(() => carregarTela(() => import("@/features/fingerbot/FingerbotPage")).then((m) => ({ default: m.FingerbotPage })));
 
 function pagina(node: ReactNode) {
@@ -85,6 +86,8 @@ export const router = createBrowserRouter(comAviso([
           // lei seca: os textos de lei do edital por matéria, para ler, grifar e acompanhar a leitura
           { path: "lei-seca", element: pagina(<LeiSecaPage />) },
           { path: "lei-seca/:blocoId", element: pagina(<LeiLeitorPage />) },
+          // áudio do dia: a revisão falada com o que ele errou
+          { path: "audios", element: pagina(<AudioPage />) },
           // seções de largura inteira, com o botão de tela cheia no topo
           {
             element: <SecaoTelaCheia />,
@@ -103,11 +106,10 @@ export const router = createBrowserRouter(comAviso([
               { path: "redacao", element: pagina(<ParagrafosPage />) },
             ],
           },
-          // seções removidas (Metas virou o plano do Painel; Ciclo, Métricas, Áudios e Rotina saíram): link salvo cai no Painel
+          // seções removidas (Metas virou o plano do Painel; Ciclo, Métricas e Rotina saíram): link salvo cai no Painel
           { path: "metas", element: <Navigate to=".." replace /> },
           { path: "ciclo", element: <Navigate to=".." replace /> },
           { path: "metricas/*", element: <Navigate to=".." replace /> },
-          { path: "audios", element: <Navigate to=".." replace /> },
           { path: "rotina", element: <Navigate to=".." replace /> },
           // ficha do edital: vagas, datas, divisão da prova, TAF, requisitos
           { path: "informacoes", element: pagina(<InformacoesPage />) },
