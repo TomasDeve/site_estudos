@@ -1,4 +1,5 @@
 import { Caixinha } from "@/components/Caixinha";
+import { textoSemBotoes } from "./estrelasCaderno";
 
 /** O exemplo resolvido de uma fórmula: já vem escondido no cartão dela, no HTML do caderno. */
 export interface Exemplo {
@@ -15,7 +16,7 @@ export function lerExemplo(botao: HTMLElement): Exemplo | null {
   const copia = document.createElement("div");
   for (const el of [cartao.querySelector(".fx"), exemplo]) if (el) copia.append(el.cloneNode(true));
   copia.querySelectorAll("[data-b]").forEach((el) => el.removeAttribute("data-b"));
-  return { nome: cartao.querySelector(".rf-n")?.textContent ?? "Exemplo", html: copia.innerHTML };
+  return { nome: textoSemBotoes(cartao.querySelector(".rf-n")) || "Exemplo", html: copia.innerHTML };
 }
 
 /** A caixinha que o (!) abre por cima do caderno: a fórmula e o exemplo resolvido. */

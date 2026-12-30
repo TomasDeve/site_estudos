@@ -289,6 +289,7 @@ export type Database = {
           caderno_id: string
           html: string
           partes: Json
+          questoes: Json
           user_id: string
           versao: string
         }
@@ -297,6 +298,7 @@ export type Database = {
           caderno_id: string
           html: string
           partes?: Json
+          questoes?: Json
           user_id?: string
           versao?: string
         }
@@ -305,6 +307,7 @@ export type Database = {
           caderno_id?: string
           html?: string
           partes?: Json
+          questoes?: Json
           user_id?: string
           versao?: string
         }

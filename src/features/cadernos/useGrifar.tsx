@@ -30,7 +30,10 @@ type Barra = ({ tipo: "nova" } & Trecho) | { tipo: "grifo"; id: string };
 
 /** O trecho do caderno (ou da lei) que uma seleção pega; null se não pega texto nenhum. */
 function trechoDe(raiz: HTMLElement, r: Range): Trecho | null {
-  const texto = r.toString().replace(/\s+/g, " ").trim();
+  // sem os botões do site que ficam no meio do texto (★, selos)
+  const pedaco = r.cloneContents();
+  pedaco.querySelectorAll("[data-nt]").forEach((e) => e.remove());
+  const texto = (pedaco.textContent ?? "").replace(/\s+/g, " ").trim();
   if (!texto) return null;
   const ini = ancoraDe(raiz, r.startContainer, r.startOffset, false);
   const fim = ancoraDe(raiz, r.endContainer, r.endOffset, true);

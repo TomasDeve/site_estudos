@@ -21,7 +21,9 @@ import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
 import { AreaCaneta, type Completa, type Mapa } from "@/features/conteudos/AreaCaneta";
 import { acertou, pintarQuestao, prepararQuestoes, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
+import { QuestoesDaEstrela, type AlvoQuestoes } from "@/features/lei/QuestoesDaEstrela";
 import { CaixaExemplo, lerExemplo, type Exemplo } from "./ExemploFormula";
+import { alvoDaEstrela, porEstrelas, textoSemBotoes } from "./estrelasCaderno";
 import { FiltroAssunto } from "./FiltroAssunto";
 import { chaveDoBloco } from "./riscosCaderno";
 import { CORES as CORES_GRIFO, useGrifar } from "./useGrifar";
@@ -165,6 +167,7 @@ export function CadernoLeitorPage() {
   modoRef.current = modo;
   // rolagem mostrando só um assunto (página por página, escolher o assunto só leva até ele)
   const [filtro, setFiltro] = useState<ParteCaderno | null>(null);
+  const [comEstrelas, setComEstrelas] = useState(() => lerNumero("caderno.estrelas", 1) !== 2); // 1 = à vista, 2 = escondidas
   const filtroRef = useRef(filtro);
   filtroRef.current = filtro;
   const areaRef = useRef<HTMLDivElement | null>(null);
@@ -190,6 +193,8 @@ export function CadernoLeitorPage() {
   // exemplo resolvido de uma fórmula, aberto pelo (!) do cartão
   const [exemplo, setExemplo] = useState<Exemplo | null>(null);
   const fecharExemplo = useCallback(() => setExemplo(null), []);
+  // questões que cobram um assunto ou conceito, abertas pela ★ dele
+  const [alvoQuestoes, setAlvoQuestoes] = useState<AlvoQuestoes | null>(null);
 
   // tela cheia: some o topo, o menu e as abas do site e, onde o navegador deixa, a barra dele também
   const [cheia, setCheia] = useState(false);
@@ -235,6 +240,7 @@ export function CadernoLeitorPage() {
   useLayoutEffect(() => {
     if (conteudo?.html && raizRef.current) {
       prepararQuestoes(raizRef.current);
+      porEstrelas(raizRef.current, conteudo.questoes);
       arrumarViradas(raizRef.current);
       trechosRef.current = mapearPaginas(raizRef.current);
       setTotalQuestoes(raizRef.current.querySelectorAll(".q[data-q]").length);
@@ -243,6 +249,7 @@ export function CadernoLeitorPage() {
       setFaixa(pgs.length ? { ini: pgs[0], fim: pgs[pgs.length - 1] } : null);
       setPronto(true);
     }
+    // só com o HTML: arrumar as páginas duas vezes no mesmo DOM estragaria as viradas
   }, [conteudo?.html]);
 
   // modo páginas: só os blocos da página ficam montados (com o caderno inteiro atrás, virar trava no
@@ -322,7 +329,7 @@ export function CadernoLeitorPage() {
   );
 
   const completa = useMemo<Completa>(() => {
-    riscos.trechoDe = (b) => raizRef.current?.querySelector(`[data-b="${b}"]`)?.textContent ?? "";
+    riscos.trechoDe = (b) => textoSemBotoes(raizRef.current?.querySelector(`[data-b="${b}"]`));
     return {
       guarda: riscos,
       cores: CORES_GRIFO,
@@ -409,6 +416,16 @@ export function CadernoLeitorPage() {
     } else guardarLugar();
     setFiltro(parte);
   }
+
+  function mostrarEstrelas(v: boolean) {
+    guardarLugar();
+    setComEstrelas(v);
+    gravar("caderno.estrelas", v ? 1 : 2);
+  }
+  // com ou sem as ★ as linhas quebram em outro lugar: continua no mesmo trecho
+  useLayoutEffect(() => {
+    if (voltarAoLugar()) lugarRef.current = null;
+  }, [comEstrelas, voltarAoLugar]);
 
   // troca de modo ou de filtro: recorta (ou solta) o caderno e continua no mesmo trecho
   useLayoutEffect(() => {
@@ -501,7 +518,7 @@ export function CadernoLeitorPage() {
     const tecla = (e: KeyboardEvent) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if ((e.target as HTMLElement).closest?.("input, textarea, select, [role=dialog]")) return;
+      if ((e.target as HTMLElement).closest?.("input:not([type=checkbox]), textarea, select, [role=dialog]")) return;
       void virar(e.key === "ArrowRight" ? 1 : -1);
     };
     area.addEventListener("touchstart", comecar, { passive: true });
@@ -712,16 +729,22 @@ export function CadernoLeitorPage() {
 
   const salvarResposta = rm.salvar.mutate;
   const apagarResposta = rm.refazer.mutate;
+  const estrelas = conteudo?.questoes;
 
   // toques no caderno: escolher, responder, riscar, refazer, espiar a resposta, abrir um grifo, sumário
   useEffect(() => {
     const raiz = raizRef.current;
-    if (!pronto || !raiz) return;
+    if (!pronto || !raiz || !estrelas) return;
     function aoClicar(e: MouseEvent) {
       const sel = window.getSelection();
       if (sel && !sel.isCollapsed && raiz!.contains(sel.anchorNode)) return; // está selecionando para grifar
       const alvo = e.target as HTMLElement;
       fecharGrifo();
+      const cai = alvo.closest<HTMLElement>(".cai");
+      if (cai) {
+        setAlvoQuestoes(alvoDaEstrela(raiz!, cai, estrelas!));
+        return;
+      }
       const tela = alvo.closest<HTMLImageElement>(".tela img");
       if (tela) {
         setZoom({ src: tela.currentSrc || tela.src, alt: tela.alt, largura: Number(tela.getAttribute("width")) });
@@ -799,7 +822,7 @@ export function CadernoLeitorPage() {
     }
     raiz.addEventListener("click", aoClicar);
     return () => raiz.removeEventListener("click", aoClicar);
-  }, [pronto, irPara, salvarResposta, apagarResposta, fecharGrifo, abrirGrifo]);
+  }, [pronto, estrelas, irPara, salvarResposta, apagarResposta, fecharGrifo, abrirGrifo]);
 
   function mudarFonte(d: number) {
     setFonte((f) => {
@@ -821,6 +844,7 @@ export function CadernoLeitorPage() {
   }
 
   const { respondidas, certas } = resumoRespostas(respostas ?? []);
+  const temEstrelas = Object.keys(conteudo.questoes).length > 0;
   const titulo = caderno.titulo.replace(/\s*\(.*\)\s*$/, "");
   const erroAoSalvar = gm.criar.isError || gm.editar.isError || gm.apagar.isError || rm.salvar.isError || rm.refazer.isError;
 
@@ -828,7 +852,7 @@ export function CadernoLeitorPage() {
     <div className="-mt-2 md:-mt-4">
       <div
         ref={barraTopoRef}
-        className="sticky z-30 -mx-4 mb-3 border-b border-line/40 bg-navy-950/90 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6"
+        className="@container sticky z-30 -mx-4 mb-3 border-b border-line/40 bg-navy-950/90 px-4 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6"
         style={{ top: topo.cab, paddingTop: cheia ? "calc(0.5rem + env(safe-area-inset-top))" : undefined }}
       >
         <div className="flex items-center gap-2">
@@ -868,7 +892,23 @@ export function CadernoLeitorPage() {
               comTodos={modo !== "paginas"}
               topo={topo.cab + topo.barra}
               onEscolher={filtrar}
+              estrelas={temEstrelas ? { ligadas: comEstrelas, mudar: mostrarEstrelas } : undefined}
             />
+          )}
+          {temEstrelas && (
+            <label
+              className="hidden h-9 shrink-0 cursor-pointer select-none items-center gap-2 rounded-xl border border-line/50 px-2.5 text-sm leading-none text-gold @xl:flex"
+              title={comEstrelas ? "Esconder as ★ das questões" : "Mostrar as ★ das questões"}
+            >
+              <input
+                type="checkbox"
+                checked={comEstrelas}
+                onChange={(e) => mostrarEstrelas(e.target.checked)}
+                className="size-4 cursor-pointer accent-gold"
+                aria-label="Mostrar as estrelas das questões"
+              />
+              ★
+            </label>
           )}
           <div className="flex shrink-0 items-center gap-1">
             <button
@@ -969,6 +1009,8 @@ export function CadernoLeitorPage() {
       <div
         ref={areaRef}
         className={`-mx-4 px-4 sm:-mx-6 sm:px-6 ${modo === "paginas" ? "area-paginas" : filtro ? "area-filtro" : ""} ${
+          comEstrelas ? "" : "sem-estrelas"
+        } ${
           caneta ? "pb-28 sm:pb-20" : "" // folga para a barra da caneta não cobrir o fim da página
         }`}
         style={{ ["--topo" as string]: `${topo.cab + topo.barra + 8}px` }}
@@ -995,6 +1037,8 @@ export function CadernoLeitorPage() {
       {barra}
 
       {exemplo && <CaixaExemplo exemplo={exemplo} fonte={fonte} onFechar={fecharExemplo} />}
+
+      {alvoQuestoes && <QuestoesDaEstrela alvo={alvoQuestoes} aoFechar={() => setAlvoQuestoes(null)} />}
 
       {zoom &&
         createPortal(

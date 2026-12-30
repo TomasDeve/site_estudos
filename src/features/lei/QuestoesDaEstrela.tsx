@@ -123,7 +123,7 @@ function Questao({
       <p className="mb-2.5 text-xs text-mut">{id ? [codigo, banca, cargo].filter(Boolean).join(" · ") : q.fonte}</p>
 
       {q.texto_associado?.trim() && (
-        <details className="mb-2.5 rounded-xl border border-line/60">
+        <details open={/\[imagem:/i.test(q.texto_associado)} className="mb-2.5 rounded-xl border border-line/60">
           <summary className="flex min-h-11 cursor-pointer items-center px-3.5 text-sm font-semibold text-gold">Texto associado</summary>
           <div className="space-y-2 whitespace-pre-wrap border-t border-line/40 px-3.5 py-3 text-sm text-dim">
             {partesDeTexto(q.texto_associado).map((p, i) =>

@@ -13,6 +13,7 @@ export function FiltroAssunto({
   comTodos,
   topo,
   onEscolher,
+  estrelas,
 }: {
   partes: ParteCaderno[];
   /** O assunto marcado; null = todos. */
@@ -22,6 +23,8 @@ export function FiltroAssunto({
   /** Altura do cabeçalho do site e da barra do caderno, para a caixinha caber na tela. */
   topo: number;
   onEscolher: (parte: ParteCaderno | null) => void;
+  /** Caixinha das ★: aqui dentro quando ela não cabe na barra (celular). */
+  estrelas?: { ligadas: boolean; mudar: (v: boolean) => void };
 }) {
   const [aberto, setAberto] = useState(false);
   const botaoRef = useRef<HTMLButtonElement>(null);
@@ -56,7 +59,7 @@ export function FiltroAssunto({
           setAberto(false);
           onEscolher(parte);
         }}
-        className={`flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-navy-700/60 ${
+        className={`flex min-h-10 w-full scroll-mt-14 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-navy-700/60 ${
           sim ? "font-bold text-txt" : "text-dim"
         }`}
       >
@@ -86,7 +89,7 @@ export function FiltroAssunto({
       >
         <ListFilter className="size-4 shrink-0" />
         <span className="hidden min-[430px]:inline sm:hidden">Filtro</span>
-        <span className="hidden max-w-64 truncate sm:inline">{filtrando ? nome(marcada!) : "Filtro por assunto"}</span>
+        <span className="hidden max-w-40 truncate sm:inline lg:max-w-64">{filtrando ? nome(marcada!) : "Filtro por assunto"}</span>
       </button>
       {aberto && (
         <>
@@ -99,6 +102,22 @@ export function FiltroAssunto({
             className="absolute inset-x-4 top-full mt-1.5 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-navy-800 p-1.5 shadow-2xl sm:inset-x-auto sm:right-0 sm:mt-2 sm:w-80"
             style={{ maxHeight: `calc(100dvh - ${Math.round(topo) + 88}px)` }}
           >
+            {estrelas && (
+              <label className="sticky -top-1.5 z-10 -mx-1.5 -mt-1.5 mb-1.5 flex min-h-12 cursor-pointer select-none items-center gap-3 border-b border-line/60 bg-navy-800 px-4.5 text-sm text-txt @xl:hidden">
+                <input
+                  type="checkbox"
+                  checked={estrelas.ligadas}
+                  onChange={(e) => {
+                    setAberto(false);
+                    estrelas.mudar(e.target.checked);
+                  }}
+                  className="size-4 shrink-0 cursor-pointer accent-gold"
+                />
+                <span>
+                  Mostrar as <span className="text-gold">★</span> das questões
+                </span>
+              </label>
+            )}
             <div role="radiogroup" aria-label="Assunto">
               {comTodos && opcao(null, "Todos os assuntos")}
               {partes.map((p, i) => opcao(p, `${i + 1}. ${nome(p)}`))}

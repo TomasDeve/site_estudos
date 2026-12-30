@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
+import type { EstrelasCaderno } from "@/features/cadernos/estrelasCaderno";
 import type { CadernoGrifo, CadernoResposta } from "@/types/db";
 
 /** Um assunto do caderno que abre direto da matéria: páginas de `pg` a `fim`, com a revisão final em `revisao`. */
@@ -25,20 +26,20 @@ export function useCadernosNoSite() {
   });
 }
 
-/** O HTML do caderno (preparado por tools/caderno-site). Não muda durante a leitura. */
+/** O HTML do caderno (preparado por tools/caderno-site) e as questões de cada ★. Não muda durante a leitura. */
 export function useCadernoConteudo(cadernoId: string | undefined) {
   return useQuery({
     queryKey: ["caderno_conteudos", cadernoId],
     enabled: !!cadernoId,
     staleTime: Infinity,
-    queryFn: async (): Promise<{ html: string; versao: string } | null> => {
+    queryFn: async (): Promise<{ html: string; versao: string; questoes: EstrelasCaderno } | null> => {
       const { data, error } = await supabase
         .from("caderno_conteudos")
-        .select("html, versao")
+        .select("html, versao, questoes")
         .eq("caderno_id", cadernoId!)
         .maybeSingle();
       if (error) throw error;
-      return data;
+      return data && { ...data, questoes: (data.questoes ?? {}) as EstrelasCaderno };
     },
   });
 }

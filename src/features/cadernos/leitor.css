@@ -376,6 +376,15 @@
 .cad .gp { font-size: 2.1em; font-weight: 300; line-height: 0; vertical-align: -0.17em; }
 .cad .rf p { margin: 0 0 0.3em; font-size: 0.92em; line-height: 1.45; }
 .cad .rf .rf-e { margin: 0; color: var(--muted); }
+/* ★ quantas questões cobram o assunto ou o conceito: tocar abre as questões (igual à Lei seca) */
+.cad .cais { user-select: none; -webkit-user-select: none; }
+.cad .cai { position: relative; display: inline-block; padding: 0; border: 0; background: none; font: 700 0.72rem/1.5 var(--font-sans, inherit); color: var(--amar); white-space: nowrap; vertical-align: baseline; cursor: pointer; }
+.cad .cai:hover, .cad .cai:focus-visible { color: #ffd98a; text-decoration: underline; text-underline-offset: 3px; }
+/* a caixinha da barra esconde todas */
+.sem-estrelas .cais { display: none; }
+/* alvo de toque maior que o número */
+.cad .cai::after { content: ""; position: absolute; inset: -0.5rem -0.5rem; }
+.cad .rev-t .cai { font-size: 0.85rem; }
 /* (!) no canto da fórmula: o exemplo resolvido fica escondido no cartão e abre na caixinha (.ex-caixa) */
 .cad .rf { position: relative; }
 .cad .rf:has(.rf-i) .rf-n { padding-right: 2em; }
