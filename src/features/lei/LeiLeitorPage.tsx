@@ -27,7 +27,9 @@ import { useGrifar } from "@/features/cadernos/useGrifar";
 import { AreaCaneta, type Mapa } from "@/features/conteudos/AreaCaneta";
 import { acertou, estaResolvida } from "@/features/conteudos/questaoModelo";
 import type { LeiLeitura } from "@/types/db";
-import { alternar, audioAgora, definirRoteiro, fecharAudio, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
+import { alternar, audioAgora, definirRoteiro, fecharAudio, lerSo, prepararAudio, tocarBloco, trechosOuvidos, useAudioLei } from "./audioLei";
+import { BotaoEstrelas } from "./BotaoEstrelas";
+import { comEstrelas, escolherEstrelas, filtroDaVoz, useEstrelas } from "./estrelas";
 import { RemissaoLei } from "./RemissaoLei";
 import { filaDaRevisao, parouEm, terminou } from "./revisaoLei";
 import { ALTURA_TOCADOR, TocadorLei } from "./TocadorLei";
@@ -38,6 +40,7 @@ import { useTelaCheia } from "./useTelaCheia";
  * Leitor de um bloco de lei: ler, grifar e acompanhar. Cada artigo é dado como lido sozinho, pelo
  * tempo que ficou na tela (ou tocando no círculo), e a leitura reabre no trecho em que parou.
  * Com ?revisao=, o bloco seguinte vem da fila da revisão, e a leitura normal não é mexida.
+ * O botão ★ deixa no texto e na voz só os artigos com tantas questões ou mais (ver estrelas.ts).
  */
 
 const FONTE_MIN = 13;
@@ -127,7 +130,8 @@ export function LeiLeitorPage() {
   rotaRef.current = blocoId;
 
   // revisão: "todas" ou a matéria escolhida na lista
-  const revisao = useSearchParams()[0].get("revisao");
+  const [params, setParams] = useSearchParams();
+  const revisao = params.get("revisao");
   const busca = revisao ? `?revisao=${revisao}` : "";
   const qc = useQueryClient();
   const { data: vinculos, isLoading: l3 } = useConcursoMaterias();
@@ -137,10 +141,46 @@ export function LeiLeitorPage() {
     const minhas = new Set((vinculos ?? []).filter((v) => v.concurso_id === concursoId).map((v) => v.materia_id));
     return (blocos ?? []).filter((b) => minhas.has(b.materia_id) && (revisao === "todas" || caiNaMateria(b, revisao)));
   }, [blocos, vinculos, concursoId, revisao]);
+  // só os artigos mais cobrados: na leitura, o nível é o da lei; na revisão, um só para a fila toda
+  const escolha = useEstrelas();
+  const nivelDe = useCallback((b: { lei: string }) => (revisao ? escolha.revisao : (escolha.leis[b.lei] ?? 0)), [revisao, escolha]);
+  const pedido = params.get("art");
+  const pedidoFora = !!bloco && !!pedido && !comEstrelas(bloco.indice, nivelDe(bloco)).some((a) => chaveArtigo(a) === pedido);
+  // o artigo que ele procurou aparece mesmo sem as estrelas
+  const estrelas = bloco && !pedidoFora ? nivelDe(bloco) : 0;
+  const escolher = useCallback(
+    (n: number) => {
+      if (!bloco) return;
+      escolherEstrelas(revisao ? "revisao" : { lei: bloco.lei }, n);
+      if (pedido)
+        setParams(
+          (p) => {
+            p.delete("art");
+            return p;
+          },
+          { replace: true }
+        );
+    },
+    [bloco, revisao, pedido, setParams]
+  );
+  useEffect(() => {
+    lerSo(filtroDaVoz(blocos ?? [], (b) => (b.id === blocoId ? estrelas : nivelDe(b))));
+  }, [blocos, blocoId, estrelas, nivelDe]);
+  useEffect(() => () => lerSo(null), []);
+
   /** O que vem depois deste bloco na fila. Lê o progresso na hora: a voz pode estar com a tela apagada. */
   const depoisDe = useCallback(
-    (id: string) => filaDaRevisao(naRevisao, leituras, qc.getQueryData(["lei_revisoes"])).find((x) => x.bloco.id !== id),
-    [naRevisao, leituras, qc]
+    (id: string) =>
+      filaDaRevisao(naRevisao, leituras, qc.getQueryData(["lei_revisoes"]), escolha.revisao).find((x) => x.bloco.id !== id),
+    [naRevisao, leituras, qc, escolha.revisao]
+  );
+  /** Os blocos da matéria que têm o que ler: os que ficaram sem nenhum artigo são pulados. */
+  const daMateria = useCallback(
+    (id: string | undefined) => {
+      const b = blocos?.find((x) => x.id === id);
+      return (blocos ?? []).filter((x) => x.materia_id === b?.materia_id && (x.id === id || comEstrelas(x.indice, nivelDe(x)).length > 0));
+    },
+    [blocos, nivelDe]
   );
   // já contou como revisado ao chegar ao fim: o botão do fim da página não conta de novo
   const contouRef = useRef<string | null>(null);
@@ -169,13 +209,12 @@ export function LeiLeitorPage() {
           const x = depoisDe(id);
           return x && audios?.has(x.bloco.id) ? { id: x.bloco.id, trecho: x.revisao?.posicao ?? undefined } : null;
         }
-        const b = blocos?.find((x) => x.id === id);
-        const daMateria = blocos?.filter((x) => x.materia_id === b?.materia_id) ?? [];
-        const prox = daMateria[daMateria.findIndex((x) => x.id === id) + 1];
+        const seus = daMateria(id);
+        const prox = seus[seus.findIndex((x) => x.id === id) + 1];
         return prox && audios?.has(prox.id) ? { id: prox.id } : null;
       },
     });
-  }, [blocos, audios, revisao, contar, depoisDe]);
+  }, [audios, revisao, contar, depoisDe, daMateria]);
   useEffect(() => {
     if (noAudio && noAudio !== rotaRef.current) navegar(`${lista}/${noAudio}${busca}`, { replace: true });
   }, [noAudio, navegar, lista, busca]);
@@ -189,27 +228,27 @@ export function LeiLeitorPage() {
   if (!bloco || !texto) {
     return <EmptyState icon="⚖️" title="Texto não encontrado" message="Volte para a Lei seca e escolha outro bloco." />;
   }
+  const seus = daMateria(bloco.id);
+  const aqui = seus.findIndex((b) => b.id === bloco.id);
   return (
     <Leitor
-      key={bloco.id + busca}
+      key={`${bloco.id}${busca}*${estrelas}`}
       bloco={bloco}
-      blocos={blocos ?? []}
+      anterior={revisao ? undefined : seus[aqui - 1]}
+      proximo={revisao ? depoisDe(bloco.id)?.bloco : seus[aqui + 1]}
+      estrelas={estrelas}
+      aoEscolherEstrelas={escolher}
       artigos={texto.artigos}
       remissoes={texto.remissoes}
       lista={lista}
       temAudio={!!audios?.has(bloco.id)}
-      revendo={
-        revisao
-          ? { proximo: depoisDe(bloco.id)?.bloco, busca, anotar, contar }
-          : null
-      }
+      revendo={revisao ? { busca, anotar, contar } : null}
     />
   );
 }
 
 /** O bloco aberto pela revisão, e não pela leitura normal. */
 interface Revendo {
-  proximo: BlocoLei | undefined;
   /** o que vai no endereço para continuar na revisão */
   busca: string;
   anotar: (blocoId: string, posicao: number) => void;
@@ -244,7 +283,10 @@ function QuestoesDaLei({ blocoId }: { blocoId: string }) {
 
 function Leitor({
   bloco,
-  blocos,
+  anterior,
+  proximo,
+  estrelas,
+  aoEscolherEstrelas,
   artigos,
   remissoes,
   lista,
@@ -252,7 +294,11 @@ function Leitor({
   revendo,
 }: {
   bloco: BlocoLei;
-  blocos: BlocoLei[];
+  anterior: BlocoLei | undefined;
+  proximo: BlocoLei | undefined;
+  /** só os artigos com tantas questões ou mais; 0 = todos */
+  estrelas: number;
+  aoEscolherEstrelas: (n: number) => void;
   artigos: ArtigoLei[];
   remissoes: Remissao[];
   lista: string;
@@ -270,7 +316,9 @@ function Leitor({
   const { data: grifos } = useLeiGrifos(bloco.id);
   const gravar = useLeiGrifoMutations(bloco.id);
 
-  const html = useMemo(() => htmlDoBloco(artigos, remissoes), [artigos, remissoes]);
+  const html = useMemo(() => htmlDoBloco(artigos, remissoes, estrelas), [artigos, remissoes, estrelas]);
+  /** Os artigos que estão na tela. */
+  const aMostra = useMemo(() => comEstrelas(bloco.indice, estrelas), [bloco.indice, estrelas]);
   const raizRef = useRef<HTMLDivElement | null>(null);
   const barraRef = useRef<HTMLDivElement | null>(null);
   const [topo, setTopo] = useState({ cab: 0, barra: 56 });
@@ -391,8 +439,8 @@ function Leitor({
     };
   }, []);
 
-  const total = bloco.indice.length;
-  const lidos = lidosDoBloco(bloco.indice, estado.lidos);
+  const total = aMostra.length;
+  const lidos = lidosDoBloco(aMostra, estado.lidos);
   const completo = lidos >= total;
 
   /** Troca os artigos lidos; fechar o bloco conta uma volta, reabrir desconta. */
@@ -418,7 +466,10 @@ function Leitor({
 
   const irAoTrecho = useCallback(
     (b: number) => {
-      const el = naTela(raizRef.current, b);
+      if (!b) return window.scrollTo({ top: 0, behavior: "instant" });
+      const todos = [...(raizRef.current?.querySelectorAll<HTMLElement>("[data-b]") ?? [])];
+      // parou num artigo que as estrelas tiraram da tela: vai para o seguinte
+      const el = naTela(raizRef.current, b) ?? todos.find((x) => Number(x.dataset.b) >= b) ?? todos.at(-1);
       if (!el) return;
       // no primeiro trecho do artigo, mostra também o título dele
       const alvo = el.closest(".artigo")?.querySelector("[data-b]") === el ? (el.closest(".artigo") as HTMLElement) : el;
@@ -459,10 +510,10 @@ function Leitor({
       if (voz.blocoId === bloco.id) irAoTrecho(voz.trecho ?? 0); // chegou aqui pelo áudio
       else if (pedido) irAoArtigo(pedido, "instant");
       else if (naRevisao) irAoTrecho(revisaoDoBloco(bloco.id)?.posicao ?? 0);
-      else if (vale && vale.posicao > 0 && lidosDoBloco(bloco.indice, vale.lidos) < bloco.indice.length) irAoTrecho(vale.posicao);
+      else if (vale && vale.posicao > 0 && lidosDoBloco(aMostra, vale.lidos) < aMostra.length) irAoTrecho(vale.posicao);
       else window.scrollTo({ top: 0, behavior: "instant" });
     });
-  }, [pronto, leituraPronta, cansou, leitura, bloco, params, adotar, enviarDepois, irAoArtigo, irAoTrecho, naRevisao]);
+  }, [pronto, leituraPronta, cansou, leitura, bloco, aMostra, params, adotar, enviarDepois, irAoArtigo, irAoTrecho, naRevisao]);
 
   // leu mais em outro aparelho (ou o banco demorou a responder): continua de lá
   useEffect(() => {
@@ -711,23 +762,18 @@ function Leitor({
     }
   }
 
-  const daMateria = blocos.filter((b) => b.materia_id === bloco.materia_id);
-  const aqui = daMateria.findIndex((b) => b.id === bloco.id);
-  const anterior = naRevisao ? undefined : daMateria[aqui - 1];
-  const proximo = revendo ? revendo.proximo : daMateria[aqui + 1];
   const s = new Set(estado.lidos);
-  const faltam = bloco.indice.filter((a) => !s.has(chaveArtigo(a)));
+  const faltam = aMostra.filter((a) => !s.has(chaveArtigo(a)));
   const erroAoSalvar = gravar.criar.isError || gravar.editar.isError || gravar.apagar.isError;
 
   function concluir() {
     if (revendo) {
-      const { proximo: prox, busca } = revendo;
-      const de = prox && revisaoDoBloco(prox.id)?.posicao;
+      const de = proximo && revisaoDoBloco(proximo.id)?.posicao;
       revendo.contar(bloco.id);
-      if (prox && ouvindo) return void tocarBloco(prox.id, de ?? undefined); // a página vai com a voz
-      return navegar(prox ? `${lista}/${prox.id}${busca}` : lista);
+      if (proximo && ouvindo) return void tocarBloco(proximo.id, de ?? undefined); // a página vai com a voz
+      return navegar(proximo ? `${lista}/${proximo.id}${revendo.busca}` : lista);
     }
-    if (!completo) mudarLidos(bloco.indice.map(chaveArtigo));
+    if (!completo) mudarLidos([...new Set([...estado.lidos, ...aMostra.map(chaveArtigo)])]);
     navegar(proximo ? `${lista}/${proximo.id}` : lista);
   }
 
@@ -763,7 +809,8 @@ function Leitor({
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            {temAudio && (
+            <BotaoEstrelas indice={bloco.indice} nivel={estrelas} aoEscolher={aoEscolherEstrelas} />
+            {temAudio && total > 0 && (
               <button
                 type="button"
                 onClick={ouvir}
@@ -842,6 +889,18 @@ function Leitor({
         }}
       >
         <div className="folha-lei">
+          {estrelas > 0 && (
+            <p className="flex flex-wrap items-center gap-x-3 px-4 pt-3 text-xs text-mut sm:px-10" data-nt>
+              <span>
+                {total === 0
+                  ? `Nenhum artigo deste bloco tem ★ ${estrelas} ou mais.`
+                  : `★ ${estrelas} ou mais: ${total} de ${bloco.indice.length} artigos`}
+              </span>
+              <button type="button" onClick={() => aoEscolherEstrelas(0)} className="h-9 cursor-pointer font-semibold text-blue">
+                Mostrar todos
+              </button>
+            </p>
+          )}
           <Texto html={html} fonte={fonte} raizRef={raizRef} />
         </div>
       </AreaCaneta>
@@ -849,16 +908,18 @@ function Leitor({
       <div className="mx-auto mt-4 max-w-[50rem] rounded-xl border border-line/50 bg-navy-800/60 p-4">
         {naRevisao ? (
           <p className="text-sm text-dim">{vezes === 0 ? "Primeira revisão deste bloco." : `Já revisado ${vezes === 1 ? "1 vez" : `${vezes} vezes`}.`}</p>
-        ) : completo ? (
+        ) : total === 0 ? null : completo ? (
           <div className="flex items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-sm font-bold text-green">
-              <Check className="size-4" /> {estado.voltas > 1 ? `Lido ${estado.voltas} vezes` : "Bloco lido"}
+              <Check className="size-4" />{" "}
+              {estrelas ? `Artigos com ★ ${estrelas} ou mais lidos` : estado.voltas > 1 ? `Lido ${estado.voltas} vezes` : "Bloco lido"}
             </p>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => {
-                guardar({ lidos: [], posicao: 0, concluido_em: null });
+                const sai = new Set(aMostra.map(chaveArtigo));
+                guardar({ lidos: estado.lidos.filter((x) => !sai.has(x)), posicao: 0, concluido_em: null });
                 window.scrollTo({ top: 0, behavior: "instant" });
               }}
             >

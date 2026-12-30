@@ -1,5 +1,9 @@
+import { comEstrelas, estrelasLidas } from "./estrelas";
+import type { IndiceArtigo } from "./textoLei";
+
 /**
- * Revisão da lei em áudio: a fila só tem os blocos já lidos por completo e não acaba nunca.
+ * Revisão da lei em áudio: a fila só tem os blocos já lidos por completo e não acaba nunca. Com um nível de
+ * estrelas, ficam os que têm artigo desse nível, e basta ter lido todos eles.
  * Ordem: o que parou no meio; os que ainda não foram revisados, na ordem em que ele terminou de ler; e
  * os já revisados, do que faz mais tempo para o mais recente. Por isso o bloco novo vai para o fim dos
  * que faltam na primeira passada, e para o começo quando já está tudo revisado.
@@ -18,21 +22,28 @@ export interface Revisao {
 interface LeituraDoBloco {
   bloco_id: string;
   voltas: number;
+  lidos?: string[];
   concluido_em: string | null;
   atualizado_em: string;
 }
 
 const hora = (s: string | null | undefined) => (s ? Date.parse(s) || 0 : 0);
 
-export function filaDaRevisao<B extends { id: string }>(
+export function filaDaRevisao<B extends { id: string; indice: IndiceArtigo[] }>(
   blocos: B[],
   leituras: LeituraDoBloco[] | undefined,
-  revisoes: Revisao[] | undefined
+  revisoes: Revisao[] | undefined,
+  estrelas = 0
 ): { bloco: B; revisao: Revisao | undefined }[] {
-  const lido = new Map((leituras ?? []).filter((l) => l.voltas > 0).map((l) => [l.bloco_id, l]));
+  const lido = new Map((leituras ?? []).map((l) => [l.bloco_id, l]));
+  const entra = (b: B) => {
+    const l = lido.get(b.id);
+    if (!l || (estrelas && !comEstrelas(b.indice, estrelas).length)) return false;
+    return l.voltas > 0 || (estrelas > 0 && estrelasLidas(b.indice, estrelas, l.lidos));
+  };
   const porBloco = new Map((revisoes ?? []).map((r) => [r.bloco_id, r]));
   return blocos
-    .filter((b) => lido.has(b.id))
+    .filter(entra)
     .map((bloco, ordem) => {
       const revisao = porBloco.get(bloco.id);
       const l = lido.get(bloco.id)!;

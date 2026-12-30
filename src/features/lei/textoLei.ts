@@ -46,6 +46,8 @@ export interface IndiceArtigo {
   r: string;
   q?: number;
   f?: string;
+  /** palavras do artigo */
+  w?: number;
 }
 
 /**
@@ -75,8 +77,6 @@ export interface Remissao {
 }
 
 const PALAVRAS_POR_MINUTO = 170;
-/** A partir de quantas questões o número aparece ao lado do artigo. */
-const MINIMO_QUESTOES = 3;
 
 const SIGLAS: Record<string, string> = {
   cf: "CF",
@@ -252,8 +252,8 @@ const selo = ([lei, criou]: [string, 0 | 1 | undefined]) =>
   `<span class="novo" data-nt>${criou ? "Novo" : "Mudou"} · ${esc(lei)}</span>`;
 
 const questoes = (q: number | undefined, oque: string) =>
-  q && q >= MINIMO_QUESTOES
-    ? `<span class="cai" data-nt title="${q} questões reais do seu banco citam ${oque}">★ ${q}</span>`
+  q
+    ? `<span class="cai" data-nt title="${q === 1 ? "1 questão real do seu banco cobra" : `${q} questões reais do seu banco cobram`} ${oque}">★ ${q}</span>`
     : "";
 
 function observacao(texto: string, b: number): string {
@@ -296,14 +296,29 @@ export function rotulosDasIdeias(remissoes: Remissao[]): Map<number, string> {
   return m;
 }
 
-/** Um bloco inteiro em HTML. A sigla da lei só aparece no artigo quando o bloco junta mais de uma. */
-export function htmlDoBloco(artigos: ArtigoLei[], remissoes: Remissao[] = []): string {
+const DIVISOES = ["parte", "livro", "título", "capítulo", "seção", "subseção"];
+const divisao = (rotulo: string) => DIVISOES.indexOf(rotulo.trim().split(/\s/)[0].toLowerCase());
+
+/**
+ * Um bloco em HTML, inteiro ou só com os artigos de `estrelas` questões ou mais. A sigla da lei só aparece
+ * no artigo quando o bloco junta mais de uma.
+ */
+export function htmlDoBloco(artigos: ArtigoLei[], remissoes: Remissao[] = [], estrelas = 0): string {
+  // o capítulo que começa num artigo de fora passa para o primeiro que aparece dele
+  let guardados: [string, string][] = [];
   return artigos
     .map((a, i) => {
+      for (const c of a.c ?? []) {
+        const n = divisao(c[0]);
+        guardados = [...(n < 0 ? guardados : guardados.filter(([r]) => divisao(r) >= 0 && divisao(r) < n)), c];
+      }
+      if (estrelas && (a.q ?? 0) < estrelas) return "";
+      const titulos = estrelas ? guardados : (a.c ?? []);
+      guardados = [];
       const base = (i + 1) * 10_000;
       const chave = chaveArtigo(a);
       const nome = `${a.f ? `${siglaDaLei(a.f, a.f)}, art.` : "Art."} ${rotuloArtigo(a.n)}`;
-      const caps = (a.c ?? [])
+      const caps = titulos
         .map(([rot, tit]) => `<p class="cap">${rot ? `<b>${esc(rot)}</b>` : ""}${tit ? `<span>${esc(tit)}</span>` : ""}</p>`)
         .join("");
       const itens = a.it

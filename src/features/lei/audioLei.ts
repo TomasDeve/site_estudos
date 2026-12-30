@@ -68,6 +68,11 @@ export interface RoteiroAudio {
   acabou?: (blocoId: string) => void;
 }
 
+/** Quais trechos a voz lê (só os artigos com tantas estrelas); null = todos. */
+let escolhidos: ((blocoId: string, b: number) => boolean) | null = null;
+/** Parou porque leu o último escolhido, antes do fim do arquivo. */
+let chegou = false;
+
 const FECHADO = { blocoId: null, tocando: false, carregando: false, erro: false, i: 0, trecho: null, tempo: 0, duracao: 0, repetir: null };
 let estado: EstadoAudio = { ...FECHADO, velocidade: 1, emendar: true, ideias: false };
 let som: HTMLAudioElement | null = null;
@@ -108,10 +113,42 @@ export function posicaoNoTempo(marcas: [number, number][], t: number): number {
   return k;
 }
 
+const vale = (k: number) => !escolhidos || !bloco || !faixa || escolhidos(bloco.blocoId, faixa.marcas[k][0]);
+/** O primeiro trecho que a voz lê a partir de k, para a frente (1) ou para trás (-1). */
+function achar(k: number, passo: 1 | -1): number | null {
+  for (; faixa && k >= 0 && k < faixa.marcas.length; k += passo) if (vale(k)) return k;
+  return null;
+}
+/** Por onde começar: o trecho pedido ou o próximo que é lido; depois do último, volta ao primeiro. */
+const comecarEm = (k: number) => achar(k, 1) ?? achar(0, 1) ?? k;
+
+/** Muda o que a voz lê. Se o trecho de agora ficou de fora, ela segue para o próximo escolhido. */
+export function lerSo(f: typeof escolhidos) {
+  escolhidos = f;
+  mudar({});
+  if (bloco && faixa && !vale(estado.i)) acompanhar();
+}
+
+/** O relógio do tocador: o tempo e a duração só do que a voz lê. */
+export function relogioDoAudio(): { tempo: number; duracao: number } {
+  if (!escolhidos || !faixa) return { tempo: estado.tempo, duracao: estado.duracao };
+  let tempo = 0;
+  let duracao = 0;
+  faixa.marcas.forEach(([, ini], k) => {
+    if (!vale(k)) return;
+    const comeco = k === 0 ? 0 : ini;
+    const seg = fimDoTrecho(k) - comeco;
+    duracao += seg;
+    if (chegou || k < estado.i) tempo += seg;
+    else if (k === estado.i) tempo += Math.min(seg, Math.max(0, estado.tempo - comeco));
+  });
+  return { tempo, duracao };
+}
+
 function ouviu(de: number, ate: number) {
   if (!faixa || !bloco) return;
   const s = ouvidos.get(bloco.blocoId) ?? new Set<number>();
-  for (let k = de; k < ate; k++) s.add(faixa.marcas[k][0]);
+  for (let k = de; k < ate; k++) if (vale(k)) s.add(faixa.marcas[k][0]);
   ouvidos.set(bloco.blocoId, s);
 }
 export const trechosOuvidos = (blocoId: string) => ouvidos.get(blocoId) ?? new Set<number>();
@@ -119,17 +156,31 @@ export const trechosOuvidos = (blocoId: string) => ouvidos.get(blocoId) ?? new S
 const fimDoTrecho = (k: number) => faixa?.marcas[k + 1]?.[1] ?? faixa?.duracao ?? 0;
 
 function acompanhar() {
-  if (!som || !faixa || som.seeking) return;
+  if (!som || !faixa || som.seeking || chegou) return;
   const t = som.currentTime;
   const rep = estado.repetir;
-  if (rep) {
-    const falta = fimDoTrecho(rep[1]) - t;
-    if (falta <= 0.02) return recomecar();
+  // até onde a voz vai sem pular: o fim do que repete, ou o último antes de um artigo que ficou de fora
+  let fim = rep ? rep[1] : faixa.marcas.length - 1;
+  if (escolhidos) {
+    if (!vale(estado.i)) return pular(estado.i);
+    let k = estado.i;
+    while (k < fim && vale(k + 1)) k++;
+    fim = k;
+  }
+  const agora = posicaoNoTempo(faixa.marcas, t);
+  const adiante = !rep && agora > fim && vale(agora); // já está em outro artigo escolhido
+  if (!adiante && (rep || fim < faixa.marcas.length - 1)) {
+    const falta = fimDoTrecho(fim) - t;
+    if (falta <= 0.02) {
+      if (rep && fim === rep[1]) return recomecar();
+      ouviu(estado.i, fim + 1);
+      return pular(fim + 1);
+    }
     // o aviso de tempo do navegador vem de 4 em 4 por segundo: o fim do trecho precisa de hora certa
     clearTimeout(volta);
     if (falta < 0.6 && !som.paused) volta = window.setTimeout(acompanhar, (falta * 1000) / estado.velocidade);
   }
-  const k = posicaoNoTempo(faixa.marcas, t);
+  const k = vale(agora) ? agora : estado.i; // o salto pode cair um fio antes do trecho
   if (k > estado.i) ouviu(estado.i, k);
   mudar({ tempo: t, i: k, trecho: faixa.marcas[k][0] });
 }
@@ -138,16 +189,29 @@ function recomecar() {
   const rep = estado.repetir;
   if (!rep || !som) return;
   ouviu(rep[0], rep[1] + 1);
-  irPara(rep[0]);
+  irPara(achar(rep[0], 1) ?? rep[0]);
+}
+
+/** O trecho k ficou de fora: vai para o próximo que a voz lê; se não há outro, o bloco acabou. */
+function pular(k: number) {
+  if (!som) return;
+  clearTimeout(volta);
+  const rep = estado.repetir;
+  const n = achar(k, 1);
+  if (rep && (n === null || n > rep[1])) return recomecar();
+  if (n !== null) irPara(n, !som.paused);
+  else if (!som.paused) acabou();
+  else irPara(comecarEm(k), false);
 }
 
 function posicaoNaTelaBloqueada() {
   if (!som || !faixa || !("mediaSession" in navigator)) return;
+  const { tempo, duracao } = relogioDoAudio();
   try {
     navigator.mediaSession.setPositionState({
-      duration: faixa.duracao,
+      duration: duracao,
       playbackRate: som.playbackRate,
-      position: Math.min(som.currentTime, faixa.duracao),
+      position: Math.min(tempo, duracao),
     });
   } catch {
     /* navegador sem suporte */
@@ -186,15 +250,17 @@ function criarSom(): HTMLAudioElement {
   return a;
 }
 
-/** Fim do arquivo: repete, emenda no bloco seguinte ou para, conforme a opção dele. */
+/** Fim do arquivo, ou do último artigo escolhido: repete, emenda no bloco seguinte ou para, conforme a opção dele. */
 function acabou() {
   if (!faixa || !bloco) return;
   if (estado.repetir) return recomecar();
   ouviu(estado.i, faixa.marcas.length);
   roteiro.acabou?.(bloco.blocoId);
   const prox = estado.emendar ? roteiro.proximo(bloco.blocoId) : null;
-  if (prox) void tocarBloco(prox.id, prox.trecho);
-  else mudar({ tocando: false, tempo: faixa.duracao });
+  if (prox) return void tocarBloco(prox.id, prox.trecho);
+  chegou = true;
+  som?.pause();
+  mudar({ tocando: false, tempo: faixa.duracao });
 }
 
 /** O endereço do arquivo vence em um dia: na primeira falha pede outro e continua de onde estava. */
@@ -292,14 +358,15 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
     bloco = achado;
     faixa = f;
     renovou = false;
-    const k = b === undefined ? 0 : posicaoDoTrecho(f.marcas, b);
+    chegou = false;
+    const k = comecarEm(b === undefined ? 0 : posicaoDoTrecho(f.marcas, b));
     mudar({ duracao: f.duracao, i: k, trecho: f.marcas[k][0], tempo: f.marcas[k][1] });
     carregarNoSom(f, k === 0 ? 0 : f.marcas[k][1]);
     const prox = estado.emendar ? roteiro.proximo(blocoId) : null;
     if (prox) prepararAudio(prox.id).catch(() => {});
   }
   if (!faixa) return;
-  const ini = b === undefined ? 0 : posicaoDoTrecho(faixa.marcas, b);
+  const ini = comecarEm(b === undefined ? 0 : posicaoDoTrecho(faixa.marcas, b));
   const fim = ate === undefined ? ini : Math.max(ini, posicaoDoTrecho(faixa.marcas, ate));
   mudar({ repetir: ate === undefined ? null : [ini, fim] });
   irPara(ini);
@@ -307,12 +374,13 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
 
 const versaoCerta = (b: FaixaLei) => (estado.ideias && b.ideias) || b.lei;
 
-function irPara(k: number) {
+function irPara(k: number, falar = true) {
   if (!som || !faixa) return;
+  chegou = false;
   clearTimeout(volta);
   mudar({ i: k, trecho: faixa.marcas[k][0], tempo: faixa.marcas[k][1] });
   som.currentTime = k === 0 ? 0 : faixa.marcas[k][1];
-  if (som.paused) void tocar();
+  if (falar && som.paused) void tocar();
 }
 
 /** Vai para outro trecho. Repetindo um só, a repetição vai junto; fora do pedaço marcado, acaba. */
@@ -332,7 +400,7 @@ export function alternar() {
   }
   if (!som || !faixa) return;
   if (som.paused) {
-    if (som.ended || som.currentTime >= faixa.duracao - 0.3) irPara(0);
+    if (chegou || som.ended || som.currentTime >= faixa.duracao - 0.3) irPara(comecarEm(0));
     else void tocar();
   } else som.pause();
 }
@@ -341,11 +409,11 @@ export function alternar() {
 export function voltar() {
   if (!som || !faixa) return;
   const passou = som.currentTime - faixa.marcas[estado.i][1];
-  mover(passou > VOLTA_NO_MESMO * estado.velocidade ? estado.i : Math.max(0, estado.i - 1));
+  mover(passou > VOLTA_NO_MESMO * estado.velocidade ? estado.i : (achar(estado.i - 1, -1) ?? estado.i));
 }
 
 export function avancar() {
-  if (faixa) mover(Math.min(faixa.marcas.length - 1, estado.i + 1));
+  if (faixa) mover(achar(estado.i + 1, 1) ?? estado.i);
 }
 
 export function mudarVelocidade() {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Loader2, LocateFixed, Pause, Play, Repeat, SkipBack, SkipForward, X } from "lucide-react";
-import { alternar, alternarEmendar, alternarIdeias, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, useAudioLei, voltar } from "./audioLei";
+import { alternar, alternarEmendar, alternarIdeias, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, relogioDoAudio, useAudioLei, voltar } from "./audioLei";
 
 /** Espaço que o tocador ocupa no rodapé (a barra de grifar sobe isto quando os dois aparecem). */
 export const ALTURA_TOCADOR = 92;
@@ -48,7 +48,8 @@ export function TocadorLei({
   aoLocalizar: () => void;
   cheia: boolean;
 }) {
-  const { tocando, carregando, erro, trecho, tempo, duracao, velocidade, repetir, emendar, ideias } = useAudioLei((e) => e);
+  const { tocando, carregando, erro, trecho, velocidade, repetir, emendar, ideias } = useAudioLei((e) => e);
+  const { tempo, duracao } = relogioDoAudio();
   const rotulo = (trecho !== null && rotulos.get(trecho)) || titulo;
 
   // ao mexer numa das chaves, diz por um instante o que vai acontecer
