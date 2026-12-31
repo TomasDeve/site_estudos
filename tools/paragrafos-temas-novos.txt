@@ -217,3 +217,35 @@ aspecto: a contribuição das câmeras corporais para a transparência da ativid
 aspecto: a utilização dos registros audiovisuais na investigação e na produção de provas; | 9,00
 aspecto: a utilização das câmeras corporais para a proteção dos direitos fundamentais dos cidadãos e dos profissionais de segurança pública. | 10,50
 @fim
+
+# E18 | Inteligência artificial na segurança pública | Proposta do 2º Simulado Missão (dez. 2026)
+## O essencial
+- **Este tema é mais largo que o da IA na investigação:** aqui entra **toda a segurança pública**, e o aspecto 3 tem **três partes**: capacitação dos agentes, supervisão humana e mecanismos de controle e responsabilização. Faltou uma, o conceito cai.
+- **Portaria MJSP 961/2025:** regras para a IA na investigação e na inteligência policial. Manda o agente **revisar o resultado** quando houver risco a direitos, **capacitar** quem usa, **registrar todos os acessos**, fazer **auditorias** e punir o uso indevido nas esferas **administrativa, civil e criminal**.
+- **Smart Sampa (São Paulo):** o reconhecimento facial chegou a **4 mil foragidos presos** em dezembro de 2026. O alerta só sai com **92% de semelhança** e passa pela **conferência de um agente**. Mesmo assim, em seis meses de 2025, **36 pessoas** foram levadas à delegacia por falha do reconhecimento e depois liberadas.
+- **Falta de lei:** a LGPD **não se aplica** à segurança pública (art. 4º, III), e o **marco legal da IA** (PL 2.338/2023), já aprovado no Senado, teve a votação na Câmara adiada para **2027**.
+@esqueleto
+abre: A inteligência artificial já faz parte do trabalho policial, da busca por foragidos à análise de provas.
+abre: Em São Paulo, câmeras com reconhecimento facial já levaram à prisão cerca de 4 mil foragidos da Justiça.
+abre: A tecnologia avança mais rápido que as leis, e a segurança pública sente os dois lados dessa mudança.
+anuncia: as aplicações da inteligência artificial e os impactos na eficiência dos serviços
+anuncia: os desafios éticos e jurídicos do seu uso
+anuncia: abordar a capacitação dos agentes, a supervisão humana e os mecanismos de controle
+p1: nas ruas: reconhecimento facial para localizar foragidos e pessoas desaparecidas
+p1: na investigação: análise rápida de vídeos e documentos e cruzamento de dados de casos que pareciam isolados
+p1: impacto na eficiência: mais rapidez, e o policial livre para o que exige análise humana
+p2: ético: erro de identificação, que atinge mais as pessoas negras e pode levar um inocente à delegacia
+p2: ético: falta de transparência sobre como o sistema chegou ao resultado
+p2: jurídico: proteção de dados é direito fundamental, mas falta lei para a segurança pública e para a inteligência artificial
+fim: capacitação: o agente precisa saber operar o sistema e reconhecer as suas falhas
+fim: supervisão humana: nenhum alerta dispensa a conferência de um policial
+fim: controle e responsabilização: registro dos acessos, auditorias e punição do uso indevido; síntese: a IA apoia o policial, não decide no lugar dele
+@fim
+@proposta X
+texto: A inteligência artificial pode apoiar quem trabalha na segurança pública: ela processa grandes volumes de dados, encontra padrões, analisa ocorrências e ajuda a planejar operações e a tomar decisões. O ganho, porém, depende da qualificação dos profissionais e da supervisão humana. ~ Resumo do texto I da proposta, que cita Eduarda Costa Almeida, "Os grandes irmãos" (Revista Brasileira de Segurança Pública, 2022).
+texto: Quando o poder público adota a inteligência artificial, precisa de regras que garantam um uso ético, seguro e compatível com o Estado Democrático de Direito. Uma decisão apoiada só no resultado do sistema pode afetar a liberdade de alguém, por identificação errada ou por padrões discriminatórios. Daí a necessidade de transparência, auditoria e proteção de dados: a tecnologia apoia, mas não substitui a responsabilidade dos profissionais. ~ Resumo do texto II da proposta, que cita Bárbara Caballero, "Políticas públicas de segurança inteligentes e eficazes" (2025).
+tema: Os impactos da inteligência artificial na segurança pública e os desafios para a sua utilização ética, responsável e eficiente
+aspecto: as possibilidades de aplicação da inteligência artificial nas atividades de segurança pública e os seus impactos na eficiência dos serviços prestados pelos agentes; | 9,00
+aspecto: os desafios éticos e jurídicos decorrentes da utilização dessas tecnologias; | 10,00
+aspecto: a capacitação dos agentes, a supervisão humana e a necessidade de mecanismos de controle e responsabilização. | 10,00
+@fim

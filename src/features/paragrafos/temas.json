@@ -4273,5 +4273,107 @@
     "Nos batalhões paulistas com câmeras, as mortes por policiais em serviço caíram 76,2% de 2019 a 2022; de 2022 a 2024, voltaram a subir quando o controle afrouxou: o equipamento só funciona com regras (FBSP e Unicef, 2023 e 2025)."
    ]
   }
+ },
+ {
+  "id": "e18",
+  "bloco": "Inteligência artificial na segurança pública",
+  "tema": "Os impactos da inteligência artificial na segurança pública e os desafios para a sua utilização ética, responsável e eficiente",
+  "textos": [
+   {
+    "texto": "A inteligência artificial pode apoiar quem trabalha na segurança pública: ela processa grandes volumes de dados, encontra padrões, analisa ocorrências e ajuda a planejar operações e a tomar decisões. O ganho, porém, depende da qualificação dos profissionais e da supervisão humana.",
+    "fonte": "Resumo do texto I da proposta, que cita Eduarda Costa Almeida, \"Os grandes irmãos\" (Revista Brasileira de Segurança Pública, 2022)."
+   },
+   {
+    "texto": "Quando o poder público adota a inteligência artificial, precisa de regras que garantam um uso ético, seguro e compatível com o Estado Democrático de Direito. Uma decisão apoiada só no resultado do sistema pode afetar a liberdade de alguém, por identificação errada ou por padrões discriminatórios. Daí a necessidade de transparência, auditoria e proteção de dados: a tecnologia apoia, mas não substitui a responsabilidade dos profissionais.",
+    "fonte": "Resumo do texto II da proposta, que cita Bárbara Caballero, \"Políticas públicas de segurança inteligentes e eficazes\" (2025)."
+   }
+  ],
+  "aspectos": [
+   {
+    "texto": "as possibilidades de aplicação da inteligência artificial nas atividades de segurança pública e os seus impactos na eficiência dos serviços prestados pelos agentes",
+    "valor": "9,00"
+   },
+   {
+    "texto": "os desafios éticos e jurídicos decorrentes da utilização dessas tecnologias",
+    "valor": "10,00"
+   },
+   {
+    "texto": "a capacitação dos agentes, a supervisão humana e a necessidade de mecanismos de controle e responsabilização",
+    "valor": "10,00"
+   }
+  ],
+  "decorar": [
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Este tema é mais largo que o da IA na investigação:** aqui entra **toda a segurança pública**, e o aspecto 3 tem **três partes**: capacitação dos agentes, supervisão humana e mecanismos de controle e responsabilização. Faltou uma, o conceito cai."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Portaria MJSP 961/2025:** regras para a IA na investigação e na inteligência policial. Manda o agente **revisar o resultado** quando houver risco a direitos, **capacitar** quem usa, **registrar todos os acessos**, fazer **auditorias** e punir o uso indevido nas esferas **administrativa, civil e criminal**."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Smart Sampa (São Paulo):** o reconhecimento facial chegou a **4 mil foragidos presos** em dezembro de 2026. O alerta só sai com **92% de semelhança** e passa pela **conferência de um agente**. Mesmo assim, em seis meses de 2025, **36 pessoas** foram levadas à delegacia por falha do reconhecimento e depois liberadas."
+   },
+   {
+    "tipo": "essencial",
+    "titulo": "",
+    "texto": "**Falta de lei:** a LGPD **não se aplica** à segurança pública (art. 4º, III), e o **marco legal da IA** (PL 2.338/2023), já aprovado no Senado, teve a votação na Câmara adiada para **2027**."
+   }
+  ],
+  "esqueleto": {
+   "abre": [
+    "A inteligência artificial já faz parte do trabalho policial, da busca por foragidos à análise de provas.",
+    "Em São Paulo, câmeras com reconhecimento facial já levaram à prisão cerca de 4 mil foragidos da Justiça.",
+    "A tecnologia avança mais rápido que as leis, e a segurança pública sente os dois lados dessa mudança."
+   ],
+   "anuncia": [
+    "as aplicações da inteligência artificial e os impactos na eficiência dos serviços",
+    "os desafios éticos e jurídicos do seu uso",
+    "abordar a capacitação dos agentes, a supervisão humana e os mecanismos de controle"
+   ],
+   "p1": [
+    "nas ruas: reconhecimento facial para localizar foragidos e pessoas desaparecidas",
+    "na investigação: análise rápida de vídeos e documentos e cruzamento de dados de casos que pareciam isolados",
+    "impacto na eficiência: mais rapidez, e o policial livre para o que exige análise humana"
+   ],
+   "p2": [
+    "ético: erro de identificação, que atinge mais as pessoas negras e pode levar um inocente à delegacia",
+    "ético: falta de transparência sobre como o sistema chegou ao resultado",
+    "jurídico: proteção de dados é direito fundamental, mas falta lei para a segurança pública e para a inteligência artificial"
+   ],
+   "fim": [
+    "capacitação: o agente precisa saber operar o sistema e reconhecer as suas falhas",
+    "supervisão humana: nenhum alerta dispensa a conferência de um policial",
+    "controle e responsabilização: registro dos acessos, auditorias e punição do uso indevido; síntese: a IA apoia o policial, não decide no lugar dele"
+   ],
+   "pronta": ""
+  },
+  "modelo": {
+   "intro": "A inteligência artificial já faz parte do trabalho policial, da busca por foragidos à análise de provas. Nesse sentido, vale expor as suas aplicações e os impactos na eficiência dos serviços, discutir os desafios éticos e jurídicos do seu uso e abordar a capacitação, a supervisão humana e o controle.",
+   "p1": "Inicialmente, cabe destacar que a inteligência artificial amplia a capacidade de trabalho das polícias. Nas ruas, o reconhecimento facial ajuda a localizar foragidos e desaparecidos: em São Paulo, o programa Smart Sampa já levou à prisão cerca de 4 mil foragidos da Justiça. Na investigação, a tecnologia examina em minutos vídeos e documentos que um agente levaria semanas para analisar e cruza dados de casos que pareciam isolados. Dessa forma, o serviço ganha rapidez, e o policial fica livre para o que exige análise humana.",
+   "p2": "Em seguida, vale dissertar sobre os desafios que essas tecnologias trazem. No campo ético, o principal é o erro de identificação, que atinge mais as pessoas negras e pode levar um inocente à delegacia. Além disso, nem sempre é possível explicar como o sistema chegou ao resultado. No campo jurídico, a proteção de dados é um direito fundamental, mas a lei geral não se aplica à segurança pública, e o Congresso ainda não aprovou o marco legal da inteligência artificial. Assim, a tecnologia avança mais rápido que as regras.",
+   "fim": "Por fim, é preciso que a tecnologia seja usada com preparo e controle. Os agentes devem ser capacitados para operar os sistemas e reconhecer as suas falhas, e nenhum alerta pode dispensar a conferência de um policial. Para isso, uma portaria do Ministério da Justiça, de 2025, prevê a revisão humana dos resultados, o registro dos acessos, auditorias e a punição do uso indevido. Afinal, a inteligência artificial deve apoiar o policial, e não decidir no lugar dele."
+  },
+  "embasamento": {
+   "p1": [
+    "Smart Sampa: 4 mil foragidos presos e 362 desaparecidos localizados com as câmeras (Prefeitura de São Paulo, dez. 2026).",
+    "Córtex (Ministério da Justiça): cruza câmeras de placas e bancos de dados de vários estados.",
+    "A prova discursiva da PF de 2025 cobrou \"Investigação policial na era dos dados\": \"big data\", mineração de dados e aprendizado de máquina."
+   ],
+   "p2": [
+    "Smart Sampa: de maio a novembro de 2025, 36 pessoas foram levadas à delegacia por falha do reconhecimento facial e depois liberadas (2º relatório de transparência do programa).",
+    "Portaria MJSP 961/2025, art. 3º, VI: transparência, auditabilidade, responsabilização e prestação de contas são objetivos do uso dessas tecnologias.",
+    "CF, art. 5º, LXXIX (proteção de dados pessoais); LGPD, art. 4º, III (não se aplica à segurança pública); PL 2.338/2023 (marco legal da IA), com a votação na Câmara adiada para 2027."
+   ],
+   "fim": [
+    "Portaria MJSP 961/2025, art. 12, VI: os órgãos devem promover a capacitação dos usuários e coibir o uso indevido.",
+    "Portaria MJSP 961/2025, art. 10, parágrafo único: se houver risco a direitos fundamentais, o agente revisa o resultado do sistema; STJ, HC 598.886/SC (2020): o reconhecimento, sozinho, não basta para condenar.",
+    "Portaria MJSP 961/2025, arts. 12, IX, 13 e 15: auditorias periódicas, registro de todos os acessos com nome, data e hora e responsabilização administrativa, civil e criminal."
+   ]
+  }
  }
 ]

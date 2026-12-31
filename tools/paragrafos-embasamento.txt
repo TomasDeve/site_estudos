@@ -493,3 +493,14 @@ fim: CF, art. 5º, X (intimidade, vida privada, honra e imagem) e LXXIX (proteç
 fim: Para o FBSP, as câmeras protegem os policiais que atuam dentro da lei e permitem responsabilizar quem extrapola (Anuário 2026).
 fim: Nos batalhões paulistas com câmeras, as mortes por policiais em serviço caíram 76,2% de 2019 a 2022; de 2022 a 2024, voltaram a subir quando o controle afrouxou: o equipamento só funciona com regras (FBSP e Unicef, 2023 e 2025).
 @fim
+@embasamento e18
+p1: Smart Sampa: 4 mil foragidos presos e 362 desaparecidos localizados com as câmeras (Prefeitura de São Paulo, dez. 2026).
+p1: Córtex (Ministério da Justiça): cruza câmeras de placas e bancos de dados de vários estados.
+p1: A prova discursiva da PF de 2025 cobrou "Investigação policial na era dos dados": "big data", mineração de dados e aprendizado de máquina.
+p2: Smart Sampa: de maio a novembro de 2025, 36 pessoas foram levadas à delegacia por falha do reconhecimento facial e depois liberadas (2º relatório de transparência do programa).
+p2: Portaria MJSP 961/2025, art. 3º, VI: transparência, auditabilidade, responsabilização e prestação de contas são objetivos do uso dessas tecnologias.
+p2: CF, art. 5º, LXXIX (proteção de dados pessoais); LGPD, art. 4º, III (não se aplica à segurança pública); PL 2.338/2023 (marco legal da IA), com a votação na Câmara adiada para 2027.
+fim: Portaria MJSP 961/2025, art. 12, VI: os órgãos devem promover a capacitação dos usuários e coibir o uso indevido.
+fim: Portaria MJSP 961/2025, art. 10, parágrafo único: se houver risco a direitos fundamentais, o agente revisa o resultado do sistema; STJ, HC 598.886/SC (2020): o reconhecimento, sozinho, não basta para condenar.
+fim: Portaria MJSP 961/2025, arts. 12, IX, 13 e 15: auditorias periódicas, registro de todos os acessos com nome, data e hora e responsabilização administrativa, civil e criminal.
+@fim

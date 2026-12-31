@@ -16,6 +16,7 @@
 // - 17/12/2026: as bets (e12) foram para o fim, como "possível": a MP ainda tramita, e ele
 //   acha pouco provável a banca escolher um tema que pode mudar até a prova.
 // - 22/12/2026: entrou o e17, tema da PC MA (Cebraspe, 6/12/2026), com os aspectos da prova.
+// - 31/12/2026: entrou o e18, proposta do 2º Simulado Missão, ao lado do e8 (mesmo assunto).
 
 import { TEMAS, type TemaParagrafo } from "./paragrafos";
 
@@ -71,6 +72,13 @@ export const PROPOSTAS_SEMANA: PropostaSemana[] = [
     porque:
       "A PF 2025 cobrou dados e tecnologia na investigação, e o padrão de resposta da PC PE 2024 aceitou o reconhecimento facial como exemplo.",
     serveTambem: ["reconhecimento facial", "big data", "câmeras corporais", "proteção de dados (LGPD)", "integração de sistemas"],
+  },
+  {
+    temaId: "e18",
+    chance: "alta",
+    porque:
+      "Proposta do 2º Simulado Missão. É o tema da IA visto por inteiro, e não só na investigação: a PF 2025 cobrou dados e tecnologia, e o marco legal da IA segue em debate no Congresso, com a votação adiada para 2027.",
+    serveTambem: ["reconhecimento facial", "ética e discriminação", "proteção de dados (LGPD)", "capacitação dos agentes", "controle da atividade policial"],
   },
   {
     temaId: "b06a",
