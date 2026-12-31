@@ -1,5 +1,7 @@
 # Caderno de REVISÃO de Estatística no site (o desenho das páginas e o passo a passo estão em revisao.py).
 # Caderno: 6696230e-40f2-472d-b557-9172e43f01d9
+# 31/12/2026: a "Variância, fórmula curta" saiu (ele não vai decorar). No site ela foi cortada SEM renumerar os blocos;
+# gerar e subir de novo muda os data-b dali em diante, então refaça a ligação dos grifos, dos riscos e das ★.
 from revisao import gerar
 
 DESCRITIVA = "bc0a14bb-e4ad-43b8-b6cf-377e83afed21"
@@ -113,7 +115,6 @@ PAGINAS = [
             ("Amplitude", "máximo − mínimo", "Só olha os dois extremos. O desvio padrão populacional nunca passa da metade dela."),
             ("Variância da população", "σ^{2} = [[Σ (x − μ)^{2} // N]]", "Fica na unidade **ao quadrado**."),
             ("Variância da amostra", "s^{2} = [[Σ (x − x̄)^{2} // n − 1]]", "Mesma soma, dividida por **n − 1**."),
-            ("Variância, fórmula curta", "σ^{2} = [[Σ x^{2} // N]] − (média)^{2}", "Média dos quadrados menos o quadrado da média."),
             ("Desvio padrão", "√{variância}", "Volta para a unidade dos dados. **Zero** = todos os valores iguais."),
             ("Intervalo interquartil", "IIQ = Q3 − Q1", "Espalhamento dos 50% centrais. **Não** sofre com extremos."),
             ("Coeficiente de variação", "CV = [[desvio padrão // média]]", "Sem unidade. Maior CV = mais heterogêneo."),
@@ -358,17 +359,6 @@ EXEMPLOS = {
         ],
         "resposta": "Variância amostral = 5 furtos^{2}",
         "leia": "Se fosse a população, seria 20 ÷ 5 = 4.",
-    },
-    (4, "Variância, fórmula curta"): {
-        "dados": FURTOS + " A média é **6**.",
-        "passos": [
-            "Eleve cada valor ao quadrado e some: 9 + 25 + 36 + 49 + 81 = **200**",
-            "Média dos quadrados: [[200 // 5]] = **40**",
-            "Quadrado da média: 6^{2} = **36**",
-            "Subtraia: 40 − 36 = **4**",
-        ],
-        "resposta": "Variância = 4 furtos^{2}",
-        "leia": "Mesmo resultado da fórmula longa, sem calcular desvio por desvio.",
     },
     (4, "Desvio padrão"): {
         "dados": "Os furtos por dia de uma delegacia têm variância de **4 furtos^{2}**.",
