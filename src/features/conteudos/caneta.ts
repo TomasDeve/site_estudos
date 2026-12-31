@@ -11,6 +11,9 @@ export const CORES = [
 ] as const;
 export type Cor = (typeof CORES)[number]["id"];
 
+/** O que a caneta desenha: o risco solto ou uma forma, do ponto em que tocou até onde soltou. */
+export type Forma = "livre" | "circulo" | "seta" | "reta";
+
 export interface Traco {
   id: string;
   cor: Cor;
@@ -89,6 +92,37 @@ export function caminho(p: number[]): string {
     d += `Q${p[i]} ${p[i + 1]} ${(p[i] + p[i + 2]) / 2} ${(p[i + 1] + p[i + 3]) / 2}`;
   }
   return `${d}L${p[p.length - 2]} ${p[p.length - 1]}`;
+}
+
+/**
+ * Os pontos de uma forma. Viram um risco como os outros: guardar, apagar e desfazer são os mesmos.
+ * Curta demais (voltou ao começo) não vira nada.
+ */
+export function pontosDaForma(forma: Exclude<Forma, "livre">, x0: number, y0: number, x1: number, y1: number): number[] {
+  const [dx, dy] = [x1 - x0, y1 - y0];
+  const longe = Math.hypot(dx, dy);
+  if (longe < 8) return [];
+  if (forma === "circulo") {
+    // passar o dedo reto por cima da palavra também circula: nunca fica achatado
+    const [rx, ry] = [Math.max(Math.abs(dx) / 2, 13), Math.max(Math.abs(dy) / 2, 13)];
+    const n = 32;
+    return Array.from({ length: n + 1 }, (_, i) => (2 * Math.PI * (i % n)) / n).flatMap((a) => [
+      x0 + dx / 2 + rx * Math.cos(a),
+      y0 + dy / 2 + ry * Math.sin(a),
+    ]);
+  }
+  if (forma === "reta") {
+    // quase deitada ou quase em pé, endireita
+    if (Math.abs(dy) < Math.abs(dx) * 0.09) return [x0, y0, x1, y0];
+    if (Math.abs(dx) < Math.abs(dy) * 0.09) return [x0, y0, x0, y1];
+    return [x0, y0, x1, y1];
+  }
+  const giro = Math.atan2(dy, dx);
+  const aba = Math.min(14, longe * 0.45);
+  const ponta = (lado: number) => [x1 - aba * Math.cos(giro + lado), y1 - aba * Math.sin(giro + lado)];
+  // ponto repetido = quina viva (o caminho arredonda as outras)
+  const quinas = [[x1, y1], ponta(0.5), [x1, y1]].flatMap((q) => [...q, ...q]);
+  return [x0, y0, ...quinas, ...ponta(-0.5)];
 }
 
 /** Distância de um ponto ao risco (para a borracha). */

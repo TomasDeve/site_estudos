@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { createPortal, flushSync } from "react-dom";
-import { CircleAlert, Eraser, Highlighter, PenLine, Trash2, Type, Undo2, X } from "lucide-react";
+import { Circle, CircleAlert, Eraser, Highlighter, MoveUpRight, Pencil, PenLine, Slash, Trash2, Type, Undo2, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   ateRetangulo,
@@ -10,7 +10,9 @@ import {
   distancia,
   guardaNoAparelho,
   impressaoDigital,
+  pontosDaForma,
   type Cor,
+  type Forma,
   type Guarda,
   type Traco,
 } from "./caneta";
@@ -59,12 +61,19 @@ export interface Completa {
 
 type Ferramenta = "caneta" | "marca" | "texto" | "obs" | "borracha";
 const FERRAMENTAS = [
-  { id: "caneta", nome: "Riscar", dica: "Passe para riscar, circular ou fazer seta", Icone: PenLine },
+  { id: "caneta", nome: "Riscar", dica: "Risco solto, círculo, seta ou linha reta", Icone: PenLine },
   { id: "marca", nome: "Marca-texto", dica: "Passe por cima do texto", Icone: Highlighter },
   { id: "texto", nome: "Texto", dica: "Toque onde quer escrever; arraste para mover", Icone: Type },
   { id: "obs", nome: "Observação (!)", dica: "Toque onde quer o (!); arraste para mover", Icone: CircleAlert },
   { id: "borracha", nome: "Borracha", dica: "Passe por cima do que quer apagar", Icone: Eraser },
 ] as const;
+
+const FORMAS: { id: Forma; nome: string; dica: string; Icone: typeof Circle }[] = [
+  { id: "livre", nome: "À mão livre", dica: "passe para riscar", Icone: Pencil },
+  { id: "circulo", nome: "Círculo", dica: "arraste por cima do que quer circular", Icone: Circle },
+  { id: "seta", nome: "Seta", dica: "arraste; a ponta fica onde você soltar", Icone: MoveUpRight },
+  { id: "reta", nome: "Linha reta", dica: "arraste de um lado ao outro", Icone: Slash },
+];
 
 /** O texto solto ou a observação que está sendo escrita; `de`: a que já existia. */
 interface Escrita {
@@ -151,6 +160,7 @@ export function AreaCaneta({
   const [cor, setCor] = useState<Cor>("vermelho");
   const [ferramenta, setFerramenta] = useState<Ferramenta>("caneta");
   const borracha = ferramenta === "borracha";
+  const [forma, setForma] = useState<Forma>("livre");
   const [corMarca, setCorMarca] = useState("amarelo");
   const [escrita, setEscrita] = useState<Escrita | null>(null);
   const [desenhos, setDesenhos] = useState<Desenho[]>([]);
@@ -325,6 +335,8 @@ export function AreaCaneta({
   /** O gesto em andamento: pontos na área, onde começou na tela e, na borracha, o que ela já tirou. */
   const gesto = useRef<{
     p: number[];
+    /** Onde começou, na área: é de lá que a forma sai. */
+    ini: [number, number];
     x0: number;
     y0: number;
     andou: boolean;
@@ -519,7 +531,8 @@ export function AreaCaneta({
     }
     if (rolando.current) return;
     const base = areaRef.current!.getBoundingClientRect();
-    gesto.current = { p: [e.clientX - base.left, e.clientY - base.top], x0: e.clientX, y0: e.clientY, andou: false, passo: new Map(), grifos: new Set() };
+    const ini: [number, number] = [e.clientX - base.left, e.clientY - base.top];
+    gesto.current = { p: [...ini], ini, x0: e.clientX, y0: e.clientY, andou: false, passo: new Map(), grifos: new Set() };
     if (ferramenta === "texto" || ferramenta === "obs") {
       const nota = notaEm(e.clientX, e.clientY, 8);
       const r = nota?.el.getBoundingClientRect();
@@ -567,6 +580,11 @@ export function AreaCaneta({
       return;
     }
     if (ferramenta !== "caneta" && !borracha) return;
+    if (!borracha && forma !== "livre") {
+      g.p = pontosDaForma(forma, ...g.ini, e.clientX - base.left, e.clientY - base.top);
+      mostrarVivo();
+      return;
+    }
     const eventos = e.nativeEvent.getCoalescedEvents?.() ?? [];
     for (const ev of eventos.length ? eventos : [e.nativeEvent]) {
       const [x, y] = [ev.clientX - base.left, ev.clientY - base.top];
@@ -627,8 +645,9 @@ export function AreaCaneta({
     const [x, y] = [e.clientX - base.left, e.clientY - base.top];
     if (g.andou) {
       if (g.nota) guardar([x - g.nota.dx, y - g.nota.dy], g.nota.d.traco, g.nota.d.chave);
-      else if (ferramenta === "caneta") guardar(g.p, { id: novoId(), cor });
-      else if (g.trecho) paraDesfazer(completa!.grifar(g.trecho, corMarca));
+      else if (ferramenta === "caneta") {
+        if (g.p.length >= 4) guardar(g.p, { id: novoId(), cor });
+      } else if (g.trecho) paraDesfazer(completa!.grifar(g.trecho, corMarca));
       return;
     }
     const nota = g.nota ?? notaEm(e.clientX, e.clientY, 8);
@@ -667,6 +686,29 @@ export function AreaCaneta({
       />
     </button>
   );
+  const formas = (
+    <div className="flex">
+      {FORMAS.map(({ id, nome, dica, Icone }) => {
+        const ativa = ferramenta === "caneta" && forma === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => {
+              setForma(id);
+              setFerramenta("caneta");
+            }}
+            aria-pressed={ativa}
+            aria-label={nome}
+            title={`${nome}: ${dica}`}
+            className={`${botao} ${ativa ? "bg-gold/20 text-gold" : "text-dim hover:text-txt"}`}
+          >
+            <Icone className="size-5" />
+          </button>
+        );
+      })}
+    </div>
+  );
   const desfazerBotao = (
     <button
       type="button"
@@ -690,35 +732,41 @@ export function AreaCaneta({
       <X className="size-5" />
     </button>
   );
+  // no celular as formas ficam na linha de cima; no computador, tudo numa linha só
+  const barra = "flex flex-col items-center rounded-3xl border border-line bg-navy-800 p-1 shadow-2xl sm:flex-row";
   const ferramentas = (
     <>
-      {CORES.map((c) =>
-        bolinha(c, !borracha && cor === c.id, () => {
-          setCor(c.id);
-          setFerramenta("caneta");
-        })
-      )}
-      <button
-        type="button"
-        onClick={() => setFerramenta("borracha")}
-        aria-pressed={borracha}
-        aria-label="Borracha"
-        title="Borracha: passe por cima do risco"
-        className={`${botao} ${borracha ? "bg-navy-600 text-txt" : "text-dim hover:text-txt"}`}
-      >
-        <Eraser className="size-5" />
-      </button>
-      {desfazerBotao}
-      <button
-        type="button"
-        onClick={limpar}
-        disabled={!desenhos.length}
-        aria-label="Apagar todos os riscos"
-        title="Apagar todos os riscos (dá para desfazer)"
-        className={`${botao} text-dim hover:text-red disabled:cursor-default disabled:opacity-35`}
-      >
-        <Trash2 className="size-5" />
-      </button>
+      {formas}
+      <div className="flex sm:ml-1 sm:border-l sm:border-line/60 sm:pl-1">
+        {CORES.map((c) =>
+          bolinha(c, !borracha && cor === c.id, () => {
+            setCor(c.id);
+            setFerramenta("caneta");
+          })
+        )}
+        <button
+          type="button"
+          onClick={() => setFerramenta("borracha")}
+          aria-pressed={borracha}
+          aria-label="Borracha"
+          title="Borracha: passe por cima do risco"
+          className={`${botao} ${borracha ? "bg-navy-600 text-txt" : "text-dim hover:text-txt"}`}
+        >
+          <Eraser className="size-5" />
+        </button>
+        {desfazerBotao}
+        <button
+          type="button"
+          onClick={limpar}
+          disabled={!desenhos.length}
+          aria-label="Apagar todos os riscos"
+          title="Apagar todos os riscos (dá para desfazer)"
+          className={`${botao} text-dim hover:text-red disabled:cursor-default disabled:opacity-35`}
+        >
+          <Trash2 className="size-5" />
+        </button>
+        {controle && guardarBotao}
+      </div>
     </>
   );
   // no caderno: as ferramentas numa linha e as cores da escolhida na outra (no computador, uma linha só)
@@ -751,6 +799,7 @@ export function AreaCaneta({
         {guardarBotao}
       </div>
       <div className="flex min-h-10 items-center max-sm:justify-center sm:ml-1 sm:border-l sm:border-line/60 sm:pl-1">
+        {ferramenta === "caneta" && <div className="mr-1 border-r border-line/60 pr-1">{formas}</div>}
         {ferramenta === "marca"
           ? completa.cores.map((c) => bolinha({ ...c, valor: c.fundo }, corMarca === c.id, () => setCorMarca(c.id)))
           : !borracha &&
@@ -760,20 +809,17 @@ export function AreaCaneta({
                 if (escritaRef.current) setEscrita((escritaRef.current = { ...escritaRef.current, cor: c.id }));
               })
             )}
-        <span className="max-w-36 px-1.5 text-[11px] leading-tight text-dim sm:max-w-44">{FERRAMENTAS.find((f) => f.id === ferramenta)!.dica}</span>
+        {ferramenta !== "caneta" && (
+          <span className="max-w-36 px-1.5 text-[11px] leading-tight text-dim sm:max-w-44">{FERRAMENTAS.find((f) => f.id === ferramenta)!.dica}</span>
+        )}
       </div>
     </div>
   );
   const rodape = controle && (
     <div className={`pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 print:hidden ${controle.lugar}`} style={{ marginBottom: controle.acima }}>
       {completas ?? (
-        <div
-          role="toolbar"
-          aria-label="Caneta"
-          className="pointer-events-auto flex h-12 items-center rounded-full border border-line bg-navy-800 px-1 shadow-2xl"
-        >
+        <div role="toolbar" aria-label="Caneta" className={`pointer-events-auto ${barra}`}>
           {ferramentas}
-          {guardarBotao}
         </div>
       )}
     </div>
@@ -873,7 +919,7 @@ export function AreaCaneta({
         <div
           role="toolbar"
           aria-label="Caneta"
-          className={`${lugar} right-[4.25rem] flex h-12 items-center rounded-full border border-line bg-navy-800 px-1 shadow-2xl sm:right-[5.25rem]`}
+          className={`${lugar} right-[4.25rem] sm:right-[5.25rem] ${barra}`}
         >
           {ferramentas}
         </div>

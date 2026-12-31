@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { caminho, centro, distancia, gravarTracos, impressaoDigital, lerTracos, type Traco } from "./caneta";
+import { caminho, centro, distancia, ehTraco, gravarTracos, impressaoDigital, lerTracos, pontosDaForma, type Traco } from "./caneta";
 
 function guardaFalsa(): Storage {
   const m = new Map<string, string>();
@@ -53,5 +53,41 @@ describe("caneta", () => {
     expect(centro([0, 0, 10, 20, 4, 2])).toEqual([5, 10]);
     expect(impressaoDigital("abc")).toBe(impressaoDigital("abc"));
     expect(impressaoDigital("abc")).not.toBe(impressaoDigital("acb"));
+  });
+
+  it("o círculo cabe no que foi arrastado, fecha e nunca fica achatado", () => {
+    const p = pontosDaForma("circulo", 100, 50, 20, 110);
+    const xs = p.filter((_, i) => i % 2 === 0);
+    const ys = p.filter((_, i) => i % 2 === 1);
+    expect([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)].map(Math.round)).toEqual([20, 100, 50, 110]);
+    expect(p.slice(-2)).toEqual(p.slice(0, 2));
+    const reto = pontosDaForma("circulo", 0, 50, 80, 50).filter((_, i) => i % 2 === 1);
+    expect(Math.max(...reto) - Math.min(...reto)).toBeCloseTo(26);
+  });
+
+  it("a seta sai de onde tocou e a ponta fica onde soltou, com as abas para trás", () => {
+    const p = pontosDaForma("seta", 0, 0, 100, 0);
+    expect(p.slice(0, 4)).toEqual([0, 0, 100, 0]);
+    expect(Math.max(...p.filter((_, i) => i % 2 === 0))).toBe(100);
+    const [cima, baixo] = [p.slice(6, 8), p.slice(-2)];
+    expect(cima[0]).toBeCloseTo(baixo[0]);
+    expect(cima[1]).toBeCloseTo(-baixo[1]);
+    // a linha vai reta até a ponta, sem arredondar a quina
+    expect(caminho(p).startsWith("M0 0Q100 0 100 0")).toBe(true);
+  });
+
+  it("a linha quase deitada ou quase em pé endireita; inclinada fica como está", () => {
+    expect(pontosDaForma("reta", 10, 20, 210, 27)).toEqual([10, 20, 210, 20]);
+    expect(pontosDaForma("reta", 10, 20, 14, 120)).toEqual([10, 20, 10, 120]);
+    expect(pontosDaForma("reta", 0, 0, 100, 60)).toEqual([0, 0, 100, 60]);
+  });
+
+  it("voltar ao começo desiste da forma, e toda forma vale como risco guardado", () => {
+    for (const f of ["circulo", "seta", "reta"] as const) {
+      expect(pontosDaForma(f, 5, 5, 8, 7)).toEqual([]);
+      const p = pontosDaForma(f, 0, 0, 40, 30);
+      expect(p.every(Number.isFinite) && p.length % 2 === 0).toBe(true);
+      expect(ehTraco({ ...traco("a"), p })).toBe(true);
+    }
   });
 });
