@@ -36,7 +36,11 @@ export function DuvidaIAModal({ questao, materiaNome, assunto, onClose }: Props)
         assunto: assunto ?? null,
         questao: {
           tipo: questao.tipo,
-          contexto: questao.contexto,
+          // Com tabela ou gráfico, parte do enunciado fica no texto associado: sem ela a IA não entende a pergunta.
+          contexto:
+            [/\[imagem:/i.test(questao.texto_associado ?? "") && questao.texto_associado!.replace(/\[imagem:[^\]]*\]/gi, "(tabela ou gráfico da prova)"), questao.contexto]
+              .filter(Boolean)
+              .join("\n") || null,
           enunciado: questao.enunciado,
           gabarito: questao.gabarito,
           gabarito_letra: questao.gabarito_letra,

@@ -86,6 +86,9 @@ interface Escrita {
   de?: { chave: string; traco: Traco };
 }
 
+/** O que identifica um texto associado: o texto e as figuras dele (só com figura, o texto é igual em todas). */
+const conteudoDe = (el: HTMLElement) => (el.textContent ?? "") + [...el.querySelectorAll("img")].map((i) => i.getAttribute("src")).join("");
+
 /** Questões: cards com `id="q-<id da questão>"`. O texto associado vale para todas as questões dele. */
 const QUESTOES: Mapa = {
   cards: 'li[id^="q-"]',
@@ -93,7 +96,7 @@ const QUESTOES: Mapa = {
   textos: (card) =>
     [...card.querySelectorAll<HTMLElement>("[data-grifo-chave], [data-caneta]")].map((el) => {
       const nome = el.dataset.caneta ?? el.dataset.grifoChave!.split(":").pop()!;
-      return { el, chave: nome === "texto_associado" ? `t:${impressaoDigital(el.textContent ?? "")}` : `${QUESTOES.chave(card)}:${nome}` };
+      return { el, chave: nome === "texto_associado" ? `t:${impressaoDigital(conteudoDe(el))}` : `${QUESTOES.chave(card)}:${nome}` };
     }),
 };
 

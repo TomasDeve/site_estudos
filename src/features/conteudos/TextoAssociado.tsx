@@ -13,7 +13,8 @@ import {
 /**
  * Bloco colapsável "Texto associado" — a passagem-base da questão (o enunciado-base
  * que no QConcursos fica escondido atrás do botão "+"). Recolhido por padrão pra não
- * estourar a tela no celular; clicou, abre.
+ * estourar a tela no celular; clicou, abre. Com tabela ou gráfico (imagem) já nasce
+ * aberto: sem ver a figura não dá pra resolver a questão.
  *
  * Dois extras que o usuário pediu:
  *  - A−/A+ ajustam o tamanho da fonte da passagem (global, pra TODAS as questões);
@@ -33,7 +34,7 @@ export function TextoAssociado({
   grifos: Grifo[];
   onChange: (novos: Grifo[]) => void;
 }) {
-  const [aberto, setAberto] = useState(false);
+  const [aberto, setAberto] = useState(() => /\[imagem:/i.test(texto ?? ""));
   const [fontePx, setFontePx] = useFonteTextoAssociado();
   if (!texto || !texto.trim()) return null;
   const partes = partesDeTexto(texto);
