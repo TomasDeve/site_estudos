@@ -186,3 +186,16 @@ export function useExcluirParagrafo() {
     onSuccess: () => qc.invalidateQueries({ queryKey: CHAVE }),
   });
 }
+
+/** Textos motivadores completos, por tema: só os das propostas que vieram de prova ou simulado. */
+export function useTextosMotivadores() {
+  return useQuery({
+    queryKey: ["redacao_motivadores"],
+    staleTime: Infinity,
+    queryFn: async (): Promise<Record<string, { texto: string; fonte: string }[]>> => {
+      const { data, error } = await supabase.from("redacao_motivadores").select("tema_id, textos");
+      if (error) throw error;
+      return Object.fromEntries(data.map((l) => [l.tema_id, l.textos as unknown as { texto: string; fonte: string }[]]));
+    },
+  });
+}

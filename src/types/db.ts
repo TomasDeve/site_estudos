@@ -1619,6 +1619,27 @@ export type Database = {
         }
         Relationships: []
       }
+      redacao_motivadores: {
+        Row: {
+          created_at: string
+          tema_id: string
+          textos: Json
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          tema_id: string
+          textos: Json
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          tema_id?: string
+          textos?: Json
+          user_id?: string
+        }
+        Relationships: []
+      }
       redacao_paragrafos: {
         Row: {
           aspecto: number | null

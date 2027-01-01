@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, Sparkles } from "lucide-react";
-import type { CorrecaoParagrafo, CorrecaoRedacao, UsoIA } from "@/api/paragrafos";
+import { useTextosMotivadores, type CorrecaoParagrafo, type CorrecaoRedacao, type UsoIA } from "@/api/paragrafos";
 import { urlFotoRedacao } from "@/api/redacoes";
 import { rotuloDoModelo } from "./modelos";
 import {
@@ -67,10 +67,18 @@ export function Proposta({
   );
 }
 
+/**
+ * Proposta que veio de prova ou simulado: o texto completo, como saiu na prova, vem da conta dele
+ * (o repositório é público). O resumo do temas.json só aparece se a conta não responder.
+ */
 function TextosMotivadores({ tema }: { tema: TemaParagrafo }) {
+  const { data: completos, isLoading } = useTextosMotivadores();
+  const soResumo = tema.textos.some((t) => t.fonte.startsWith("Resumo d"));
+  if (soResumo && isLoading) return <p className="text-sm text-mut">Carregando os textos…</p>;
+  const textos = completos?.[tema.id] ?? tema.textos;
   return (
     <div className="space-y-3">
-      {tema.textos.map((t, i) => (
+      {textos.map((t, i) => (
         <div key={i} className="border-l-2 border-line pl-3">
           <p className="text-[11px] font-bold uppercase tracking-wide text-mut">Texto {i + 1}</p>
           <p className="mt-1 text-sm leading-relaxed text-dim">{t.texto}</p>
