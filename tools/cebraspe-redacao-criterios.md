@@ -259,6 +259,24 @@ As regras 6.1 a 6.4 entraram no prompt de `corrigir-paragrafo` (EXAME), valendo 
 - As 4 subidas são introduções e uma conclusão que a regra antiga punia por detalhes do anúncio.
 - Nas redações inteiras houve subidas de 1 conceito (b02a, e8) que podem ser variação da própria IA: o mesmo texto, corrigido de novo, pode mudar 1 conceito.
 
+### 6.8 Quando o tema é inteligência artificial (pesquisa de 31/12/2026)
+
+Padrões definitivos da Cebraspe que cobraram IA:
+
+| Prova | O que pedia | O que o padrão aceita |
+|---|---|---|
+| TCE-RS 2025 | aplicações na justiça, impactos positivos e riscos | riscos: viés dos programadores, falta de transparência ("caixa-preta") e **troca do juízo humano por uma decisão automática** |
+| Univesp 2025 | ética no uso da IA na ciência (régua 0–4) | nota máxima com **pelo menos duas implicações éticas**, desenvolvidas |
+| TCE-AC 2024 | IA no controle institucional e social | zera quem fala da IA "de um modo mais abrangente e geral do que o solicitado" |
+| PF 2025 Agente | IA e aprendizado de máquina na investigação | os dois, de forma consistente; superficial = 2 de 4 |
+
+Na PC MA 2026 (padrão preliminar, a prova policial mais recente), o conceito 2 é "desenvolvimento textual limitado ou pouco articulado", e o 3 é "de forma adequada e articulada".
+
+**Regras para corrigir:**
+- **Só tire conceito por motivo que está na régua:** parte do comando sem resposta, desenvolvimento superficial ou texto solto do tema. Não tire por faltar um exemplo que o comando não pediu, mesmo que ele esteja no texto motivador: os padrões dizem que não há resposta única.
+- **Duas notas:** o conteúdo é a média de dois examinadores (edital, 9.8.4.1.1). Num caso de fronteira, diga a nota com o conceito de cima e a nota com o de baixo.
+- **Dúvida de vocabulário** que não atrapalha o sentido vira dica, não erro.
+
 ## Fontes
 
 - [Edital nº 1 – PC PE 2026, abertura (Cebraspe)](https://cdn.cebraspe.org.br/concursos/PC_PE_26/arquivos/D70610824B6BDD9266B820E9F9E5A3527D9125712B300C4F3A4A49DB948553E2.html), item 9.
@@ -278,6 +296,7 @@ As regras 6.1 a 6.4 entraram no prompt de `corrigir-paragrafo` (EXAME), valendo 
   - [PC PB 2021](https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/PC_PB_21_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_03_E_14_A_17.PDF);
   - [Politec RO 2022 Agente](https://cdn.cebraspe.org.br/concursos/POLITEC_RO_22/arquivos/POLITEC_RO_22_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_DE_AGENTE.PDF);
   - PC PE 2024, [Agente](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/PC_PE_23_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_01.PDF) e [Escrivão](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/PC_PE_23_PADRO_DE_RESPOSTA_DEFINITIVO_CARGO_03.PDF).
+- Padrões da seção 6.8: [TCE-RS 2025](https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/96B526EC4BBE9FDBE478C24DCB23323CCF5FFDFCF3137633010D35ABEF9F1FB3.pdf), [TCE-AC 2024](https://cdn.cebraspe.org.br/concursos/TCE_AC_24/arquivos/PADRO_DEFINITIVO_DE_RESPOSTA___CARGOS_1_A_13.PDF), [Univesp 2025](https://cdn.cebraspe.org.br/concursos/UNIVESP_25_PSS/arquivos/UNVESP_25_PSS_PADR%C3%83O%20DEFINITIVO%20DE%20RESPOSTA_PROVA%20DISCURSIVA.pdf) e [PC MA 2026](https://cdn.cebraspe.org.br/concursos/PC_MA_26_INVESTIGADOR/arquivos/7A0A4D02B9F1116BBCC780889B68A9AB3AD36C21D775ABAC9449265EFB4A4912.pdf).
 - Notas da PC PE 2024: [Edital nº 5 (provisório)](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/ED_5_2023_PC_PE_RES_FINAL_OBJ_PROV_DISC.PDF) e [Edital nº 6 (definitivo)](https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/ED_6_2023_PC_PE_RES_FINAL_DISC_CONV_PROVA_PRATICA.PDF). Estatística calculada a partir das listas, sem guardar nomes.
 - Redações nota máxima publicadas pelo cursinho do aprovado: [PF 2018](https://blog.alfaconcursos.com.br/concurso-pf-redacao-nota-maxima/) e [PRF 2019](https://blog.alfaconcursos.com.br/concurso-prf-exemplo-redacao-nota-maxima/).
 - Apoio, não oficial: [Estratégia — Redação PF e PRF](https://portal.estrategia.com/concursos/seguranca/redacao-pf-e-prf-como-fazer-uma-redacao-nota-maxima/), que estima a estrutura em cerca de 5% da nota, em linha com os 1,50 de 30 da PC PE 2024.
