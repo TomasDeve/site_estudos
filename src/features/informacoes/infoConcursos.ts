@@ -465,8 +465,147 @@ const PP_PE: InfoConcurso = {
   ],
 };
 
+// Guarda Municipal de Glória do Goitá: Edital nº 001/2026 (Igeduc), atualizado em 9/12/2026.
+const GM_GOITA: InfoConcurso = {
+  edital: "Edital nº 001/2026, de 2 de dezembro de 2026 (atualizado em 09/12/2026) · Igeduc",
+  site: "https://igeduc.selecao.net.br/informacoes/187/",
+  destaques: [
+    { icone: "🛡️", rotulo: "Vagas (Guarda Municipal)", valor: "16", sub: "10 de ampla concorrência" },
+    { icone: "📅", rotulo: "Prova", valor: "14/03/2027", sub: "domingo, das 12h às 16h (7 dias depois da PC PE)" },
+    { icone: "⏱️", rotulo: "Tempo de prova", valor: "4 horas", sub: "portões fecham às 11h45" },
+    { icone: "📝", rotulo: "Questões", valor: "50", sub: "múltipla escolha A–E, sem redação" },
+    { icone: "💰", rotulo: "Remuneração", valor: "R$ 2.376,00", sub: "R$ 1.980 + 20% de periculosidade · plantão 12x36 ou 24x72" },
+    { icone: "🧾", rotulo: "Taxa", valor: "R$ 160,00", sub: "boleto ou PIX até 15/02/2027" },
+  ],
+  datas: [
+    { titulo: "Pedido de isenção da taxa", inicio: "2026-12-02", fim: "2026-12-05" },
+    { titulo: "Inscrições", inicio: "2026-12-02", fim: "2027-02-15", destaque: true, obs: "até as 12h do último dia — só pelo site do Igeduc" },
+    { titulo: "Resultado final da isenção", inicio: "2027-01-08" },
+    { titulo: "Último dia para pagar a taxa", inicio: "2027-02-15", destaque: true, obs: "boleto ou PIX, até as 23h59" },
+    { titulo: "Lista preliminar de inscritos e concorrência", inicio: "2027-02-18" },
+    { titulo: "Lista final de inscritos e cartão com o local de prova", inicio: "2027-02-26", destaque: true, obs: "sai até esta data" },
+    { titulo: "PROVA — objetiva", inicio: "2027-03-14", destaque: true, obs: "12h às 16h; portões abrem às 11h e fecham às 11h45" },
+    { titulo: "Gabarito preliminar", inicio: "2027-03-14", obs: "depois do término da prova" },
+    { titulo: "Recursos contra o gabarito", inicio: "2027-03-15", fim: "2027-03-17" },
+    { titulo: "Gabarito definitivo e resultado preliminar", inicio: "2027-03-24" },
+    { titulo: "Resultado definitivo da prova", inicio: "2027-04-08", obs: "sai até esta data" },
+    { titulo: "Lista final de convocados para as etapas seguintes", inicio: "2027-04-15" },
+    { titulo: "Envio dos exames médicos e das certidões", inicio: "2027-04-20", fim: "2027-04-27", destaque: true },
+    { titulo: "TAF — teste de aptidão física", inicio: "2027-05-16", destaque: true },
+    { titulo: "Avaliação psicológica", inicio: "2027-05-23" },
+    { titulo: "Curso de formação", inicio: "2027-06-07", fim: "2027-08-07", destaque: true },
+    { titulo: "Resultado final do concurso", inicio: "2027-08-20" },
+  ],
+  provas: [
+    {
+      prova: "P1",
+      area: "Conhecimentos Gerais",
+      questoes: 15,
+      materias: ["Língua Portuguesa (5)", "Raciocínio Lógico (5)", "Informática (5)"],
+    },
+    {
+      prova: "P2",
+      area: "Conhecimentos Específicos",
+      questoes: 35,
+      materias: ["Legislação Extravagante — 11 leis (20)", "Código Penal (10)", "Direito Constitucional (5)"],
+    },
+  ],
+  discursiva: "Não tem redação nem prova discursiva. As 50 questões são feitas em uma prova só, no mesmo caderno.",
+  regrasProva: [
+    "Questões de múltipla escolha com 5 opções (A a E) e uma só correta. O erro não desconta: nunca deixe em branco.",
+    "O peso muda por matéria: Legislação Extravagante 2,5 cada (50 pontos), Código Penal 2,2 (22), Constitucional 2,0 (10), Português 1,5 (7,5), Informática 1,1 (5,5) e Raciocínio Lógico 1,0 (5).",
+    "Leis + Código Penal valem 72 dos 100 pontos.",
+    "Mínimo de 50 pontos no total. Zerar qualquer matéria elimina.",
+    "Vale a legislação em vigor na publicação do edital (02/12/2026).",
+    "Só os mais bem classificados vão ao TAF: 30 da ampla concorrência, 15 mulheres e 3 PcD.",
+  ],
+  taf: {
+    testes: [
+      { teste: "Barra fixa", homem: "4 repetições em 1 min", mulher: "8 s suspensa (estática)", obs: "pegada livre, sem impulso, queixo acima da barra" },
+      { teste: "Abdominal em 1 minuto", homem: "30 repetições", mulher: "20 repetições", obs: "supra com apoio ou remador, à escolha" },
+      { teste: "Flexão de braços em 1 minuto", homem: "20 repetições", mulher: "14 repetições", obs: "mulher pode apoiar os joelhos" },
+      { teste: "Shuttle run (4 × 9,14 m)", homem: "até 18 s", mulher: "até 22 s", obs: "ir e voltar levando os blocos" },
+    ],
+    regras: [
+      "Os 4 testes são obrigatórios e cada um é feito uma única vez, sem segunda tentativa.",
+      "Não tem corrida de 12 minutos nem natação.",
+      "Leve atestado médico emitido até 30 dias antes do TAF, com CRM e assinatura. Sem ele, eliminação na hora.",
+    ],
+  },
+  diaDaProva: [
+    "Local: Glória do Goitá, podendo usar cidades vizinhas se faltar espaço.",
+    "Os portões abrem às 11h e fecham às 11h45. Depois disso ninguém entra.",
+    "Leve documento de identidade original e físico (digital não vale) e caneta azul ou preta de corpo transparente.",
+    "Marque no cartão o tipo da prova que está na capa do caderno: esquecer elimina.",
+    "Só pode sair depois de 3 horas (15h). Para levar o caderno de questões, só a partir das 15h30.",
+    "Proibido na sala: celular e relógio digital, mesmo desligados, óculos escuros, lápis, borracha, marca-texto, protetor de ouvido e boné. O Igeduc não guarda celular.",
+  ],
+  etapas: [
+    { nome: "Prova objetiva", quando: "14/03/2027", detalhe: "Eliminatória e classificatória. É a única nota do concurso." },
+    { nome: "Exames de saúde", quando: "20 a 27/04/2027", detalhe: "Envio pela internet de exames de sangue e urina, pagos por você." },
+    { nome: "Investigação social", quando: "20 a 27/04/2027", detalhe: "Envio de 7 certidões, emitidas até 10 dias antes, e da declaração de processos." },
+    { nome: "TAF", quando: "16/05/2027", detalhe: "Barra, abdominal, flexão de braços e shuttle run." },
+    { nome: "Avaliação psicológica", quando: "23/05/2027", detalhe: "Testes coletivos. Quem for inapto pode pedir entrevista devolutiva e recorrer." },
+    { nome: "Curso de formação", quando: "07/06 a 07/08/2027", detalhe: "200 horas, parte presencial e parte a distância, com 80% de presença em cada uma. Vão até 20 da ampla concorrência, 10 mulheres e 2 PcD." },
+  ],
+  vagas: [
+    { rotulo: "Ampla concorrência", n: 10 },
+    { rotulo: "Mulheres", n: 5 },
+    { rotulo: "Pessoas com deficiência", n: 1 },
+  ],
+  requisitos: [
+    "Ensino médio completo.",
+    "CNH categorias A e B (carro e moto), na posse.",
+    "Altura mínima de 1,60 m (homem) ou 1,55 m (mulher).",
+    "18 anos completos na posse. O edital não traz idade máxima.",
+    "Nacionalidade brasileira, direitos políticos em dia e quitação eleitoral e militar.",
+    "Idoneidade moral, comprovada pelas certidões da investigação social.",
+  ],
+  extras: [
+    {
+      titulo: "As 11 leis de Legislação Extravagante",
+      icone: "📚",
+      itens: [
+        "Já caem na PC PE: Racismo (7.716), ECA (8.069), Crimes Hediondos (8.072), Tortura (9.455), Crimes Ambientais (9.605), Desarmamento (10.826), Maria da Penha (11.340), Drogas (11.343) e Abuso de Autoridade (13.869).",
+        "Do ECA cai só o Título VII: crimes e infrações administrativas.",
+        "Novas para você: Estatuto Geral das Guardas Municipais (13.022/2014) e SUSP (13.675/2018).",
+      ],
+    },
+    {
+      titulo: "O que não está na PC PE",
+      icone: "➕",
+      itens: [
+        "Leis 13.022 (Guardas Municipais) e 13.675 (SUSP).",
+        "Código Penal: do crime e imputabilidade (Parte Geral), medidas de segurança, fé pública, paz pública, propriedade imaterial, sentimento religioso e respeito aos mortos, e Estado Democrático de Direito.",
+        "Constitucional: militares dos Estados (art. 42).",
+        "Português: variação linguística.",
+      ],
+    },
+    {
+      titulo: "Datas que batem com a PC PE",
+      icone: "⚠️",
+      itens: [
+        "As provas não batem: PC PE em 07/03 e Guarda em 14/03.",
+        "O curso de formação (07/06 a 07/08) cruza com o TAF da PC PE (30/07 a 11/08). Ele exige 80% de presença, e faltar a uma disciplina inteira elimina.",
+      ],
+    },
+    {
+      titulo: "Desempate",
+      icone: "⚖️",
+      itens: [
+        "1º ter 60 anos ou mais (o mais velho primeiro).",
+        "2º maior nota em Legislação Extravagante.",
+        "3º maior idade.",
+        "4º ter sido jurado.",
+        "5º sorteio público.",
+      ],
+    },
+  ],
+};
+
 export const INFO_CONCURSOS: Record<string, InfoConcurso> = {
   pc_pe: PC_PE,
   pc_pe_escrivao: PC_PE_ESCRIVAO,
   pp_pe: PP_PE,
+  gm_goita: GM_GOITA,
 };
