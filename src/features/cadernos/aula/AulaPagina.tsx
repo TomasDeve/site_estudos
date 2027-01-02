@@ -1,12 +1,17 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ToqueReact } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent as MouseReact } from "react";
 import { createPortal } from "react-dom";
-import { Loader2, Maximize, Minimize, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
+import { Loader2, Maximize, Minimize, Pause, Play, RotateCcw, RotateCw, SkipBack, SkipForward, X } from "lucide-react";
 import { aulaBuscada, idDaAula } from "@/api/cadernoAudio";
-import { alternar, avancar, fecharAudio, instanteDoAudio, irParaSegundo, mudarVelocidade, prepararAudio, tocarBloco, useAudioLei, voltar } from "@/features/lei/audioLei";
+import { alternar, avancar, fecharAudio, instanteDoAudio, irParaSegundo, mudarVelocidade, prepararAudio, saltar, tocarBloco, useAudioLei, voltar } from "@/features/lei/audioLei";
 
 /** O desenho de cada aula, buscado só quando ela abre. */
 const DESENHOS = import.meta.glob<{ cenas: unknown[] }>("./paginas/*.js");
 const SOME_MS = 3000;
+/** As setas, como no YouTube: 10 segundos para trás ou para a frente; no celular, também com dois toques no lado da tela. */
+const SALTO = 10;
+const DOIS_TOQUES_MS = 300;
+/** Mais um toque dentro deste tempo soma outros 10 segundos. */
+const SOMA_MS = 700;
 /** Pontos de largura do desenho: no celular, menos, para correr liso sem perder nitidez. */
 const larguraMaxima = () => (noToque() ? 1600 : 1920);
 /** Celular em pé: a aula aparece deitada, para as letras ficarem grandes. */
@@ -121,6 +126,31 @@ export function AulaPagina({
     setMexeu((n) => n + 1);
   }, []);
 
+  // as setas de 10 segundos, com o aviso de quanto pulou do lado da tela
+  const [salto, setSalto] = useState<{ lado: -1 | 1; s: number } | null>(null);
+  const pular10 = useCallback((lado: -1 | 1) => {
+    saltar(lado * SALTO);
+    setSalto((antes) => ({ lado, s: (antes?.lado === lado ? antes.s : 0) + SALTO }));
+  }, []);
+  useEffect(() => {
+    if (!salto) return;
+    const t = window.setTimeout(() => setSalto(null), SOMA_MS);
+    return () => window.clearTimeout(t);
+  }, [salto]);
+  const toque = useRef<{ lado: number; em: number; espera: number }>({ lado: 0, em: 0, espera: 0 });
+  useEffect(() => () => window.clearTimeout(toque.current.espera), []);
+  /** Dedo na tela: no meio, mostra ou esconde os botões; dois toques num dos lados, pula 10 segundos. */
+  const tocou = (k: number, em: number) => {
+    const lado = k < 1 / 3 ? -1 : k > 2 / 3 ? 1 : 0;
+    const antes = toque.current;
+    window.clearTimeout(antes.espera);
+    const trocarBotoes = () => (aVista ? setAVista(false) : mostrar());
+    const pulou = lado !== 0 && lado === antes.lado && em - antes.em <= (salto ? SOMA_MS : DOIS_TOQUES_MS);
+    if (pulou) pular10(lado);
+    else if (lado === 0) trocarBotoes();
+    toque.current = { lado, em, espera: pulou || lado === 0 ? 0 : window.setTimeout(trocarBotoes, DOIS_TOQUES_MS) };
+  };
+
   // desenha no ritmo da tela, sempre no segundo em que a voz está
   const barraRef = useRef(false);
   barraRef.current = !botoes;
@@ -184,7 +214,7 @@ export function AulaPagina({
     // no captura: as teclas são da aula, não do caderno atrás dela
     const tecla = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.altKey || e.metaKey) return;
-      const f = { " ": alternar, ArrowLeft: voltar, ArrowRight: avancar, Escape: () => fecharRef.current() }[e.key];
+      const f = { " ": alternar, ArrowLeft: () => pular10(-1), ArrowRight: () => pular10(1), Escape: () => fecharRef.current() }[e.key];
       if (!f) return;
       e.preventDefault();
       e.stopPropagation();
@@ -196,7 +226,7 @@ export function AulaPagina({
       window.removeEventListener("keydown", tecla, true);
       antes?.focus({ preventScroll: true });
     };
-  }, [mostrar]);
+  }, [mostrar, pular10]);
 
   // a tela não apaga durante a aula
   useEffect(() => {
@@ -228,11 +258,12 @@ export function AulaPagina({
     navigator.mediaSession.metadata = new MediaMetadata({ title: nome, artist: titulo, album: caderno });
   }, [nome, titulo, caderno]);
 
-  const irPeloToque = (e: ToqueReact<HTMLElement>) => {
+  /** Em que altura da largura da aula foi o toque (0 a 1), também com ela deitada. */
+  const onde = (e: MouseReact<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
-    const k = deitada ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
-    irParaSegundo(Math.min(1, Math.max(0, k)) * duracao);
+    return Math.min(1, Math.max(0, deitada ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width));
   };
+  const irPeloToque = (e: MouseReact<HTMLElement>) => irParaSegundo(onde(e) * duracao);
   const alternarCheia = () => {
     minhaTelaCheia.current = !document.fullscreenElement;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -242,7 +273,7 @@ export function AulaPagina({
   const ruim = falhou || erro;
   const esperando = !ruim && (!desenhar || carregando);
   const trechos = aulaBuscada(id)?.trechos ?? [];
-  const botao = "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors hover:bg-white/15";
+  const botao = "relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-white transition-colors hover:bg-white/15";
   return createPortal(
     <div className="aula-pagina fixed inset-0 z-50 touch-none select-none overflow-hidden bg-[#0a0f1b]" role="dialog" aria-modal="true" aria-label={`Aula: ${titulo}`}>
       <div
@@ -254,13 +285,23 @@ export function AulaPagina({
           if (e.pointerType === "mouse") mostrar();
         }}
         onClick={(e) => {
-          // no computador o clique pausa; no celular o toque mostra ou esconde os botões
+          // no computador o clique pausa; no celular o toque mostra ou esconde os botões e, em dobro nos lados, pula
           if ((e.nativeEvent as PointerEvent).pointerType === "mouse") return ruim ? undefined : alternar();
-          if (aVista) setAVista(false);
-          else mostrar();
+          tocou(onde(e), e.timeStamp);
         }}
       >
         <canvas ref={telaRef} role="img" aria-label={nome} />
+        {salto && (
+          <div
+            className={`pulou-aula pointer-events-none absolute inset-y-0 flex w-1/3 items-center justify-center bg-white/10 ${salto.lado < 0 ? "left-0 rounded-r-full" : "right-0 rounded-l-full"}`}
+            role="status"
+          >
+            <span className="rounded-full bg-black/70 px-4 py-2 text-base font-bold tabular-nums text-white">
+              {salto.lado < 0 ? "−" : "+"}
+              {salto.s} s
+            </span>
+          </div>
+        )}
         {esperando && <Loader2 className="absolute size-10 animate-spin text-white/80" aria-label="Carregando a aula" />}
         {ruim && (
           <button
@@ -281,7 +322,7 @@ export function AulaPagina({
             e.stopPropagation();
             fechar();
           }}
-          className={`${botao} absolute right-3 top-2 bg-black/45 transition-opacity ${botoes ? "" : "pointer-events-none opacity-0"}`}
+          className={`${botao.replace("relative", "absolute")} right-3 top-2 bg-black/45 transition-opacity ${botoes ? "" : "pointer-events-none opacity-0"}`}
           aria-label="Fechar a aula"
         >
           <X className="size-6" />
@@ -323,8 +364,16 @@ export function AulaPagina({
             <button type="button" onClick={voltar} className={botao} aria-label="Voltar uma parte">
               <SkipBack className="size-6" />
             </button>
+            <button type="button" onClick={() => pular10(-1)} className={botao} aria-label="Voltar 10 segundos">
+              <RotateCcw className="size-8" strokeWidth={1.6} />
+              <span className="absolute pt-px text-[0.66rem] font-extrabold">10</span>
+            </button>
             <button type="button" onClick={alternar} className={botao} aria-label={tocando ? "Pausar" : "Continuar a aula"}>
               {tocando ? <Pause className="size-7 fill-current" /> : <Play className="size-7 translate-x-px fill-current" />}
+            </button>
+            <button type="button" onClick={() => pular10(1)} className={botao} aria-label="Adiantar 10 segundos">
+              <RotateCw className="size-8" strokeWidth={1.6} />
+              <span className="absolute pt-px text-[0.66rem] font-extrabold">10</span>
             </button>
             <button type="button" onClick={avancar} className={botao} aria-label="Avançar uma parte">
               <SkipForward className="size-6" />

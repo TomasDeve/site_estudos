@@ -333,6 +333,7 @@ export type Database = {
       caderno_conteudos: {
         Row: {
           atualizado_em: string
+          aula: Json | null
           caderno_id: string
           html: string
           partes: Json
@@ -342,6 +343,7 @@ export type Database = {
         }
         Insert: {
           atualizado_em?: string
+          aula?: Json | null
           caderno_id: string
           html: string
           partes?: Json
@@ -351,6 +353,7 @@ export type Database = {
         }
         Update: {
           atualizado_em?: string
+          aula?: Json | null
           caderno_id?: string
           html?: string
           partes?: Json

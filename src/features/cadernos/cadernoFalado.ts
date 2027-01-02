@@ -1,4 +1,4 @@
-import type { PaginaComAudio } from "@/api/cadernoAudio";
+import { PAGINA_RESUMO, type PaginaComAudio } from "@/api/cadernoAudio";
 import { textoSemBotoes } from "./estrelasCaderno";
 
 /**
@@ -10,6 +10,12 @@ const minutos = (s: number) => Math.max(1, Math.round(s / 60));
 const titulosDe = (raiz: HTMLElement) =>
   Array.from(raiz.querySelectorAll<HTMLElement>(".rev-t[data-b]")).filter((t) => /^\d+\./.test(textoSemBotoes(t)));
 
+/** O título do caderno, no começo: é ao lado dele que fica o resumo geral. */
+const tituloDoCaderno = (raiz: HTMLElement) => {
+  const t = raiz.querySelector<HTMLElement>(".rev-t[data-b]");
+  return t && !/^\d+\./.test(textoSemBotoes(t)) ? t : null;
+};
+
 /** O número da página em que está um título (a última marca antes dele). */
 function paginaDo(raiz: HTMLElement, el: Element): number {
   let pg = 1;
@@ -20,16 +26,18 @@ function paginaDo(raiz: HTMLElement, el: Element): number {
   return pg;
 }
 
-/** Põe (ou refaz) os botões de ouvir e de ver a aula; `parou` = as páginas em que cada um ficou no meio. */
+/** Põe (ou refaz) os botões de ouvir e de ver a aula; `parou` = onde cada um ficou no meio. */
 export function porOuvir(
   raiz: HTMLElement,
   audios: Map<number, PaginaComAudio>,
   aberta: number | null,
-  parou: { audio: number | null; aula: number | null }
+  parou: { audio: number | null; aula: number | null; resumo: boolean }
 ) {
   raiz.querySelectorAll(".ouvirs").forEach((e) => e.remove());
-  for (const titulo of titulosDe(raiz)) {
-    const pg = paginaDo(raiz, titulo);
+  const capa = tituloDoCaderno(raiz);
+  const lugares: [HTMLElement, number][] = titulosDe(raiz).map((t) => [t, paginaDo(raiz, t)]);
+  if (capa) lugares.unshift([capa, PAGINA_RESUMO]);
+  for (const [titulo, pg] of lugares) {
     const tem = audios.get(pg);
     if (!tem) continue;
     const fora = document.createElement("span");
@@ -44,10 +52,15 @@ export function porOuvir(
       botao.textContent = texto;
       fora.append(" ", botao);
     };
-    const min = minutos(tem.audio);
-    if (aberta === pg) por("ouvir ligado", "Ouvindo", "Fechar o áudio");
-    else por("ouvir", `${parou.audio === pg ? "Continuar" : "Ouvir"} · ${min} min`, `Ouvir a explicação desta página, ${min} minutos`);
-    if (tem.aula) {
+    if (tem.audio !== null) {
+      const m = minutos(tem.audio);
+      if (aberta === pg) por("ouvir ligado", "Ouvindo", "Fechar o áudio");
+      else por("ouvir", `${parou.audio === pg ? "Continuar" : "Ouvir"} · ${m} min`, `Ouvir a explicação desta página, ${m} minutos`);
+    }
+    if (tem.aula && pg === PAGINA_RESUMO) {
+      const m = minutos(tem.aula);
+      por("ouvir ver-aula", `${parou.resumo ? "Continuar o resumo" : "Resumo geral"} · ${m} min`, `Ver o resumo geral da matéria em aula animada, ${m} minutos`);
+    } else if (tem.aula) {
       const m = minutos(tem.aula);
       por("ouvir ver-aula", `${parou.aula === pg ? "Continuar a aula" : "Ver a aula"} · ${m} min`, `Ver a aula animada desta página, ${m} minutos`);
     }
@@ -57,6 +70,7 @@ export function porOuvir(
 
 /** O título de cada página, sem os botões: "6. Competência e caixa". */
 export function tituloDaPagina(raiz: HTMLElement | null, pg: number): string {
+  if (pg === PAGINA_RESUMO) return "Resumo geral";
   const t = raiz && titulosDe(raiz).find((x) => paginaDo(raiz, x) === pg);
   return t ? textoSemBotoes(t) : `Página ${pg}`;
 }

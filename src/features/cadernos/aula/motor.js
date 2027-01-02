@@ -294,7 +294,7 @@ export function montarPagina({ pagina, trechos, duracao }, palavras, cenas) {
     }
     c.fillStyle = "#0d1322";
     c.fillRect(0, 0, L, 58);
-    const w = etiqueta(`PÁG. ${pagina}`, 20, 30, { a: "left", fs: 22, pad: 14, h: 36 });
+    const w = etiqueta(pagina ? `PÁG. ${pagina}` : "RESUMO", 20, 30, { a: "left", fs: 22, pad: 14, h: 36 });
     const i = titulo(t), k = i ? p(t, trechos[i].ini, 0.4) : 1;
     if (k < 1) com({ a: 1 - k, y: -10 * k }, () => txt(trechos[i - 1].nome, 36 + w, 30, { fs: 25, a: "left", fw: 700 }));
     com({ a: k, y: 10 * (1 - k) }, () => txt(trechos[Math.max(0, i)].nome, 36 + w, 30, { fs: 25, a: "left", fw: 700 }));

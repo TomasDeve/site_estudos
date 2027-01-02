@@ -400,6 +400,14 @@ export function irParaSegundo(t: number) {
   som.currentTime = seg;
 }
 
+/** Volta ou adianta tantos segundos (as setas da aula). Voltar depois do fim retoma a voz. */
+export function saltar(segundos: number) {
+  if (!som || !faixa) return;
+  const noFim = chegou || som.ended;
+  irParaSegundo(som.currentTime + segundos);
+  if (noFim && segundos < 0) void tocar();
+}
+
 /** Vai para outro trecho. Repetindo um só, a repetição vai junto; fora do pedaço marcado, acaba. */
 function mover(k: number) {
   const rep = estado.repetir;
