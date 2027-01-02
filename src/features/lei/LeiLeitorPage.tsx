@@ -978,7 +978,6 @@ function Leitor({
           titulo={bloco.titulo}
           lei={`${siglaDaLei(bloco.lei, bloco.lei_nome)} · ${bloco.faixa}`}
           rotulos={nomes}
-          temIdeias={donos.size > 0}
           seguindo={seguindo}
           aoLocalizar={() => {
             setSeguindo(true);

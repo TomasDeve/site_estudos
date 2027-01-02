@@ -193,8 +193,8 @@ export function ideiaFalada({ j, d }) {
 /** O número da n-ésima caixa roxa de um trecho; igual ao de src/features/lei/textoLei.ts. */
 export const marcaDaIdeia = (b, n) => Math.round((b + 5) * 100 + n + 1) / 100;
 
-/** Trechos de um bloco na ordem do leitor: { b (o mesmo data-b da tela), t (texto falado), novo }. */
-export function trechos(bloco, comIdeias = false) {
+/** Trechos de um bloco na ordem do leitor: { b (o mesmo data-b da tela), t (texto falado), novo }; a ideia de cada caixa roxa vem logo depois do trecho dela. */
+export function trechos(bloco) {
   const out = [];
   bloco.artigos.forEach((a, i) => {
     const base = (i + 1) * 10000;
@@ -206,10 +206,8 @@ export function trechos(bloco, comIdeias = false) {
       }
       out.push({ b: base + k * 10, t, novo: k === 0 });
       if (x?.o) out.push({ b: base + k * 10 + 5, t: obsFalada(x.o) });
-      if (comIdeias) {
-        const daqui = (bloco.remissoes ?? []).filter((r) => r.j && r.b === base + k * 10);
-        daqui.forEach((r, n) => out.push({ b: marcaDaIdeia(r.b, n), t: ideiaFalada(r), ideia: true }));
-      }
+      const daqui = (bloco.remissoes ?? []).filter((r) => r.j && r.b === base + k * 10);
+      daqui.forEach((r, n) => out.push({ b: marcaDaIdeia(r.b, n), t: ideiaFalada(r), ideia: true }));
     });
   });
   return out;

@@ -54,7 +54,6 @@ export async function buscarPaginaFalada(id: string): Promise<FaixaLei | null> {
   buscados.set(id, trechos);
   return {
     blocoId: id,
-    lei: { arquivo: data.arquivo, balde: BALDE, url, duracao: Number(data.duracao), marcas: trechos.map((t, k) => [k, t.ini]) },
-    ideias: null,
+    som: { arquivo: data.arquivo, balde: BALDE, url, duracao: Number(data.duracao), marcas: trechos.map((t, k) => [k, t.ini]) },
   };
 }

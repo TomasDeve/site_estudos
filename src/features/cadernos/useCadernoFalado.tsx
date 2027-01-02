@@ -267,7 +267,6 @@ export function useCadernoFalado({
         titulo={tituloDaPagina(raizRef.current, pg)}
         lei={nome}
         rotulos={rotulos}
-        temIdeias={false}
         seguindo={seguindo}
         aoLocalizar={() => {
           setSeguindo(true);

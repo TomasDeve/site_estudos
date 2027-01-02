@@ -3,7 +3,7 @@
 //   --voz <nome> (padrão: a voz da matéria, em VOZ_DA_MATERIA; sem ela, Charon)   --so-gerar (não sobe)   --de-novo (monta e sobe mesmo sem mudança no texto)   --max 1500000 (trava de caracteres cobrados)
 // Cada trecho é uma gravação; a pasta guarda todas, então repetir não paga de novo. Precisa de
 // GOOGLE_TTS_KEY no .env.local. O que muda no texto é regravado só no trecho que mudou.
-// Bloco com caixas roxas ganha duas versões: só a lei, e a lei com as ideias (coluna ideias, chave "Ideias").
+// Uma gravação por bloco: a lei com as ideias das caixas roxas (a versão só com a lei saiu em 02/01/2027).
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -37,13 +37,13 @@ const filtro = todos ? "" : `&id=in.(${pedidos.join(",")})`;
 const resp = await fetch(`${URL_SB}/rest/v1/lei_blocos?select=id,user_id,materia_id,titulo,artigos,remissoes&order=ordem${filtro}`, { headers: cab });
 if (!resp.ok) throw new Error(`banco ${resp.status}`);
 const blocos = await resp.json();
-const prontos = new Map((await (await fetch(`${URL_SB}/rest/v1/lei_audios?select=bloco_id,arquivo,assinatura,ideias:ideias->>assinatura,arquivoIdeias:ideias->>arquivo`, { headers: cab })).json()).map((a) => [a.bloco_id, a]));
+const prontos = new Map((await (await fetch(`${URL_SB}/rest/v1/lei_audios?select=bloco_id,arquivo,assinatura`, { headers: cab })).json()).map((a) => [a.bloco_id, a]));
 
 // "p" = tem frase gravada em partes (29/12/2026: antes disso o fim dela se perdia)
-const assinar = (versao, T) => createHash("sha1").update(`${versao}${T.some((x) => dividir(x.t).length > 1) ? "p" : ""}|${voz}|${JSON.stringify(T)}`).digest("hex").slice(0, 12);
+const assinar = (T) => createHash("sha1").update(`${T.some((x) => x.ideia) ? "v1i" : "v1"}${T.some((x) => dividir(x.t).length > 1) ? "p" : ""}|${voz}|${JSON.stringify(T)}`).digest("hex").slice(0, 12);
 
 /** Grava os trechos, emenda num arquivo só e sobe: { arquivo, duracao, marcas, assinatura }. */
-async function versao(b, T, assinatura, nome, noAr) {
+async function montar(b, T, assinatura, nome, noAr) {
   const sons = await emParalelo(T, 12, (x) => gravar(x.t, voz));
   const pac = [], marcas = [];
   let preskip = 312;
@@ -76,14 +76,11 @@ async function versao(b, T, assinatura, nome, noAr) {
 let feitos = 0;
 for (const b of blocos) {
   voz = vozPedida || VOZ_DA_MATERIA[b.materia_id] || "Charon";
-  const T = trechos(b), TI = trechos(b, true), temIdeias = TI.length > T.length;
-  const assLei = assinar("v1", T), assIdeias = temIdeias ? assinar("v1i", TI) : null;
-  const tinha = soGerar ? undefined : prontos.get(b.id);
-  const linha = {};
-  if (deNovo || tinha?.assinatura !== assLei) Object.assign(linha, await versao(b, T, assLei, b.id, tinha?.arquivo), { voz });
-  if ((deNovo && temIdeias) || (tinha?.ideias ?? null) !== assIdeias) linha.ideias = temIdeias ? await versao(b, TI, assIdeias, `${b.id}.ideias`, tinha?.arquivoIdeias) : null;
-  if (!soGerar && Object.keys(linha).length) {
-    linha.atualizado_em = new Date().toISOString();
+  const T = trechos(b), assinatura = assinar(T), tinha = soGerar ? undefined : prontos.get(b.id);
+  const grava = deNovo || tinha?.assinatura !== assinatura;
+  // o nome na pasta de trabalho continua o da versão com as ideias
+  const linha = grava ? { ...(await montar(b, T, assinatura, T.some((x) => x.ideia) ? `${b.id}.ideias` : b.id, tinha?.arquivo)), voz, atualizado_em: new Date().toISOString() } : null;
+  if (!soGerar && linha) {
     const url = `${URL_SB}/rest/v1/lei_audios`, h = { ...cab, "content-type": "application/json", Prefer: "return=minimal" };
     const gr = tinha
       ? await fetch(`${url}?bloco_id=eq.${b.id}`, { method: "PATCH", headers: h, body: JSON.stringify(linha) })
@@ -91,6 +88,6 @@ for (const b of blocos) {
     if (!gr.ok) throw new Error(`tabela ${b.id}: ${gr.status} ${await gr.text()}`);
   }
   feitos++;
-  console.log(`${feitos}/${blocos.length} ${b.id}${Object.keys(linha).length ? "" : " · já estava pronto"}`);
+  console.log(`${feitos}/${blocos.length} ${b.id}${linha ? "" : " · já estava pronto"}`);
 }
 console.log(`fim: ${feitos} blocos, ${cobrados()} caracteres cobrados nesta rodada`);

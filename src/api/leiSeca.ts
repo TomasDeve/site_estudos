@@ -111,11 +111,10 @@ export interface VersaoAudio {
   marcas: [number, number][];
 }
 
-/** O áudio de um bloco: só a lei e, quando há caixas roxas, a lei com as ideias delas. */
+/** O áudio de um bloco: a lei e, onde há caixa roxa, a ideia dela logo depois do trecho. */
 export interface FaixaLei {
   blocoId: string;
-  lei: VersaoAudio;
-  ideias: VersaoAudio | null;
+  som: VersaoAudio;
 }
 
 /** Quais blocos têm áudio gravado e quantos segundos dura (sem as marcas, que só vêm com a faixa). */
@@ -139,21 +138,14 @@ export async function enderecoDoAudio(arquivo: string, balde: string): Promise<s
 }
 
 export async function buscarFaixa(blocoId: string): Promise<FaixaLei | null> {
-  const { data, error } = await supabase.from("lei_audios").select("arquivo, duracao, marcas, ideias").eq("bloco_id", blocoId).maybeSingle();
+  const { data, error } = await supabase.from("lei_audios").select("arquivo, duracao, marcas").eq("bloco_id", blocoId).maybeSingle();
   if (error) throw error;
   if (!data) return null;
-  const versao = async (v: Pick<VersaoAudio, "arquivo" | "duracao" | "marcas">): Promise<VersaoAudio> => ({
-    arquivo: v.arquivo,
-    balde: BALDE_AUDIO,
-    url: await enderecoDoAudio(v.arquivo, BALDE_AUDIO),
-    duracao: Number(v.duracao),
-    marcas: v.marcas,
-  });
-  const [lei, ideias] = await Promise.all([
-    versao({ ...data, marcas: data.marcas as unknown as VersaoAudio["marcas"] }),
-    data.ideias ? versao(data.ideias as unknown as VersaoAudio) : null,
-  ]);
-  return { blocoId, lei, ideias };
+  const url = await enderecoDoAudio(data.arquivo, BALDE_AUDIO);
+  return {
+    blocoId,
+    som: { arquivo: data.arquivo, balde: BALDE_AUDIO, url, duracao: Number(data.duracao), marcas: data.marcas as unknown as VersaoAudio["marcas"] },
+  };
 }
 
 /** O progresso de todos os blocos (só tem linha quem já foi aberto). */

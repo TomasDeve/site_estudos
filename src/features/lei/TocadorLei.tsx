@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Loader2, LocateFixed, Pause, Play, Repeat, SkipBack, SkipForward, X } from "lucide-react";
-import { alternar, alternarEmendar, alternarIdeias, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, relogioDoAudio, useAudioLei, voltar } from "./audioLei";
+import { alternar, alternarEmendar, alternarRepeticao, avancar, fecharAudio, mudarVelocidade, relogioDoAudio, useAudioLei, voltar } from "./audioLei";
 
 /** Espaço que o tocador ocupa no rodapé (a barra de grifar sobe isto quando os dois aparecem). */
 export const ALTURA_TOCADOR = 92;
@@ -33,7 +33,6 @@ export function TocadorLei({
   titulo,
   lei,
   rotulos,
-  temIdeias,
   seguindo,
   aoLocalizar,
   cheia,
@@ -42,8 +41,6 @@ export function TocadorLei({
   titulo: string;
   lei: string;
   rotulos: Map<number, string>;
-  /** o bloco tem caixas roxas para a voz ler */
-  temIdeias: boolean;
   /** a tela está acompanhando a voz */
   seguindo: boolean;
   aoLocalizar: () => void;
@@ -51,21 +48,20 @@ export function TocadorLei({
   /** o que um arquivo cobre: um bloco da lei ou uma página do caderno */
   unidade?: "bloco" | "página";
 }) {
-  const { tocando, carregando, erro, trecho, velocidade, repetir, emendar, ideias } = useAudioLei((e) => e);
+  const { tocando, carregando, erro, trecho, velocidade, repetir, emendar } = useAudioLei((e) => e);
   const { tempo, duracao } = relogioDoAudio();
   const rotulo = (trecho !== null && rotulos.get(trecho)) || titulo;
 
-  // ao mexer numa das chaves, diz por um instante o que vai acontecer
-  const [aviso, setAviso] = useState<"proximo" | "ideias" | null>(null);
+  // ao mexer na chave, diz por um instante o que vai acontecer
+  const [aviso, setAviso] = useState(false);
   useEffect(() => {
     if (!aviso) return;
-    const t = window.setTimeout(() => setAviso(null), 2600);
+    const t = window.setTimeout(() => setAviso(false), 2600);
     return () => window.clearTimeout(t);
-  }, [aviso, emendar, ideias]);
+  }, [aviso, emendar]);
   const oProximo = emendar
     ? `No fim, passa para ${unidade === "bloco" ? "o próximo bloco" : "a próxima página"}`
     : `No fim, para ${unidade === "bloco" ? "neste bloco" : "nesta página"}`;
-  const asIdeias = ideias ? "Lê a lei e as ideias das caixas roxas" : "Lê só a lei";
 
   // tela bloqueada e fone: mostra o trecho que está sendo lido
   useEffect(() => {
@@ -73,7 +69,7 @@ export function TocadorLei({
     navigator.mediaSession.metadata = new MediaMetadata({ title: rotulo, artist: titulo, album: lei });
   }, [rotulo, titulo, lei]);
 
-  // na tela estreita os botões encolhem um pouco para as duas chaves caberem
+  // na tela estreita os botões encolhem um pouco para tudo caber
   const botao = "flex h-10 w-10 min-w-8 cursor-pointer items-center justify-center rounded-xl text-dim transition-colors hover:bg-navy-700/60 hover:text-txt";
   return createPortal(
     <div
@@ -87,7 +83,7 @@ export function TocadorLei({
             <p className="min-w-0 flex-1 truncate text-xs font-semibold text-red">O áudio não carregou. Toque em ▶ para tentar de novo.</p>
           ) : aviso ? (
             <p className="min-w-0 flex-1 truncate text-xs font-semibold text-gold" role="status">
-              {aviso === "ideias" ? asIdeias : oProximo}
+              {oProximo}
             </p>
           ) : (
             <button
@@ -149,18 +145,6 @@ export function TocadorLei({
           >
             <Repeat className="size-5" />
           </button>
-          {temIdeias && (
-            <Chave
-              nome="Ideias"
-              ligada={ideias}
-              oque="Ler também as ideias das caixas roxas"
-              title={asIdeias}
-              aoTocar={() => {
-                alternarIdeias();
-                setAviso("ideias");
-              }}
-            />
-          )}
           <Chave
             nome="Próximo"
             ligada={emendar}
@@ -168,7 +152,7 @@ export function TocadorLei({
             title={oProximo}
             aoTocar={() => {
               alternarEmendar();
-              setAviso("proximo");
+              setAviso(true);
             }}
           />
           <button type="button" onClick={fecharAudio} className={botao} aria-label="Fechar o áudio">

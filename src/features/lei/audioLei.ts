@@ -5,8 +5,7 @@ import { buscarFaixa, enderecoDoAudio, type FaixaLei, type VersaoAudio } from "@
 /**
  * Lei em áudio: um tocador só para o site todo, fora do React, para continuar tocando quando a página
  * passa de um bloco para o outro. O arquivo de cada bloco vem com as marcas (em que segundo começa
- * cada trecho), e é por elas que se pula, volta e repete. Bloco com caixas roxas tem dois arquivos, só a
- * lei e a lei com as ideias: a opção dele escolhe qual toca, e dá para trocar no meio.
+ * cada trecho), e é por elas que se pula, volta e repete. A voz lê a lei e as ideias das caixas roxas.
  * O caderno falado toca aqui também: cada página é um "bloco" (ver cadernoAudio.ts), e a marca é a
  * posição do trecho na página.
  */
@@ -15,7 +14,6 @@ export const VELOCIDADES = [1, 1.25, 1.5, 1.75, 2, 0.85];
 /** A explicação do caderno tem a velocidade dela: quem acelera a lei não quer a aula correndo. */
 const chaveVelocidade = (blocoId: string | null) => (ehCaderno(blocoId) ? "caderno.audio.velocidade" : "lei.audio.velocidade");
 const CHAVE_EMENDAR = "lei.audio.emendar";
-const CHAVE_IDEIAS = "lei.audio.ideias";
 /** Já passou disto do trecho: "voltar" recomeça o trecho; antes disso, vai para o anterior. */
 const VOLTA_NO_MESMO = 1.5;
 
@@ -35,8 +33,6 @@ export interface EstadoAudio {
   repetir: [number, number] | null;
   /** acabou o bloco: passa sozinho para o próximo (senão, para nele) */
   emendar: boolean;
-  /** lê também a ideia de cada entendimento (as caixas roxas) */
-  ideias: boolean;
 }
 
 function lerVelocidade(blocoId: string | null): number {
@@ -78,9 +74,9 @@ let escolhidos: ((blocoId: string, b: number) => boolean) | null = null;
 let chegou = false;
 
 const FECHADO = { blocoId: null, tocando: false, carregando: false, erro: false, i: 0, trecho: null, tempo: 0, duracao: 0, repetir: null };
-let estado: EstadoAudio = { ...FECHADO, velocidade: 1, emendar: true, ideias: false };
+let estado: EstadoAudio = { ...FECHADO, velocidade: 1, emendar: true };
 let som: HTMLAudioElement | null = null;
-/** o bloco aberto, e qual dos arquivos dele está no som */
+/** o bloco aberto, e o arquivo dele que está no som */
 let bloco: FaixaLei | null = null;
 let faixa: VersaoAudio | null = null;
 let renovou = false;
@@ -305,7 +301,7 @@ async function conferirTempos() {
   faixas.delete(blocoId);
   const achado = await prepararAudio(blocoId).catch(() => null);
   if (!achado || faixa !== velha) return;
-  const nova = versaoCerta(achado);
+  const nova = achado.som;
   if (JSON.stringify(nova.marcas) === JSON.stringify(velha.marcas)) return; // é só o navegador arredondando
   const mesmos = nova.marcas.length === velha.marcas.length && nova.marcas.every(([b], k) => b === velha.marcas[k][0]);
   const k = posicaoDoTrecho(nova.marcas, velha.marcas[de][0]);
@@ -363,8 +359,8 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
       /* sem internet */
     }
     if (estado.blocoId !== blocoId) return; // fechou ou trocou enquanto buscava
-    if (!achado?.lei.marcas.length) return mudar({ erro: true, carregando: false });
-    const f = versaoCerta(achado);
+    if (!achado?.som.marcas.length) return mudar({ erro: true, carregando: false });
+    const f = achado.som;
     bloco = achado;
     faixa = f;
     renovou = false;
@@ -381,8 +377,6 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
   mudar({ repetir: ate === undefined ? null : [ini, fim] });
   irPara(ini);
 }
-
-const versaoCerta = (b: FaixaLei) => (estado.ideias && b.ideias) || b.lei;
 
 function irPara(k: number, falar = true) {
   if (!som || !faixa) return;
@@ -451,35 +445,6 @@ export function alternarEmendar() {
   guardarOpcao(CHAVE_EMENDAR, emendar);
 }
 
-/** Liga ou desliga a leitura das ideias, sem perder o ponto: troca de arquivo na mesma palavra. */
-export function alternarIdeias() {
-  const ideias = !estado.ideias;
-  mudar({ ideias });
-  guardarOpcao(CHAVE_IDEIAS, ideias);
-  if (!som || !faixa || !bloco) return;
-  const antes = faixa;
-  const nova = versaoCerta(bloco);
-  if (nova === antes) return;
-  clearTimeout(volta);
-  const tocava = !som.paused;
-  const b = antes.marcas[estado.i][0];
-  let k = posicaoDoTrecho(nova.marcas, b);
-  let t = nova.marcas[k][1] + Math.max(0, som.currentTime - antes.marcas[estado.i][1]);
-  if (nova.marcas[k][0] !== b) {
-    // estava lendo uma ideia, que não existe na outra versão: vai para o trecho de lei seguinte
-    if (k + 1 < nova.marcas.length) t = nova.marcas[++k][1];
-    else t = nova.duracao - 0.1;
-  }
-  const rep = estado.repetir?.map((x) => antes.marcas[x][0]);
-  const repetir: [number, number] | null =
-    rep && nova.marcas.some(([x]) => x === rep[0]) ? [posicaoDoTrecho(nova.marcas, rep[0]), posicaoDoTrecho(nova.marcas, rep[1])] : null;
-  faixa = nova;
-  renovou = false;
-  mudar({ duracao: nova.duracao, i: k, trecho: nova.marcas[k][0], tempo: t, repetir });
-  carregarNoSom(nova, t);
-  if (tocava) void tocar();
-}
-
 export function fecharAudio() {
   clearTimeout(volta);
   bloco = faixa = null;
@@ -497,4 +462,3 @@ export function definirRoteiro(r: RoteiroAudio) {
 }
 
 estado.emendar = lerOpcao(CHAVE_EMENDAR, true);
-estado.ideias = lerOpcao(CHAVE_IDEIAS, false);
