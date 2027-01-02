@@ -17,10 +17,10 @@ const MEDIR = `window.medir = async (i) => {
   const alto = [...v].sort((a, b) => a - b)[Math.floor(v.length * 0.8)], piso = alto * 0.06;
   let u = v.length - 1;
   while (u > 0 && v[u] < piso) u--;
-  return { duracao: som.duration, sobra: (v.length - 1 - u) / 100 };
+  return { duracao: som.duration, sobra: (v.length - 1 - u) / 100, volume: v.map((x) => Math.round(x * 1e5) / 1e5) };
 }; true`;
 
-/** sons = [Buffer de um arquivo de áudio, …] → [{ duracao, sobra }, …] */
+/** sons = [Buffer de um arquivo de áudio, …] → [{ duracao, sobra, volume: [a cada 10 ms] }, …] */
 export async function medir(sons) {
   const srv = http.createServer((q, r) => {
     const b = q.url === "/" ? null : sons[Number(q.url.slice(1))];
