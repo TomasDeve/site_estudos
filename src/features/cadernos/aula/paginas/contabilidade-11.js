@@ -24,7 +24,7 @@ const armario = (x, y, w, h, g, sub, nome = GR[g].nome) => {
   ret(x, y, w, 40, { cor: GR[g].cor, r: 14 });
   ret(x, y + 22, w, 18, { cor: GR[g].cor, r: 0 });
   txt(nome, x + 14, y + 21, { fs: 24, fw: 900, a: "left" });
-  if (sub) txt(sub, x + w - 12, y + 21, { fs: 19, fw: 600, a: "right", cor: "#fff" });
+  if (sub) txt(sub, x + w - 12, y + 21, { fs: 23, fw: 600, a: "right", cor: "#fff" });
 };
 const totais = (xe, xd, y, e, d, fs = 36) => { txt(mil(e), xe, y, { fs, fw: 900 }); txt(mil(d), xd, y, { fs, fw: 900 }); };
 
@@ -129,7 +129,7 @@ const mes = {
         const [g, nome, ic] = nomes[id], v = soma(t, mov[id]), viva = mov[id].some(([a]) => t >= a);
         const mexe = mov[id].reduce((s, [a]) => Math.max(s, entre(t, a, a + 2.4, 0.3)), 0);
         com({ a: viva ? 1 : 0.34 }, () => caixinha(bx, by, W, H, g, nome, viva ? mil(Math.round(v)) : "0", { ic, hl: mexe, fs: 25, apagada: !viva }));
-        for (const [a, d] of mov[id]) { const k = entre(t, a + 0.15, a + 2.4, 0.3); if (k) com({ a: k, y: (1 - k) * (d > 0 ? 12 : -12) }, () => etiqueta(`${d > 0 ? "▲ +" : "▼ −"}${mil(Math.abs(d))}`, bx + W - 6, by - 4, { a: "right", fs: 21, h: 32, pad: 10, cor: d > 0 ? COR.verde : COR.vermelho, txtCor: "#fff" })); }
+        for (const [a, d] of mov[id]) { const k = entre(t, a + 0.15, a + 2.4, 0.3); if (k) com({ a: k, y: (1 - k) * (d > 0 ? 12 : -12) }, () => etiqueta(`${d > 0 ? "▲ +" : "▼ −"}${mil(Math.abs(d))}`, bx + W - 6, by - 4, { a: "right", fs: 24, h: 36, pad: 10, cor: d > 0 ? COR.verde : COR.vermelho, txtCor: "#fff" })); }
       }
       // D onde chegou, C de onde saiu
       for (const y of F) {
@@ -535,7 +535,7 @@ const interno = {
         com({ x, y: 440 }, () => { ret(-100, -104, 200, 200, { cor: COR.papel, r: 8, borda: COR.amarelo, esp: 7 }); ret(-100, -104, 200, 46, { cor: COR.amarelo, r: 8 }); txt("BALANCETE", 0, -80, { fs: 27, fw: 900, cor: COR.tinta }); for (let i = 0; i < 4; i++) { lin([[-76, -30 + i * 30], [-10, -30 + i * 30]], { cor: "#adb5bd", esp: 7 }); lin([[14, -30 + i * 30], [76, -30 + i * 30]], { cor: "#adb5bd", esp: 7 }); } });
         for (const ini of [nao, tenta + 0.55]) com({ a: entre(t, ini, ini + 1.6, 0.2) }, () => xis(652, 440, 46, p(t, ini, 0.35, (q) => q), COR.vermelho, 18));
       });
-      ["fim da semana", "fim do mês", "fim do ano"].forEach((s, i) => com({ a: p(t, quando - 0.5 + i * 0.35, 0.3) * (1 - p(t, prep - 0.2, 0.3)) }, () => etiqueta(s, [162, 322, 476][i], 604, { fs: 20, h: 36, pad: 11 })));
+      ["fim da semana", "fim do mês", "fim do ano"].forEach((s, i) => com({ a: p(t, quando - 0.5 + i * 0.35, 0.3) * (1 - p(t, prep - 0.2, 0.3)) }, () => etiqueta(s, [168, 322, 470][i], 604, { fs: 22, h: 38, pad: 8 })));
       com({ a: p(t, prep, 0.35) * (1 - p(t, mas - 0.1, 0.3)) }, () => { seta(430, 420, 762, 320, { k: p(t, prep + 0.3, 0.8, vaivem), esp: 11, curva: 0.15 }); etiqueta("prepara o caminho", 612, 484, { fs: 27 }); });
       com({ a: p(t, casa, 0.4) }, () => txt("uso interno, quando quiser", 320, 676, { fs: 32, fw: 800, cor: COR.amarelo }));
       com({ a: p(t, mas + 0.5, 0.4) }, () => txt("ele não entra aqui", 970, 676, { fs: 32, fw: 800, cor: "#ff8787" }));

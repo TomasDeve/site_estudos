@@ -6,8 +6,8 @@ import { buscarFaixa, enderecoDoAudio, type FaixaLei, type VersaoAudio } from "@
  * Lei em áudio: um tocador só para o site todo, fora do React, para continuar tocando quando a página
  * passa de um bloco para o outro. O arquivo de cada bloco vem com as marcas (em que segundo começa
  * cada trecho), e é por elas que se pula, volta e repete. A voz lê a lei e as ideias das caixas roxas.
- * O caderno falado toca aqui também: cada página é um "bloco" (ver cadernoAudio.ts), e a marca é a
- * posição do trecho na página.
+ * O caderno falado e as aulas animadas tocam aqui também: cada página é um "bloco" (ver cadernoAudio.ts),
+ * e a marca é a posição do trecho na página.
  */
 
 export const VELOCIDADES = [1, 1.25, 1.5, 1.75, 2, 0.85];
@@ -99,6 +99,8 @@ export function useAudioLei<T>(escolher: (e: EstadoAudio) => T): T {
   return useSyncExternalStore(assinar, () => escolher(estado));
 }
 export const audioAgora = () => estado;
+/** O segundo exato da voz agora: a aula animada desenha por ele (o `tempo` do estado vem só 4 vezes por segundo). */
+export const instanteDoAudio = () => (som && faixa ? som.currentTime : 0);
 
 /** Último trecho que começa em b ou antes dele. */
 export function posicaoDoTrecho(marcas: [number, number][], b: number): number {
@@ -385,6 +387,17 @@ function irPara(k: number, falar = true) {
   mudar({ i: k, trecho: faixa.marcas[k][0], tempo: faixa.marcas[k][1] });
   som.currentTime = k === 0 ? 0 : faixa.marcas[k][1];
   if (falar && som.paused) void tocar();
+}
+
+/** Vai para um segundo qualquer (a barra da aula), sem começar nem parar a voz. */
+export function irParaSegundo(t: number) {
+  if (!som || !faixa) return;
+  chegou = false;
+  clearTimeout(volta);
+  const seg = Math.min(Math.max(0, t), faixa.duracao - 0.1);
+  const k = posicaoNoTempo(faixa.marcas, seg);
+  mudar({ i: k, trecho: faixa.marcas[k][0], tempo: seg });
+  som.currentTime = seg;
 }
 
 /** Vai para outro trecho. Repetindo um só, a repetição vai junto; fora do pedaço marcado, acaba. */

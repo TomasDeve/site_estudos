@@ -1,4 +1,4 @@
-// Um Chrome sem janela, só para este trabalho: serve os arquivos da pasta (e o que for passado em `rotas`) e roda
+// Um Chrome sem janela, só para este trabalho: serve o desenho das aulas (e o que for passado em `rotas`) e roda
 // JavaScript na página. Usado para medir o áudio (tempos.mjs) e para desenhar e codificar o vídeo (render.mjs).
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -9,10 +9,14 @@ import path from "node:path";
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const TIPOS = { ".js": "text/javascript", ".mjs": "text/javascript", ".html": "text/html; charset=utf-8", ".m4a": "audio/mp4", ".json": "application/json" };
 const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
-const aqui = import.meta.dirname;
+const raiz = path.join(import.meta.dirname, "../..");
+const aulas = path.join(raiz, "src/features/cadernos/aula");
+/** a letra das aulas é a do site */
+const LETRA = { "/letra.woff2": path.join(raiz, "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") };
 
 /** rotas = { "/audio": Buffer | "caminho do arquivo" }; aoReceber(nome, Buffer) recebe o que a página manda por POST. */
 export async function abrirChrome(rotas = {}, aoReceber = () => {}) {
+  rotas = { ...LETRA, ...rotas };
   const srv = http.createServer((q, r) => {
     const nome = decodeURIComponent(q.url.split("?")[0]);
     if (q.method === "POST") {
@@ -21,7 +25,7 @@ export async function abrirChrome(rotas = {}, aoReceber = () => {}) {
       q.on("end", () => { aoReceber(nome, Buffer.concat(partes)); r.writeHead(204); r.end(); });
       return;
     }
-    const arq = typeof rotas[nome] === "string" ? rotas[nome] : path.join(aqui, nome);
+    const arq = typeof rotas[nome] === "string" ? rotas[nome] : path.join(aulas, nome);
     const corpo = Buffer.isBuffer(rotas[nome]) ? rotas[nome] : nome === "/" ? Buffer.from("<!doctype html><meta charset=utf-8><body>") : fs.existsSync(arq) && fs.statSync(arq).isFile() ? fs.readFileSync(arq) : null;
     r.writeHead(corpo ? 200 : 404, { "content-type": nome === "/" ? TIPOS[".html"] : TIPOS[path.extname(arq)] ?? "application/octet-stream", "cache-control": "no-store" });
     r.end(corpo);

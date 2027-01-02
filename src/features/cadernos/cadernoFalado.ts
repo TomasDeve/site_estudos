@@ -1,7 +1,8 @@
+import type { PaginaComAudio } from "@/api/cadernoAudio";
 import { textoSemBotoes } from "./estrelasCaderno";
 
 /**
- * Caderno falado, a parte do DOM: o botão "Ouvir" ao lado do assunto e o que fica em destaque enquanto a
+ * Caderno falado, a parte do DOM: os botões "Ouvir" e "Ver a aula" ao lado do assunto e o que fica em destaque enquanto a
  * voz explica. Como as ★, entra no navegador com `data-nt`: o HTML guardado não muda e os grifos ficam no lugar.
  */
 
@@ -19,23 +20,37 @@ function paginaDo(raiz: HTMLElement, el: Element): number {
   return pg;
 }
 
-/** Põe (ou refaz) os botões de ouvir: `audios` = página → segundos; `parou` = a página que ficou no meio. */
-export function porOuvir(raiz: HTMLElement, audios: Map<number, number>, aberta: number | null, parou: number | null) {
+/** Põe (ou refaz) os botões de ouvir e de ver a aula; `parou` = as páginas em que cada um ficou no meio. */
+export function porOuvir(
+  raiz: HTMLElement,
+  audios: Map<number, PaginaComAudio>,
+  aberta: number | null,
+  parou: { audio: number | null; aula: number | null }
+) {
   raiz.querySelectorAll(".ouvirs").forEach((e) => e.remove());
   for (const titulo of titulosDe(raiz)) {
     const pg = paginaDo(raiz, titulo);
-    const seg = audios.get(pg);
-    if (!seg) continue;
+    const tem = audios.get(pg);
+    if (!tem) continue;
     const fora = document.createElement("span");
     fora.className = "ouvirs";
     fora.setAttribute("data-nt", "");
-    const botao = document.createElement("button");
-    botao.type = "button";
-    botao.className = aberta === pg ? "ouvir ligado" : "ouvir";
-    botao.dataset.pg = String(pg);
-    botao.setAttribute("aria-label", aberta === pg ? "Fechar o áudio" : `Ouvir a explicação desta página, ${minutos(seg)} minutos`);
-    botao.textContent = aberta === pg ? "Ouvindo" : `${parou === pg ? "Continuar" : "Ouvir"} · ${minutos(seg)} min`;
-    fora.append(" ", botao);
+    const por = (classe: string, texto: string, oque: string) => {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = classe;
+      botao.dataset.pg = String(pg);
+      botao.setAttribute("aria-label", oque);
+      botao.textContent = texto;
+      fora.append(" ", botao);
+    };
+    const min = minutos(tem.audio);
+    if (aberta === pg) por("ouvir ligado", "Ouvindo", "Fechar o áudio");
+    else por("ouvir", `${parou.audio === pg ? "Continuar" : "Ouvir"} · ${min} min`, `Ouvir a explicação desta página, ${min} minutos`);
+    if (tem.aula) {
+      const m = minutos(tem.aula);
+      por("ouvir ver-aula", `${parou.aula === pg ? "Continuar a aula" : "Ver a aula"} · ${m} min`, `Ver a aula animada desta página, ${m} minutos`);
+    }
     titulo.append(fora);
   }
 }

@@ -1,26 +1,28 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { idDaPagina, paginaDoAudio, trechosDaPagina, useCadernoAudios } from "@/api/cadernoAudio";
+import { idDaAula, idDaPagina, paginaDaAula, paginaDoAudio, trechosDaPagina, useCadernoAudios } from "@/api/cadernoAudio";
 import { alternar, audioAgora, definirRoteiro, fecharAudio, lerSo, prepararAudio, tocarBloco, useAudioLei } from "@/features/lei/audioLei";
 import { ALTURA_TOCADOR, TocadorLei } from "@/features/lei/TocadorLei";
+import { AulaPagina, pedirTelaCheia } from "./aula/AulaPagina";
 import { emDestaque, exemploFalado, porOuvir, tituloDaPagina, trechoDoLugar } from "./cadernoFalado";
 import { ExemploFalado } from "./ExemploFalado";
 import { textoSemBotoes } from "./estrelasCaderno";
 
 const DOIS_TOQUES_MS = 450;
 
-/** Onde a explicação de cada caderno parou neste aparelho: a página e o trecho. */
-const chaveParou = (cadernoId: string) => `caderno.audio.${cadernoId}`;
-function lerParou(cadernoId: string): { pg: number; k: number } | null {
+/** Onde a explicação (ou a aula animada) de cada caderno parou neste aparelho: a página e o trecho. */
+type Parou = "audio" | "aula";
+const chaveParou = (cadernoId: string, oque: Parou) => `caderno.${oque}.${cadernoId}`;
+function lerParou(cadernoId: string, oque: Parou): { pg: number; k: number } | null {
   try {
-    const v = JSON.parse(localStorage.getItem(chaveParou(cadernoId)) ?? "null") as { pg: number; k: number } | null;
+    const v = JSON.parse(localStorage.getItem(chaveParou(cadernoId, oque)) ?? "null") as { pg: number; k: number } | null;
     return v && v.k > 0 ? v : null;
   } catch {
     return null;
   }
 }
-function guardarParou(cadernoId: string, pg: number, k: number) {
+function guardarParou(cadernoId: string, oque: Parou, pg: number, k: number) {
   try {
-    localStorage.setItem(chaveParou(cadernoId), JSON.stringify({ pg, k }));
+    localStorage.setItem(chaveParou(cadernoId, oque), JSON.stringify({ pg, k }));
   } catch {
     /* sem localStorage */
   }
@@ -28,7 +30,8 @@ function guardarParou(cadernoId: string, pg: number, k: number) {
 
 /**
  * Caderno falado: a voz explica a página, a parte explicada fica em destaque e a tela vai junto. Nos exemplos
- * resolvidos, a caixinha do exemplo abre sozinha e mostra o passo de agora.
+ * resolvidos, a caixinha do exemplo abre sozinha e mostra o passo de agora. Página com aula animada ganha o botão
+ * "Ver a aula", que abre por cima do caderno.
  */
 export function useCadernoFalado({
   cadernoId,
@@ -70,6 +73,8 @@ export function useCadernoFalado({
   seguindoRef.current = seguindo;
   const [exemplo, setExemplo] = useState<{ cartao: string; nome: string; html: string; passos: number[] } | null>(null);
   const [dispensado, setDispensado] = useState<string | null>(null);
+  const [aula, setAula] = useState<{ pg: number; trecho?: number; telaCheia: boolean } | null>(null);
+  const kAula = useAudioLei((e) => (paginaDaAula(e.blocoId, cadernoId) === null ? null : e.trecho));
 
   // a fila: uma página depois da outra, só as que têm áudio
   useEffect(() => {
@@ -77,7 +82,9 @@ export function useCadernoFalado({
     definirRoteiro({
       acabou: (x) => {
         const n = paginaDoAudio(x, cadernoId);
-        if (n !== null) guardarParou(cadernoId, n, 0);
+        const a = paginaDaAula(x, cadernoId);
+        if (n !== null) guardarParou(cadernoId, "audio", n, 0);
+        if (a !== null) guardarParou(cadernoId, "aula", a, 0);
       },
       proximo: (x) => {
         const n = paginaDoAudio(x, cadernoId);
@@ -91,12 +98,16 @@ export function useCadernoFalado({
   // os botões de ouvir, ao lado do nome de cada assunto
   useLayoutEffect(() => {
     if (!pronto || !raizRef.current || !audios) return;
-    porOuvir(raizRef.current, audios, pg, lerParou(cadernoId)?.pg ?? null);
-  }, [pronto, raizRef, audios, pg, cadernoId]);
+    porOuvir(raizRef.current, audios, pg, { audio: lerParou(cadernoId, "audio")?.pg ?? null, aula: lerParou(cadernoId, "aula")?.pg ?? null });
+  }, [pronto, raizRef, audios, pg, cadernoId, aula]);
 
   useEffect(() => {
-    if (pg !== null && k !== null) guardarParou(cadernoId, pg, k);
+    if (pg !== null && k !== null) guardarParou(cadernoId, "audio", pg, k);
   }, [cadernoId, pg, k]);
+  useEffect(() => {
+    if (aula && kAula !== null) guardarParou(cadernoId, "aula", aula.pg, kAula);
+  }, [cadernoId, aula, kAula]);
+  const fecharAula = useCallback(() => setAula(null), []);
 
   const levarAte = useCallback(
     (el: HTMLElement, sempre: boolean) => {
@@ -198,7 +209,9 @@ export function useCadernoFalado({
   // busca a página da tela antes da hora, para o "Ouvir" sair no toque
   const preparar = useCallback(
     (n: number) => {
-      if (audios?.has(n)) prepararAudio(idDaPagina(cadernoId, n)).catch(() => {});
+      const tem = audios?.get(n);
+      if (tem) prepararAudio(idDaPagina(cadernoId, n)).catch(() => {});
+      if (tem?.aula) prepararAudio(idDaAula(cadernoId, n)).catch(() => {});
     },
     [audios, cadernoId]
   );
@@ -223,9 +236,13 @@ export function useCadernoFalado({
       const aberta = paginaDoAudio(audioAgora().blocoId, cadernoId);
       if (botao) {
         const n = Number(botao.dataset.pg);
-        if (aberta === n) fecharAudio();
+        if (botao.matches(".ver-aula")) {
+          const parou = lerParou(cadernoId, "aula");
+          fecharAudio();
+          setAula({ pg: n, trecho: parou?.pg === n ? parou.k : undefined, telaCheia: pedirTelaCheia() });
+        } else if (aberta === n) fecharAudio();
         else {
-          const parou = lerParou(cadernoId);
+          const parou = lerParou(cadernoId, "audio");
           tocar(n, parou?.pg === n ? parou.k : undefined);
         }
         return true;
@@ -249,7 +266,17 @@ export function useCadernoFalado({
     [cadernoId, pg, k]
   );
 
-  const tocador = ouvindo && (
+  const tocador = aula ? (
+    <AulaPagina
+      cadernoId={cadernoId}
+      pagina={aula.pg}
+      trecho={aula.trecho}
+      telaCheia={aula.telaCheia}
+      titulo={tituloDaPagina(raizRef.current, aula.pg)}
+      caderno={nome}
+      aoFechar={fecharAula}
+    />
+  ) : ouvindo && (
     <>
       {/* espaço para o fim da página subir acima do tocador e da caixinha do exemplo */}
       <div style={{ height: `calc(46dvh + ${ALTURA_TOCADOR}px)` }} aria-hidden />

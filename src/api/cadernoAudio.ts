@@ -9,28 +9,48 @@ export interface TrechoFalado {
   nome: string;
 }
 
+/** A aula animada da página: o nome do desenho, a voz e em que segundo ela diz cada palavra. */
+export interface AulaAnimada {
+  pagina: number;
+  desenho: string;
+  duracao: number;
+  trechos: { ini: number; nome: string }[];
+  tempos: [ini: number, fim: number, palavra: string][];
+}
+
 const BALDE = "caderno-audios";
 const PREFIXO = "caderno:";
+const PREFIXO_AULA = "aula:";
 
 /** O nome da página falada no tocador, que é o mesmo da Lei seca: "caderno:<id>:<página>". */
 export const idDaPagina = (cadernoId: string, pagina: number) => `${PREFIXO}${cadernoId}:${pagina}`;
-export const ehCaderno = (id: string | null) => !!id?.startsWith(PREFIXO);
-/** A página deste caderno que está no tocador; null se ele está fechado ou com outra coisa. */
-export function paginaDoAudio(id: string | null, cadernoId: string): number | null {
-  const meu = `${PREFIXO}${cadernoId}:`;
+/** A aula animada da mesma página toca no mesmo lugar: "aula:<id>:<página>". */
+export const idDaAula = (cadernoId: string, pagina: number) => `${PREFIXO_AULA}${cadernoId}:${pagina}`;
+export const ehCaderno = (id: string | null) => !!id && (id.startsWith(PREFIXO) || id.startsWith(PREFIXO_AULA));
+function paginaDe(prefixo: string, id: string | null, cadernoId: string): number | null {
+  const meu = `${prefixo}${cadernoId}:`;
   return id?.startsWith(meu) ? Number(id.slice(meu.length)) : null;
 }
+/** A página deste caderno que está no tocador; null se ele está fechado ou com outra coisa (a aula também é outra). */
+export const paginaDoAudio = (id: string | null, cadernoId: string) => paginaDe(PREFIXO, id, cadernoId);
+export const paginaDaAula = (id: string | null, cadernoId: string) => paginaDe(PREFIXO_AULA, id, cadernoId);
 
-/** Páginas do caderno que têm áudio → duração em segundos. */
+/** Duração, em segundos, do áudio e da aula animada de uma página. */
+export interface PaginaComAudio {
+  audio: number;
+  aula: number | null;
+}
+
+/** As páginas do caderno que têm áudio. */
 export function useCadernoAudios(cadernoId: string | undefined) {
   return useQuery({
     queryKey: ["caderno_audios", cadernoId],
     enabled: !!cadernoId,
     staleTime: 60_000,
-    queryFn: async (): Promise<Map<number, number>> => {
-      const { data, error } = await supabase.from("caderno_audios").select("pagina, duracao").eq("caderno_id", cadernoId!).order("pagina");
+    queryFn: async (): Promise<Map<number, PaginaComAudio>> => {
+      const { data, error } = await supabase.from("caderno_audios").select("pagina, duracao, aula_duracao:aula->duracao").eq("caderno_id", cadernoId!).order("pagina");
       if (error) throw error;
-      return new Map(data.map((a) => [a.pagina, Number(a.duracao)]));
+      return new Map(data.map((a) => [a.pagina, { audio: Number(a.duracao), aula: a.aula_duracao ? Number(a.aula_duracao) : null }]));
     },
   });
 }
@@ -39,7 +59,22 @@ export function useCadernoAudios(cadernoId: string | undefined) {
 const buscados = new Map<string, TrechoFalado[]>();
 export const trechosDaPagina = (id: string) => buscados.get(id) ?? [];
 
+const aulas = new Map<string, AulaAnimada>();
+export const aulaBuscada = (id: string) => aulas.get(id) ?? null;
+
+async function buscarAula(id: string): Promise<FaixaLei | null> {
+  const [cadernoId, pagina] = id.slice(PREFIXO_AULA.length).split(":");
+  const { data, error } = await supabase.from("caderno_audios").select("aula").eq("caderno_id", cadernoId).eq("pagina", Number(pagina)).maybeSingle();
+  if (error) throw error;
+  if (!data?.aula) return null;
+  const { arquivo, ...aula } = data.aula as unknown as AulaAnimada & { arquivo: string };
+  const url = await enderecoDoAudio(arquivo, BALDE);
+  aulas.set(id, { ...aula, pagina: Number(pagina) });
+  return { blocoId: id, som: { arquivo, balde: BALDE, url, duracao: aula.duracao, marcas: aula.trechos.map((t, k) => [k, t.ini]) } };
+}
+
 export async function buscarPaginaFalada(id: string): Promise<FaixaLei | null> {
+  if (id.startsWith(PREFIXO_AULA)) return buscarAula(id);
   const [cadernoId, pagina] = id.slice(PREFIXO.length).split(":");
   const { data, error } = await supabase
     .from("caderno_audios")

@@ -1,6 +1,6 @@
-// Motor dos vídeos do caderno: cada quadro é uma função pura do tempo (t em segundos do áudio da página), desenhada
-// num canvas de 1280 × 720. Como nada depende do quadro anterior, o mesmo desenho serve para gerar o MP4 e para
-// pular a qualquer segundo. As cores dos grupos são as das caixinhas dos cards de Contabilidade.
+// Motor das aulas animadas do caderno: cada quadro é uma função pura do tempo (t em segundos da voz), desenhada num
+// canvas de 1280 × 720. Como nada depende do quadro anterior, o mesmo desenho serve para tocar no site (AulaPagina.tsx),
+// pular a qualquer segundo e gerar o MP4 (tools/caderno-video/render.mjs). As cores dos grupos são as das caixinhas dos cards de Contabilidade.
 import { ICONES } from "./icones.js";
 
 export const L = 1280, A = 720;
@@ -14,7 +14,9 @@ export const GR = {
   L: { nome: "LUCRO", cor: "#e0a800", claro: "#fff6d6" },
   N: { nome: "", cor: "#5c677d", claro: "#eef1f6" },
 };
-const FONTE = '"Segoe UI", "Segoe UI Emoji", Roboto, "Noto Sans", sans-serif';
+// a letra do site, igual em todo aparelho; ela é mais larga que a comum, por isso sai um pouco menor do que se pede
+export const LETRA = '"Plus Jakarta Sans Variable"';
+const FONTE = `${LETRA}, "Segoe UI", Roboto, sans-serif`, AJUSTE = 0.93;
 
 let c;
 export const usarCanvas = (ctx) => { c = ctx; };
@@ -58,7 +60,7 @@ export function lin(pts, { cor = COR.suave, esp = 4, traco, fecha, cheio } = {})
   if (esp) { c.strokeStyle = cor; c.lineWidth = esp; c.lineJoin = c.lineCap = "round"; c.setLineDash(traco || []); c.stroke(); c.setLineDash([]); }
 }
 export const bola = (x, y, r, cor, borda, esp = 3) => { c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); if (cor) { c.fillStyle = cor; c.fill(); } if (borda) { c.strokeStyle = borda; c.lineWidth = esp; c.stroke(); } };
-const fonte = (fs, fw) => { c.font = `${fw} ${fs}px ${FONTE}`; };
+const fonte = (fs, fw) => { c.font = `${Math.min(fw, 800)} ${fs * AJUSTE}px ${FONTE}`; };
 export const larg = (s, fs = 26, fw = 700) => { fonte(fs, fw); return c.measureText(s).width; };
 /** Texto com o meio da linha em y. `w` quebra em linhas (e centraliza o bloco em y); `max` encolhe para caber. */
 export function txt(s, x, y, { fs = 26, fw = 700, cor = COR.texto, a = "center", w, lh = 1.28, max } = {}) {
@@ -272,7 +274,7 @@ function buscador(palavras, de, ate, nome) {
 }
 /**
  * Monta a página: cenas = [{ trechos: [primeiro, último], monta: (f, ini, fim) => (t) => desenho }].
- * Devolve desenhar(t). O nome do trecho aparece em cima; a barra de baixo mostra o quanto já passou.
+ * Devolve desenhar(t, barra). O nome do trecho aparece em cima; a barra de baixo mostra o quanto já passou.
  */
 export function montarPagina({ pagina, trechos, duracao }, palavras, cenas) {
   const ini = (i) => (i < trechos.length ? trechos[i].ini : duracao);
@@ -281,7 +283,7 @@ export function montarPagina({ pagina, trechos, duracao }, palavras, cenas) {
     return { de, ate, nome: nome ?? trechos[a].nome, pinta: monta(buscador(palavras, de, ate, trechos[a].nome), de, ate) };
   });
   const titulo = (t) => trechos.findLastIndex((x) => x.ini <= t);
-  const desenhar = (t) => {
+  const desenhar = (t, barra = true) => {
     c.globalAlpha = 1;
     c.fillStyle = COR.fundo;
     c.fillRect(0, 0, L, A);
@@ -296,6 +298,7 @@ export function montarPagina({ pagina, trechos, duracao }, palavras, cenas) {
     const i = titulo(t), k = i ? p(t, trechos[i].ini, 0.4) : 1;
     if (k < 1) com({ a: 1 - k, y: -10 * k }, () => txt(trechos[i - 1].nome, 36 + w, 30, { fs: 25, a: "left", fw: 700 }));
     com({ a: k, y: 10 * (1 - k) }, () => txt(trechos[Math.max(0, i)].nome, 36 + w, 30, { fs: 25, a: "left", fw: 700 }));
+    if (!barra) return;
     c.fillStyle = "#0d1322";
     c.fillRect(0, A - 8, L, 8);
     c.fillStyle = COR.amarelo;

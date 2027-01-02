@@ -1,7 +1,7 @@
-// Gera o vídeo de uma página do caderno: desenha cada quadro (paginas/pNN.js), codifica no próprio Chrome e junta
-// com a voz num MP4 comum (H.264 + AAC).
-//   node tools/caderno-video/render.mjs <pag-NN.json>                       o vídeo inteiro → pag-NN.mp4 ao lado
-//   node tools/caderno-video/render.mjs <pag-NN.json> --quadros 3,12.5,40 --para <pasta>     só fotos desses segundos
+// Gera o vídeo de uma aula do caderno (a mesma que o site desenha ao vivo): desenha cada quadro, codifica no próprio
+// Chrome e junta com a voz num MP4 comum (H.264 + AAC). <desenho> = nome em src/features/cadernos/aula/paginas.
+//   node tools/caderno-video/render.mjs <pag-NN.json> <desenho>             o vídeo inteiro → pag-NN.mp4 ao lado
+//   node tools/caderno-video/render.mjs <pag-NN.json> <desenho> --quadros 3,12.5,40 --para <pasta>     só fotos desses segundos
 // Precisa do pag-NN.json/.m4a (gravar.mjs --so-gerar) e do tempos-NN.json (tempos.mjs).
 import fs from "node:fs";
 import path from "node:path";
@@ -11,10 +11,13 @@ import { montarMp4 } from "./mp4.mjs";
 const args = process.argv.slice(2);
 const opcao = (n, v) => { const i = args.indexOf(n); return i < 0 ? v : args.splice(i, 2)[1]; };
 const quadros = opcao("--quadros"), para = opcao("--para", "."), escala = Number(opcao("--escala", "1.5")), fps = Number(opcao("--fps", "30")), partes = Number(opcao("--partes", "2")), kbps = Number(opcao("--kbps", "1500"));
-const arq = path.resolve(args[0]), nn = arq.match(/pag-(\d+)\.json$/)[1], pag = JSON.parse(fs.readFileSync(arq, "utf8"));
+const arq = path.resolve(args[0]), desenho = args[1], pag = JSON.parse(fs.readFileSync(arq, "utf8"));
 const rotas = { "/pag.json": arq, "/tempos.json": arq.replace(/pag-(\d+)/, "tempos-$1"), "/som.m4a": arq.replace(/\.json$/, ".m4a") };
+if (!desenho) throw new Error("uso: node render.mjs <pag-NN.json> <desenho, ex.: contabilidade-11>");
 const PREPARA = `(async () => {
-  const [motor, pagina, pag, tempos] = await Promise.all([import("/motor.js"), import("/paginas/p${nn}.js"), fetch("/pag.json").then((r) => r.json()), fetch("/tempos.json").then((r) => r.json())]);
+  const letra = new FontFace("Plus Jakarta Sans Variable", "url(/letra.woff2)", { weight: "200 800" });
+  document.fonts.add(await letra.load());
+  const [motor, pagina, pag, tempos] = await Promise.all([import("/motor.js"), import("/paginas/${desenho}.js"), fetch("/pag.json").then((r) => r.json()), fetch("/tempos.json").then((r) => r.json())]);
   const tela = new OffscreenCanvas(Math.round(motor.L * ${escala}), Math.round(motor.A * ${escala})), c = tela.getContext("2d", { alpha: false });
   motor.usarCanvas(c);
   await motor.carregarIcones();
