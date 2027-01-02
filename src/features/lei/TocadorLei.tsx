@@ -28,7 +28,7 @@ function Chave({ nome, ligada, oque, title, aoTocar }: { nome: string; ligada: b
   );
 }
 
-/** Tocador da lei em áudio, preso no rodapé do leitor. Tocar no nome do trecho leva a tela até ele. */
+/** Tocador da lei em áudio (e do caderno falado), preso no rodapé do leitor. Tocar no nome do trecho leva a tela até ele. */
 export function TocadorLei({
   titulo,
   lei,
@@ -37,6 +37,7 @@ export function TocadorLei({
   seguindo,
   aoLocalizar,
   cheia,
+  unidade = "bloco",
 }: {
   titulo: string;
   lei: string;
@@ -47,6 +48,8 @@ export function TocadorLei({
   seguindo: boolean;
   aoLocalizar: () => void;
   cheia: boolean;
+  /** o que um arquivo cobre: um bloco da lei ou uma página do caderno */
+  unidade?: "bloco" | "página";
 }) {
   const { tocando, carregando, erro, trecho, velocidade, repetir, emendar, ideias } = useAudioLei((e) => e);
   const { tempo, duracao } = relogioDoAudio();
@@ -59,7 +62,9 @@ export function TocadorLei({
     const t = window.setTimeout(() => setAviso(null), 2600);
     return () => window.clearTimeout(t);
   }, [aviso, emendar, ideias]);
-  const oProximo = emendar ? "No fim, passa para o próximo bloco" : "No fim, para neste bloco";
+  const oProximo = emendar
+    ? `No fim, passa para ${unidade === "bloco" ? "o próximo bloco" : "a próxima página"}`
+    : `No fim, para ${unidade === "bloco" ? "neste bloco" : "nesta página"}`;
   const asIdeias = ideias ? "Lê a lei e as ideias das caixas roxas" : "Lê só a lei";
 
   // tela bloqueada e fone: mostra o trecho que está sendo lido
@@ -159,7 +164,7 @@ export function TocadorLei({
           <Chave
             nome="Próximo"
             ligada={emendar}
-            oque="Passar sozinho para o próximo bloco"
+            oque={`Passar sozinho para ${unidade === "bloco" ? "o próximo bloco" : "a próxima página"}`}
             title={oProximo}
             aoTocar={() => {
               alternarEmendar();

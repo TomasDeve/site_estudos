@@ -283,6 +283,50 @@ export type Database = {
           },
         ]
       }
+      caderno_audios: {
+        Row: {
+          arquivo: string
+          atualizado_em: string
+          caderno_id: string
+          duracao: number
+          pagina: number
+          roteiro: string
+          trechos: Json
+          user_id: string
+          voz: string
+        }
+        Insert: {
+          arquivo: string
+          atualizado_em?: string
+          caderno_id: string
+          duracao?: number
+          pagina: number
+          roteiro?: string
+          trechos?: Json
+          user_id?: string
+          voz?: string
+        }
+        Update: {
+          arquivo?: string
+          atualizado_em?: string
+          caderno_id?: string
+          duracao?: number
+          pagina?: number
+          roteiro?: string
+          trechos?: Json
+          user_id?: string
+          voz?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "caderno_audios_caderno_id_fkey"
+            columns: ["caderno_id"]
+            isOneToOne: false
+            referencedRelation: "cadernos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       caderno_conteudos: {
         Row: {
           atualizado_em: string

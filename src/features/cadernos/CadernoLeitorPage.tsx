@@ -21,11 +21,15 @@ import { Button } from "@/components/Button";
 import type { CadernoResposta } from "@/types/db";
 import { AreaCaneta, type Completa, type Mapa } from "@/features/conteudos/AreaCaneta";
 import { acertou, pintarQuestao, prepararQuestoes, respostaDaQuestao, resumoRespostas } from "./questoesCaderno";
+import { paginaDoAudio } from "@/api/cadernoAudio";
+import { useAudioLei } from "@/features/lei/audioLei";
 import { QuestoesDaEstrela, type AlvoQuestoes } from "@/features/lei/QuestoesDaEstrela";
+import { ALTURA_TOCADOR } from "@/features/lei/TocadorLei";
 import { CaixaExemplo, lerExemplo, type Exemplo } from "./ExemploFormula";
 import { alvoDaEstrela, porEstrelas, textoSemBotoes } from "./estrelasCaderno";
 import { FiltroAssunto } from "./FiltroAssunto";
 import { chaveDoBloco } from "./riscosCaderno";
+import { useCadernoFalado } from "./useCadernoFalado";
 import { CORES as CORES_GRIFO, useGrifar } from "./useGrifar";
 import { useRiscosCaderno } from "./useRiscosCaderno";
 import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
@@ -34,7 +38,8 @@ import { arrumarViradas, mapearPaginas, type Trecho } from "./viradas";
  * Caderno no site: o caderno impresso (mesmo conteúdo e mesmas páginas do PDF) para ler, grifar,
  * anotar e responder as questões (as dos exemplos resolvidos também). Fundo escuro; a resposta fica
  * coberta até ele escolher uma letra e tocar em "Responder". O lápis da barra abre a caneta, o
- * marca-texto, o texto solto e o (!) com observação.
+ * marca-texto, o texto solto e o (!) com observação. Página com áudio tem o botão "Ouvir" ao lado do assunto
+ * (ver useCadernoFalado).
  */
 
 /** Onde a caneta prende os riscos: sempre ao texto mais perto, mesmo riscando na margem. */
@@ -192,7 +197,6 @@ export function CadernoLeitorPage() {
 
   // exemplo resolvido de uma fórmula, aberto pelo (!) do cartão
   const [exemplo, setExemplo] = useState<Exemplo | null>(null);
-  const fecharExemplo = useCallback(() => setExemplo(null), []);
   // questões que cobram um assunto ou conceito, abertas pela ★ dele
   const [alvoQuestoes, setAlvoQuestoes] = useState<AlvoQuestoes | null>(null);
 
@@ -201,6 +205,7 @@ export function CadernoLeitorPage() {
   const [caneta, setCaneta] = useState(false);
   const canetaRef = useRef(caneta);
   canetaRef.current = caneta;
+  const alturaAudio = useAudioLei((e) => (paginaDoAudio(e.blocoId, cadernoId ?? "") === null ? 0 : ALTURA_TOCADOR));
   const {
     barra,
     fechar: fecharBarra,
@@ -208,7 +213,7 @@ export function CadernoLeitorPage() {
     abrirGrifo,
     grifar,
     apagarPorId,
-  } = useGrifar({ raizRef, pronto, grifos, gravar: gm, cheia, acima: caneta ? ALTURA_CANETA() : 0 });
+  } = useGrifar({ raizRef, pronto, grifos, gravar: gm, cheia, acima: alturaAudio + (caneta ? ALTURA_CANETA() : 0) });
   const grifarRef = useRef({ grifar, apagarPorId });
   grifarRef.current = { grifar, apagarPorId };
   const { riscos, semSubir } = useRiscosCaderno(cadernoId ?? "");
@@ -365,6 +370,32 @@ export function CadernoLeitorPage() {
     }
     if (el) el.scrollIntoView({ behavior: comportamento, block: "start" });
   }, [mostrarPagina]);
+
+  const falado = useCadernoFalado({
+    cadernoId: cadernoId ?? "",
+    nome: caderno?.titulo.replace(/\s*\(.*\)\s*$/, "") ?? "",
+    raizRef,
+    pronto,
+    paginaRef,
+    paginas: modo === "paginas",
+    irPara,
+    linha: useCallback(() => topoRef.current.cab + topoRef.current.barra, []),
+    canetaRef,
+    cheia,
+    fonte,
+  });
+  const { calar, voltarAFalar, preparar: prepararVoz, aoClicar: toqueDaVoz } = falado;
+  const fecharExemplo = useCallback(() => {
+    setExemplo(null);
+    voltarAFalar();
+  }, [voltarAFalar]);
+  const fecharQuestoes = useCallback(() => {
+    setAlvoQuestoes(null);
+    voltarAFalar();
+  }, [voltarAFalar]);
+  useEffect(() => {
+    if (pronto) prepararVoz(pagina);
+  }, [pronto, pagina, prepararVoz]);
 
   // trecho que está no alto da tela, para a leitura não sair do lugar quando a tela muda de tamanho
   const guardarLugar = useCallback(() => {
@@ -737,11 +768,13 @@ export function CadernoLeitorPage() {
     if (!pronto || !raiz || !estrelas) return;
     function aoClicar(e: MouseEvent) {
       const sel = window.getSelection();
+      if (toqueDaVoz(e)) return fecharGrifo();
       if (sel && !sel.isCollapsed && raiz!.contains(sel.anchorNode)) return; // está selecionando para grifar
       const alvo = e.target as HTMLElement;
       fecharGrifo();
       const cai = alvo.closest<HTMLElement>(".cai");
       if (cai) {
+        calar();
         setAlvoQuestoes(alvoDaEstrela(raiz!, cai, estrelas!));
         return;
       }
@@ -808,6 +841,7 @@ export function CadernoLeitorPage() {
       // (!) no canto da fórmula: abre o exemplo resolvido numa caixinha por cima da página
       const info = alvo.closest<HTMLElement>(".rf-i");
       if (info) {
+        calar();
         setExemplo(lerExemplo(info));
         return;
       }
@@ -822,7 +856,7 @@ export function CadernoLeitorPage() {
     }
     raiz.addEventListener("click", aoClicar);
     return () => raiz.removeEventListener("click", aoClicar);
-  }, [pronto, estrelas, irPara, salvarResposta, apagarResposta, fecharGrifo, abrirGrifo]);
+  }, [pronto, estrelas, irPara, salvarResposta, apagarResposta, fecharGrifo, abrirGrifo, toqueDaVoz, calar]);
 
   function mudarFonte(d: number) {
     setFonte((f) => {
@@ -1025,7 +1059,7 @@ export function CadernoLeitorPage() {
                 ligada: caneta,
                 mudar: mudarCaneta,
                 lugar: `md:bottom-6 ${cheia ? "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]" : "bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:left-60"}`,
-                acima: 0,
+                acima: falado.acima,
               }}
             >
               <Conteudo html={conteudo.html} fonte={fonte} raizRef={raizRef} />
@@ -1034,11 +1068,12 @@ export function CadernoLeitorPage() {
         </div>
       </div>
 
+      {falado.tocador}
       {barra}
 
       {exemplo && <CaixaExemplo exemplo={exemplo} fonte={fonte} onFechar={fecharExemplo} />}
 
-      {alvoQuestoes && <QuestoesDaEstrela alvo={alvoQuestoes} aoFechar={() => setAlvoQuestoes(null)} />}
+      {alvoQuestoes && <QuestoesDaEstrela alvo={alvoQuestoes} aoFechar={fecharQuestoes} />}
 
       {zoom &&
         createPortal(

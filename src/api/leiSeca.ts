@@ -105,6 +105,7 @@ const BALDE_AUDIO = "lei-audios";
 /** Um arquivo pronto para tocar: marcas = [data-b do trecho, segundo em que começa]. */
 export interface VersaoAudio {
   arquivo: string;
+  balde: string;
   url: string;
   duracao: number;
   marcas: [number, number][];
@@ -131,8 +132,8 @@ export function useLeiAudios() {
 }
 
 /** Endereço temporário do arquivo: o balde é privado. */
-export async function enderecoDoAudio(arquivo: string): Promise<string> {
-  const { data, error } = await supabase.storage.from(BALDE_AUDIO).createSignedUrl(arquivo, 24 * 3600);
+export async function enderecoDoAudio(arquivo: string, balde: string): Promise<string> {
+  const { data, error } = await supabase.storage.from(balde).createSignedUrl(arquivo, 24 * 3600);
   if (error) throw error;
   return data.signedUrl;
 }
@@ -143,7 +144,8 @@ export async function buscarFaixa(blocoId: string): Promise<FaixaLei | null> {
   if (!data) return null;
   const versao = async (v: Pick<VersaoAudio, "arquivo" | "duracao" | "marcas">): Promise<VersaoAudio> => ({
     arquivo: v.arquivo,
-    url: await enderecoDoAudio(v.arquivo),
+    balde: BALDE_AUDIO,
+    url: await enderecoDoAudio(v.arquivo, BALDE_AUDIO),
     duracao: Number(v.duracao),
     marcas: v.marcas,
   });

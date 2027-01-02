@@ -414,3 +414,16 @@
 .cad .rf-ex .lc { margin: 0.35em 0 0.2em; padding: 0.5em 0.65em; border: 1px solid var(--line); border-radius: 8px; line-height: 1.4; }
 .cad .rf-ex .ex-r { padding: 0.4em 0.7em; border-left: 3px solid var(--verde); border-radius: 6px; background: var(--verde-bg); color: var(--verde); font-weight: 800; }
 .ex-caixa .rf-ex .ex-l { margin: 0.6em 0 0; color: var(--muted); }
+
+/* caderno falado: botão ao lado do assunto e o que a voz está explicando (só cor e sombra: nada se mexe) */
+.cad .ouvirs { user-select: none; -webkit-user-select: none; }
+.cad .ouvir { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; margin-left: 0.35rem; padding: 0.3rem 0.75rem; border: 1px solid var(--amar); border-radius: 99px; background: rgb(240 200 116 / 0.1); font: 700 0.8rem/1.3 var(--font-sans, inherit); color: var(--amar); white-space: nowrap; vertical-align: 0.15em; cursor: pointer; }
+.cad .ouvir::before { content: ""; border: solid transparent; border-width: 0.3rem 0 0.3rem 0.5rem; border-left-color: currentColor; }
+.cad .ouvir::after { content: ""; position: absolute; inset: -0.5rem -0.3rem; }
+.cad .ouvir:hover { background: rgb(240 200 116 / 0.2); }
+.cad .ouvir.ligado { background: var(--amar); color: #0b1524; }
+.cad .ouvir.ligado::before { width: 0.5rem; height: 0.6rem; border: solid currentColor; border-width: 0 0.16rem; }
+.cad :is(.rf, tr, td, h3, p, .fx, .rev-t, .lc > div, li, .ex-r) { transition: background-color 0.2s, box-shadow 0.2s; }
+.cad .falando { border-radius: 6px; background: rgb(245 184 60 / 0.2); box-shadow: 0 0 0 0.3em rgb(245 184 60 / 0.2); }
+.cad .rf.falando { border-radius: 10px; background: rgb(245 184 60 / 0.13); box-shadow: 0 0 0 2px rgb(245 190 80 / 0.8); }
+.cad :is(tr, td).falando { box-shadow: inset 0 0 0 2px rgb(245 190 80 / 0.65); }

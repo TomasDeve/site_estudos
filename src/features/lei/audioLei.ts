@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { buscarPaginaFalada, ehCaderno } from "@/api/cadernoAudio";
 import { buscarFaixa, enderecoDoAudio, type FaixaLei, type VersaoAudio } from "@/api/leiSeca";
 
 /**
@@ -6,10 +7,13 @@ import { buscarFaixa, enderecoDoAudio, type FaixaLei, type VersaoAudio } from "@
  * passa de um bloco para o outro. O arquivo de cada bloco vem com as marcas (em que segundo começa
  * cada trecho), e é por elas que se pula, volta e repete. Bloco com caixas roxas tem dois arquivos, só a
  * lei e a lei com as ideias: a opção dele escolhe qual toca, e dá para trocar no meio.
+ * O caderno falado toca aqui também: cada página é um "bloco" (ver cadernoAudio.ts), e a marca é a
+ * posição do trecho na página.
  */
 
 export const VELOCIDADES = [1, 1.25, 1.5, 1.75, 2, 0.85];
-const CHAVE_VELOCIDADE = "lei.audio.velocidade";
+/** A explicação do caderno tem a velocidade dela: quem acelera a lei não quer a aula correndo. */
+const chaveVelocidade = (blocoId: string | null) => (ehCaderno(blocoId) ? "caderno.audio.velocidade" : "lei.audio.velocidade");
 const CHAVE_EMENDAR = "lei.audio.emendar";
 const CHAVE_IDEIAS = "lei.audio.ideias";
 /** Já passou disto do trecho: "voltar" recomeça o trecho; antes disso, vai para o anterior. */
@@ -35,9 +39,9 @@ export interface EstadoAudio {
   ideias: boolean;
 }
 
-function lerVelocidade(): number {
+function lerVelocidade(blocoId: string | null): number {
   try {
-    const v = Number(localStorage.getItem(CHAVE_VELOCIDADE));
+    const v = Number(localStorage.getItem(chaveVelocidade(blocoId)));
     return VELOCIDADES.includes(v) ? v : 1;
   } catch {
     return 1;
@@ -278,7 +282,7 @@ async function falhou() {
   renovou = true;
   mudar({ carregando: true });
   try {
-    f.url = await enderecoDoAudio(f.arquivo);
+    f.url = await enderecoDoAudio(f.arquivo, f.balde);
     if (faixa !== f) return;
     carregarNoSom(f, estado.tempo);
     await tocar();
@@ -339,7 +343,7 @@ async function tocar() {
 export function prepararAudio(blocoId: string): Promise<FaixaLei | null> {
   let p = faixas.get(blocoId);
   if (!p) {
-    p = buscarFaixa(blocoId);
+    p = ehCaderno(blocoId) ? buscarPaginaFalada(blocoId) : buscarFaixa(blocoId);
     faixas.set(blocoId, p);
     p.catch(() => faixas.delete(blocoId));
   }
@@ -351,7 +355,7 @@ export async function tocarBloco(blocoId: string, b?: number, ate?: number) {
   if (bloco?.blocoId !== blocoId || estado.blocoId !== blocoId) {
     som?.pause();
     bloco = faixa = null;
-    mudar({ ...FECHADO, blocoId, carregando: true, trecho: null });
+    mudar({ ...FECHADO, blocoId, carregando: true, trecho: null, velocidade: lerVelocidade(blocoId) });
     let achado: FaixaLei | null = null;
     try {
       achado = await prepararAudio(blocoId);
@@ -428,7 +432,7 @@ export function mudarVelocidade() {
   mudar({ velocidade: v });
   posicaoNaTelaBloqueada();
   try {
-    localStorage.setItem(CHAVE_VELOCIDADE, String(v));
+    localStorage.setItem(chaveVelocidade(estado.blocoId), String(v));
   } catch {
     /* sem localStorage */
   }
@@ -492,6 +496,5 @@ export function definirRoteiro(r: RoteiroAudio) {
   roteiro = r;
 }
 
-estado.velocidade = lerVelocidade();
 estado.emendar = lerOpcao(CHAVE_EMENDAR, true);
 estado.ideias = lerOpcao(CHAVE_IDEIAS, false);
