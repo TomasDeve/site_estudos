@@ -84,7 +84,8 @@ for (const p of ruins) console.log(`  ATENÇÃO, ficou cortada: ${p.texto.slice(
 for (const p of new Set([...sons.values()].flat())) p.pac = p.pac.slice(0, p.pac.length - Math.max(0, Math.floor((p.sobra - 0.12) / SEGUNDOS_POR_PACOTE)));
 
 for (const p of paginas) {
-  const pac = [];
+  const pac = []; // falas = [início, fim, texto]: o vídeo da página (tools/caderno-video) anda por elas
+  const falas = [];
   let preskip = 312;
   const calar = (s) => { for (let k = 0; k < Math.round(s / SEGUNDOS_POR_PACOTE); k++) pac.push(SILENCIO); };
   p.marcas = p.trechos.map((t, i) => {
@@ -93,7 +94,12 @@ for (const p of paginas) {
     t.falas.forEach((f, k) => {
       if (typeof f === "number") return calar(f);
       if (typeof t.falas[k - 1] === "string") calar(PAUSA_FALA);
-      for (const parte of sons.get(f)) { pac.push(...parte.pac); preskip = parte.preskip; }
+      for (const parte of sons.get(f)) {
+        const comeca = pac.length * SEGUNDOS_POR_PACOTE;
+        pac.push(...parte.pac);
+        preskip = parte.preskip;
+        falas.push([comeca, pac.length * SEGUNDOS_POR_PACOTE, parte.texto].map((v) => (typeof v === "number" ? Math.round(v * 100) / 100 : v)));
+      }
     });
     return { ini, b: t.b, nome: t.nome };
   });
@@ -101,7 +107,7 @@ for (const p of paginas) {
   p.m4a = montarM4a(pac, preskip);
   p.duracao = Math.round(pac.length * SEGUNDOS_POR_PACOTE * 100) / 100;
   fs.writeFileSync(path.join(pasta, `pag-${String(p.pagina).padStart(2, "0")}.m4a`), p.m4a);
-  fs.writeFileSync(path.join(pasta, `pag-${String(p.pagina).padStart(2, "0")}.json`), JSON.stringify({ caderno_id: p.caderno_id, pagina: p.pagina, duracao: p.duracao, trechos: p.marcas }));
+  fs.writeFileSync(path.join(pasta, `pag-${String(p.pagina).padStart(2, "0")}.json`), JSON.stringify({ caderno_id: p.caderno_id, pagina: p.pagina, duracao: p.duracao, trechos: p.marcas, falas }));
   console.log(`pág. ${p.pagina}: ${Math.floor(p.duracao / 60)}:${String(Math.round(p.duracao % 60)).padStart(2, "0")} · ${(p.m4a.length / 1e6).toFixed(2)} MB`);
 }
 console.log(`${voz} · ${cobrados()} letras cobradas agora`);
